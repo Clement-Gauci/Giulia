@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accueil dashboard — Giulia</title>
+<!--
+  Planche de spécification — page /admin (accueil du dashboard, juste après la
+  connexion). Fichier statique, sans runtime. Mêmes tokens et composants .gl-*
+  que « Connexion dashboard.html » ; la planche (.board, .frame, .spec) n'est que
+  de la présentation.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4ede0;
+    --card: #fffdf8;
+    --card-alt: #fbf6ec;
+    --ink: #2a3138;
+    --ink-hover: #20262c;
+    --text-2: #6b6459;
+    --text-3: #8a8377;
+    --terracotta: #d3a273;
+    --link: #b3743f;
+    --taupe: #a08d72;
+    --green: #5c8a49;
+    --blue: #5786a0;
+    --red: #a24b32;
+    --border: #e7ddca;
+    --border-field: #e2d8c5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ebe3d4; font-family: 'DM Sans', system-ui, sans-serif; color: var(--ink); }
+  a { color: var(--link); text-decoration: none; }
+  button { font-family: inherit; }
+
+  /* ───────── Planche (présentation uniquement) ───────── */
+  .board { max-width: 1240px; margin: 0 auto; padding: 40px 16px 64px; }
+  .board-head { max-width: 760px; margin-bottom: 36px; }
+  .board-head h1 { margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -1px; }
+  .board-head p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+  .board-head code, .spec code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86em; background: #e4dac8; border-radius: 5px; padding: 1px 5px; color: var(--ink); }
+  .frames { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .frame { width: 360px; max-width: 100%; }
+  .frame--wide { width: 820px; }
+  .frame-label { margin-bottom: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--taupe); }
+  .frame-label b { color: var(--ink); }
+  .screen { height: 720px; border-radius: 30px; overflow: hidden; border: 1px solid #d9cdb6; box-shadow: 0 24px 50px -30px rgba(42,49,56,.45); }
+  .frame--wide .screen { height: 560px; border-radius: 18px; }
+  .spec { margin: 12px 4px 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.55; color: var(--text-2); }
+  .spec li { position: relative; padding-left: 13px; margin-bottom: 4px; }
+  .spec li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--terracotta); }
+
+  /* ───────── Accueil /admin (composants à porter) ───────── */
+  .gl-app {
+    min-height: 100%; height: 100%;
+    background: var(--cream);
+    background-image: radial-gradient(circle at 12% 8%, rgba(211,162,115,.12), transparent 42%);
+    display: flex; flex-direction: column;
+  }
+  .gl-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--border); }
+  .gl-bar img { height: 30px; width: auto; display: block; flex-shrink: 0; }
+  .gl-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .gl-who small { font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--taupe); }
+  .gl-who span { font-size: 13.5px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gl-logout { flex-shrink: 0; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--border-field); background: transparent; color: var(--ink); font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .gl-logout:hover { background: var(--card-alt); }
+
+  .gl-main { width: 100%; max-width: 860px; margin: 0 auto; padding: 24px 16px 20px; flex: 1; display: flex; flex-direction: column; }
+  .gl-hello { margin-bottom: 20px; }
+  .gl-hello h1 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 27px; line-height: 1.1; letter-spacing: -.6px; }
+  .gl-hello p { margin: 7px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--text-2); }
+
+  .gl-tiles { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @container (min-width: 640px) { .gl-tiles { grid-template-columns: 1fr 1fr; } }
+  .gl-tile { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--border); color: var(--ink); box-shadow: 0 14px 34px -30px rgba(42,49,56,.5); }
+  .gl-tile-ico { flex-shrink: 0; width: 46px; height: 46px; border-radius: 14px; display: grid; place-content: center; }
+  .gl-tile-txt { flex: 1; min-width: 0; }
+  .gl-tile-txt b { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 17px; }
+  .gl-tile-txt small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--text-3); }
+  .gl-tile.is-soon { cursor: default; }
+  .gl-tile.is-soon .gl-tile-ico, .gl-tile.is-soon .gl-tile-txt { opacity: .62; }
+  .gl-soon { flex-shrink: 0; padding: 4px 9px; border-radius: 100px; background: #efe6d6; font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--taupe); }
+
+  .gl-foot { margin-top: auto; padding-top: 20px; font-size: 13px; color: var(--text-3); }
+  .gl-foot a { color: var(--text-2); font-weight: 600; }
+
+  .screen { container-type: inline-size; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <header class="board-head">
+    <h1>Accueil du dashboard</h1>
+    <p>Page <code>/admin</code>, affichée juste après la connexion. Une barre (logo, adresse connectée, « Se déconnecter »), un mot d'accueil, puis une carte par rubrique. Les quatre rubriques sont posées dès maintenant, <b>inactives</b> (« Bientôt ») tant qu'elles ne sont pas livrées.</p>
+  </header>
+
+  <div class="frames">
+
+    <!-- Mobile -->
+    <div class="frame">
+      <div class="frame-label"><b>D1</b> Mobile — 360 px</div>
+      <div class="screen">
+        <div class="gl-app">
+          <header class="gl-bar">
+            <img src="assets/giulia-icon.png" alt="Giulia">
+            <div class="gl-who"><small>Connecté</small><span>marco@exemple.fr</span></div>
+            <form method="post" action="/admin/deconnexion">
+              <button class="gl-logout" type="submit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>
+                Se déconnecter
+              </button>
+            </form>
+          </header>
+          <main class="gl-main">
+            <div class="gl-hello">
+              <h1>Bonjour&nbsp;!</h1>
+              <p>Que voulez-vous mettre à jour sur le site aujourd'hui&nbsp;?</p>
+            </div>
+            <nav class="gl-tiles" aria-label="Rubriques">
+              <div class="gl-tile is-soon" aria-disabled="true">
+                <span class="gl-tile-ico" style="background:#f7ece0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2"/><circle cx="14.5" cy="9" r="1.2"/><circle cx="13" cy="14.5" r="1.2"/><circle cx="8.5" cy="15" r=".6"/></svg></span>
+                <span class="gl-tile-txt"><b>Pizzas</b><small>La carte, les prix et les ingrédients</small></span>
+                <span class="gl-soon">Bientôt</span>
+              </div>
+              <div class="gl-tile is-soon" aria-disabled="true">
+                <span class="gl-tile-ico" style="background:#f8efdc;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c48a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>
+                <span class="gl-tile-txt"><b>Pizza du moment</b><small>Celle qu'on met en avant à l'accueil</small></span>
+                <span class="gl-soon">Bientôt</span>
+              </div>
+              <div class="gl-tile is-soon" aria-disabled="true">
+                <span class="gl-tile-ico" style="background:#e9f0e5;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span class="gl-tile-txt"><b>Horaires</b><small>Les horaires d'ouverture de la semaine</small></span>
+                <span class="gl-soon">Bientôt</span>
+              </div>
+              <div class="gl-tile is-soon" aria-disabled="true">
+                <span class="gl-tile-ico" style="background:#e6eef3;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9.5 13.5l5 4M14.5 13.5l-5 4"/></svg></span>
+                <span class="gl-tile-txt"><b>Fermetures exceptionnelles</b><small>Congés, jours fériés, imprévus</small></span>
+                <span class="gl-soon">Bientôt</span>
+              </div>
+            </nav>
+            <p class="gl-foot"><a href="/">Voir le site public ↗</a></p>
+          </main>
+        </div>
+      </div>
+      <ul class="spec">
+        <li>« Se déconnecter » = <b>formulaire POST</b> avec jeton CSRF (pas un simple lien) → retour sur <code>/admin/connexion</code>, état A4.</li>
+        <li>Adresse tronquée par des points de suspension si trop longue.</li>
+        <li>Rubrique inactive : carte grisée, badge « Bientôt », pas de lien (<code>aria-disabled</code>). Une fois livrée : <code>&lt;a&gt;</code>, badge retiré, chevron à droite.</li>
+      </ul>
+    </div>
+
+    <!-- Large -->
+    <div class="frame frame--wide">
+      <div class="frame-label"><b>D2</b> Écran large — rubriques sur 2 colonnes, une active</div>
+      <div class="screen">
+        <div class="gl-app">
+          <header class="gl-bar" style="padding:14px 24px;">
+            <img src="assets/giulia-icon.png" alt="Giulia">
+            <div class="gl-who"><small>Connecté</small><span>marco@exemple.fr</span></div>
+            <form method="post" action="/admin/deconnexion">
+              <button class="gl-logout" type="submit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>
+                Se déconnecter
+              </button>
+            </form>
+          </header>
+          <main class="gl-main" style="padding-top:32px;">
+            <div class="gl-hello">
+              <h1>Bonjour&nbsp;!</h1>
+              <p>Que voulez-vous mettre à jour sur le site aujourd'hui&nbsp;?</p>
+            </div>
+            <nav class="gl-tiles" aria-label="Rubriques">
+              <a class="gl-tile" href="#">
+                <span class="gl-tile-ico" style="background:#f7ece0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2"/><circle cx="14.5" cy="9" r="1.2"/><circle cx="13" cy="14.5" r="1.2"/><circle cx="8.5" cy="15" r=".6"/></svg></span>
+                <span class="gl-tile-txt"><b>Pizzas</b><small>La carte, les prix et les ingrédients</small></span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a08d72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+              </a>
+              <div class="gl-tile is-soon" aria-disabled="true">
+                <span class="gl-tile-ico" style="background:#f8efdc;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c48a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>
+                <span class="gl-tile-txt"><b>Pizza du moment</b><small>Celle qu'on met en avant à l'accueil</small></span>
+                <span class="gl-soon">Bientôt</span>
+              </div>
+              <div class="gl-tile is-soon" aria-disabled="true">
+                <span class="gl-tile-ico" style="background:#e9f0e5;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                <span class="gl-tile-txt"><b>Horaires</b><small>Les horaires d'ouverture de la semaine</small></span>
+                <span class="gl-soon">Bientôt</span>
+              </div>
+              <div class="gl-tile is-soon" aria-disabled="true">
+                <span class="gl-tile-ico" style="background:#e6eef3;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9.5 13.5l5 4M14.5 13.5l-5 4"/></svg></span>
+                <span class="gl-tile-txt"><b>Fermetures exceptionnelles</b><small>Congés, jours fériés, imprévus</small></span>
+                <span class="gl-soon">Bientôt</span>
+              </div>
+            </nav>
+            <p class="gl-foot"><a href="/">Voir le site public ↗</a></p>
+          </main>
+        </div>
+      </div>
+      <ul class="spec">
+        <li>Au-delà de 640 px : grille 2 colonnes, contenu centré à 860 px max.</li>
+        <li>Ici « Pizzas » est montrée <b>active</b> pour illustrer l'état livré (chevron, carte cliquable entière).</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

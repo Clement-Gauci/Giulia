@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion dashboard — Giulia</title>
+<!--
+  Planche de spécification — page /admin/connexion du dashboard Giulia.
+  Fichier statique, sans runtime (pas un comp x-dc) : chaque cadre est un état
+  de la même page, à 360 px de large (mobile d'abord). Les composants .gl-*
+  sont à reprendre tels quels en Twig ; la planche (.board, .frame, .spec)
+  n'est que de la mise en page de présentation.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4ede0;
+    --card: #fffdf8;
+    --card-alt: #fbf6ec;
+    --ink: #2a3138;
+    --ink-hover: #20262c;
+    --text: #4a4339;
+    --text-2: #6b6459;
+    --text-3: #8a8377;
+    --terracotta: #d3a273;
+    --link: #b3743f;
+    --link-hover: #8a5528;
+    --taupe: #a08d72;
+    --green: #5c8a49;
+    --green-soft: #9aab93;
+    --red: #a24b32;
+    --border: #e7ddca;
+    --border-field: #e2d8c5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ebe3d4; font-family: 'DM Sans', system-ui, sans-serif; color: var(--ink); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { color: var(--link-hover); }
+  input, button { font-family: inherit; }
+
+  /* ───────── Planche (présentation uniquement) ───────── */
+  .board { max-width: 1240px; margin: 0 auto; padding: 40px 16px 64px; }
+  .board-head { max-width: 760px; margin-bottom: 36px; }
+  .board-head h1 { margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -1px; }
+  .board-head p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
+  .board-head code, .spec code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86em; background: #e4dac8; border-radius: 5px; padding: 1px 5px; color: var(--ink); }
+  .group { margin-top: 44px; }
+  .group > h2 { margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; }
+  .group > p { margin: 0 0 18px; font-size: 14px; color: var(--text-2); }
+  .frames { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  .frame { width: 360px; max-width: 100%; }
+  .frame-label { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--taupe); }
+  .frame-label b { color: var(--ink); }
+  .screen { height: 720px; border-radius: 30px; overflow: hidden; border: 1px solid #d9cdb6; box-shadow: 0 24px 50px -30px rgba(42,49,56,.45); }
+  .spec { margin: 12px 4px 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.55; color: var(--text-2); }
+  .spec li { position: relative; padding-left: 13px; margin-bottom: 4px; }
+  .spec li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--terracotta); }
+
+  /* ───────── Page de connexion (composants à porter) ───────── */
+  .gl-page {
+    min-height: 100%; height: 100%;
+    background: var(--cream);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(211,162,115,.12), transparent 42%),
+      radial-gradient(circle at 50% 100%, rgba(154,171,147,.16), transparent 55%);
+    display: flex; flex-direction: column; align-items: center;
+    padding: 28px 16px 20px;
+  }
+  .gl-top { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .gl-top img { height: 34px; width: auto; display: block; }
+  .gl-top span { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe); }
+
+  .gl-card { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 24px 20px; box-shadow: 0 22px 50px -32px rgba(42,49,56,.4); }
+  .gl-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe); }
+  .gl-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta); }
+  .gl-card h1 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1; letter-spacing: -.6px; }
+  .gl-lead { margin: 8px 0 18px; font-size: 14.5px; line-height: 1.6; color: var(--text-2); }
+  .gl-lead strong { color: var(--ink); font-weight: 600; word-break: break-all; }
+
+  .gl-field { display: flex; flex-direction: column; gap: 6px; }
+  .gl-field > span { font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .gl-input { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--border-field); background: var(--card-alt); font-size: 16px; /* ≥16px : pas de zoom auto sur iOS */ color: var(--ink); }
+  .gl-input::placeholder { color: #b0a894; }
+  .gl-input:focus, .gl-input.is-focus { outline: none; border-color: var(--link); background: var(--card); box-shadow: 0 0 0 3px rgba(179,116,63,.15); }
+  .gl-input.is-invalid { border-color: var(--red); background: #fdf5f2; }
+  .gl-input--code { text-align: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: .42em; padding: 12px 14px 12px calc(14px + .42em); font-variant-numeric: tabular-nums; }
+  .gl-input--code::placeholder { color: #d4c9b4; letter-spacing: .42em; }
+  .gl-field-error { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--red); }
+
+  .gl-check { display: flex; align-items: flex-start; gap: 11px; margin-top: 16px; padding: 12px 13px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-alt); cursor: pointer; }
+  .gl-check input { appearance: none; flex-shrink: 0; width: 22px; height: 22px; margin: 0; border-radius: 7px; border: 1.5px solid #cbbda3; background: var(--card); display: grid; place-content: center; cursor: pointer; }
+  .gl-check input::after { content: ''; width: 11px; height: 6px; border-left: 2.5px solid var(--card); border-bottom: 2.5px solid var(--card); transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
+  .gl-check input:checked { background: var(--ink); border-color: var(--ink); }
+  .gl-check input:checked::after { opacity: 1; }
+  .gl-check b { display: block; font-size: 14.5px; font-weight: 600; color: #3a4148; }
+  .gl-check small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--text-3); }
+
+  .gl-btn { margin-top: 16px; width: 100%; min-height: 52px; padding: 14px; border-radius: 14px; border: none; background: var(--ink); color: var(--cream); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; }
+  .gl-btn:hover { background: var(--ink-hover); }
+  .gl-btn[disabled] { background: #d9d0bf; color: #8a8377; cursor: not-allowed; }
+  .gl-btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--border-field); }
+  .gl-btn--ghost:hover { background: var(--card-alt); }
+
+  .gl-links { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 14px; font-weight: 600; }
+  .gl-links a, .gl-links span { padding: 6px 0; /* cible tactile */ }
+  .gl-links .is-disabled { color: #b0a894; font-weight: 500; }
+  .gl-note { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; font-size: 12.5px; line-height: 1.55; color: var(--text-3); }
+  .gl-note svg { flex-shrink: 0; margin-top: 1px; }
+
+  .gl-alert { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px; padding: 12px 13px; border-radius: 13px; border: 1px solid; font-size: 13.5px; line-height: 1.5; }
+  .gl-alert svg { flex-shrink: 0; margin-top: 1px; }
+  .gl-alert b { font-weight: 700; }
+  .gl-alert--info { background: #eef2ea; border-color: #d3dfcb; color: #3f5a35; }
+  .gl-alert--error { background: #f7e9e4; border-color: #e8cdc2; color: #8f4129; }
+  .gl-alert--warn { background: #f8eedf; border-color: #ecd7b8; color: #7f5426; }
+
+  .gl-block { text-align: center; padding-top: 6px; }
+  .gl-block-icon { width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 18px; background: #f7e9e4; display: grid; place-content: center; }
+  .gl-block .gl-lead { margin-bottom: 6px; }
+  .gl-until { margin: 14px 0 0; padding: 12px; border-radius: 13px; background: var(--card-alt); border: 1px solid var(--border); font-size: 14px; color: var(--text-2); }
+  .gl-until b { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; color: var(--ink); }
+
+  .gl-foot { margin-top: auto; padding-top: 20px; font-size: 13px; color: var(--text-3); }
+  .gl-foot a { color: var(--text-2); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <header class="board-head">
+    <h1>Connexion au dashboard</h1>
+    <p>Page <code>/admin/connexion</code>, sans mot de passe, sans inscription : e-mail → code à 6 chiffres. Pensée d'abord pour le téléphone (cadres à 360 px) ; au-delà, la carte reste centrée à 420 px max.</p>
+    <p>Règles transverses : aucun message ne révèle si une adresse est autorisée ; code valable <b>10 min</b> ; blocage de <b>15 min</b> après trop de codes erronés (adresse ou appareil) ; « Rester connecté » = <b>90 jours</b>, sur cet appareil.</p>
+  </header>
+
+  <!-- ═════════ ÉTAPE A ═════════ -->
+  <section class="group">
+    <h2>Étape A — Adresse e-mail</h2>
+    <p>Un seul champ, un seul bouton.</p>
+    <div class="frames">
+
+      <!-- A1 -->
+      <div class="frame">
+        <div class="frame-label"><b>A1</b> Saisie de l'adresse</div>
+        <div class="screen">
+          <main class="gl-page">
+            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
+            <form class="gl-card">
+              <div class="gl-eyebrow">Étape 1 sur 2</div>
+              <h1>Connexion</h1>
+              <p class="gl-lead">Entrez votre adresse e-mail : nous vous envoyons un code à 6&nbsp;chiffres pour entrer.</p>
+              <label class="gl-field">
+                <span>Adresse e-mail</span>
+                <input class="gl-input is-focus" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr">
+              </label>
+              <button class="gl-btn" type="submit">Recevoir un code</button>
+              <p class="gl-note">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9aab93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+                <span>Pas de mot de passe : seul l'accès à votre boîte e-mail permet d'entrer.</span>
+              </p>
+            </form>
+            <p class="gl-foot"><a href="/">← Retour au site</a></p>
+          </main>
+        </div>
+        <ul class="spec">
+          <li><code>type="email"</code>, <code>autocomplete="email"</code>, <code>autocapitalize="none"</code>, police ≥ 16 px (pas de zoom iOS).</li>
+          <li>Focus automatique sur le champ à l'ouverture.</li>
+        </ul>
+      </div>
+
+      <!-- A2 -->
+      <div class="frame">
+        <div class="frame-label"><b>A2</b> Format invalide</div>
+        <div class="screen">
+          <main class="gl-page">
+            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
+            <form class="gl-card">
+              <div class="gl-eyebrow">Étape 1 sur 2</div>
+              <h1>Connexion</h1>
+              <p class="gl-lead">Entrez votre adresse e-mail : nous vous envoyons un code à 6&nbsp;chiffres pour entrer.</p>
+              <label class="gl-field">
+                <span>Adresse e-mail</span>
+                <input class="gl-input is-invalid" type="email" autocomplete="email" value="marco@exemple" aria-invalid="true" aria-describedby="a2-err">
+                <span class="gl-field-error" id="a2-err">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a24b32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
+                  Cette adresse ne semble pas complète.
+                </span>
+              </label>
+              <button class="gl-btn" type="submit">Recevoir un code</button>
+            </form>
+            <p class="gl-foot"><a href="/">← Retour au site</a></p>
+          </main>
+        </div>
+        <ul class="spec">
+          <li>Seule erreur possible à cette étape : le <b>format</b>. Une adresse bien formée mais non autorisée passe à l'étape B comme les autres.</li>
+        </ul>
+      </div>
+
+      <!-- A3 -->
+      <div class="frame">
+        <div class="frame-label"><b>A3</b> Trop de demandes</div>
+        <div class="screen">
+          <main class="gl-page">
+            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
+            <form class="gl-card">
+              <div class="gl-alert gl-alert--warn" role="alert">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span><b>Trop de demandes de code depuis cet appareil.</b> Patientez quelques minutes avant de réessayer.</span>
+              </div>
+              <div class="gl-eyebrow">Étape 1 sur 2</div>
+              <h1>Connexion</h1>
+              <p class="gl-lead">Entrez votre adresse e-mail : nous vous envoyons un code à 6&nbsp;chiffres pour entrer.</p>
+              <label class="gl-field">
+                <span>Adresse e-mail</span>
+                <input class="gl-input" type="email" autocomplete="email" value="marco@exemple.fr">
+              </label>
+              <button class="gl-btn" type="submit" disabled>Réessayer à 18:57</button>
+            </form>
+            <p class="gl-foot"><a href="/">← Retour au site</a></p>
+          </main>
+        </div>
+        <ul class="spec">
+          <li>Limite de demandes <b>par appareil</b> (le seuil et la durée relèvent du limiteur côté serveur).</li>
+          <li>Bouton désactivé jusqu'à l'heure de reprise, puis réactivé sans rechargement si possible.</li>
+          <li>Peut aussi s'afficher sur l'étape B quand on clique « Renvoyer le code ».</li>
+        </ul>
+      </div>
+
+      <!-- A4 -->
+      <div class="frame">
+        <div class="frame-label"><b>A4</b> Après déconnexion</div>
+        <div class="screen">
+          <main class="gl-page">
+            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
+            <form class="gl-card">
+              <div class="gl-alert gl-alert--info" role="status">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+                <span><b>Vous êtes déconnecté.</b> À la prochaine fournée&nbsp;!</span>
+              </div>
+              <div class="gl-eyebrow">Étape 1 sur 2</div>
+              <h1>Connexion</h1>
+              <p class="gl-lead">Entrez votre adresse e-mail : nous vous envoyons un code à 6&nbsp;chiffres pour entrer.</p>
+              <label class="gl-field">
+                <span>Adresse e-mail</span>
+                <input class="gl-input" type="email" autocomplete="email" placeholder="prenom@exemple.fr">
+              </label>
+              <button class="gl-btn" type="submit">Recevoir un code</button>
+            </form>
+            <p class="gl-foot"><a href="/">← Retour au site</a></p>
+          </main>
+        </div>
+        <ul class="spec">
+          <li>Redirection après déconnexion vers <code>/admin/connexion</code> + message flash.</li>
+          <li>La déconnexion révoque aussi le « Rester connecté » de cet appareil.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═════════ ÉTAPE B ═════════ -->
+  <section class="group">
+    <h2>Étape B — Code à 6 chiffres</h2>
+    <p>Le message d'envoi est neutre : il est identique que l'adresse soit autorisée ou non.</p>
+    <div class="frames">
+
+      <!-- B1 -->
+      <div class="frame">
+        <div class="frame-label"><b>B1</b> Code envoyé</div>
+        <div class="screen">
+          <main class="gl-page">
+            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
+            <form class="gl-card">
+              <div class="gl-alert gl-alert--info" role="status">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                <span>Si cette adresse est autorisée, un code vient d'être envoyé. Pensez à regarder dans les indésirables.</span>
+              </div>
+              <div class="gl-eyebrow">Étape 2 sur 2</div>
+              <h1>Saisissez le code</h1>
+              <p class="gl-lead">Envoyé à <strong>marco@exemple.fr</strong>. Il reste valable 10&nbsp;minutes.</p>
+              <label class="gl-field">
+                <span>Code à 6 chiffres</span>
+                <input class="gl-input gl-input--code is-focus" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" value="2048">
+              </label>
+              <label class="gl-check">
+                <input type="checkbox" name="remember">
+                <span><b>Rester connecté 90 jours</b><small>Sur cet appareil uniquement. À éviter sur un appareil partagé.</small></span>
+              </label>
+              <button class="gl-btn" type="submit">Se connecter</button>
+              <div class="gl-links">
+                <a href="#">Renvoyer le code</a>
+                <a href="#">Changer d'adresse</a>
+              </div>
+            </form>
+            <p class="gl-foot"><a href="/">← Retour au site</a></p>
+          </main>
+        </div>
+        <ul class="spec">
+          <li><b>Un seul champ</b> (pas 6 cases) : <code>inputmode="numeric"</code> + <code>autocomplete="one-time-code"</code> → le clavier chiffres et la suggestion du code reçu par e-mail (iOS / Android) fonctionnent.</li>
+          <li>Espaces et tirets collés sont ignorés ; envoi automatique au 6<sup>e</sup> chiffre possible.</li>
+          <li>Case décochée par défaut. « Changer d'adresse » → retour à A1, champ pré-rempli.</li>
+        </ul>
+      </div>
+
+      <!-- B2 -->
+      <div class="frame">
+        <div class="frame-label"><b>B2</b> Code renvoyé</div>
+        <div class="screen">
+          <main class="gl-page">
+            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
+            <form class="gl-card">
+              <div class="gl-alert gl-alert--info" role="status">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+                <span>Si cette adresse est autorisée, un <b>nouveau code</b> vient d'être envoyé. Le précédent ne fonctionne plus.</span>
+              </div>
+              <div class="gl-eyebrow">Étape 2 sur 2</div>
+              <h1>Saisissez le code</h1>
+              <p class="gl-lead">Envoyé à <strong>marco@exemple.fr</strong>. Il reste valable 10&nbsp;minutes.</p>
+              <label class="gl-field">
+                <span>Code à 6 chiffres</span>
+                <input class="gl-input gl-input--code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+              </label>
+              <label class="gl-check">
+                <input type="checkbox" checked>
+                <span><b>Rester connecté 90 jours</b><small>Sur cet appareil uniquement. À éviter sur un appareil partagé.</small></span>
+              </label>
+              <button class="gl-btn" type="submit">Se connecter</button>
+              <div class="gl-links">
+                <span class="is-disabled">Renvoyer dans 0:45</span>
+                <a href="#">Changer d'adresse</a>
+              </div>
+            </form>
+            <p class="gl-foot"><a href="/">← Retour au site</a></p>
+          </main>
+        </div>
+        <ul class="spec">
+          <li>Après un renvoi, le lien est grisé avec un compte à rebours (anti-rafale, côté client) avant de redevenir cliquable.</li>
+          <li>Au-delà de la limite serveur : message A3 à la place du bandeau vert.</li>
+        </ul>
+      </div>
+
+      <!-- B3 -->
+      <div class="frame">
+        <div class="frame-label"><b>B3</b> Code erroné</div>
+        <div class="screen">
+          <main class="gl-page">
+            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
+            <form class="gl-card">
+              <div class="gl-eyebrow">Étape 2 sur 2</div>
+              <h1>Saisissez le code</h1>
+              <p class="gl-lead">Envoyé à <strong>marco@exemple.fr</strong>. Il reste valable 10&nbsp;minutes.</p>
+              <label class="gl-field">
+                <span>Code à 6 chiffres</span>
+                <input class="gl-input gl-input--code is-invalid" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="204851" aria-invalid="true" aria-describedby="b3-err">
+                <span class="gl-field-error" id="b3-err" role="alert">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a24b32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
+                  Code incorrect. Il vous reste 4 essais.
+                </span>
+              </label>
+              <label class="gl-check">
+                <input type="checkbox">
+                <span><b>Rester connecté 90 jours</b><small>Sur cet appareil uniquement. À éviter sur un appareil partagé.</small></span>
+              </label>
+              <button class="gl-btn" type="submit">Se connecter</button>
+              <div class="gl-links">
+                <a href="#">Renvoyer le code</a>
+                <a href="#">Changer d'adresse</a>
+              </div>
+            </form>
+            <p class="gl-foot"><a href="/">← Retour au site</a></p>
+          </main>
+        </div>
+        <ul class="spec">
+          <li>Le champ garde la saisie, entièrement sélectionnée, pour corriger vite.</li>
+          <li>Dernier essai : « Code incorrect. Dernier essai avant un blocage de 15&nbsp;minutes. »</li>
+          <li>Nombre d'essais à régler côté serveur (maquette : 5 par code).</li>
+        </ul>
+      </div>
+
+      <!-- B4 -->
+      <div class="frame">
+        <div class="frame-label"><b>B4</b> Code expiré</div>
+        <div class="screen">
+          <main class="gl-page">
+            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
+            <form class="gl-card">
+              <div class="gl-alert gl-alert--warn" role="alert">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span><b>Ce code a expiré.</b> Un code n'est valable que 10&nbsp;minutes : demandez-en un nouveau.</span>
+              </div>
+              <div class="gl-eyebrow">Étape 2 sur 2</div>
+              <h1>Code expiré</h1>
+              <p class="gl-lead">Pour <strong>marco@exemple.fr</strong>.</p>
+              <button class="gl-btn" type="submit">Recevoir un nouveau code</button>
+              <div class="gl-links">
+                <span></span>
+                <a href="#">Changer d'adresse</a>
+              </div>
+            </form>
+            <p class="gl-foot"><a href="/">← Retour au site</a></p>
+          </main>
+        </div>
+        <ul class="spec">
+          <li>Affiché quand on soumet un code après les 10&nbsp;minutes (ou un code déjà utilisé).</li>
+          <li>Le bouton renvoie directement un code à la même adresse → retour en B2.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═════════ BLOCAGE ═════════ -->
+  <section class="group">
+    <h2>Blocage temporaire</h2>
+    <p>Écran dédié : rien à saisir pendant 15 minutes.</p>
+    <div class="frames">
+
+      <!-- C1 -->
+      <div class="frame">
+        <div class="frame-label"><b>C1</b> Trop de tentatives</div>
+        <div class="screen">
+          <main class="gl-page">
+            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
+            <div class="gl-card gl-block" role="alert">
+              <div class="gl-block-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a24b32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>
+              </div>
+              <h1>Connexion suspendue</h1>
+              <p class="gl-lead">Trop de tentatives incorrectes. Par sécurité, la connexion est bloquée pendant 15&nbsp;minutes pour cette adresse ou cet appareil.</p>
+              <p class="gl-until">Réessayez à partir de <b>18:57</b></p>
+              <a class="gl-btn gl-btn--ghost" href="/">Retour au site</a>
+            </div>
+            <p class="gl-foot">Un souci&nbsp;? Appelez la pizzeria au <a href="tel:+33285528742">02&nbsp;85&nbsp;52&nbsp;87&nbsp;42</a>.</p>
+          </main>
+        </div>
+        <ul class="spec">
+          <li>Message identique que le blocage porte sur l'adresse ou sur l'appareil (on ne dit pas lequel).</li>
+          <li>Heure de reprise en heure de Paris ; à défaut : « dans 15&nbsp;minutes ».</li>
+          <li>Pendant le blocage, toute nouvelle demande ramène ici sans envoyer de code.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

@@ -5,6 +5,13 @@ Miroir local **fidèle** du design de la pizzeria **Giulia** (Gorges), dont la
 l'arborescence distante, versionnée dans le dépôt, qui sert de référence pour
 porter le design dans l'app Symfony (`templates/`, `assets/`).
 
+> 📌 **Depuis le 2026-11-18, ce dossier local est la référence du design.** Claude Design
+> en version autonome ferme le **14 décembre 2026** : les nouvelles maquettes sont
+> conçues **directement ici** (fichiers HTML statiques, sans runtime `x-dc`), et la
+> synchro pull ci-dessous ne sert plus qu'à rapatrier d'éventuelles retouches faites
+> d'ici là côté Claude Design — sans jamais écraser un fichier conçu localement ni
+> ramener un fichier listé dans `retired` de `.sync/manifest.json`.
+
 ## Projet Claude Design relié
 
 | | |
@@ -63,6 +70,20 @@ reste cohérent tel quel.
 | `Mentions légales.dc.html` | Mentions légales, champs éditeur/hébergeur en props (SIRET/RCS/TVA à compléter). Renvoie vers `Cookies.dc.html` (bouton « Gérer mes cookies »). |
 | `Cookies.dc.html` | Bandeau de consentement cookies (RGPD), sur le thème « on aime les cookies » : préférences dépliables (essentiels / mesure d'audience / marketing), boutons « Tout accepter » / « Le strict nécessaire » / « Composer ma recette », et pastille « Gérer les cookies » réouvrable. |
 | `Erreur.dc.html` | Page d'erreur paramétrable (prop `code` : 404/403/500/503), titre + message adaptés, CTA retour accueil / carte. |
+
+### Dashboard simple — maquettes conçues localement (2026-11-18)
+
+Planches **statiques** (pas des comps `x-dc`, aucun runtime) : chaque cadre est un état
+de la page, à 360 px de large (mobile d'abord). Les composants `.gl-*` et les tokens
+`:root` sont à reprendre en Twig ; `.board` / `.frame` / `.spec` ne sont que de la mise
+en page de présentation. Validées par Clément le 2026-11-18.
+
+| Fichier | Rôle |
+|---|---|
+| `Connexion dashboard.html` | Page **`/admin/connexion`**, sans mot de passe ni inscription : e-mail → code à 6 chiffres. 9 états : A1 saisie · A2 format invalide · A3 trop de demandes depuis l'appareil · A4 après déconnexion · B1 code envoyé (message **neutre** « Si cette adresse est autorisée… ») · B2 code renvoyé (compte à rebours) · B3 code erroné (**5 essais par code**) · B4 code expiré (**10 min**) · C1 blocage **15 min** (adresse ou appareil, sans dire lequel). Code en **champ unique** `inputmode="numeric"` + `autocomplete="one-time-code"` ; case « Rester connecté 90 jours » **décochée** par défaut. |
+| `Accueil dashboard.html` | Page **`/admin`** après connexion : barre logo + adresse connectée + « Se déconnecter » (**POST + CSRF**, révoque aussi le remember-me, retour en A4), mot d'accueil, 4 cartes de rubriques (Pizzas, Pizza du moment, Horaires, Fermetures exceptionnelles) en état « Bientôt » tant qu'elles ne sont pas livrées ; 2 colonnes au-delà de 640 px. |
+| `Email - Code de connexion.html` | E-mail du code : tables `role="presentation"`, styles en ligne, fallback MSO, polices système (Courier pour le code). Code en très gros, « Valable 10 minutes », heure de la demande, « Si vous n'êtes pas à l'origine de cette demande, ignorez ce message ». **Volontairement sans lien** vers la page de connexion (anti-hameçonnage). Pied : « Giulia · 1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges ». Objet proposé : « Votre code de connexion : 204815 ». Logo `assets/giulia-logo.png` en chemin relatif → URL absolue ou CID au portage. |
+| `Email - Code de connexion.txt` | Version **texte brut** du même e-mail (partie `text/plain`). |
 
 ### Maquettes retirées (2026-11-18)
 
