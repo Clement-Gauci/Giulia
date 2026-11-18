@@ -80,10 +80,11 @@ en page de présentation. Validées par Clément le 2026-11-18.
 
 | Fichier | Rôle |
 |---|---|
-| `Connexion dashboard.html` | Page **`/admin/connexion`**, sans mot de passe ni inscription : e-mail → code à 6 chiffres. 9 états : A1 saisie · A2 format invalide · A3 trop de demandes depuis l'appareil · A4 après déconnexion · B1 code envoyé (message **neutre** « Si cette adresse est autorisée… ») · B2 code renvoyé (compte à rebours) · B3 code erroné (**5 essais par code**) · B4 code expiré (**10 min**) · C1 blocage **15 min** (adresse ou appareil, sans dire lequel). Code en **champ unique** `inputmode="numeric"` + `autocomplete="one-time-code"` ; case « Rester connecté 90 jours » **décochée** par défaut. |
-| `Accueil dashboard.html` | Page **`/admin`** après connexion : barre logo + adresse connectée + « Se déconnecter » (**POST + CSRF**, révoque aussi le remember-me, retour en A4), mot d'accueil, 4 cartes de rubriques (Pizzas, Pizza du moment, Horaires, Fermetures exceptionnelles) en état « Bientôt » tant qu'elles ne sont pas livrées ; 2 colonnes au-delà de 640 px. |
+| `Connexion dashboard.html` | Page **`/admin/connexion`**, sans mot de passe ni inscription : e-mail → code à 6 chiffres. 9 états : A1 saisie · A2 format invalide · A3 trop de demandes depuis l'appareil · A4 après déconnexion · B1 code envoyé (message **neutre** « Si cette adresse est autorisée… ») · B2 code renvoyé (compte à rebours) · B3 code erroné (**5 essais par code**) · B4 code expiré (**10 min**) · C1 blocage **15 min** (adresse ou appareil, sans dire lequel). Code en **champ unique** `inputmode="numeric"` + `autocomplete="one-time-code"` ; case « Rester connecté 90 jours » **décochée** par défaut. **Écran large** (≥ 900 px, cadres 1280×800 pour A1, B1, B3, C1) : panneau Giulia décoratif à gauche (encre, halo terracotta, Margherita détourée `assets/pizza-margherita.webp`), formulaire inchangé centré à droite ; sous 900 px, version mobile sans panneau. |
+| `Accueil dashboard.html` | Page **`/admin`** après connexion : barre logo + adresse connectée + « Se déconnecter » (**POST + CSRF**, révoque aussi le remember-me, retour en A4), mot d'accueil, 4 cartes de rubriques (Pizzas, Pizza du moment, Horaires, Fermetures exceptionnelles) en état « Bientôt » tant qu'elles ne sont pas livrées ; 2 colonnes au-delà de 640 px ; au-delà de 1100 px (cadre D3, 1280×800), contenu à 1040 px, cartes plus hautes et bouton « Voir le site public » à côté du titre. |
 | `Email - Code de connexion.html` | E-mail du code : tables `role="presentation"`, styles en ligne, fallback MSO, polices système (Courier pour le code). Code en très gros, « Valable 10 minutes », heure de la demande, « Si vous n'êtes pas à l'origine de cette demande, ignorez ce message ». **Volontairement sans lien** vers la page de connexion (anti-hameçonnage). Pied : « Giulia · 1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges ». Objet proposé : « Votre code de connexion : 204815 ». Logo `assets/giulia-logo.png` en chemin relatif → URL absolue ou CID au portage. |
 | `Email - Code de connexion.txt` | Version **texte brut** du même e-mail (partie `text/plain`). |
+| `Email - Code de connexion (aperçus).html` | Planche de présentation seule : le gabarit chargé en iframe dans un client mail d'ordinateur (~700 px) et sur téléphone (375 px). |
 
 ### Maquettes retirées (2026-11-18)
 
@@ -119,7 +120,9 @@ Saint-Fiacre, 44190 Gorges » pour le pied des e-mails ; aucune mention de « co
 
 ### Ressources
 - `assets/` — logos/icônes **utilisés** par les pages et l'e-mail : `giulia-icon.png`
-  (500×500), `giulia-wordmark.png` (1000×315), `giulia-logo.png` (1000×315).
+  (500×500), `giulia-wordmark.png` (1000×315), `giulia-logo.png` (1000×315) ; et
+  `pizza-margherita.webp` (760×760, détourée), copie de
+  `assets/images/pizzas/margherita.webp` de l'app, pour le panneau desktop de la connexion.
 - `uploads/` — sources fournies : `logo.png` (1000×425, **le logo complet d'origine**,
   avec la baseline « PIZZERIA | TRATTORIA »), `logo.jpg` (1400×571),
   `icon-giulia-no-bg.png` (= `assets/giulia-icon.png`),
