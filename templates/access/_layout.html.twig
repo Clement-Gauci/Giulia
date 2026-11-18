@@ -1,6 +1,5 @@
-{# Gabarit provisoire du dashboard, volontairement sans style : la maquette
-   définitive est en cours de refonte. Autonome, il n'hérite pas du site public
-   (ni mesure d'audience, ni bandeau cookies). #}
+{# Gabarit du dashboard. Autonome, il n'hérite pas du site public : ni
+   mesure d'audience, ni bandeau cookies, ni CSS public (entrée `admin`). #}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,6 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>{% block title %}Dashboard{% endblock %} — Giulia</title>
+    <link rel="icon" href="{{ asset('images/giulia-icon.png') }}">
+    {% block javascripts %}{{ importmap('admin') }}{% endblock %}
 </head>
 <body>
     {% block body %}{% endblock %}

@@ -84,6 +84,16 @@ final class AdminLoginTest extends WebTestCase
         self::assertSelectorExists('input[name="email"][type="email"][autocomplete="email"]');
     }
 
+    public function test_the_dashboard_loads_its_own_assets_only(): void
+    {
+        $this->client->request('GET', '/admin/connexion');
+        $html = (string) $this->client->getResponse()->getContent();
+
+        self::assertStringContainsString('import \'admin\'', $html);
+        self::assertStringNotContainsString('import \'app\'', $html, 'Ni CSS public ni mesure d\'audience au back-office.');
+        self::assertSelectorNotExists('meta[name="ga-measurement-id"]');
+    }
+
     public function test_an_allowed_address_logs_in_with_the_code_it_receives(): void
     {
         $this->requestCode('  Hello@Giulia-Pizza-Gorges.fr ');
