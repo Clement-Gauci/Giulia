@@ -1,0 +1,18 @@
+{# Gabarit du dashboard. Autonome, il n'hérite pas du site public : ni
+   mesure d'audience, ni bandeau cookies, ni CSS public (entrée `admin`). #}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{% block title %}Dashboard{% endblock %} — Giulia</title>
+    <link rel="icon" href="{{ asset('images/giulia-icon.png') }}">
+    <link rel="preload" href="{{ asset('fonts/instrument-sans-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/instrument-sans-600.woff2') }}" as="font" type="font/woff2" crossorigin>
+    {% block javascripts %}{{ importmap('admin') }}{% endblock %}
+</head>
+<body>
+    {% block body %}{% endblock %}
+</body>
+</html>

@@ -12,7 +12,7 @@ CONSOLE   = $(PHP) bin/console
 
 .DEFAULT_GOAL := help
 
-.PHONY: help deploy vendor cache db assets
+.PHONY: help deploy vendor cache db assets acces
 
 help: ## Affiche cette aide
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -33,3 +33,7 @@ db: ## Applique les migrations Doctrine (sans effet s'il n'y en a aucune)
 assets: ## Installe l'importmap et compile les assets (asset-mapper)
 	$(CONSOLE) importmap:install
 	$(CONSOLE) asset-map:compile
+
+acces: ## Autorise une adresse au dashboard : make acces EMAIL=prenom@exemple.fr
+	@test -n "$(EMAIL)" || { echo "Indiquez l'adresse : make acces EMAIL=prenom@exemple.fr"; exit 1; }
+	$(CONSOLE) app:acces:ajouter "$(EMAIL)"

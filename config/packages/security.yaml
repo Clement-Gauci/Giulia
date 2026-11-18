@@ -1,15 +1,43 @@
 security:
-    # Aucune zone protégée pour l'instant : le site public est entièrement
-    # anonyme. L'authentification du futur dashboard viendra s'ajouter ici.
+    # Aucun mot de passe : la connexion au dashboard se fait par un code à
+    # 6 chiffres envoyé par e-mail (voir src/Access). Les adresses autorisées se
+    # gèrent en console : app:acces:ajouter / retirer / lister.
 
     providers:
-        users_in_memory: { memory: null }
+        allowed_emails:
+            id: App\Access\Infrastructure\Security\AllowedEmailUserProvider
 
     firewalls:
         dev:
             pattern: ^/(_profiler|_wdt|assets|build)/
             security: false
 
+        admin:
+            pattern: ^/admin
+            lazy: true
+            provider: allowed_emails
+            custom_authenticator: App\Access\Infrastructure\Security\LoginCodeAuthenticator
+
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 7776000 # 90 jours
+                path: /admin
+                samesite: lax
+                # Le défaut (`password`) n'existe pas ici. La validité du cookie
+                # tient surtout à la liste : le provider relit l'adresse à chaque
+                # usage, et un retrait le rend aussitôt inopérant.
+                signature_properties: ['userIdentifier']
+
+            logout:
+                path: admin_logout
+                target: admin_login
+                enable_csrf: true
+                csrf_token_id: logout
+
         main:
             lazy: true
-            provider: users_in_memory
+
+    access_control:
+        # L'écran de connexion vit sous /admin : il doit rester ouvert.
+        - { path: ^/admin/connexion, roles: PUBLIC_ACCESS }
+        - { path: ^/admin, roles: ROLE_ADMIN }

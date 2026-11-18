@@ -1,0 +1,53 @@
+<?php
+namespace App\Access\Infrastructure\Doctrine;
+
+use App\Access\Domain\AllowedEmailRepositoryInterface;
+use App\Access\Domain\EmailAddress;
+use App\Shared\Domain\Clock;
+use Doctrine\ORM\EntityManagerInterface;
+
+final readonly class DoctrineAllowedEmailRepository implements AllowedEmailRepositoryInterface
+{
+    public function __construct(
+        private EntityManagerInterface $em,
+        private Clock $clock,
+    ) {}
+
+    public function add(EmailAddress $email): bool
+    {
+        if ($this->contains($email)) {
+            return false;
+        }
+
+        $this->em->persist(new AllowedEmailEntity($email->value, $this->clock->now()));
+        $this->em->flush();
+
+        return true;
+    }
+
+    public function remove(EmailAddress $email): bool
+    {
+        $entity = $this->em->find(AllowedEmailEntity::class, $email->value);
+
+        if (null === $entity) {
+            return false;
+        }
+
+        $this->em->remove($entity);
+        $this->em->flush();
+
+        return true;
+    }
+
+    public function contains(EmailAddress $email): bool
+    {
+        return null !== $this->em->find(AllowedEmailEntity::class, $email->value);
+    }
+
+    public function all(): array
+    {
+        $entities = $this->em->getRepository(AllowedEmailEntity::class)->findBy([], ['email' => 'ASC']);
+
+        return array_map(static fn (AllowedEmailEntity $e) => EmailAddress::fromString($e->email), $entities);
+    }
+}
