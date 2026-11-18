@@ -9,7 +9,7 @@
         "direction": "pull",
         "note": "Claude Design -> miroir local. Unidirectionnel : on ne pousse jamais (projet classique, pas un design-system).",
         "tool": "DesignSync (get_file)",
-        "lastSync": "2026-07-22T10:26:12Z",
+        "lastSync": "2026-09-19T01:00:00Z",
         "contentCapBytes": 262144
     },
     "files": [
@@ -63,8 +63,8 @@
         },
         {
             "path": "assets/giulia-logo.png",
-            "bytes": 137278,
-            "sha1": "ee905926dfc130d4a6f5487339503f4698694c4b",
+            "bytes": 75662,
+            "sha1": "0eddc60339e2716e8781e360b631d45d7c292367",
             "kind": "image"
         },
         {
@@ -75,8 +75,8 @@
         },
         {
             "path": "image-slot.js",
-            "bytes": 64449,
-            "sha1": "a77b763407d19ce7f976e2b129a8e96885433ff8",
+            "bytes": 64471,
+            "sha1": "66819314cf66a5f842c50dd13772942f5e413126",
             "kind": "support"
         },
         {
@@ -120,6 +120,12 @@
             "bytes": 137278,
             "sha1": "ee905926dfc130d4a6f5487339503f4698694c4b",
             "kind": "image"
+        },
+        {
+            "path": "uploads/pasted-1789773758471-0.png",
+            "bytes": 75662,
+            "sha1": "0eddc60339e2716e8781e360b631d45d7c292367",
+            "kind": "image"
         }
     ],
     "unretrieved": [
@@ -130,6 +136,39 @@
         {
             "path": "uploads/GAUCI CHARTE GRAPHIQUE.pdf",
             "reason": "PDF 4 pages, depasse le plafond get_file de 256 Kio -> tronque. A telecharger manuellement depuis Claude Design."
+        }
+    ],
+    "excluded": [
+        {
+            "path": ".thumbnail",
+            "reason": "Miniature WebP generee automatiquement par Claude Design (apercu du projet, ~10 Ko). Artefact de la plateforme, pas un element de design : volontairement hors du miroir."
+        }
+    ],
+    "retired": [
+        {
+            "path": "Connexion.dc.html",
+            "since": "2026-11-18",
+            "reason": "Maquette de connexion de l'ancien dashboard, abandonne (decision du 2026-11-18). Remplacee par 'Connexion dashboard.html', concue localement. Ne pas la re-rapatrier."
+        },
+        {
+            "path": "Dashboard.dc.html",
+            "since": "2026-11-18",
+            "reason": "Ancien dashboard a 9 sections, abandonne au profit d'un dashboard simple (pizzas, pizza du moment, horaires, fermetures). Ne pas la re-rapatrier."
+        },
+        {
+            "path": "Email - Accès dashboard.html",
+            "since": "2026-11-18",
+            "reason": "E-mail d'ouverture de compte : il n'y a plus de creation de compte (acces gere en console). Ne pas le re-rapatrier."
+        },
+        {
+            "path": "Email - Code de connexion.html",
+            "since": "2026-11-18",
+            "reason": "Version Claude Design obsolete. Le fichier local de meme nom est desormais concu localement : une synchro pull ne doit PAS l'ecraser."
+        },
+        {
+            "path": ".image-slots.state.json",
+            "since": "2026-11-18",
+            "reason": "Sidecar image-slot dont l'unique entree (pizza-photo-regina, image etrangere au projet) appartenait a Dashboard.dc.html, retire. Ne pas le re-rapatrier."
         }
     ]
 }

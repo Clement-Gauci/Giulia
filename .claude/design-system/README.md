@@ -64,6 +64,27 @@ reste cohérent tel quel.
 | `Cookies.dc.html` | Bandeau de consentement cookies (RGPD), sur le thème « on aime les cookies » : préférences dépliables (essentiels / mesure d'audience / marketing), boutons « Tout accepter » / « Le strict nécessaire » / « Composer ma recette », et pastille « Gérer les cookies » réouvrable. |
 | `Erreur.dc.html` | Page d'erreur paramétrable (prop `code` : 404/403/500/503), titre + message adaptés, CTA retour accueil / carte. |
 
+### Maquettes retirées (2026-11-18)
+
+L'ancien dashboard est **abandonné** au profit d'un dashboard simple (pizzas, pizza du
+moment, horaires, fermetures exceptionnelles), sans création de compte (accès géré en
+console). Les cinq fichiers suivants, arrivés à la synchro du 2026-09-19, sont donc
+**sortis du miroir** et listés dans `retired` de `.sync/manifest.json` : une synchro pull
+**ne doit pas les ramener**, même s'ils existent encore côté Claude Design.
+
+- `Connexion.dc.html` — ancienne page de connexion OTP (panneau de marque + carte).
+- `Dashboard.dc.html` — ancien tableau de bord à 9 sections.
+- `Email - Accès dashboard.html` — e-mail d'ouverture de compte (plus de comptes à créer).
+- `.image-slots.state.json` — sidecar du composant `<image-slot>` : sa seule image
+  (slot `pizza-photo-regina`, dépôt accidentel sans rapport avec Giulia) servait
+  l'ancien dashboard.
+- `Email - Code de connexion.html` (version Claude Design) — le nom est réutilisé par la
+  nouvelle maquette, conçue localement : **ne pas l'écraser** à la synchro.
+
+Les trois incohérences qu'ils portaient sont tranchées : URL de connexion
+`/admin/connexion` ; adresse longue « 1 rue de la Cité des Sports, Route de
+Saint-Fiacre, 44190 Gorges » pour le pied des e-mails ; aucune mention de « commandes ».
+
 ### Runtime support (`*.js`)
 | Fichier | Rôle |
 |---|---|
@@ -76,12 +97,27 @@ reste cohérent tel quel.
 > **spécification visuelle**, à porter en Twig/Stimulus côté Symfony.
 
 ### Ressources
-- `assets/` — logos/icônes **utilisés** par les pages : `giulia-icon.png`
-  (500×500), `giulia-logo.png` (1000×425), `giulia-wordmark.png` (1000×315).
-- `uploads/` — sources fournies : `logo.png` (= `assets/giulia-logo.png`),
-  `logo.jpg` (1400×571), `icon-giulia-no-bg.png` (= `assets/giulia-icon.png`).
+- `assets/` — logos/icônes **utilisés** par les pages et l'e-mail : `giulia-icon.png`
+  (500×500), `giulia-wordmark.png` (1000×315), `giulia-logo.png` (1000×315).
+- `uploads/` — sources fournies : `logo.png` (1000×425, **le logo complet d'origine**,
+  avec la baseline « PIZZERIA | TRATTORIA »), `logo.jpg` (1400×571),
+  `icon-giulia-no-bg.png` (= `assets/giulia-icon.png`),
+  `pasted-1789773758471-0.png` (1000×315, collé le 2026-09-19).
+
+> ⚠️ **`assets/giulia-logo.png` a été écrasé le 2026-09-19** : il valait 1000×425 et
+> portait la baseline « PIZZERIA | TRATTORIA » ; il est désormais **identique bit à bit
+> à `uploads/pasted-1789773758471-0.png`** (1000×315) et ne montre plus que le mot
+> « GIULIA » — soit un doublon visuel de `giulia-wordmark.png`. Seul
+> `Email - Code de connexion.html` s'en sert (en 118×37, ratio taillé pour le nouveau
+> format). Le logo complet d'origine reste disponible sous `uploads/logo.png`.
+
 - `scraps/` — captures de la charte graphique (référence) : `charte-p3-1.png`,
   `charte-p4-2.png` (identique au précédent), `charte-p4-3.png`.
+
+> Le projet distant expose aussi un fichier `.thumbnail` (miniature WebP de
+> l'aperçu, ~10 Ko, régénérée à chaque édition côté Claude Design). C'est un
+> artefact de la plateforme, pas un élément de design : il est **volontairement
+> exclu du miroir** (voir `excluded` dans `.sync/manifest.json`).
 
 ## Tokens de design (extraits des comps)
 
