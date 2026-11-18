@@ -1,7 +1,7 @@
 /* =========================================================================
    Giulia — fondations partagées : polices et tokens de design.
-   Importé par app.css (site public) ET admin.css (dashboard), pour qu'aucune
-   couleur ni aucune police ne soit déclarée deux fois.
+   Importé par app.css, et destiné à être partagé avec le futur dashboard pour
+   qu'aucune couleur ni aucune police ne soit déclarée deux fois.
    ========================================================================= */
 
 /* ---- Fonts (self-host AssetMapper) ------------------------------------- */
