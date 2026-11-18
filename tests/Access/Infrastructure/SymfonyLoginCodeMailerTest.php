@@ -30,9 +30,33 @@ final class SymfonyLoginCodeMailerTest extends KernelTestCase
         self::assertEmailHeaderSame($email, 'Subject', 'Votre code de connexion : 204815');
         self::assertEmailAddressContains($email, 'To', 'hello@giulia-pizza-gorges.fr');
         self::assertEmailTextBodyContains($email, '204815');
-        self::assertEmailTextBodyContains($email, 'Demande reçue le mercredi 18 novembre 2026 à 18:42.');
+        self::assertEmailTextBodyContains($email, 'Demande reçue le mercredi 18 novembre 2026 à 18:42 (heure de Paris).');
         self::assertEmailTextBodyContains($email, '1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges');
         self::assertEmailTextBodyNotContains($email, 'http', 'Aucun lien dans le mail : rien à imiter pour un hameçonneur.');
+
+        // Partie HTML : mêmes informations, toujours sans lien.
+        self::assertEmailHtmlBodyContains($email, '>204815</span>');
+        self::assertEmailHtmlBodyContains($email, 'Demande reçue le mercredi 18 novembre 2026 à 18:42 (heure de Paris).');
+        self::assertEmailHtmlBodyContains($email, '1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges');
+        self::assertEmailHtmlBodyNotContains($email, '<a ');
+        self::assertEmailHtmlBodyNotContains($email, 'href=');
+
+        // Mots-signes embarqués, référencés par CID.
+        self::assertEmailAttachmentCount($email, 2);
+        // Le gabarit vise `cid:<nom>` ; Symfony le réécrit à la génération du
+        // message avec le Content-ID réel de la pièce embarquée.
+        $raw = $email->toString();
+        $parts = [];
+        foreach ($email->getAttachments() as $part) {
+            self::assertSame('inline', $part->getPreparedHeaders()->getHeaderBody('Content-Disposition'));
+            self::assertSame('image/png', $part->getContentType());
+            self::assertStringContainsString('cid:'.$part->getName().'"', (string) $email->getHtmlBody());
+            self::assertStringContainsString('Content-ID: <'.$part->getContentId().'>', $raw);
+            $parts[] = $part->getName();
+        }
+        sort($parts);
+        self::assertSame(['giulia-wordmark', 'giulia-wordmark-light'], $parts);
+        self::assertSame('Giulia', $email->getFrom()[0]->getName());
     }
 
     public function test_a_transport_failure_becomes_a_domain_exception(): void
@@ -42,7 +66,7 @@ final class SymfonyLoginCodeMailerTest extends KernelTestCase
         };
 
         $this->expectException(LoginCodeMailerException::class);
-        (new SymfonyLoginCodeMailer($failing, 'no-reply@giulia.fr'))
+        (new SymfonyLoginCodeMailer($failing, 'no-reply@giulia.fr', \dirname(__DIR__, 3).'/assets/images/email'))
             ->send(EmailAddress::fromString('hello@giulia-pizza-gorges.fr'), '204815', new \DateTimeImmutable());
     }
 }

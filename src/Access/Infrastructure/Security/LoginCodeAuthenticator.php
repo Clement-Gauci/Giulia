@@ -61,7 +61,7 @@ final class LoginCodeAuthenticator extends AbstractAuthenticator implements Auth
         $verification = ($this->verify)($email, $candidate, $request->getClientIp() ?? 'inconnue');
 
         if (VerificationOutcome::Accepted !== $verification->outcome) {
-            throw new LoginCodeRejected($verification);
+            throw new LoginCodeRejected($verification, $candidate);
         }
 
         return new SelfValidatingPassport(
@@ -81,7 +81,7 @@ final class LoginCodeAuthenticator extends AbstractAuthenticator implements Auth
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception): ?Response
     {
         if ($exception instanceof LoginCodeRejected) {
-            $this->session->reportVerification($exception->verification);
+            $this->session->reportVerification($exception->verification, $exception->entered);
 
             return new RedirectResponse($this->urls->generate('admin_login_code'));
         }

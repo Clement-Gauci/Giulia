@@ -20,7 +20,7 @@ final class DeferredLoginCodeMailerTest extends TestCase
             public int $sent = 0;
             public function send(RawMessage $message, ?Envelope $envelope = null): void { ++$this->sent; }
         };
-        $deferred = new DeferredLoginCodeMailer(new SymfonyLoginCodeMailer($transport, 'no-reply@giulia.fr'), new NullLogger());
+        $deferred = new DeferredLoginCodeMailer(new SymfonyLoginCodeMailer($transport, 'no-reply@giulia.fr', \dirname(__DIR__, 3).'/assets/images/email'), new NullLogger());
 
         $deferred->send(EmailAddress::fromString('hello@giulia-pizza-gorges.fr'), '204815', new \DateTimeImmutable());
         self::assertSame(0, $transport->sent);
@@ -42,7 +42,7 @@ final class DeferredLoginCodeMailerTest extends TestCase
             public array $errors = [];
             public function log($level, \Stringable|string $message, array $context = []): void { $this->errors[] = (string) $message; }
         };
-        $deferred = new DeferredLoginCodeMailer(new SymfonyLoginCodeMailer($transport, 'no-reply@giulia.fr'), $logger);
+        $deferred = new DeferredLoginCodeMailer(new SymfonyLoginCodeMailer($transport, 'no-reply@giulia.fr', \dirname(__DIR__, 3).'/assets/images/email'), $logger);
 
         $deferred->send(EmailAddress::fromString('hello@giulia-pizza-gorges.fr'), '204815', new \DateTimeImmutable());
         $deferred->flush();

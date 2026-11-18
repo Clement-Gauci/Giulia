@@ -39,8 +39,8 @@ final class AdminLoginTest extends WebTestCase
 
     private function requestCode(string $email = self::ALLOWED): void
     {
-        $this->client->request('GET', '/admin/connexion');
-        $this->client->submitForm('Recevoir un code', ['email' => $email]);
+        $crawler = $this->client->request('GET', '/admin/connexion');
+        $this->client->submit($crawler->filter('form[data-step="email"] button[type="submit"]')->form(['email' => $email]));
     }
 
     /** Le code du dernier mail parti, lu comme le ferait la personne. */
@@ -61,7 +61,7 @@ final class AdminLoginTest extends WebTestCase
         if ('/admin/connexion/code' !== $this->client->getRequest()->getPathInfo()) {
             $this->client->request('GET', '/admin/connexion/code');
         }
-        $form = $this->client->getCrawler()->selectButton('Se connecter')->form(['code' => $code]);
+        $form = $this->client->getCrawler()->filter('form[data-step="code"] .gd-btn--primary')->form(['code' => $code]);
         if ($remember) {
             $form['_remember_me']->tick();
         }
@@ -102,7 +102,7 @@ final class AdminLoginTest extends WebTestCase
         $code = $this->receivedCode();
 
         $this->client->followRedirect();
-        self::assertSelectorTextContains('[data-notice="sent"]', 'Si cette adresse est autorisée');
+        self::assertSelectorTextContains('.gd-auth-head p', 'Si hello@giulia-pizza-gorges.fr est autorisée');
         self::assertSelectorExists('input[name="code"][inputmode="numeric"][autocomplete="one-time-code"]');
         self::assertSelectorExists('input[name="_remember_me"]:not([checked])');
 
@@ -114,8 +114,9 @@ final class AdminLoginTest extends WebTestCase
         $this->client->followRedirect();
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('[data-user]', self::ALLOWED);
-        self::assertSelectorTextContains('h1', 'Bonjour');
-        self::assertSelectorCount(4, 'nav li[aria-disabled="true"]');
+        self::assertSelectorTextContains('h1', 'Bonjour hello@giulia-pizza-gorges.fr');
+        self::assertSelectorCount(4, '.gd-row[aria-disabled="true"]');
+        self::assertSelectorExists('form[action="/admin/deconnexion"][method="post"] input[name="_csrf_token"]');
     }
 
     public function test_an_unknown_address_gets_the_same_answer_and_no_mail(): void
@@ -157,7 +158,7 @@ final class AdminLoginTest extends WebTestCase
             -1024,
         );
 
-        $this->client->submitForm('Recevoir un code', ['email' => self::ALLOWED]);
+        $this->client->submit($this->client->getCrawler()->filter('form[data-step="email"] button')->form(['email' => self::ALLOWED]));
 
         self::assertSame(0, $sentWhenResponding, 'Aucun mail ne doit partir avant la réponse.');
         self::assertEmailCount(1, message: 'Le mail est bien parti en fin de requête.');
@@ -168,7 +169,7 @@ final class AdminLoginTest extends WebTestCase
         $this->requestCode('marco@');
 
         self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
-        self::assertSelectorTextContains('[data-error="email"]', 'Cette adresse ne semble pas complète.');
+        self::assertSelectorTextContains('[data-error="email"]', 'Adresse incomplète, par exemple prenom@exemple.fr.');
         self::assertInputValueSame('email', 'marco@');
         self::assertEmailCount(0);
     }
@@ -182,9 +183,9 @@ final class AdminLoginTest extends WebTestCase
         $this->enterCode($wrong);
         self::assertResponseRedirects('/admin/connexion/code');
         $this->client->followRedirect();
-        self::assertSelectorTextContains('[data-error="code"]', 'Code incorrect. Il vous reste 4 essais.');
+        self::assertSelectorTextContains('[data-error="code"]', 'Code incorrect. 4 essais restants.');
 
-        foreach (['3 essais', '2 essais', 'Dernier essai avant un blocage de 15 minutes.'] as $message) {
+        foreach (['3 essais restants', '2 essais restants', 'Dernier essai avant une suspension de 15 minutes.'] as $message) {
             $this->enterCode($wrong);
             $this->client->followRedirect();
             self::assertSelectorTextContains('[data-error="code"]', $message);
@@ -193,8 +194,9 @@ final class AdminLoginTest extends WebTestCase
         $this->enterCode($wrong);
         $this->client->followRedirect();
         self::assertResponseStatusCodeSame(Response::HTTP_TOO_MANY_REQUESTS);
-        self::assertSelectorTextContains('[data-step="blocked"] h1', 'Connexion suspendue');
-        self::assertSelectorTextContains('[data-step="blocked"]', 'cette adresse ou cet appareil');
+        self::assertSelectorTextContains('h1', 'Connexion suspendue');
+        self::assertSelectorTextContains('.gd-auth-head', 'cette adresse ou cet appareil');
+        self::assertSelectorTextContains('[data-step="blocked"]', 'Réessayez à');
 
         // Pendant le blocage, une nouvelle demande ramène ici sans envoyer de code.
         $this->client->getCookieJar()->clear();
@@ -264,10 +266,10 @@ final class AdminLoginTest extends WebTestCase
 
         $this->enterCode($code);
         $this->client->followRedirect();
-        self::assertSelectorTextContains('[data-notice="expired"]', 'Ce code a expiré.');
-        self::assertSelectorTextContains('[data-step="expired"] h1', 'Code expiré');
+        self::assertSelectorTextContains('[data-notice="expired"]', 'Ce code n\'est plus valable.');
+        self::assertSelectorTextContains('h1', 'Code expiré');
 
-        $this->client->submitForm('Recevoir un nouveau code');
+        $this->client->submit($this->client->getCrawler()->filter('form[data-step="expired"] button')->form());
         $this->enterCode($this->receivedCode());
         self::assertResponseRedirects('/admin');
     }
@@ -283,7 +285,7 @@ final class AdminLoginTest extends WebTestCase
         $this->client->getCookieJar()->clear();
         $this->requestCode();
         self::assertResponseStatusCodeSame(Response::HTTP_TOO_MANY_REQUESTS);
-        self::assertSelectorTextContains('[data-notice="too_many_requests"]', 'Trop de demandes de code depuis cet appareil.');
+        self::assertSelectorTextContains('[data-notice="too_many_requests"]', 'Trop de demandes depuis cet appareil.');
         self::assertSelectorTextContains('button[disabled]', 'Réessayer à');
         self::assertEmailCount(0);
     }

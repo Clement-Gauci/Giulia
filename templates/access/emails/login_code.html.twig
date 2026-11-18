@@ -1,0 +1,122 @@
+{# E-mail du code de connexion, porté de « Email - Code de connexion.html »
+   (.claude/design-system/). Tableaux et styles en ligne, polices système,
+   mode sombre géré, AUCUN lien (anti-hameçonnage). Mots-signes embarqués en CID
+   par SymfonyLoginCodeMailer. Version texte : login_code.txt.twig. #}
+<!DOCTYPE html>
+<html lang="fr" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Votre code de connexion — Giulia</title>
+
+<!--[if mso]>
+<xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml>
+<style>table, td, div, h1, p { font-family: Arial, Helvetica, sans-serif !important; }</style>
+<![endif]-->
+<style>
+  :root { color-scheme: light dark; supported-color-schemes: light dark; }
+  body { margin: 0; padding: 0; width: 100% !important; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  img { border: 0; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
+  @media only screen and (max-width: 600px) {
+    .gl-pad { padding-left: 20px !important; padding-right: 20px !important; }
+    .gl-outer { padding: 24px 12px !important; }
+    .gl-code { font-size: 28px !important; letter-spacing: 6px !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .gl-bg { background-color: #111113 !important; }
+    .gl-card { background-color: #1c1c1f !important; border-color: #2e2e33 !important; }
+    .gl-foot { background-color: #18181b !important; border-color: #2e2e33 !important; }
+    .gl-code-box { background-color: #111113 !important; border-color: #2e2e33 !important; }
+    .gl-text, .gl-code { color: #fafafa !important; }
+    .gl-muted { color: #a1a1aa !important; }
+    .gl-logo-ink { display: none !important; }
+    .gl-logo-light { display: block !important; max-height: none !important; overflow: visible !important; }
+  }
+  [data-ogsc] .gl-text, [data-ogsc] .gl-code { color: #fafafa !important; }
+  [data-ogsc] .gl-muted { color: #a1a1aa !important; }
+  [data-ogsb] .gl-bg { background-color: #111113 !important; }
+  [data-ogsb] .gl-card { background-color: #1c1c1f !important; }
+  [data-ogsb] .gl-foot, [data-ogsb] .gl-code-box { background-color: #18181b !important; }
+  [data-ogsc] .gl-logo-ink { display: none !important; }
+  [data-ogsc] .gl-logo-light { display: block !important; max-height: none !important; overflow: visible !important; }
+</style>
+</head>
+<body class="gl-bg" style="margin: 0; padding: 0; background-color: #ffffff;">
+<!-- Préheader -->
+<div style="display: none; font-size: 1px; line-height: 1px; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; mso-hide: all;">Votre code pour l'espace d'administration Giulia. Valable 10 minutes.&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
+
+<table role="presentation" class="gl-bg" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color: #ffffff;">
+<tr>
+<td class="gl-outer" align="center" style="padding: 40px 16px;">
+
+  <!--[if mso]><table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 480px;">
+
+    <!-- Mot-signe -->
+    <tr>
+      <td align="center" style="padding: 0 0 24px 0;">
+        <img class="gl-logo-ink" src="cid:giulia-wordmark" width="72" height="23" alt="GIULIA" style="display: block; width: 72px; height: 23px; font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: bold; letter-spacing: 2px; color: #18181b;">
+        <!--[if !mso]><!-->
+        <div class="gl-logo-light" style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">
+          <img src="cid:giulia-wordmark-light" width="72" height="23" alt="GIULIA" style="display: block; width: 72px; height: 23px; font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: bold; letter-spacing: 2px; color: #fafafa;">
+        </div>
+        <!--<![endif]-->
+      </td>
+    </tr>
+
+    <!-- Carte -->
+    <tr>
+      <td class="gl-card" bgcolor="#ffffff" style="background-color: #ffffff; border: 1px solid #ececee; border-radius: 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          <!-- Filet aux couleurs de la charte -->
+          <tr>
+            <td height="4" bgcolor="#d69662" style="height: 4px; line-height: 4px; font-size: 4px; background-color: #d69662; background-image: linear-gradient(90deg, #d69662 0%, #96ba8a 55%, #527696 100%); border-radius: 16px 16px 0 0;">&nbsp;</td>
+          </tr>
+          <tr>
+            <td class="gl-pad" style="padding: 32px 32px 28px 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="gl-text" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.3px; color: #18181b; padding: 0 0 12px 0;">Votre code de connexion</td>
+                </tr>
+                <tr>
+                  <td class="gl-muted" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 22px; color: #52525b; padding: 0 0 20px 0;">Saisissez ce code sur la page de connexion de l'espace d'administration Giulia.</td>
+                </tr>
+                <tr>
+                  <td class="gl-code-box" align="center" bgcolor="#fafafa" style="background-color: #fafafa; border: 1px solid #ececee; border-radius: 12px; padding: 18px 12px;">
+                    <span class="gl-code" style="font-family: Menlo, Consolas, 'Courier New', monospace; font-size: 32px; line-height: 40px; font-weight: bold; letter-spacing: 8px; color: #18181b; mso-line-height-rule: exactly;">{{ code }}</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="gl-muted" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #52525b; padding: 20px 0 0 0;">Valable <strong class="gl-text" style="color: #18181b; font-weight: 600;">10&nbsp;minutes</strong>. Demande reçue le {{ requested_at }} (heure de Paris).</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- Pied de carte : sécurité -->
+          <tr>
+            <td class="gl-foot gl-pad gl-muted" bgcolor="#fafafa" style="background-color: #fafafa; border-top: 1px solid #ececee; border-radius: 0 0 16px 16px; padding: 14px 32px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; line-height: 20px; color: #52525b;">Si vous n'êtes pas à l'origine de cette demande, ignorez ce message. Personne ne peut se connecter sans ce code.</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- Pied -->
+    <tr>
+      <td class="gl-muted" align="center" style="padding: 24px 16px 0 16px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; line-height: 18px; color: #71717a;">
+        {{ establishment().name }} · {{ establishment().address }}<br>
+        E-mail automatique envoyé à la suite d'une demande de connexion.
+      </td>
+    </tr>
+
+  </table>
+  <!--[if mso]></td></tr></table><![endif]-->
+
+</td>
+</tr>
+</table>
+</body>
+</html>

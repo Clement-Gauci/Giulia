@@ -72,10 +72,11 @@ final readonly class LoginSession
         $this->notify(['type' => 'logged_out']);
     }
 
-    public function reportVerification(Verification $verification): void
+    /** @param string $entered le code saisi, rendu dans le champ pour corriger vite */
+    public function reportVerification(Verification $verification, string $entered = ''): void
     {
         $this->notify(match ($verification->outcome) {
-            VerificationOutcome::Wrong => ['type' => 'wrong', 'attempts_left' => $verification->attemptsLeft],
+            VerificationOutcome::Wrong => ['type' => 'wrong', 'attempts_left' => $verification->attemptsLeft, 'entered' => $entered],
             VerificationOutcome::Expired => ['type' => 'expired'],
             // Le blocage se relit à chaque affichage auprès du limiteur ; rien
             // à retenir ici.
@@ -83,7 +84,7 @@ final readonly class LoginSession
         });
     }
 
-    /** @return array{type: string, retry_at?: \DateTimeImmutable, attempts_left?: int}|null */
+    /** @return array{type: string, retry_at?: \DateTimeImmutable, attempts_left?: int, entered?: string}|null */
     public function pullNotice(): ?array
     {
         $notices = $this->session()->getFlashBag()->get(self::NOTICE);

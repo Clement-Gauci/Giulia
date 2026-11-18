@@ -2,29 +2,86 @@
 
 {% block title 'Accueil' %}
 
+{% set rubrics = [
+    {title: 'Pizzas', nav: 'Pizzas', hint: 'La carte, les prix et les ingrédients',
+     icon: '<path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path>'},
+    {title: 'Pizza du moment', nav: 'Pizza du moment', hint: "La pizza mise en avant sur l'accueil du site",
+     icon: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"></path>'},
+    {title: 'Horaires', nav: 'Horaires', hint: "Les horaires d'ouverture de la semaine",
+     icon: '<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>'},
+    {title: 'Fermetures exceptionnelles', nav: 'Fermetures', hint: 'Congés, jours fériés, imprévus',
+     icon: '<rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M8 3v4M16 3v4"></path><path d="m10 13 4 4M14 13l-4 4"></path>'},
+] %}
+
+{% macro svg(paths) %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ paths|raw }}</svg>{% endmacro %}
+
 {% block body %}
-<header>
-    <p>Connecté : <span data-user>{{ app.user.userIdentifier }}</span></p>
-    <form method="post" action="{{ path('admin_logout') }}">
-        <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
-        <button type="submit">Se déconnecter</button>
-    </form>
-</header>
-<main>
-    <h1>Bonjour !</h1>
-    <p>Que voulez-vous mettre à jour sur le site aujourd'hui ?</p>
-    <nav aria-label="Rubriques">
-        <ul>
-            {% for rubric in [
-                {title: 'Pizzas', hint: 'La carte, les prix et les ingrédients'},
-                {title: 'Pizza du moment', hint: "Celle qu'on met en avant à l'accueil"},
-                {title: 'Horaires', hint: "Les horaires d'ouverture de la semaine"},
-                {title: 'Fermetures exceptionnelles', hint: 'Congés, jours fériés, imprévus'},
-            ] %}
-                <li aria-disabled="true"><b>{{ rubric.title }}</b> — {{ rubric.hint }} <small>Bientôt</small></li>
-            {% endfor %}
-        </ul>
-    </nav>
-    <p><a href="{{ path('home') }}">Voir le site public ↗</a></p>
-</main>
+{% from _self import svg %}
+{% set email = app.user.userIdentifier %}
+<div class="gd gd-app">
+    <header class="gd-header">
+        <a class="gd-brand" href="{{ path('admin_home') }}">
+            <img src="{{ asset('images/giulia-wordmark.png') }}" alt="Giulia">
+            <span class="gd-brand-sep"></span>
+            <span class="gd-brand-label">Admin</span>
+        </a>
+        <span class="gd-header-spacer"></span>
+        <span class="gd-account">
+            <span class="gd-avatar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>
+            <span class="gd-account-email" data-user>{{ email }}</span>
+        </span>
+        <form method="post" action="{{ path('admin_logout') }}" style="margin: 0;">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+            <button class="gd-btn gd-btn--ghost gd-btn--sm" type="submit">
+                {{ svg('<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path><path d="m9 16-4-4 4-4"></path><path d="M5 12h11"></path>') }}
+                Se déconnecter
+            </button>
+        </form>
+    </header>
+
+    <div class="gd-app-body">
+        <aside class="gd-sidebar">
+            <nav class="gd-nav" aria-label="Rubriques">
+                <div class="gd-nav-title">Dashboard</div>
+                <a class="gd-nav-item" href="{{ path('admin_home') }}" aria-current="page">
+                    {{ svg('<path d="M4 11 12 4l8 7"></path><path d="M6 10v10h12V10"></path>') }}
+                    Accueil
+                </a>
+                {% for rubric in rubrics %}
+                    <span class="gd-nav-item" aria-disabled="true">
+                        {{ svg(rubric.icon) }}
+                        {{ rubric.nav }}<span class="gd-nav-meta">Bientôt</span>
+                    </span>
+                {% endfor %}
+            </nav>
+            <a class="gd-nav-item" href="{{ path('home') }}">
+                {{ svg('<path d="M14 4h6v6"></path><path d="M20 4 11 13"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path>') }}
+                Voir le site
+            </a>
+        </aside>
+
+        <main class="gd-app-main">
+            <div class="gd-app-content">
+                <div class="gd-page-head">
+                    {# Aucun prénom n'est stocké : on salue l'adresse connectée. #}
+                    <h1>Bonjour <span class="gd-page-head-email">{{ email }}</span></h1>
+                    <p>Mettez à jour ce qu'affiche le site giulia-pizza-gorges.fr.</p>
+                </div>
+
+                <section class="gd-section">
+                    <h2 class="gd-section-title">Rubriques</h2>
+                    <div class="gd-list">
+                        {% for rubric in rubrics %}
+                            <div class="gd-row" aria-disabled="true">
+                                <span class="gd-row-icon">{{ svg(rubric.icon) }}</span>
+                                <span class="gd-row-text"><span class="gd-row-title">{{ rubric.title }}</span><span class="gd-row-desc">{{ rubric.hint }}</span></span>
+                                <span class="gd-badge">Bientôt</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</div>
 {% endblock %}
