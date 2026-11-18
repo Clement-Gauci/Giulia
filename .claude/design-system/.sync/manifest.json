@@ -170,5 +170,32 @@
             "since": "2026-11-18",
             "reason": "Sidecar image-slot dont l'unique entree (pizza-photo-regina, image etrangere au projet) appartenait a Dashboard.dc.html, retire. Ne pas le re-rapatrier."
         }
+    ],
+    "localEdits": [
+        {
+            "path": "Giulia.dc.html",
+            "since": "2026-11-18",
+            "reason": "Adresse longue (Route de Saint-Fiacre) et lien d'itineraire Google Maps alignes sur le site reel. Version locale = reference : une synchro pull ne doit pas l'ecraser."
+        },
+        {
+            "path": "Contact.dc.html",
+            "since": "2026-11-18",
+            "reason": "Adresse longue (Route de Saint-Fiacre) et lien d'itineraire Google Maps alignes sur le site reel. Version locale = reference : une synchro pull ne doit pas l'ecraser."
+        },
+        {
+            "path": "Nos pizzas.dc.html",
+            "since": "2026-11-18",
+            "reason": "Adresse longue (Route de Saint-Fiacre) et lien d'itineraire Google Maps alignes sur le site reel. Version locale = reference : une synchro pull ne doit pas l'ecraser."
+        },
+        {
+            "path": "Pizza - La Fresca.dc.html",
+            "since": "2026-11-18",
+            "reason": "Adresse longue (Route de Saint-Fiacre) et lien d'itineraire Google Maps alignes sur le site reel. Version locale = reference : une synchro pull ne doit pas l'ecraser."
+        },
+        {
+            "path": "Mentions légales.dc.html",
+            "since": "2026-11-18",
+            "reason": "Adresse longue (Route de Saint-Fiacre) et lien d'itineraire Google Maps alignes sur le site reel. Version locale = reference : une synchro pull ne doit pas l'ecraser."
+        }
     ]
 }

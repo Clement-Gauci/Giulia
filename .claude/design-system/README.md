@@ -105,7 +105,9 @@ console). Les cinq fichiers suivants, arrivés à la synchro du 2026-09-19, sont
 
 Les trois incohérences qu'ils portaient sont tranchées : URL de connexion
 `/admin/connexion` ; adresse longue « 1 rue de la Cité des Sports, Route de
-Saint-Fiacre, 44190 Gorges » pour le pied des e-mails ; aucune mention de « commandes ».
+Saint-Fiacre, 44190 Gorges », reportée le 2026-11-18 dans toutes les maquettes publiques
+(textes, JSON-LD, lien d'itinéraire vers la fiche Google Maps, comme le site réel) ;
+aucune mention de « commandes ».
 
 ### Runtime support (`*.js`)
 | Fichier | Rôle |
@@ -164,7 +166,7 @@ Saint-Fiacre, 44190 Gorges » pour le pied des e-mails ; aucune mention de « co
 
 ## Données métier (embarquées dans les comps)
 
-- **Giulia — Pizzeria napolitaine**, 1 rue de la cité des sports, 44190 Gorges
+- **Giulia — Pizzeria napolitaine**, 1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges
   (à 5 min de Clisson, 25 min de Nantes)
 - Tél **02 85 52 87 42** · **hello@giulia-pizza-gorges.fr**
 - **Horaires** (Europe/Paris) : Mar–Jeu 10h–14h30 / 17h–21h30 · Ven–Sam
