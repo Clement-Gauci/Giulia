@@ -3,286 +3,510 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accueil dashboard — Giulia</title>
+<title>Accueil du dashboard — Giulia</title>
 <!--
-  Planche de spécification — page /admin (accueil du dashboard, juste après la
-  connexion). Fichier statique, sans runtime. Mêmes tokens et composants .gl-*
-  que « Connexion dashboard.html » ; la planche (.board, .frame, .spec) n'est que
-  de la présentation.
+  Planche exportée du canevas « Dashboard Giulia » (direction B « Clair premium », validée le 2026-11-18).
+  Référence visuelle : https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2
+  Design system : https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf
+  Contenu : tokens (:root) + CSS des composants gd-* à porter tels quels, puis la planche (.board, .frame, .spec),
+  qui n'est que de la présentation. Les règles « ordinateur » sont écrites en @container sur .gd-viewport
+  pour que chaque cadre réagisse à sa largeur ; en production, les écrire en @media avec les mêmes seuils.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
-  :root {
-    --cream: #f4ede0;
-    --card: #fffdf8;
-    --card-alt: #fbf6ec;
-    --ink: #2a3138;
-    --ink-hover: #20262c;
-    --text-2: #6b6459;
-    --text-3: #8a8377;
-    --terracotta: #d3a273;
-    --link: #b3743f;
-    --taupe: #a08d72;
-    --green: #5c8a49;
-    --blue: #5786a0;
-    --red: #a24b32;
-    --border: #e7ddca;
-    --border-field: #e2d8c5;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #ebe3d4; font-family: 'DM Sans', system-ui, sans-serif; color: var(--ink); }
-  a { color: var(--link); text-decoration: none; }
-  button { font-family: inherit; }
+/* ───────── Tokens (générés depuis tokens.json du design system) ───────── */
+/* Giulia — generated from tokens.json */
+:root, [data-theme="light"] {
+  --admin-bg: #ffffff;
+  --admin-canvas: #fafafa;
+  --admin-surface: #ffffff;
+  --admin-subtle: #f4f4f5;
+  --admin-border: #ececee;
+  --admin-border-strong: #8e8e98;
+  --admin-fg: #18181b;
+  --admin-muted: #52525b;
+  --admin-faint: #71717a;
+  --admin-placeholder: #a1a1aa;
+  --admin-primary: #2a3138;
+  --admin-primary-top: #3b444d;
+  --admin-primary-bottom: #242a31;
+  --admin-on-primary: #ffffff;
+  --admin-accent: #c2773f;
+  --admin-accent-text: #a35f2c;
+  --admin-mesh-terracotta: rgba(214, 150, 98, 0.55);
+  --admin-mesh-sage: rgba(150, 186, 138, 0.5);
+  --admin-mesh-ink: rgba(82, 118, 150, 0.32);
+  --admin-mesh-cream: rgba(244, 222, 196, 0.7);
+  --admin-danger: #b42318;
+  --admin-danger-subtle: #fef3f2;
+  --admin-success: #3f6a32;
+  --admin-success-subtle: #f0fdf4;
+  --admin-warning: #b54708;
+  --admin-warning-subtle: #fffaeb;
+  --site-cream: #f4ede0;
+  --site-card: #fffdf8;
+  --site-card-alt: #fbf6ec;
+  --site-ink: #2a3138;
+  --site-text: #4a4339;
+  --site-text-muted: #6b6459;
+  --site-terracotta: #d3a273;
+  --site-link: #b3743f;
+  --site-taupe: #a08d72;
+  --site-green: #5c8a49;
+  --site-blue: #5786a0;
+  --site-red: #a24b32;
+  --site-border: #e7ddca;
+  --admin-shadow-card: 0 0 0 1px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px -6px rgba(24, 24, 27, 0.08), 0 32px 64px -16px rgba(42, 49, 56, 0.18);
+  --admin-shadow-raised: 0 0 0 1px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 12px -4px rgba(24, 24, 27, 0.06);
+  --admin-shadow-input: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --admin-shadow-button: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px #1d2329, 0 1px 2px rgba(24, 24, 27, 0.2), 0 4px 10px -2px rgba(42, 49, 56, 0.3);
+  --site-shadow-card: 0 22px 50px -32px rgba(42, 49, 56, 0.4);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --site-radius-control: 12px;
+  --site-radius-card: 22px;
+  --font-admin: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-admin-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+.admin-title { font-family: var(--font-admin); font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.03em; }
+.admin-heading { font-family: var(--font-admin); font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.admin-body { font-family: var(--font-admin); font-size: 15px; line-height: 22px; font-weight: 400; }
+.admin-label { font-family: var(--font-admin); font-size: 13px; line-height: 18px; font-weight: 500; }
+.admin-caption { font-family: var(--font-admin); font-size: 12px; line-height: 16px; font-weight: 400; }
+.admin-input { font-family: var(--font-admin); font-size: 16px; line-height: 24px; font-weight: 400; }
+.admin-code { font-family: var(--font-admin-mono); font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: 0.3em; }
+.admin-code-mail { font-family: var(--font-admin-mono); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: 0.18em; }
+.site-display { font-family: var(--font-display); font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1px; }
+.site-heading { font-family: var(--font-display); font-size: 22px; line-height: 1.15; font-weight: 700; letter-spacing: -0.5px; }
+.site-eyebrow { font-family: var(--font-display); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: 2px; }
+.site-body { font-family: var(--font-body); font-size: 15px; line-height: 1.6; font-weight: 400; }
+.site-small { font-family: var(--font-body); font-size: 12.5px; line-height: 1.5; font-weight: 500; }
 
-  /* ───────── Planche (présentation uniquement) ───────── */
-  .board { max-width: 1320px; margin: 0 auto; padding: 40px 16px 64px; }
-  .board-head { max-width: 760px; margin-bottom: 36px; }
-  .board-head h1 { margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -1px; }
-  .board-head p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
-  .board-head code, .spec code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86em; background: #e4dac8; border-radius: 5px; padding: 1px 5px; color: var(--ink); }
-  .frames { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
-  .frame { width: 360px; max-width: 100%; }
-  .frame--wide { width: 820px; }
-  .frame-label { margin-bottom: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--taupe); }
-  .frame-label b { color: var(--ink); }
-  .screen { height: 720px; border-radius: 30px; overflow: hidden; border: 1px solid #d9cdb6; box-shadow: 0 24px 50px -30px rgba(42,49,56,.45); }
-  .frame--wide .screen { height: 560px; border-radius: 18px; }
-  .spec { margin: 12px 4px 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.55; color: var(--text-2); }
-  .spec li { position: relative; padding-left: 13px; margin-bottom: 4px; }
-  .spec li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--terracotta); }
+/* ───────── Composants du dashboard (gd-*) ───────── */
 
-  /* ───────── Accueil /admin (composants à porter) ───────── */
-  .gl-app {
-    min-height: 100%; height: 100%;
-    background: var(--cream);
-    background-image: radial-gradient(circle at 12% 8%, rgba(211,162,115,.12), transparent 42%);
-    display: flex; flex-direction: column;
-  }
-  .gl-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--border); }
-  .gl-bar img { height: 30px; width: auto; display: block; flex-shrink: 0; }
-  .gl-who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .gl-who small { font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--taupe); }
-  .gl-who span { font-size: 13.5px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .gl-logout { flex-shrink: 0; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--border-field); background: transparent; color: var(--ink); font-size: 13.5px; font-weight: 600; cursor: pointer; }
-  .gl-logout:hover { background: var(--card-alt); }
+/* ───────────────────────── Dashboard (gd-*) — direction « Clair premium » ─────────────────────────
+   Fond blanc, cartes flottantes à ombres en couches, Instrument Sans, encre en relief, terracotta pour le focus.
+   Le dégradé maillé est réservé aux écrans de connexion ; l'application connectée reste sur un fond calme.
+   Rayons : 6 (pastilles), 10 (champs, boutons, alertes), 16 (cartes). Grille de 4px. */
 
-  .gl-main { width: 100%; max-width: 860px; margin: 0 auto; padding: 24px 16px 20px; flex: 1; display: flex; flex-direction: column; }
-  .gl-hello { margin-bottom: 20px; }
-  .gl-hello h1 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 27px; line-height: 1.1; letter-spacing: -.6px; }
-  .gl-hello p { margin: 7px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--text-2); }
+.gd-viewport { container-type: inline-size; }
+.gd { font-family: var(--font-admin); color: var(--admin-fg); font-size: 15px; line-height: 22px; -webkit-font-smoothing: antialiased; }
+.gd *, .gd *::before, .gd *::after { box-sizing: border-box; }
+.gd :focus-visible { outline: 2px solid var(--admin-accent); outline-offset: 2px; }
 
-  .gl-tiles { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  @container (min-width: 640px) { .gl-tiles { grid-template-columns: 1fr 1fr; } }
-  .gl-tile { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; background: var(--card); border: 1px solid var(--border); color: var(--ink); box-shadow: 0 14px 34px -30px rgba(42,49,56,.5); }
-  .gl-tile-ico { flex-shrink: 0; width: 46px; height: 46px; border-radius: 14px; display: grid; place-content: center; }
-  .gl-tile-txt { flex: 1; min-width: 0; }
-  .gl-tile-txt b { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 17px; }
-  .gl-tile-txt small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--text-3); }
-  .gl-tile.is-soon { cursor: default; }
-  .gl-tile.is-soon .gl-tile-ico, .gl-tile.is-soon .gl-tile-txt { opacity: .62; }
-  .gl-soon { flex-shrink: 0; padding: 4px 9px; border-radius: 100px; background: #efe6d6; font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--taupe); }
+/* Marque */
+.gd-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--admin-fg); text-decoration: none; }
+.gd-brand img { display: block; height: 18px; width: auto; }
+.gd-brand-sep { width: 1px; height: 16px; background: var(--admin-border); transform: skewX(-18deg); }
+.gd-brand-label { font-size: 13px; font-weight: 500; color: var(--admin-muted); }
 
-  .gl-foot { margin-top: auto; padding-top: 20px; font-size: 13px; color: var(--text-3); }
-  .gl-foot a { color: var(--text-2); font-weight: 600; }
+/* Boutons */
+.gd-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 10px; border: 0; font: 600 15px/22px var(--font-admin); cursor: pointer; text-decoration: none; white-space: nowrap; transition: filter .15s, background-color .15s, transform .05s; }
+.gd-btn:active { transform: translateY(1px); }
+.gd-btn--primary { background: linear-gradient(180deg, var(--admin-primary-top) 0%, var(--admin-primary-bottom) 100%); color: var(--admin-on-primary); box-shadow: var(--admin-shadow-button); }
+.gd-btn--primary:hover { filter: brightness(1.12); }
+.gd-btn--secondary { background: var(--admin-surface); color: var(--admin-fg); box-shadow: var(--admin-shadow-raised); }
+.gd-btn--secondary:hover { background: var(--admin-canvas); }
+.gd-btn--ghost { background: transparent; color: var(--admin-muted); font-weight: 500; }
+.gd-btn--ghost:hover { background: var(--admin-subtle); color: var(--admin-fg); }
+.gd-btn--block { width: 100%; }
+.gd-btn--sm { height: 34px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
+.gd-btn[disabled], .gd-btn[aria-disabled="true"] { background: var(--admin-subtle); color: var(--admin-faint); box-shadow: inset 0 0 0 1px var(--admin-border); cursor: not-allowed; filter: none; transform: none; }
+.gd-btn svg { width: 16px; height: 16px; flex: none; }
+.gd-kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); min-width: 22px; height: 20px; padding: 0 5px; border-radius: 5px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.14); font: 500 12px/18px var(--font-admin); color: rgba(255,255,255,0.85); text-align: center; display: none; }
 
-  .screen { container-type: inline-size; }
+/* Lien d'action */
+.gd-link { color: var(--admin-accent-text); text-decoration: none; background: none; border: 0; padding: 4px 0; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.gd-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.gd-link[aria-disabled="true"] { color: var(--admin-faint); cursor: default; text-decoration: none; font-variant-numeric: tabular-nums; }
 
-  /* ───────── Grand écran (≥ 1100 px) ─────────
-     En production : @media (min-width: 1100px) (et 640 px pour la grille 2 colonnes). */
-  .gl-hello-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
-  .gl-public { display: none; }
-  @container (min-width: 1100px) {
-    .gl-bar { padding: 16px max(32px, calc((100% - 1040px) / 2)); }
-    .gl-main { max-width: 1104px; padding: 56px 32px 32px; }
-    .gl-hello { margin-bottom: 28px; }
-    .gl-hello h1 { font-size: 40px; letter-spacing: -1.2px; }
-    .gl-hello p { font-size: 16px; }
-    .gl-public { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 12px; background: var(--ink); color: var(--cream); font-size: 14px; font-weight: 600; margin-bottom: 28px; }
-    .gl-tiles { gap: 18px; }
-    .gl-tile { align-items: flex-start; min-height: 150px; padding: 24px; border-radius: 22px; gap: 18px; }
-    .gl-tile-ico { width: 56px; height: 56px; border-radius: 16px; }
-    .gl-tile-txt b { font-size: 21px; margin-top: 2px; }
-    .gl-tile-txt small { font-size: 14.5px; margin-top: 6px; }
-    .gl-hello-row ~ .gl-foot { display: none; }
-  }
-  .frame--desk { width: 1280px; max-width: none; }
-  .frame--desk .screen { height: 800px; border-radius: 16px; }
+/* Champs */
+.gd-field { display: flex; flex-direction: column; gap: 8px; }
+.gd-label { font-size: 13px; line-height: 16px; font-weight: 500; color: #3f3f46; }
+.gd-input-wrap { position: relative; display: block; }
+.gd-input-wrap > svg { position: absolute; left: 14px; top: 14px; width: 16px; height: 16px; color: var(--admin-placeholder); pointer-events: none; }
+.gd-input { width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--admin-border-strong); background: var(--admin-surface); box-shadow: var(--admin-shadow-input); color: var(--admin-fg); font: 400 16px/22px var(--font-admin); transition: border-color .15s, box-shadow .15s; }
+.gd-input--icon { padding-left: 40px; }
+.gd-input::placeholder { color: var(--admin-placeholder); }
+.gd-input:hover { border-color: #71717a; }
+.gd-input:focus, .gd-input.is-focus { outline: none; border-color: var(--admin-accent); box-shadow: 0 0 0 4px rgba(194, 119, 63, 0.16), var(--admin-shadow-input); }
+.gd-input[aria-invalid="true"] { border-color: var(--admin-danger); box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.10), var(--admin-shadow-input); }
+.gd-input--code { height: 56px; text-align: center; font: 500 26px/32px var(--font-admin-mono); letter-spacing: .32em; padding-left: calc(14px + .32em); font-variant-numeric: tabular-nums; }
+.gd-input--code::placeholder { letter-spacing: .32em; color: #d4d4d8; }
+.gd-help { font-size: 13px; line-height: 18px; color: var(--admin-faint); }
+.gd-error { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--admin-danger); }
+.gd-error svg { width: 14px; height: 14px; flex: none; }
+
+/* Case à cocher */
+.gd-check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.gd-check input { appearance: none; flex: none; width: 18px; height: 18px; margin: 2px 0 0; border-radius: 5px; border: 1px solid var(--admin-border-strong); background: var(--admin-surface); box-shadow: var(--admin-shadow-input); display: grid; place-content: center; cursor: pointer; }
+.gd-check input::after { content: ""; width: 9px; height: 5px; border-left: 2px solid var(--admin-on-primary); border-bottom: 2px solid var(--admin-on-primary); transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
+.gd-check input:checked { background: var(--admin-primary); border-color: var(--admin-primary); }
+.gd-check input:checked::after { opacity: 1; }
+.gd-check-text { display: flex; flex-direction: column; gap: 2px; }
+.gd-check-title { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--admin-fg); }
+.gd-check-hint { font-size: 13px; line-height: 18px; color: var(--admin-faint); }
+
+/* Séparateur titré */
+.gd-sep { display: flex; align-items: center; gap: 12px; font-size: 12px; line-height: 16px; color: var(--admin-faint); }
+.gd-sep::before, .gd-sep::after { content: ""; flex: 1; height: 1px; }
+.gd-sep::before { background: linear-gradient(90deg, transparent, #d4d4d8); }
+.gd-sep::after { background: linear-gradient(90deg, #d4d4d8, transparent); }
+
+/* Alertes */
+.gd-alert { display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--admin-canvas); box-shadow: inset 0 0 0 1px var(--admin-border); font-size: 14px; line-height: 20px; color: var(--admin-fg); text-align: left; }
+.gd-alert svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--admin-muted); }
+.gd-alert b { font-weight: 600; }
+.gd-alert p { margin: 2px 0 0; color: var(--admin-muted); font-size: 13px; line-height: 18px; }
+.gd-alert--danger { background: var(--admin-danger-subtle); box-shadow: inset 0 0 0 1px rgba(180,35,24,0.14); }
+.gd-alert--danger svg, .gd-alert--danger b { color: var(--admin-danger); }
+.gd-alert--warning { background: var(--admin-warning-subtle); box-shadow: inset 0 0 0 1px rgba(181,71,8,0.16); }
+.gd-alert--warning svg, .gd-alert--warning b { color: var(--admin-warning); }
+.gd-alert--success { background: var(--admin-success-subtle); box-shadow: inset 0 0 0 1px rgba(63,106,50,0.16); }
+.gd-alert--success svg, .gd-alert--success b { color: var(--admin-success); }
+
+/* Écran de connexion : dégradé maillé + carte flottante centrée */
+.gd-auth { position: relative; overflow: hidden; min-height: 100%; background: var(--admin-bg); display: flex; flex-direction: column; align-items: center; padding: 72px 16px 56px; }
+.gd-auth::before { content: ""; position: absolute; left: 50%; top: 42%; width: 560px; height: 620px; transform: translate(-50%, -50%); filter: blur(56px); opacity: .85; pointer-events: none;
+  background: radial-gradient(40% 40% at 25% 30%, var(--admin-mesh-terracotta), transparent 70%), radial-gradient(38% 40% at 78% 36%, var(--admin-mesh-sage), transparent 70%), radial-gradient(44% 36% at 55% 80%, var(--admin-mesh-ink), transparent 70%), radial-gradient(30% 30% at 45% 55%, var(--admin-mesh-cream), transparent 70%); }
+.gd-auth > * { position: relative; }
+.gd-auth-stack { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.gd-card { width: 100%; border-radius: 16px; background: var(--admin-surface); box-shadow: var(--admin-shadow-card); overflow: hidden; }
+.gd-card-body { padding: 32px 24px 28px; display: flex; flex-direction: column; gap: 24px; }
+.gd-card-foot { padding: 14px 24px; background: var(--admin-canvas); border-top: 1px solid var(--admin-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; line-height: 18px; color: var(--admin-muted); text-align: center; }
+.gd-card-foot svg { width: 15px; height: 15px; flex: none; color: var(--admin-success); }
+.gd-auth-head { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.gd-auth-head > img { height: 20px; width: auto; display: block; }
+.gd-auth-head h1 { margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.03em; }
+.gd-auth-head p { margin: 8px 0 0; font-size: 15px; line-height: 22px; color: var(--admin-muted); }
+.gd-auth-head strong { color: var(--admin-fg); font-weight: 600; word-break: break-all; }
+.gd-step { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--admin-canvas); box-shadow: inset 0 0 0 1px var(--admin-border); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--admin-muted); font-variant-numeric: tabular-nums; }
+.gd-step::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--admin-accent); }
+.gd-form { display: flex; flex-direction: column; gap: 16px; }
+.gd-actions { display: flex; justify-content: space-between; gap: 12px; }
+.gd-back { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--admin-muted); text-decoration: none; }
+.gd-back:hover { color: var(--admin-fg); }
+.gd-auth-foot { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; font-size: 12px; line-height: 16px; color: var(--admin-faint); }
+@container (min-width: 640px) {
+  .gd-auth { justify-content: flex-start; padding-top: 112px; }
+  .gd-auth::before { top: 50%; width: 980px; height: 760px; filter: blur(72px); }
+  .gd-auth::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(24,24,27,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(24,24,27,0.04) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 40%, #000 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 40%, #000 100%); }
+  .gd-card-body { padding: 40px 36px 32px; gap: 28px; }
+  .gd-card-foot { padding: 14px 36px; }
+  .gd-auth-head > img { height: 22px; }
+  .gd-kbd { display: block; }
+  .gd-auth-head h1 { font-size: 26px; line-height: 32px; }
+}
+
+/* Pastilles d'état */
+.gd-badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; background: var(--admin-canvas); color: var(--admin-muted); box-shadow: inset 0 0 0 1px var(--admin-border); }
+.gd-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .7; }
+.gd-badge--live { color: var(--admin-success); background: var(--admin-success-subtle); box-shadow: inset 0 0 0 1px rgba(63,106,50,0.16); }
+
+/* Application connectée : fond calme, sans dégradé maillé */
+.gd-app { min-height: 100%; background: var(--admin-canvas); display: flex; flex-direction: column; }
+.gd-header { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 16px; background: rgba(255,255,255,0.85); border-bottom: 1px solid var(--admin-border); }
+.gd-header-spacer { flex: 1; }
+.gd-account { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; color: var(--admin-muted); }
+.gd-account span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gd-avatar { flex: none; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #e8c3a0, #a9c39a); box-shadow: inset 0 0 0 1px rgba(24,24,27,0.08); display: grid; place-content: center; font-size: 12px; font-weight: 600; color: #2a3138; text-transform: uppercase; }
+.gd-account-email { display: none; }
+.gd-app-body { flex: 1; display: flex; min-height: 0; }
+.gd-sidebar { display: none; }
+.gd-app-main { flex: 1; min-width: 0; padding: 28px 16px 32px; }
+.gd-app-content { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 28px; }
+.gd-page-head { display: flex; flex-direction: column; gap: 6px; }
+.gd-page-head h1 { margin: 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.03em; }
+.gd-page-head p { margin: 0; color: var(--admin-muted); }
+.gd-section { display: flex; flex-direction: column; gap: 12px; }
+.gd-section-title { margin: 0; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--admin-muted); }
+
+/* Navigation latérale */
+.gd-nav { display: flex; flex-direction: column; gap: 2px; }
+.gd-nav-title { padding: 0 10px 8px; font-size: 12px; font-weight: 600; color: var(--admin-faint); }
+.gd-nav-item { position: relative; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--admin-muted); text-decoration: none; }
+.gd-nav-item svg { width: 16px; height: 16px; flex: none; }
+.gd-nav-item:hover { background: var(--admin-subtle); color: var(--admin-fg); }
+.gd-nav-item[aria-current="page"] { background: var(--admin-surface); color: var(--admin-fg); box-shadow: var(--admin-shadow-raised); }
+.gd-nav-item[aria-current="page"] svg { color: var(--admin-accent); }
+.gd-nav-item[aria-disabled="true"] { color: var(--admin-faint); cursor: default; }
+.gd-nav-item[aria-disabled="true"]:hover { background: transparent; color: var(--admin-faint); }
+.gd-nav-item .gd-nav-meta { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--admin-faint); }
+
+/* Liste des rubriques */
+.gd-list { background: var(--admin-surface); border-radius: 16px; box-shadow: var(--admin-shadow-raised); overflow: hidden; }
+.gd-row { display: flex; align-items: center; gap: 14px; padding: 16px; text-decoration: none; color: inherit; }
+.gd-row + .gd-row { border-top: 1px solid var(--admin-border); }
+a.gd-row:hover { background: var(--admin-canvas); }
+.gd-row-icon { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--admin-canvas); box-shadow: inset 0 0 0 1px var(--admin-border); display: grid; place-content: center; color: var(--admin-muted); }
+.gd-row-icon svg { width: 18px; height: 18px; }
+.gd-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gd-row-title { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--admin-fg); }
+.gd-row-desc { font-size: 13px; line-height: 18px; color: var(--admin-muted); }
+.gd-row-chevron { flex: none; width: 16px; height: 16px; color: var(--admin-placeholder); }
+
+@container (min-width: 640px) {
+  .gd-account-email { display: inline; }
+}
+@container (min-width: 1024px) {
+  .gd-header { padding: 0 24px; }
+  .gd-sidebar { display: flex; flex-direction: column; justify-content: space-between; flex: none; width: 240px; padding: 24px 16px; border-right: 1px solid var(--admin-border); background: var(--admin-canvas); }
+  .gd-app-main { padding: 48px 56px; background: var(--admin-bg); }
+  .gd-page-head h1 { font-size: 28px; line-height: 36px; }
+}
+
+/* ───────── Planche (présentation uniquement, ne pas porter) ───────── */
+body { margin: 0; background: #ececee; font-family: var(--font-admin); color: #18181b; }
+.board { max-width: 1360px; margin: 0 auto; padding: 48px 24px 80px; }
+.board-head { max-width: 820px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; }
+.board-head h1 { margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em; }
+.board-head p { margin: 0; font-size: 15px; line-height: 24px; color: #52525b; }
+.board code, .spec code { font-family: var(--font-admin-mono); font-size: .85em; background: #fff; border: 1px solid #e4e4e7; border-radius: 6px; padding: 1px 5px; }
+.board-head a { color: #a35f2c; }
+.group { margin-top: 48px; }
+.group > h2 { margin: 0 0 4px; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.group > p { margin: 0 0 20px; font-size: 14px; color: #52525b; }
+.frames { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.frames--desk { flex-direction: column; overflow-x: auto; }
+.frame-label { margin-bottom: 10px; font-size: 13px; font-weight: 600; color: #52525b; }
+.frame-label b { color: #18181b; margin-right: 6px; }
+.screen { overflow: hidden; border-radius: 28px; box-shadow: 0 0 0 1px rgba(24,24,27,.08), 0 24px 48px -24px rgba(24,24,27,.3); background: #fff; }
+.frames--desk .screen { border-radius: 14px; }
+.spec { margin: 12px 4px 0; padding: 0 0 0 18px; max-width: 390px; font-size: 13px; line-height: 20px; color: #52525b; }
+.frames--desk .spec { max-width: 900px; }
 </style>
 </head>
 <body>
 <div class="board">
-
   <header class="board-head">
     <h1>Accueil du dashboard</h1>
-    <p>Page <code>/admin</code>, affichée juste après la connexion. Une barre (logo, adresse connectée, « Se déconnecter »), un mot d'accueil, puis une carte par rubrique. Les quatre rubriques sont posées dès maintenant, <b>inactives</b> (« Bientôt ») tant qu'elles ne sont pas livrées.</p>
+    <p>Page <code>/admin</code>, juste après la connexion. En-tête fin (marque, adresse connectée, « Se déconnecter »), « Bonjour » suivi de l’adresse, puis les 4 rubriques : Pizzas, Pizza du moment, Horaires, Fermetures exceptionnelles.</p>
+    <p>Référence visuelle : <a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2">canevas « Dashboard Giulia »</a> · <a href="https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf">design system « Giulia »</a>.</p>
   </header>
 
-  <div class="frames">
+  <section class="group">
+    <h2>Mobile et ordinateur</h2>
+    <p>Fond calme, sans dégradé. Barre latérale à partir de 1024 px ; adresse connectée affichée dans l’en-tête à partir de 640 px.</p>
+    <div class="frames">
+    <div class="frame" id="D1">
+      <div class="frame-label"><b>D1</b>Mobile · 390 × 844</div>
+      <div class="screen" style="width: 390px; height: 844px;">
+        <div class="gd-viewport" style="width: 390px; height: 844px;">
+          <div class="gd gd-app" style="height: 100%;">
 
-    <!-- Mobile -->
-    <div class="frame">
-      <div class="frame-label"><b>D1</b> Mobile — 360 px</div>
-      <div class="screen">
-        <div class="gl-app">
-          <header class="gl-bar">
-            <img src="assets/giulia-icon.png" alt="Giulia">
-            <div class="gl-who"><small>Connecté</small><span>marco@exemple.fr</span></div>
-            <form method="post" action="/admin/deconnexion">
-              <button class="gl-logout" type="submit">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>
-                Se déconnecter
-              </button>
-            </form>
-          </header>
-          <main class="gl-main">
-            <div class="gl-hello">
-              <h1>Bonjour&nbsp;!</h1>
-              <p>Que voulez-vous mettre à jour sur le site aujourd'hui&nbsp;?</p>
-            </div>
-            <nav class="gl-tiles" aria-label="Rubriques">
-              <div class="gl-tile is-soon" aria-disabled="true">
-                <span class="gl-tile-ico" style="background:#f7ece0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2"/><circle cx="14.5" cy="9" r="1.2"/><circle cx="13" cy="14.5" r="1.2"/><circle cx="8.5" cy="15" r=".6"/></svg></span>
-                <span class="gl-tile-txt"><b>Pizzas</b><small>La carte, les prix et les ingrédients</small></span>
-                <span class="gl-soon">Bientôt</span>
-              </div>
-              <div class="gl-tile is-soon" aria-disabled="true">
-                <span class="gl-tile-ico" style="background:#f8efdc;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c48a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>
-                <span class="gl-tile-txt"><b>Pizza du moment</b><small>Celle qu'on met en avant à l'accueil</small></span>
-                <span class="gl-soon">Bientôt</span>
-              </div>
-              <div class="gl-tile is-soon" aria-disabled="true">
-                <span class="gl-tile-ico" style="background:#e9f0e5;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-                <span class="gl-tile-txt"><b>Horaires</b><small>Les horaires d'ouverture de la semaine</small></span>
-                <span class="gl-soon">Bientôt</span>
-              </div>
-              <div class="gl-tile is-soon" aria-disabled="true">
-                <span class="gl-tile-ico" style="background:#e6eef3;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9.5 13.5l5 4M14.5 13.5l-5 4"/></svg></span>
-                <span class="gl-tile-txt"><b>Fermetures exceptionnelles</b><small>Congés, jours fériés, imprévus</small></span>
-                <span class="gl-soon">Bientôt</span>
-              </div>
-            </nav>
-            <p class="gl-foot"><a href="/">Voir le site public ↗</a></p>
-          </main>
+  <header class="gd-header">
+    <a class="gd-brand" href="#">
+      <img src="assets/giulia-wordmark.png" alt="Giulia">
+      <span class="gd-brand-sep"></span>
+      <span class="gd-brand-label">Admin</span>
+    </a>
+    <span class="gd-header-spacer"></span>
+    <span class="gd-account">
+      <span class="gd-avatar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>
+      <span class="gd-account-email">marco@exemple.fr</span>
+    </span>
+    <form method="post" action="/admin/deconnexion" style="margin: 0;">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token(&quot;logout&quot;) }}">
+      <button class="gd-btn gd-btn--ghost gd-btn--sm" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path><path d="m9 16-4-4 4-4"></path><path d="M5 12h11"></path></svg>
+        Se déconnecter
+      </button>
+    </form>
+  </header>
+
+  <div class="gd-app-body">
+    <aside class="gd-sidebar">
+      <nav class="gd-nav" aria-label="Rubriques">
+        <div class="gd-nav-title">Dashboard</div>
+        <a class="gd-nav-item" href="#" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"></path><path d="M6 10v10h12V10"></path></svg>
+          Accueil
+        </a>
+        <a class="gd-nav-item" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>
+          Pizzas<span class="gd-nav-meta">Bientôt</span>
+        </a>
+        <a class="gd-nav-item" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"></path></svg>
+          Pizza du moment<span class="gd-nav-meta">Bientôt</span>
+        </a>
+        <a class="gd-nav-item" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          Horaires<span class="gd-nav-meta">Bientôt</span>
+        </a>
+        <a class="gd-nav-item" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M8 3v4M16 3v4"></path><path d="m10 13 4 4M14 13l-4 4"></path></svg>
+          Fermetures<span class="gd-nav-meta">Bientôt</span>
+        </a>
+      </nav>
+      <a class="gd-nav-item" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4 11 13"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+        Voir le site
+      </a>
+    </aside>
+
+    <main class="gd-app-main">
+      <div class="gd-app-content">
+        <div class="gd-page-head">
+          <h1>Bonjour <span style="color: var(--admin-muted); font-weight: 500; word-break: break-all;">marco@exemple.fr</span></h1>
+          <p>Mettez à jour ce qu'affiche le site giulia-pizza-gorges.fr.</p>
         </div>
-      </div>
-      <ul class="spec">
-        <li>« Se déconnecter » = <b>formulaire POST</b> avec jeton CSRF (pas un simple lien) → retour sur <code>/admin/connexion</code>, état A4.</li>
-        <li>Adresse tronquée par des points de suspension si trop longue.</li>
-        <li>Rubrique inactive : carte grisée, badge « Bientôt », pas de lien (<code>aria-disabled</code>). Une fois livrée : <code>&lt;a&gt;</code>, badge retiré, chevron à droite.</li>
-      </ul>
-    </div>
 
-    <!-- Large -->
-    <div class="frame frame--wide">
-      <div class="frame-label"><b>D2</b> Écran large — rubriques sur 2 colonnes, une active</div>
-      <div class="screen">
-        <div class="gl-app">
-          <header class="gl-bar" style="padding:14px 24px;">
-            <img src="assets/giulia-icon.png" alt="Giulia">
-            <div class="gl-who"><small>Connecté</small><span>marco@exemple.fr</span></div>
-            <form method="post" action="/admin/deconnexion">
-              <button class="gl-logout" type="submit">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>
-                Se déconnecter
-              </button>
-            </form>
-          </header>
-          <main class="gl-main" style="padding-top:32px;">
-            <div class="gl-hello">
-              <h1>Bonjour&nbsp;!</h1>
-              <p>Que voulez-vous mettre à jour sur le site aujourd'hui&nbsp;?</p>
+        <section class="gd-section">
+          <h2 class="gd-section-title">Rubriques</h2>
+          <div class="gd-list">
+            <div class="gd-row" aria-disabled="true">
+              <span class="gd-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></span>
+              <span class="gd-row-text"><span class="gd-row-title">Pizzas</span><span class="gd-row-desc">La carte, les prix et les ingrédients</span></span>
+              <span class="gd-badge">Bientôt</span>
             </div>
-            <nav class="gl-tiles" aria-label="Rubriques">
-              <a class="gl-tile" href="#">
-                <span class="gl-tile-ico" style="background:#f7ece0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2"/><circle cx="14.5" cy="9" r="1.2"/><circle cx="13" cy="14.5" r="1.2"/><circle cx="8.5" cy="15" r=".6"/></svg></span>
-                <span class="gl-tile-txt"><b>Pizzas</b><small>La carte, les prix et les ingrédients</small></span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a08d72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-              </a>
-              <div class="gl-tile is-soon" aria-disabled="true">
-                <span class="gl-tile-ico" style="background:#f8efdc;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c48a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>
-                <span class="gl-tile-txt"><b>Pizza du moment</b><small>Celle qu'on met en avant à l'accueil</small></span>
-                <span class="gl-soon">Bientôt</span>
-              </div>
-              <div class="gl-tile is-soon" aria-disabled="true">
-                <span class="gl-tile-ico" style="background:#e9f0e5;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-                <span class="gl-tile-txt"><b>Horaires</b><small>Les horaires d'ouverture de la semaine</small></span>
-                <span class="gl-soon">Bientôt</span>
-              </div>
-              <div class="gl-tile is-soon" aria-disabled="true">
-                <span class="gl-tile-ico" style="background:#e6eef3;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9.5 13.5l5 4M14.5 13.5l-5 4"/></svg></span>
-                <span class="gl-tile-txt"><b>Fermetures exceptionnelles</b><small>Congés, jours fériés, imprévus</small></span>
-                <span class="gl-soon">Bientôt</span>
-              </div>
-            </nav>
-            <p class="gl-foot"><a href="/">Voir le site public ↗</a></p>
-          </main>
-        </div>
-      </div>
-      <ul class="spec">
-        <li>Au-delà de 640 px : grille 2 colonnes, contenu centré à 860 px max.</li>
-        <li>Ici « Pizzas » est montrée <b>active</b> pour illustrer l'état livré (chevron, carte cliquable entière).</li>
-      </ul>
-    </div>
-
-
-    <!-- Ordinateur -->
-    <div class="frame frame--desk">
-      <div class="frame-label"><b>D3</b> Ordinateur du restaurant — 1280 × 800</div>
-      <div class="screen">
-        <div class="gl-app">
-          <header class="gl-bar">
-            <img src="assets/giulia-icon.png" alt="Giulia">
-            <div class="gl-who"><small>Connecté</small><span>marco@exemple.fr</span></div>
-            <form method="post" action="/admin/deconnexion">
-              <button class="gl-logout" type="submit">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>
-                Se déconnecter
-              </button>
-            </form>
-          </header>
-          <main class="gl-main">
-            <div class="gl-hello-row">
-              <div class="gl-hello">
-                <h1>Bonjour&nbsp;!</h1>
-                <p>Que voulez-vous mettre à jour sur le site aujourd'hui&nbsp;?</p>
-              </div>
-              <a class="gl-public" href="/">Voir le site public ↗</a>
+            <div class="gd-row" aria-disabled="true">
+              <span class="gd-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"></path></svg></span>
+              <span class="gd-row-text"><span class="gd-row-title">Pizza du moment</span><span class="gd-row-desc">La pizza mise en avant sur l'accueil du site</span></span>
+              <span class="gd-badge">Bientôt</span>
             </div>
-            <nav class="gl-tiles" aria-label="Rubriques">
-              <a class="gl-tile" href="#">
-                <span class="gl-tile-ico" style="background:#f7ece0;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2"/><circle cx="14.5" cy="9" r="1.2"/><circle cx="13" cy="14.5" r="1.2"/><circle cx="8.5" cy="15" r=".6"/></svg></span>
-                <span class="gl-tile-txt"><b>Pizzas</b><small>La carte, les prix et les ingrédients</small></span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a08d72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-              </a>
-              <div class="gl-tile is-soon" aria-disabled="true">
-                <span class="gl-tile-ico" style="background:#f8efdc;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c48a3d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>
-                <span class="gl-tile-txt"><b>Pizza du moment</b><small>Celle qu'on met en avant à l'accueil</small></span>
-                <span class="gl-soon">Bientôt</span>
-              </div>
-              <div class="gl-tile is-soon" aria-disabled="true">
-                <span class="gl-tile-ico" style="background:#e9f0e5;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-                <span class="gl-tile-txt"><b>Horaires</b><small>Les horaires d'ouverture de la semaine</small></span>
-                <span class="gl-soon">Bientôt</span>
-              </div>
-              <div class="gl-tile is-soon" aria-disabled="true">
-                <span class="gl-tile-ico" style="background:#e6eef3;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9.5 13.5l5 4M14.5 13.5l-5 4"/></svg></span>
-                <span class="gl-tile-txt"><b>Fermetures exceptionnelles</b><small>Congés, jours fériés, imprévus</small></span>
-                <span class="gl-soon">Bientôt</span>
-              </div>
-            </nav>
-            <p class="gl-foot"><a href="/">Voir le site public ↗</a></p>
-          </main>
-        </div>
+            <div class="gd-row" aria-disabled="true">
+              <span class="gd-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+              <span class="gd-row-text"><span class="gd-row-title">Horaires</span><span class="gd-row-desc">Les horaires d'ouverture de la semaine</span></span>
+              <span class="gd-badge">Bientôt</span>
+            </div>
+            <div class="gd-row" aria-disabled="true">
+              <span class="gd-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M8 3v4M16 3v4"></path><path d="m10 13 4 4M14 13l-4 4"></path></svg></span>
+              <span class="gd-row-text"><span class="gd-row-title">Fermetures exceptionnelles</span><span class="gd-row-desc">Congés, jours fériés, imprévus</span></span>
+              <span class="gd-badge">Bientôt</span>
+            </div>
+          </div>
+        </section>
       </div>
-      <ul class="spec">
-        <li>Au-delà de 1100 px : contenu à 1040 px, aligné sur la barre ; titre plus grand ; cartes de 150 px de haut, texte aligné en haut.</li>
-        <li>« Voir le site public » remonte en bouton à côté du titre (il quitte le pied de page).</li>
-      </ul>
-    </div>
-
+    </main>
   </div>
+</div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Les rubriques passent en liste ; « Se déconnecter » reste visible dans l’en-tête.</li>
+      <li>Aucun prénom n’est stocké : l’accueil salue l’adresse connectée.</li>
+      </ul>
+    </div>
+    </div>
+    <div class="frames frames--desk" style="margin-top: 40px;">
+    <div class="frame" id="D2">
+      <div class="frame-label"><b>D2</b>Ordinateur · 1280 × 800</div>
+      <div class="screen" style="width: 1280px; height: 800px;">
+        <div class="gd-viewport" style="width: 1280px; height: 800px;">
+          <div class="gd gd-app" style="height: 100%;">
+
+  <header class="gd-header">
+    <a class="gd-brand" href="#">
+      <img src="assets/giulia-wordmark.png" alt="Giulia">
+      <span class="gd-brand-sep"></span>
+      <span class="gd-brand-label">Admin</span>
+    </a>
+    <span class="gd-header-spacer"></span>
+    <span class="gd-account">
+      <span class="gd-avatar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>
+      <span class="gd-account-email">marco@exemple.fr</span>
+    </span>
+    <form method="post" action="/admin/deconnexion" style="margin: 0;">
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token(&quot;logout&quot;) }}">
+      <button class="gd-btn gd-btn--ghost gd-btn--sm" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path><path d="m9 16-4-4 4-4"></path><path d="M5 12h11"></path></svg>
+        Se déconnecter
+      </button>
+    </form>
+  </header>
+
+  <div class="gd-app-body">
+    <aside class="gd-sidebar">
+      <nav class="gd-nav" aria-label="Rubriques">
+        <div class="gd-nav-title">Dashboard</div>
+        <a class="gd-nav-item" href="#" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"></path><path d="M6 10v10h12V10"></path></svg>
+          Accueil
+        </a>
+        <a class="gd-nav-item" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg>
+          Pizzas<span class="gd-nav-meta">Bientôt</span>
+        </a>
+        <a class="gd-nav-item" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"></path></svg>
+          Pizza du moment<span class="gd-nav-meta">Bientôt</span>
+        </a>
+        <a class="gd-nav-item" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          Horaires<span class="gd-nav-meta">Bientôt</span>
+        </a>
+        <a class="gd-nav-item" href="#" aria-disabled="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M8 3v4M16 3v4"></path><path d="m10 13 4 4M14 13l-4 4"></path></svg>
+          Fermetures<span class="gd-nav-meta">Bientôt</span>
+        </a>
+      </nav>
+      <a class="gd-nav-item" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4 11 13"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+        Voir le site
+      </a>
+    </aside>
+
+    <main class="gd-app-main">
+      <div class="gd-app-content">
+        <div class="gd-page-head">
+          <h1>Bonjour <span style="color: var(--admin-muted); font-weight: 500; word-break: break-all;">marco@exemple.fr</span></h1>
+          <p>Mettez à jour ce qu'affiche le site giulia-pizza-gorges.fr.</p>
+        </div>
+
+        <section class="gd-section">
+          <h2 class="gd-section-title">Rubriques</h2>
+          <div class="gd-list">
+            <div class="gd-row" aria-disabled="true">
+              <span class="gd-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></span>
+              <span class="gd-row-text"><span class="gd-row-title">Pizzas</span><span class="gd-row-desc">La carte, les prix et les ingrédients</span></span>
+              <span class="gd-badge">Bientôt</span>
+            </div>
+            <div class="gd-row" aria-disabled="true">
+              <span class="gd-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"></path></svg></span>
+              <span class="gd-row-text"><span class="gd-row-title">Pizza du moment</span><span class="gd-row-desc">La pizza mise en avant sur l'accueil du site</span></span>
+              <span class="gd-badge">Bientôt</span>
+            </div>
+            <div class="gd-row" aria-disabled="true">
+              <span class="gd-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+              <span class="gd-row-text"><span class="gd-row-title">Horaires</span><span class="gd-row-desc">Les horaires d'ouverture de la semaine</span></span>
+              <span class="gd-badge">Bientôt</span>
+            </div>
+            <div class="gd-row" aria-disabled="true">
+              <span class="gd-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M8 3v4M16 3v4"></path><path d="m10 13 4 4M14 13l-4 4"></path></svg></span>
+              <span class="gd-row-text"><span class="gd-row-title">Fermetures exceptionnelles</span><span class="gd-row-desc">Congés, jours fériés, imprévus</span></span>
+              <span class="gd-badge">Bientôt</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>« Se déconnecter » : formulaire <code>POST /admin/deconnexion</code> avec jeton CSRF, puis retour sur l’état A4 de la connexion.</li>
+      <li>Rubrique pas encore livrée : ligne inactive avec la pastille « Bientôt » ; une fois livrée, la ligne devient un lien <code>a.gd-row</code> avec chevron.</li>
+      <li>Entrée active de la navigation : carte blanche à <code>admin-shadow-raised</code>, icône terracotta.</li>
+      </ul>
+    </div>
+    </div>
+  </section>
 </div>
 </body>
 </html>

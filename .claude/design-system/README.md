@@ -71,20 +71,35 @@ reste cohérent tel quel.
 | `Cookies.dc.html` | Bandeau de consentement cookies (RGPD), sur le thème « on aime les cookies » : préférences dépliables (essentiels / mesure d'audience / marketing), boutons « Tout accepter » / « Le strict nécessaire » / « Composer ma recette », et pastille « Gérer les cookies » réouvrable. |
 | `Erreur.dc.html` | Page d'erreur paramétrable (prop `code` : 404/403/500/503), titre + message adaptés, CTA retour accueil / carte. |
 
-### Dashboard simple — maquettes conçues localement (2026-11-18)
+### Dashboard — direction B « Clair premium » (validée le 2026-11-18)
 
-Planches **statiques** (pas des comps `x-dc`, aucun runtime) : chaque cadre est un état
-de la page, à 360 px de large (mobile d'abord). Les composants `.gl-*` et les tokens
-`:root` sont à reprendre en Twig ; `.board` / `.frame` / `.spec` ne sont que de la mise
-en page de présentation. Validées par Clément le 2026-11-18.
+**Référence visuelle** (artefacts claude.ai, privés au compte de Clément) :
+- canevas **« Dashboard Giulia »** : https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2 — pages
+  Connexion (prototype cliquable + 9 états, mobile et ordinateur), Accueil, E-mail ; la page
+  Directions garde les trois pistes présentées (A sombre, B clair premium retenue, C split produit) ;
+- design system **« Giulia »** : https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf — tokens
+  `admin-*` (dashboard) et `site-*` (site public), composants `gd-*` / `gs-*`, charte, logos.
+
+Les fichiers ci-dessous en sont l'**export HTML** pour giulia-dashboard. Chaque planche embarque
+les **tokens** (`:root`, générés depuis `tokens.json`), le **CSS des composants `gd-*` prêt à porter**
+et des **notes de spec** sous chaque cadre ; `.board` / `.frame` / `.spec` ne sont que de la
+présentation. Les règles « ordinateur » y sont écrites en `@container` sur `.gd-viewport` pour que
+chaque cadre réagisse à sa largeur : en production, les écrire en `@media` avec les mêmes seuils
+(640 px, 1024 px). Polices : Instrument Sans + Geist Mono (Google Fonts) ; le dégradé maillé est
+en CSS pur, sans image.
+
+Direction : fond blanc, carte flottante à ombres en couches, encre de la charte en léger dégradé
+avec relief, terracotta `#c2773f` pour le focus (`#a35f2c` pour les liens), bordures de champ à
+`#8e8e98` (3,2:1, WCAG 1.4.11). Le **dégradé maillé** terracotta / sauge / encre est **réservé
+aux écrans de connexion** ; l'application connectée garde des fonds calmes.
 
 | Fichier | Rôle |
 |---|---|
-| `Connexion dashboard.html` | Page **`/admin/connexion`**, sans mot de passe ni inscription : e-mail → code à 6 chiffres. 9 états : A1 saisie · A2 format invalide · A3 trop de demandes depuis l'appareil · A4 après déconnexion · B1 code envoyé (message **neutre** « Si cette adresse est autorisée… ») · B2 code renvoyé (compte à rebours) · B3 code erroné (**5 essais par code**) · B4 code expiré (**10 min**) · C1 blocage **15 min** (adresse ou appareil, sans dire lequel). Code en **champ unique** `inputmode="numeric"` + `autocomplete="one-time-code"` ; case « Rester connecté 90 jours » **décochée** par défaut. **Écran large** (≥ 900 px, cadres 1280×800 pour A1, B1, B3, C1) : panneau Giulia décoratif à gauche (encre, halo terracotta, Margherita détourée `assets/pizza-margherita.webp`), formulaire inchangé centré à droite ; sous 900 px, version mobile sans panneau. |
-| `Accueil dashboard.html` | Page **`/admin`** après connexion : barre logo + adresse connectée + « Se déconnecter » (**POST + CSRF**, révoque aussi le remember-me, retour en A4), mot d'accueil, 4 cartes de rubriques (Pizzas, Pizza du moment, Horaires, Fermetures exceptionnelles) en état « Bientôt » tant qu'elles ne sont pas livrées ; 2 colonnes au-delà de 640 px ; au-delà de 1100 px (cadre D3, 1280×800), contenu à 1040 px, cartes plus hautes et bouton « Voir le site public » à côté du titre. |
-| `Email - Code de connexion.html` | E-mail du code : tables `role="presentation"`, styles en ligne, fallback MSO, polices système (Courier pour le code). Code en très gros, « Valable 10 minutes », heure de la demande, « Si vous n'êtes pas à l'origine de cette demande, ignorez ce message ». **Volontairement sans lien** vers la page de connexion (anti-hameçonnage). Pied : « Giulia · 1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges ». Objet proposé : « Votre code de connexion : 204815 ». Logo `assets/giulia-logo.png` en chemin relatif → URL absolue ou CID au portage. |
+| `Connexion dashboard.html` | Page **`/admin/connexion`**, e-mail → code à 6 chiffres, sans mot de passe ni inscription. 9 états en mobile (390×844) et en ordinateur (1280×800) : A1 saisie · A2 format invalide · A3 trop de demandes depuis l'appareil · A4 après déconnexion · B1 code envoyé (réponse **neutre**) · B2 code renvoyé · B3 code incorrect (**5 essais**) · B4 code expiré (**10 min**) · C1 suspension **15 min** (adresse ou appareil, sans dire lequel). Champ de code **unique** (`inputmode="numeric"`, `autocomplete="one-time-code"`), « Rester connecté 90 jours » **décoché**. |
+| `Accueil dashboard.html` | Page **`/admin`** : en-tête (marque, adresse connectée, « Se déconnecter » en **POST + CSRF**, qui révoque aussi « Rester connecté »), « Bonjour » suivi de l'**adresse** (aucun prénom n'est stocké), 4 rubriques (Pizzas, Pizza du moment, Horaires, Fermetures exceptionnelles) avec la pastille « Bientôt » tant qu'elles ne sont pas livrées. Barre latérale à partir de 1024 px. |
+| `Email - Code de connexion.html` | E-mail du code en **tableaux et styles en ligne**, fallback MSO, polices système (Menlo / Courier pour le code). Mot-signe en **CID** (`cid:giulia-wordmark`, et `cid:giulia-wordmark-light` en mode sombre). **Mode sombre forcé** géré (`color-scheme`, fonds explicites, `prefers-color-scheme`, `[data-ogsc]` / `[data-ogsb]`). **Aucun lien** (anti-hameçonnage). Objet : « Votre code de connexion : 204815 ». |
 | `Email - Code de connexion.txt` | Version **texte brut** du même e-mail (partie `text/plain`). |
-| `Email - Code de connexion (aperçus).html` | Planche de présentation seule : le gabarit chargé en iframe dans un client mail d'ordinateur (~700 px) et sur téléphone (375 px). |
+| `Email - Code de connexion (aperçus).html` | Planche de présentation : le gabarit en iframe dans un client mail d'ordinateur, sur téléphone et en mode sombre. |
 
 ### Maquettes retirées (2026-11-18)
 
@@ -123,8 +138,8 @@ aucune mention de « commandes ».
 ### Ressources
 - `assets/` — logos/icônes **utilisés** par les pages et l'e-mail : `giulia-icon.png`
   (500×500), `giulia-wordmark.png` (1000×315), `giulia-logo.png` (1000×315) ; et
-  `pizza-margherita.webp` (760×760, détourée), copie de
-  `assets/images/pizzas/margherita.webp` de l'app, pour le panneau desktop de la connexion.
+  `giulia-wordmark-light.png` (1000×315, mot-signe clair `#fafafa`, conçu localement), embarqué
+  en CID dans l'e-mail du code pour le mode sombre.
 - `uploads/` — sources fournies : `logo.png` (1000×425, **le logo complet d'origine**,
   avec la baseline « PIZZERIA | TRATTORIA »), `logo.jpg` (1400×571),
   `icon-giulia-no-bg.png` (= `assets/giulia-icon.png`),
