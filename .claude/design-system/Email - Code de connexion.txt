@@ -1,16 +1,15 @@
 Votre code de connexion — Giulia
 
-Saisissez ce code sur la page de connexion du dashboard Giulia pour entrer :
+Saisissez ce code sur la page de connexion de l'espace d'administration Giulia :
 
     204815
 
 Valable 10 minutes.
-Demande reçue le mercredi 18 novembre 2026 à 18:42.
+Demande reçue le mercredi 18 novembre 2026 à 18:42 (heure de Paris).
 
 Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.
-Sans ce code, personne ne peut se connecter. Ne le transmettez à personne :
-l'équipe Giulia ne vous le demandera jamais.
+Personne ne peut se connecter sans ce code.
 
 --
 Giulia · 1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges
-Message automatique de sécurité, envoyé à la demande. Merci de ne pas y répondre.
+E-mail automatique envoyé à la suite d'une demande de connexion.

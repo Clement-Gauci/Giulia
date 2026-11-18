@@ -3,645 +3,1031 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connexion dashboard — Giulia</title>
+<title>Connexion au dashboard — Giulia</title>
 <!--
-  Planche de spécification — page /admin/connexion du dashboard Giulia.
-  Fichier statique, sans runtime (pas un comp x-dc) : chaque cadre est un état
-  de la même page, à 360 px de large (mobile d'abord). Les composants .gl-*
-  sont à reprendre tels quels en Twig ; la planche (.board, .frame, .spec)
-  n'est que de la mise en page de présentation.
+  Planche exportée du canevas « Dashboard Giulia » (direction B « Clair premium », validée le 2026-11-18).
+  Référence visuelle : https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2
+  Design system : https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf
+  Contenu : tokens (:root) + CSS des composants gd-* à porter tels quels, puis la planche (.board, .frame, .spec),
+  qui n'est que de la présentation. Les règles « ordinateur » sont écrites en @container sur .gd-viewport
+  pour que chaque cadre réagisse à sa largeur ; en production, les écrire en @media avec les mêmes seuils.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
 <style>
-  :root {
-    --cream: #f4ede0;
-    --card: #fffdf8;
-    --card-alt: #fbf6ec;
-    --ink: #2a3138;
-    --ink-hover: #20262c;
-    --text: #4a4339;
-    --text-2: #6b6459;
-    --text-3: #8a8377;
-    --terracotta: #d3a273;
-    --link: #b3743f;
-    --link-hover: #8a5528;
-    --taupe: #a08d72;
-    --green: #5c8a49;
-    --green-soft: #9aab93;
-    --red: #a24b32;
-    --border: #e7ddca;
-    --border-field: #e2d8c5;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #ebe3d4; font-family: 'DM Sans', system-ui, sans-serif; color: var(--ink); }
-  a { color: var(--link); text-decoration: none; }
-  a:hover { color: var(--link-hover); }
-  input, button { font-family: inherit; }
+/* ───────── Tokens (générés depuis tokens.json du design system) ───────── */
+/* Giulia — generated from tokens.json */
+:root, [data-theme="light"] {
+  --admin-bg: #ffffff;
+  --admin-canvas: #fafafa;
+  --admin-surface: #ffffff;
+  --admin-subtle: #f4f4f5;
+  --admin-border: #ececee;
+  --admin-border-strong: #8e8e98;
+  --admin-fg: #18181b;
+  --admin-muted: #52525b;
+  --admin-faint: #71717a;
+  --admin-placeholder: #a1a1aa;
+  --admin-primary: #2a3138;
+  --admin-primary-top: #3b444d;
+  --admin-primary-bottom: #242a31;
+  --admin-on-primary: #ffffff;
+  --admin-accent: #c2773f;
+  --admin-accent-text: #a35f2c;
+  --admin-mesh-terracotta: rgba(214, 150, 98, 0.55);
+  --admin-mesh-sage: rgba(150, 186, 138, 0.5);
+  --admin-mesh-ink: rgba(82, 118, 150, 0.32);
+  --admin-mesh-cream: rgba(244, 222, 196, 0.7);
+  --admin-danger: #b42318;
+  --admin-danger-subtle: #fef3f2;
+  --admin-success: #3f6a32;
+  --admin-success-subtle: #f0fdf4;
+  --admin-warning: #b54708;
+  --admin-warning-subtle: #fffaeb;
+  --site-cream: #f4ede0;
+  --site-card: #fffdf8;
+  --site-card-alt: #fbf6ec;
+  --site-ink: #2a3138;
+  --site-text: #4a4339;
+  --site-text-muted: #6b6459;
+  --site-terracotta: #d3a273;
+  --site-link: #b3743f;
+  --site-taupe: #a08d72;
+  --site-green: #5c8a49;
+  --site-blue: #5786a0;
+  --site-red: #a24b32;
+  --site-border: #e7ddca;
+  --admin-shadow-card: 0 0 0 1px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px -6px rgba(24, 24, 27, 0.08), 0 32px 64px -16px rgba(42, 49, 56, 0.18);
+  --admin-shadow-raised: 0 0 0 1px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 12px -4px rgba(24, 24, 27, 0.06);
+  --admin-shadow-input: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --admin-shadow-button: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px #1d2329, 0 1px 2px rgba(24, 24, 27, 0.2), 0 4px 10px -2px rgba(42, 49, 56, 0.3);
+  --site-shadow-card: 0 22px 50px -32px rgba(42, 49, 56, 0.4);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --site-radius-control: 12px;
+  --site-radius-card: 22px;
+  --font-admin: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-admin-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+.admin-title { font-family: var(--font-admin); font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.03em; }
+.admin-heading { font-family: var(--font-admin); font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.admin-body { font-family: var(--font-admin); font-size: 15px; line-height: 22px; font-weight: 400; }
+.admin-label { font-family: var(--font-admin); font-size: 13px; line-height: 18px; font-weight: 500; }
+.admin-caption { font-family: var(--font-admin); font-size: 12px; line-height: 16px; font-weight: 400; }
+.admin-input { font-family: var(--font-admin); font-size: 16px; line-height: 24px; font-weight: 400; }
+.admin-code { font-family: var(--font-admin-mono); font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: 0.3em; }
+.admin-code-mail { font-family: var(--font-admin-mono); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: 0.18em; }
+.site-display { font-family: var(--font-display); font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1px; }
+.site-heading { font-family: var(--font-display); font-size: 22px; line-height: 1.15; font-weight: 700; letter-spacing: -0.5px; }
+.site-eyebrow { font-family: var(--font-display); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: 2px; }
+.site-body { font-family: var(--font-body); font-size: 15px; line-height: 1.6; font-weight: 400; }
+.site-small { font-family: var(--font-body); font-size: 12.5px; line-height: 1.5; font-weight: 500; }
 
-  /* ───────── Planche (présentation uniquement) ───────── */
-  .board { max-width: 1320px; margin: 0 auto; padding: 40px 16px 64px; }
-  .board-head { max-width: 760px; margin-bottom: 36px; }
-  .board-head h1 { margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; letter-spacing: -1px; }
-  .board-head p { margin: 0 0 8px; font-size: 15px; line-height: 1.6; color: var(--text-2); }
-  .board-head code, .spec code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86em; background: #e4dac8; border-radius: 5px; padding: 1px 5px; color: var(--ink); }
-  .group { margin-top: 44px; }
-  .group > h2 { margin: 0 0 4px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 20px; }
-  .group > p { margin: 0 0 18px; font-size: 14px; color: var(--text-2); }
-  .frames { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
-  .frame { width: 360px; max-width: 100%; }
-  .frame-label { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--taupe); }
-  .frame-label b { color: var(--ink); }
-  .screen { height: 720px; border-radius: 30px; overflow: hidden; border: 1px solid #d9cdb6; box-shadow: 0 24px 50px -30px rgba(42,49,56,.45); }
-  .spec { margin: 12px 4px 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.55; color: var(--text-2); }
-  .spec li { position: relative; padding-left: 13px; margin-bottom: 4px; }
-  .spec li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--terracotta); }
+/* ───────── Composants du dashboard (gd-*) ───────── */
 
-  /* ───────── Page de connexion (composants à porter) ───────── */
-  .gl-page {
-    min-height: 100%; height: 100%;
-    background: var(--cream);
-    background-image:
-      radial-gradient(circle at 12% 8%, rgba(211,162,115,.12), transparent 42%),
-      radial-gradient(circle at 50% 100%, rgba(154,171,147,.16), transparent 55%);
-    display: flex; flex-direction: column; align-items: center;
-    padding: 28px 16px 20px;
-  }
-  .gl-top { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
-  .gl-top img { height: 34px; width: auto; display: block; }
-  .gl-top span { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe); }
+/* ───────────────────────── Dashboard (gd-*) — direction « Clair premium » ─────────────────────────
+   Fond blanc, cartes flottantes à ombres en couches, Instrument Sans, encre en relief, terracotta pour le focus.
+   Le dégradé maillé est réservé aux écrans de connexion ; l'application connectée reste sur un fond calme.
+   Rayons : 6 (pastilles), 10 (champs, boutons, alertes), 16 (cartes). Grille de 4px. */
 
-  .gl-card { width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 24px 20px; box-shadow: 0 22px 50px -32px rgba(42,49,56,.4); }
-  .gl-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--taupe); }
-  .gl-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta); }
-  .gl-card h1 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1; letter-spacing: -.6px; }
-  .gl-lead { margin: 8px 0 18px; font-size: 14.5px; line-height: 1.6; color: var(--text-2); }
-  .gl-lead strong { color: var(--ink); font-weight: 600; word-break: break-all; }
+.gd-viewport { container-type: inline-size; }
+.gd { font-family: var(--font-admin); color: var(--admin-fg); font-size: 15px; line-height: 22px; -webkit-font-smoothing: antialiased; }
+.gd *, .gd *::before, .gd *::after { box-sizing: border-box; }
+.gd :focus-visible { outline: 2px solid var(--admin-accent); outline-offset: 2px; }
 
-  .gl-field { display: flex; flex-direction: column; gap: 6px; }
-  .gl-field > span { font-size: 13px; font-weight: 600; color: var(--text-2); }
-  .gl-input { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--border-field); background: var(--card-alt); font-size: 16px; /* ≥16px : pas de zoom auto sur iOS */ color: var(--ink); }
-  .gl-input::placeholder { color: #b0a894; }
-  .gl-input:focus, .gl-input.is-focus { outline: none; border-color: var(--link); background: var(--card); box-shadow: 0 0 0 3px rgba(179,116,63,.15); }
-  .gl-input.is-invalid { border-color: var(--red); background: #fdf5f2; }
-  .gl-input--code { text-align: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 30px; letter-spacing: .42em; padding: 12px 14px 12px calc(14px + .42em); font-variant-numeric: tabular-nums; }
-  .gl-input--code::placeholder { color: #d4c9b4; letter-spacing: .42em; }
-  .gl-field-error { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--red); }
+/* Marque */
+.gd-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--admin-fg); text-decoration: none; }
+.gd-brand img { display: block; height: 18px; width: auto; }
+.gd-brand-sep { width: 1px; height: 16px; background: var(--admin-border); transform: skewX(-18deg); }
+.gd-brand-label { font-size: 13px; font-weight: 500; color: var(--admin-muted); }
 
-  .gl-check { display: flex; align-items: flex-start; gap: 11px; margin-top: 16px; padding: 12px 13px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-alt); cursor: pointer; }
-  .gl-check input { appearance: none; flex-shrink: 0; width: 22px; height: 22px; margin: 0; border-radius: 7px; border: 1.5px solid #cbbda3; background: var(--card); display: grid; place-content: center; cursor: pointer; }
-  .gl-check input::after { content: ''; width: 11px; height: 6px; border-left: 2.5px solid var(--card); border-bottom: 2.5px solid var(--card); transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
-  .gl-check input:checked { background: var(--ink); border-color: var(--ink); }
-  .gl-check input:checked::after { opacity: 1; }
-  .gl-check b { display: block; font-size: 14.5px; font-weight: 600; color: #3a4148; }
-  .gl-check small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--text-3); }
+/* Boutons */
+.gd-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 10px; border: 0; font: 600 15px/22px var(--font-admin); cursor: pointer; text-decoration: none; white-space: nowrap; transition: filter .15s, background-color .15s, transform .05s; }
+.gd-btn:active { transform: translateY(1px); }
+.gd-btn--primary { background: linear-gradient(180deg, var(--admin-primary-top) 0%, var(--admin-primary-bottom) 100%); color: var(--admin-on-primary); box-shadow: var(--admin-shadow-button); }
+.gd-btn--primary:hover { filter: brightness(1.12); }
+.gd-btn--secondary { background: var(--admin-surface); color: var(--admin-fg); box-shadow: var(--admin-shadow-raised); }
+.gd-btn--secondary:hover { background: var(--admin-canvas); }
+.gd-btn--ghost { background: transparent; color: var(--admin-muted); font-weight: 500; }
+.gd-btn--ghost:hover { background: var(--admin-subtle); color: var(--admin-fg); }
+.gd-btn--block { width: 100%; }
+.gd-btn--sm { height: 34px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
+.gd-btn[disabled], .gd-btn[aria-disabled="true"] { background: var(--admin-subtle); color: var(--admin-faint); box-shadow: inset 0 0 0 1px var(--admin-border); cursor: not-allowed; filter: none; transform: none; }
+.gd-btn svg { width: 16px; height: 16px; flex: none; }
+.gd-kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); min-width: 22px; height: 20px; padding: 0 5px; border-radius: 5px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.14); font: 500 12px/18px var(--font-admin); color: rgba(255,255,255,0.85); text-align: center; display: none; }
 
-  .gl-btn { margin-top: 16px; width: 100%; min-height: 52px; padding: 14px; border-radius: 14px; border: none; background: var(--ink); color: var(--cream); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 9px; }
-  .gl-btn:hover { background: var(--ink-hover); }
-  .gl-btn[disabled] { background: #d9d0bf; color: #8a8377; cursor: not-allowed; }
-  .gl-btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--border-field); }
-  .gl-btn--ghost:hover { background: var(--card-alt); }
+/* Lien d'action */
+.gd-link { color: var(--admin-accent-text); text-decoration: none; background: none; border: 0; padding: 4px 0; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.gd-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.gd-link[aria-disabled="true"] { color: var(--admin-faint); cursor: default; text-decoration: none; font-variant-numeric: tabular-nums; }
 
-  .gl-links { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 14px; font-weight: 600; }
-  .gl-links a, .gl-links span { padding: 6px 0; /* cible tactile */ }
-  .gl-links .is-disabled { color: #b0a894; font-weight: 500; }
-  .gl-note { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; font-size: 12.5px; line-height: 1.55; color: var(--text-3); }
-  .gl-note svg { flex-shrink: 0; margin-top: 1px; }
+/* Champs */
+.gd-field { display: flex; flex-direction: column; gap: 8px; }
+.gd-label { font-size: 13px; line-height: 16px; font-weight: 500; color: #3f3f46; }
+.gd-input-wrap { position: relative; display: block; }
+.gd-input-wrap > svg { position: absolute; left: 14px; top: 14px; width: 16px; height: 16px; color: var(--admin-placeholder); pointer-events: none; }
+.gd-input { width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--admin-border-strong); background: var(--admin-surface); box-shadow: var(--admin-shadow-input); color: var(--admin-fg); font: 400 16px/22px var(--font-admin); transition: border-color .15s, box-shadow .15s; }
+.gd-input--icon { padding-left: 40px; }
+.gd-input::placeholder { color: var(--admin-placeholder); }
+.gd-input:hover { border-color: #71717a; }
+.gd-input:focus, .gd-input.is-focus { outline: none; border-color: var(--admin-accent); box-shadow: 0 0 0 4px rgba(194, 119, 63, 0.16), var(--admin-shadow-input); }
+.gd-input[aria-invalid="true"] { border-color: var(--admin-danger); box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.10), var(--admin-shadow-input); }
+.gd-input--code { height: 56px; text-align: center; font: 500 26px/32px var(--font-admin-mono); letter-spacing: .32em; padding-left: calc(14px + .32em); font-variant-numeric: tabular-nums; }
+.gd-input--code::placeholder { letter-spacing: .32em; color: #d4d4d8; }
+.gd-help { font-size: 13px; line-height: 18px; color: var(--admin-faint); }
+.gd-error { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--admin-danger); }
+.gd-error svg { width: 14px; height: 14px; flex: none; }
 
-  .gl-alert { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px; padding: 12px 13px; border-radius: 13px; border: 1px solid; font-size: 13.5px; line-height: 1.5; }
-  .gl-alert svg { flex-shrink: 0; margin-top: 1px; }
-  .gl-alert b { font-weight: 700; }
-  .gl-alert--info { background: #eef2ea; border-color: #d3dfcb; color: #3f5a35; }
-  .gl-alert--error { background: #f7e9e4; border-color: #e8cdc2; color: #8f4129; }
-  .gl-alert--warn { background: #f8eedf; border-color: #ecd7b8; color: #7f5426; }
+/* Case à cocher */
+.gd-check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.gd-check input { appearance: none; flex: none; width: 18px; height: 18px; margin: 2px 0 0; border-radius: 5px; border: 1px solid var(--admin-border-strong); background: var(--admin-surface); box-shadow: var(--admin-shadow-input); display: grid; place-content: center; cursor: pointer; }
+.gd-check input::after { content: ""; width: 9px; height: 5px; border-left: 2px solid var(--admin-on-primary); border-bottom: 2px solid var(--admin-on-primary); transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
+.gd-check input:checked { background: var(--admin-primary); border-color: var(--admin-primary); }
+.gd-check input:checked::after { opacity: 1; }
+.gd-check-text { display: flex; flex-direction: column; gap: 2px; }
+.gd-check-title { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--admin-fg); }
+.gd-check-hint { font-size: 13px; line-height: 18px; color: var(--admin-faint); }
 
-  .gl-block { text-align: center; padding-top: 6px; }
-  .gl-block-icon { width: 60px; height: 60px; margin: 0 auto 16px; border-radius: 18px; background: #f7e9e4; display: grid; place-content: center; }
-  .gl-block .gl-lead { margin-bottom: 6px; }
-  .gl-until { margin: 14px 0 0; padding: 12px; border-radius: 13px; background: var(--card-alt); border: 1px solid var(--border); font-size: 14px; color: var(--text-2); }
-  .gl-until b { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; color: var(--ink); }
+/* Séparateur titré */
+.gd-sep { display: flex; align-items: center; gap: 12px; font-size: 12px; line-height: 16px; color: var(--admin-faint); }
+.gd-sep::before, .gd-sep::after { content: ""; flex: 1; height: 1px; }
+.gd-sep::before { background: linear-gradient(90deg, transparent, #d4d4d8); }
+.gd-sep::after { background: linear-gradient(90deg, #d4d4d8, transparent); }
 
-  .gl-foot { margin-top: auto; padding-top: 20px; font-size: 13px; color: var(--text-3); }
-  .gl-foot a { color: var(--text-2); font-weight: 600; }
+/* Alertes */
+.gd-alert { display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--admin-canvas); box-shadow: inset 0 0 0 1px var(--admin-border); font-size: 14px; line-height: 20px; color: var(--admin-fg); text-align: left; }
+.gd-alert svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--admin-muted); }
+.gd-alert b { font-weight: 600; }
+.gd-alert p { margin: 2px 0 0; color: var(--admin-muted); font-size: 13px; line-height: 18px; }
+.gd-alert--danger { background: var(--admin-danger-subtle); box-shadow: inset 0 0 0 1px rgba(180,35,24,0.14); }
+.gd-alert--danger svg, .gd-alert--danger b { color: var(--admin-danger); }
+.gd-alert--warning { background: var(--admin-warning-subtle); box-shadow: inset 0 0 0 1px rgba(181,71,8,0.16); }
+.gd-alert--warning svg, .gd-alert--warning b { color: var(--admin-warning); }
+.gd-alert--success { background: var(--admin-success-subtle); box-shadow: inset 0 0 0 1px rgba(63,106,50,0.16); }
+.gd-alert--success svg, .gd-alert--success b { color: var(--admin-success); }
 
-  /* ───────── Écran large (≥ 900 px) ─────────
-     En production : @media (min-width: 900px). Ici @container, pour que les
-     cadres de la planche réagissent à leur propre largeur. Sous 900 px, le
-     panneau disparaît et l'on retombe exactement sur la version mobile. */
-  .screen { container-type: inline-size; }
-  .gl-split { height: 100%; display: flex; }
-  .gl-split > .gl-page { flex: 1; }
-  .gl-panel { display: none; }
-  @container (min-width: 900px) {
-    .gl-split > .gl-panel {
-      flex: 0 0 54%; display: flex; flex-direction: column; position: relative; overflow: hidden;
-      padding: 44px 48px; background: var(--ink); color: var(--cream);
-      background-image:
-        radial-gradient(circle at 78% 78%, rgba(211,162,115,.30), transparent 46%),
-        radial-gradient(circle at 10% 0%, rgba(154,171,147,.14), transparent 40%);
-    }
-    .gl-split > .gl-page { justify-content: center; padding: 40px 48px 28px; }
-    .gl-split > .gl-page .gl-top { display: none; }
-    .gl-split > .gl-page .gl-card { padding: 32px 30px; }
-    .gl-split > .gl-page .gl-foot { margin-top: 0; padding-top: 22px; }
-  }
-  .gl-panel-brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
-  .gl-panel-brand img { height: 40px; width: auto; filter: invert(93%) sepia(9%) saturate(300%) hue-rotate(-10deg); }
-  .gl-panel-brand span { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 2.4px; text-transform: uppercase; color: #b9b1a4; }
-  .gl-panel-title { position: relative; z-index: 1; margin: 72px 0 0; max-width: 430px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 54px; line-height: 1; letter-spacing: -2px; }
-  .gl-panel-title em { font-style: normal; color: var(--terracotta); }
-  .gl-panel-lead { position: relative; z-index: 1; margin: 18px 0 0; max-width: 360px; font-size: 16px; line-height: 1.6; color: #c3bcae; }
-  .gl-panel-pizza { position: absolute; right: -150px; bottom: -170px; width: 560px; height: 560px; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); transform: rotate(-12deg); }
-  .gl-panel-foot { position: relative; z-index: 1; margin-top: auto; font-size: 13px; color: #9a9385; }
+/* Écran de connexion : dégradé maillé + carte flottante centrée */
+.gd-auth { position: relative; overflow: hidden; min-height: 100%; background: var(--admin-bg); display: flex; flex-direction: column; align-items: center; padding: 72px 16px 56px; }
+.gd-auth::before { content: ""; position: absolute; left: 50%; top: 42%; width: 560px; height: 620px; transform: translate(-50%, -50%); filter: blur(56px); opacity: .85; pointer-events: none;
+  background: radial-gradient(40% 40% at 25% 30%, var(--admin-mesh-terracotta), transparent 70%), radial-gradient(38% 40% at 78% 36%, var(--admin-mesh-sage), transparent 70%), radial-gradient(44% 36% at 55% 80%, var(--admin-mesh-ink), transparent 70%), radial-gradient(30% 30% at 45% 55%, var(--admin-mesh-cream), transparent 70%); }
+.gd-auth > * { position: relative; }
+.gd-auth-stack { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.gd-card { width: 100%; border-radius: 16px; background: var(--admin-surface); box-shadow: var(--admin-shadow-card); overflow: hidden; }
+.gd-card-body { padding: 32px 24px 28px; display: flex; flex-direction: column; gap: 24px; }
+.gd-card-foot { padding: 14px 24px; background: var(--admin-canvas); border-top: 1px solid var(--admin-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; line-height: 18px; color: var(--admin-muted); text-align: center; }
+.gd-card-foot svg { width: 15px; height: 15px; flex: none; color: var(--admin-success); }
+.gd-auth-head { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.gd-auth-head > img { height: 20px; width: auto; display: block; }
+.gd-auth-head h1 { margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.03em; }
+.gd-auth-head p { margin: 8px 0 0; font-size: 15px; line-height: 22px; color: var(--admin-muted); }
+.gd-auth-head strong { color: var(--admin-fg); font-weight: 600; word-break: break-all; }
+.gd-step { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--admin-canvas); box-shadow: inset 0 0 0 1px var(--admin-border); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--admin-muted); font-variant-numeric: tabular-nums; }
+.gd-step::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--admin-accent); }
+.gd-form { display: flex; flex-direction: column; gap: 16px; }
+.gd-actions { display: flex; justify-content: space-between; gap: 12px; }
+.gd-back { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--admin-muted); text-decoration: none; }
+.gd-back:hover { color: var(--admin-fg); }
+.gd-auth-foot { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; font-size: 12px; line-height: 16px; color: var(--admin-faint); }
+@container (min-width: 640px) {
+  .gd-auth { justify-content: flex-start; padding-top: 112px; }
+  .gd-auth::before { top: 50%; width: 980px; height: 760px; filter: blur(72px); }
+  .gd-auth::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(24,24,27,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(24,24,27,0.04) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 40%, #000 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 40%, #000 100%); }
+  .gd-card-body { padding: 40px 36px 32px; gap: 28px; }
+  .gd-card-foot { padding: 14px 36px; }
+  .gd-auth-head > img { height: 22px; }
+  .gd-kbd { display: block; }
+  .gd-auth-head h1 { font-size: 26px; line-height: 32px; }
+}
 
-  .frame--desk { width: 1280px; max-width: none; }
-  .frame--desk .screen { height: 800px; border-radius: 16px; }
-  .desk-row { display: flex; flex-direction: column; gap: 40px; overflow-x: auto; padding-bottom: 8px; }
+/* Pastilles d'état */
+.gd-badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; background: var(--admin-canvas); color: var(--admin-muted); box-shadow: inset 0 0 0 1px var(--admin-border); }
+.gd-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .7; }
+.gd-badge--live { color: var(--admin-success); background: var(--admin-success-subtle); box-shadow: inset 0 0 0 1px rgba(63,106,50,0.16); }
+
+/* Application connectée : fond calme, sans dégradé maillé */
+.gd-app { min-height: 100%; background: var(--admin-canvas); display: flex; flex-direction: column; }
+.gd-header { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 16px; background: rgba(255,255,255,0.85); border-bottom: 1px solid var(--admin-border); }
+.gd-header-spacer { flex: 1; }
+.gd-account { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; color: var(--admin-muted); }
+.gd-account span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gd-avatar { flex: none; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #e8c3a0, #a9c39a); box-shadow: inset 0 0 0 1px rgba(24,24,27,0.08); display: grid; place-content: center; font-size: 12px; font-weight: 600; color: #2a3138; text-transform: uppercase; }
+.gd-account-email { display: none; }
+.gd-app-body { flex: 1; display: flex; min-height: 0; }
+.gd-sidebar { display: none; }
+.gd-app-main { flex: 1; min-width: 0; padding: 28px 16px 32px; }
+.gd-app-content { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 28px; }
+.gd-page-head { display: flex; flex-direction: column; gap: 6px; }
+.gd-page-head h1 { margin: 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.03em; }
+.gd-page-head p { margin: 0; color: var(--admin-muted); }
+.gd-section { display: flex; flex-direction: column; gap: 12px; }
+.gd-section-title { margin: 0; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--admin-muted); }
+
+/* Navigation latérale */
+.gd-nav { display: flex; flex-direction: column; gap: 2px; }
+.gd-nav-title { padding: 0 10px 8px; font-size: 12px; font-weight: 600; color: var(--admin-faint); }
+.gd-nav-item { position: relative; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--admin-muted); text-decoration: none; }
+.gd-nav-item svg { width: 16px; height: 16px; flex: none; }
+.gd-nav-item:hover { background: var(--admin-subtle); color: var(--admin-fg); }
+.gd-nav-item[aria-current="page"] { background: var(--admin-surface); color: var(--admin-fg); box-shadow: var(--admin-shadow-raised); }
+.gd-nav-item[aria-current="page"] svg { color: var(--admin-accent); }
+.gd-nav-item[aria-disabled="true"] { color: var(--admin-faint); cursor: default; }
+.gd-nav-item[aria-disabled="true"]:hover { background: transparent; color: var(--admin-faint); }
+.gd-nav-item .gd-nav-meta { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--admin-faint); }
+
+/* Liste des rubriques */
+.gd-list { background: var(--admin-surface); border-radius: 16px; box-shadow: var(--admin-shadow-raised); overflow: hidden; }
+.gd-row { display: flex; align-items: center; gap: 14px; padding: 16px; text-decoration: none; color: inherit; }
+.gd-row + .gd-row { border-top: 1px solid var(--admin-border); }
+a.gd-row:hover { background: var(--admin-canvas); }
+.gd-row-icon { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--admin-canvas); box-shadow: inset 0 0 0 1px var(--admin-border); display: grid; place-content: center; color: var(--admin-muted); }
+.gd-row-icon svg { width: 18px; height: 18px; }
+.gd-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gd-row-title { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--admin-fg); }
+.gd-row-desc { font-size: 13px; line-height: 18px; color: var(--admin-muted); }
+.gd-row-chevron { flex: none; width: 16px; height: 16px; color: var(--admin-placeholder); }
+
+@container (min-width: 640px) {
+  .gd-account-email { display: inline; }
+}
+@container (min-width: 1024px) {
+  .gd-header { padding: 0 24px; }
+  .gd-sidebar { display: flex; flex-direction: column; justify-content: space-between; flex: none; width: 240px; padding: 24px 16px; border-right: 1px solid var(--admin-border); background: var(--admin-canvas); }
+  .gd-app-main { padding: 48px 56px; background: var(--admin-bg); }
+  .gd-page-head h1 { font-size: 28px; line-height: 36px; }
+}
+
+/* ───────── Planche (présentation uniquement, ne pas porter) ───────── */
+body { margin: 0; background: #ececee; font-family: var(--font-admin); color: #18181b; }
+.board { max-width: 1360px; margin: 0 auto; padding: 48px 24px 80px; }
+.board-head { max-width: 820px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 40px; }
+.board-head h1 { margin: 0; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em; }
+.board-head p { margin: 0; font-size: 15px; line-height: 24px; color: #52525b; }
+.board code, .spec code { font-family: var(--font-admin-mono); font-size: .85em; background: #fff; border: 1px solid #e4e4e7; border-radius: 6px; padding: 1px 5px; }
+.board-head a { color: #a35f2c; }
+.group { margin-top: 48px; }
+.group > h2 { margin: 0 0 4px; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.group > p { margin: 0 0 20px; font-size: 14px; color: #52525b; }
+.frames { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.frames--desk { flex-direction: column; overflow-x: auto; }
+.frame-label { margin-bottom: 10px; font-size: 13px; font-weight: 600; color: #52525b; }
+.frame-label b { color: #18181b; margin-right: 6px; }
+.screen { overflow: hidden; border-radius: 28px; box-shadow: 0 0 0 1px rgba(24,24,27,.08), 0 24px 48px -24px rgba(24,24,27,.3); background: #fff; }
+.frames--desk .screen { border-radius: 14px; }
+.spec { margin: 12px 4px 0; padding: 0 0 0 18px; max-width: 390px; font-size: 13px; line-height: 20px; color: #52525b; }
+.frames--desk .spec { max-width: 900px; }
 </style>
 </head>
 <body>
 <div class="board">
-
   <header class="board-head">
     <h1>Connexion au dashboard</h1>
-    <p>Page <code>/admin/connexion</code>, sans mot de passe, sans inscription : e-mail → code à 6 chiffres. Pensée d'abord pour le téléphone (cadres à 360 px) ; à partir de 900 px, un panneau Giulia s'ajoute à gauche du formulaire (voir « Écran large » en bas de planche).</p>
-    <p>Règles transverses : aucun message ne révèle si une adresse est autorisée ; code valable <b>10 min</b> ; blocage de <b>15 min</b> après trop de codes erronés (adresse ou appareil) ; « Rester connecté » = <b>90 jours</b>, sur cet appareil.</p>
+    <p>Page <code>/admin/connexion</code> : e-mail puis code à 6 chiffres, sans mot de passe ni inscription. Règles : réponse neutre, code valable 10 minutes, 5 essais par code, suspension de 15 minutes (adresse ou appareil), « Rester connecté 90 jours » décoché par défaut.</p>
+    <p>Le dégradé maillé (<code>.gd-auth::before</code>) n’existe que sur les écrans de connexion. Référence visuelle : <a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2">canevas « Dashboard Giulia »</a> · <a href="https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf">design system « Giulia »</a>.</p>
   </header>
 
-  <!-- ═════════ ÉTAPE A ═════════ -->
   <section class="group">
-    <h2>Étape A — Adresse e-mail</h2>
-    <p>Un seul champ, un seul bouton.</p>
+    <h2>Mobile</h2>
+    <p>La carte prend toute la largeur moins 16 px de chaque côté ; dégradé maillé resserré.</p>
     <div class="frames">
-
-      <!-- A1 -->
-      <div class="frame">
-        <div class="frame-label"><b>A1</b> Saisie de l'adresse</div>
-        <div class="screen">
-          <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <form class="gl-card">
-              <div class="gl-eyebrow">Étape 1 sur 2</div>
-              <h1>Connexion</h1>
-              <p class="gl-lead">Entrez votre adresse e-mail : nous vous envoyons un code à 6&nbsp;chiffres pour entrer.</p>
-              <label class="gl-field">
-                <span>Adresse e-mail</span>
-                <input class="gl-input is-focus" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr">
-              </label>
-              <button class="gl-btn" type="submit">Recevoir un code</button>
-              <p class="gl-note">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9aab93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
-                <span>Pas de mot de passe : seul l'accès à votre boîte e-mail permet d'entrer.</span>
-              </p>
-            </form>
-            <p class="gl-foot"><a href="/">← Retour au site</a></p>
-          </main>
-        </div>
-        <ul class="spec">
-          <li><code>type="email"</code>, <code>autocomplete="email"</code>, <code>autocapitalize="none"</code>, police ≥ 16 px (pas de zoom iOS).</li>
-          <li>Focus automatique sur le champ à l'ouverture.</li>
-        </ul>
-      </div>
-
-      <!-- A2 -->
-      <div class="frame">
-        <div class="frame-label"><b>A2</b> Format invalide</div>
-        <div class="screen">
-          <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <form class="gl-card">
-              <div class="gl-eyebrow">Étape 1 sur 2</div>
-              <h1>Connexion</h1>
-              <p class="gl-lead">Entrez votre adresse e-mail : nous vous envoyons un code à 6&nbsp;chiffres pour entrer.</p>
-              <label class="gl-field">
-                <span>Adresse e-mail</span>
-                <input class="gl-input is-invalid" type="email" autocomplete="email" value="marco@exemple" aria-invalid="true" aria-describedby="a2-err">
-                <span class="gl-field-error" id="a2-err">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a24b32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
-                  Cette adresse ne semble pas complète.
-                </span>
-              </label>
-              <button class="gl-btn" type="submit">Recevoir un code</button>
-            </form>
-            <p class="gl-foot"><a href="/">← Retour au site</a></p>
-          </main>
-        </div>
-        <ul class="spec">
-          <li>Seule erreur possible à cette étape : le <b>format</b>. Une adresse bien formée mais non autorisée passe à l'étape B comme les autres.</li>
-        </ul>
-      </div>
-
-      <!-- A3 -->
-      <div class="frame">
-        <div class="frame-label"><b>A3</b> Trop de demandes</div>
-        <div class="screen">
-          <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <form class="gl-card">
-              <div class="gl-alert gl-alert--warn" role="alert">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <span><b>Trop de demandes de code depuis cet appareil.</b> Patientez quelques minutes avant de réessayer.</span>
+    <div class="frame" id="A1">
+      <div class="frame-label"><b>A1</b>Adresse · 390 × 844</div>
+      <div class="screen" style="width: 390px; height: 844px;">
+        <div class="gd-viewport" style="width: 390px; height: 844px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 1 sur 2</span>
+            <div><h1>Connexion</h1><p>Accédez à l'espace d'administration de Giulia.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="email-a1-m">
+              <span class="gd-label">Adresse e-mail</span>
+              <span class="gd-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                <input class="gd-input gd-input--icon is-focus" id="email-a1-m" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr">
+              </span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="button">Recevoir un code<kbd class="gd-kbd">↵</kbd></button>
+          </form>
+          <div class="gd-sep">Connexion sans mot de passe</div>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Un code à 6 chiffres, valable 10 minutes.</div>
               </div>
-              <div class="gl-eyebrow">Étape 1 sur 2</div>
-              <h1>Connexion</h1>
-              <p class="gl-lead">Entrez votre adresse e-mail : nous vous envoyons un code à 6&nbsp;chiffres pour entrer.</p>
-              <label class="gl-field">
-                <span>Adresse e-mail</span>
-                <input class="gl-input" type="email" autocomplete="email" value="marco@exemple.fr">
-              </label>
-              <button class="gl-btn" type="submit" disabled>Réessayer à 18:57</button>
-            </form>
-            <p class="gl-foot"><a href="/">← Retour au site</a></p>
-          </main>
-        </div>
-        <ul class="spec">
-          <li>Limite de demandes <b>par appareil</b> (le seuil et la durée relèvent du limiteur côté serveur).</li>
-          <li>Bouton désactivé jusqu'à l'heure de reprise, puis réactivé sans rechargement si possible.</li>
-          <li>Peut aussi s'afficher sur l'étape B quand on clique « Renvoyer le code ».</li>
-        </ul>
-      </div>
-
-      <!-- A4 -->
-      <div class="frame">
-        <div class="frame-label"><b>A4</b> Après déconnexion</div>
-        <div class="screen">
-          <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <form class="gl-card">
-              <div class="gl-alert gl-alert--info" role="status">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
-                <span><b>Vous êtes déconnecté.</b> À la prochaine fournée&nbsp;!</span>
-              </div>
-              <div class="gl-eyebrow">Étape 1 sur 2</div>
-              <h1>Connexion</h1>
-              <p class="gl-lead">Entrez votre adresse e-mail : nous vous envoyons un code à 6&nbsp;chiffres pour entrer.</p>
-              <label class="gl-field">
-                <span>Adresse e-mail</span>
-                <input class="gl-input" type="email" autocomplete="email" placeholder="prenom@exemple.fr">
-              </label>
-              <button class="gl-btn" type="submit">Recevoir un code</button>
-            </form>
-            <p class="gl-foot"><a href="/">← Retour au site</a></p>
-          </main>
-        </div>
-        <ul class="spec">
-          <li>Redirection après déconnexion vers <code>/admin/connexion</code> + message flash.</li>
-          <li>La déconnexion révoque aussi le « Rester connecté » de cet appareil.</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═════════ ÉTAPE B ═════════ -->
-  <section class="group">
-    <h2>Étape B — Code à 6 chiffres</h2>
-    <p>Le message d'envoi est neutre : il est identique que l'adresse soit autorisée ou non.</p>
-    <div class="frames">
-
-      <!-- B1 -->
-      <div class="frame">
-        <div class="frame-label"><b>B1</b> Code envoyé</div>
-        <div class="screen">
-          <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <form class="gl-card">
-              <div class="gl-alert gl-alert--info" role="status">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-                <span>Si cette adresse est autorisée, un code vient d'être envoyé. Pensez à regarder dans les indésirables.</span>
-              </div>
-              <div class="gl-eyebrow">Étape 2 sur 2</div>
-              <h1>Saisissez le code</h1>
-              <p class="gl-lead">Envoyé à <strong>marco@exemple.fr</strong>. Il reste valable 10&nbsp;minutes.</p>
-              <label class="gl-field">
-                <span>Code à 6 chiffres</span>
-                <input class="gl-input gl-input--code is-focus" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" value="2048">
-              </label>
-              <label class="gl-check">
-                <input type="checkbox" name="remember">
-                <span><b>Rester connecté 90 jours</b><small>Sur cet appareil uniquement. À éviter sur un appareil partagé.</small></span>
-              </label>
-              <button class="gl-btn" type="submit">Se connecter</button>
-              <div class="gl-links">
-                <a href="#">Renvoyer le code</a>
-                <a href="#">Changer d'adresse</a>
-              </div>
-            </form>
-            <p class="gl-foot"><a href="/">← Retour au site</a></p>
-          </main>
-        </div>
-        <ul class="spec">
-          <li><b>Un seul champ</b> (pas 6 cases) : <code>inputmode="numeric"</code> + <code>autocomplete="one-time-code"</code> → le clavier chiffres et la suggestion du code reçu par e-mail (iOS / Android) fonctionnent.</li>
-          <li>Espaces et tirets collés sont ignorés ; envoi automatique au 6<sup>e</sup> chiffre possible.</li>
-          <li>Case décochée par défaut. « Changer d'adresse » → retour à A1, champ pré-rempli.</li>
-        </ul>
-      </div>
-
-      <!-- B2 -->
-      <div class="frame">
-        <div class="frame-label"><b>B2</b> Code renvoyé</div>
-        <div class="screen">
-          <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <form class="gl-card">
-              <div class="gl-alert gl-alert--info" role="status">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
-                <span>Si cette adresse est autorisée, un <b>nouveau code</b> vient d'être envoyé. Le précédent ne fonctionne plus.</span>
-              </div>
-              <div class="gl-eyebrow">Étape 2 sur 2</div>
-              <h1>Saisissez le code</h1>
-              <p class="gl-lead">Envoyé à <strong>marco@exemple.fr</strong>. Il reste valable 10&nbsp;minutes.</p>
-              <label class="gl-field">
-                <span>Code à 6 chiffres</span>
-                <input class="gl-input gl-input--code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
-              </label>
-              <label class="gl-check">
-                <input type="checkbox" checked>
-                <span><b>Rester connecté 90 jours</b><small>Sur cet appareil uniquement. À éviter sur un appareil partagé.</small></span>
-              </label>
-              <button class="gl-btn" type="submit">Se connecter</button>
-              <div class="gl-links">
-                <span class="is-disabled">Renvoyer dans 0:45</span>
-                <a href="#">Changer d'adresse</a>
-              </div>
-            </form>
-            <p class="gl-foot"><a href="/">← Retour au site</a></p>
-          </main>
-        </div>
-        <ul class="spec">
-          <li>Après un renvoi, le lien est grisé avec un compte à rebours (anti-rafale, côté client) avant de redevenir cliquable.</li>
-          <li>Au-delà de la limite serveur : message A3 à la place du bandeau vert.</li>
-        </ul>
-      </div>
-
-      <!-- B3 -->
-      <div class="frame">
-        <div class="frame-label"><b>B3</b> Code erroné</div>
-        <div class="screen">
-          <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <form class="gl-card">
-              <div class="gl-eyebrow">Étape 2 sur 2</div>
-              <h1>Saisissez le code</h1>
-              <p class="gl-lead">Envoyé à <strong>marco@exemple.fr</strong>. Il reste valable 10&nbsp;minutes.</p>
-              <label class="gl-field">
-                <span>Code à 6 chiffres</span>
-                <input class="gl-input gl-input--code is-invalid" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="204851" aria-invalid="true" aria-describedby="b3-err">
-                <span class="gl-field-error" id="b3-err" role="alert">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a24b32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
-                  Code incorrect. Il vous reste 4 essais.
-                </span>
-              </label>
-              <label class="gl-check">
-                <input type="checkbox">
-                <span><b>Rester connecté 90 jours</b><small>Sur cet appareil uniquement. À éviter sur un appareil partagé.</small></span>
-              </label>
-              <button class="gl-btn" type="submit">Se connecter</button>
-              <div class="gl-links">
-                <a href="#">Renvoyer le code</a>
-                <a href="#">Changer d'adresse</a>
-              </div>
-            </form>
-            <p class="gl-foot"><a href="/">← Retour au site</a></p>
-          </main>
-        </div>
-        <ul class="spec">
-          <li>Le champ garde la saisie, entièrement sélectionnée, pour corriger vite.</li>
-          <li>Dernier essai : « Code incorrect. Dernier essai avant un blocage de 15&nbsp;minutes. »</li>
-          <li>Nombre d'essais à régler côté serveur (maquette : 5 par code).</li>
-        </ul>
-      </div>
-
-      <!-- B4 -->
-      <div class="frame">
-        <div class="frame-label"><b>B4</b> Code expiré</div>
-        <div class="screen">
-          <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <form class="gl-card">
-              <div class="gl-alert gl-alert--warn" role="alert">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                <span><b>Ce code a expiré.</b> Un code n'est valable que 10&nbsp;minutes : demandez-en un nouveau.</span>
-              </div>
-              <div class="gl-eyebrow">Étape 2 sur 2</div>
-              <h1>Code expiré</h1>
-              <p class="gl-lead">Pour <strong>marco@exemple.fr</strong>.</p>
-              <button class="gl-btn" type="submit">Recevoir un nouveau code</button>
-              <div class="gl-links">
-                <span></span>
-                <a href="#">Changer d'adresse</a>
-              </div>
-            </form>
-            <p class="gl-foot"><a href="/">← Retour au site</a></p>
-          </main>
-        </div>
-        <ul class="spec">
-          <li>Affiché quand on soumet un code après les 10&nbsp;minutes (ou un code déjà utilisé).</li>
-          <li>Le bouton renvoie directement un code à la même adresse → retour en B2.</li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═════════ BLOCAGE ═════════ -->
-  <section class="group">
-    <h2>Blocage temporaire</h2>
-    <p>Écran dédié : rien à saisir pendant 15 minutes.</p>
-    <div class="frames">
-
-      <!-- C1 -->
-      <div class="frame">
-        <div class="frame-label"><b>C1</b> Trop de tentatives</div>
-        <div class="screen">
-          <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <div class="gl-card gl-block" role="alert">
-              <div class="gl-block-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a24b32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>
-              </div>
-              <h1>Connexion suspendue</h1>
-              <p class="gl-lead">Trop de tentatives incorrectes. Par sécurité, la connexion est bloquée pendant 15&nbsp;minutes pour cette adresse ou cet appareil.</p>
-              <p class="gl-until">Réessayez à partir de <b>18:57</b></p>
-              <a class="gl-btn gl-btn--ghost" href="/">Retour au site</a>
+              <a class="gd-back" href="/">← Retour au site</a>
             </div>
-            <p class="gl-foot">Un souci&nbsp;? Appelez la pizzeria au <a href="tel:+33285528742">02&nbsp;85&nbsp;52&nbsp;87&nbsp;42</a>.</p>
-          </main>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
         </div>
-        <ul class="spec">
-          <li>Message identique que le blocage porte sur l'adresse ou sur l'appareil (on ne dit pas lequel).</li>
-          <li>Heure de reprise en heure de Paris ; à défaut : « dans 15&nbsp;minutes ».</li>
-          <li>Pendant le blocage, toute nouvelle demande ramène ici sans envoyer de code.</li>
-        </ul>
       </div>
-
+      <ul class="spec">
+      <li>Champ <code>type="email"</code>, <code>autocomplete="email"</code>, <code>autocapitalize="none"</code>, focus automatique.</li>
+      <li>La touche ↵ du bouton n’apparaît qu’à partir de 640 px.</li>
+      </ul>
     </div>
-  </section>
-
-  <!-- ═════════ ÉCRAN LARGE ═════════ -->
-  <section class="group">
-    <h2>Écran large — ordinateur du restaurant</h2>
-    <p>Mêmes formulaires, mêmes messages ; à partir de 900 px, un panneau Giulia occupe la moitié gauche et le formulaire se centre à droite. Sous 900 px : version mobile, sans panneau.</p>
-    <div class="desk-row">
-      <div class="frame frame--desk">
-        <div class="frame-label"><b>A1</b> Saisie de l'adresse — 1280 × 800</div>
-        <div class="screen">
-          <div class="gl-split">
-            <aside class="gl-panel" aria-hidden="true">
-              <div class="gl-panel-brand"><img src="assets/giulia-icon.png" alt=""><span>Espace pizzeria</span></div>
-              <h2 class="gl-panel-title">Le four est allumé. <em>Et la carte&nbsp;?</em></h2>
-              <p class="gl-panel-lead">Pizzas, pizza du moment, horaires, fermetures exceptionnelles&nbsp;: tout ce que le site affiche, au même endroit.</p>
-              <img class="gl-panel-pizza" src="assets/pizza-margherita.webp" alt="">
-              <p class="gl-panel-foot">Giulia · Pizzeria napolitaine · Gorges</p>
-            </aside>
-            <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <form class="gl-card">
-              <div class="gl-eyebrow">Étape 1 sur 2</div>
-              <h1>Connexion</h1>
-              <p class="gl-lead">Entrez votre adresse e-mail : nous vous envoyons un code à 6&nbsp;chiffres pour entrer.</p>
-              <label class="gl-field">
-                <span>Adresse e-mail</span>
-                <input class="gl-input is-focus" type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr">
-              </label>
-              <button class="gl-btn" type="submit">Recevoir un code</button>
-              <p class="gl-note">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9aab93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
-                <span>Pas de mot de passe : seul l'accès à votre boîte e-mail permet d'entrer.</span>
-              </p>
-            </form>
-            <p class="gl-foot"><a href="/">← Retour au site</a></p>
-          </main>
+    <div class="frame" id="A2">
+      <div class="frame-label"><b>A2</b>Adresse invalide · 390 × 844</div>
+      <div class="screen" style="width: 390px; height: 844px;">
+        <div class="gd-viewport" style="width: 390px; height: 844px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 1 sur 2</span>
+            <div><h1>Connexion</h1><p>Accédez à l'espace d'administration de Giulia.</p></div>
           </div>
-        </div>
-        <ul class="spec">
-          <li>Panneau purement décoratif (<code>aria-hidden</code>) : encre <code>#2a3138</code>, halo terracotta, Margherita détourée (<code>assets/pizza-margherita.webp</code>, copie de <code>assets/images/pizzas/margherita.webp</code> de l'app).</li>
-          <li>Le pictogramme « Espace pizzeria » passe du haut du formulaire au panneau ; le formulaire lui-même est identique au mobile.</li>
-        </ul>
-      </div>
-
-      <div class="frame frame--desk">
-        <div class="frame-label"><b>B1</b> Code envoyé — 1280 × 800</div>
-        <div class="screen">
-          <div class="gl-split">
-            <aside class="gl-panel" aria-hidden="true">
-              <div class="gl-panel-brand"><img src="assets/giulia-icon.png" alt=""><span>Espace pizzeria</span></div>
-              <h2 class="gl-panel-title">Le four est allumé. <em>Et la carte&nbsp;?</em></h2>
-              <p class="gl-panel-lead">Pizzas, pizza du moment, horaires, fermetures exceptionnelles&nbsp;: tout ce que le site affiche, au même endroit.</p>
-              <img class="gl-panel-pizza" src="assets/pizza-margherita.webp" alt="">
-              <p class="gl-panel-foot">Giulia · Pizzeria napolitaine · Gorges</p>
-            </aside>
-            <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <form class="gl-card">
-              <div class="gl-alert gl-alert--info" role="status">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-                <span>Si cette adresse est autorisée, un code vient d'être envoyé. Pensez à regarder dans les indésirables.</span>
+          <form class="gd-form">
+            <label class="gd-field" for="email-a2-m">
+              <span class="gd-label">Adresse e-mail</span>
+              <span class="gd-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                <input class="gd-input gd-input--icon" id="email-a2-m" type="email" autocomplete="email" value="marco@exemple" aria-invalid="true-m" aria-describedby="email-a2-err-m">
+              </span>
+              <span class="gd-error" id="email-a2-err-m">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg>
+                Adresse incomplète, par exemple prenom@exemple.fr.
+              </span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="button">Recevoir un code<kbd class="gd-kbd">↵</kbd></button>
+          </form>
+          <div class="gd-sep">Connexion sans mot de passe</div>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Un code à 6 chiffres, valable 10 minutes.</div>
               </div>
-              <div class="gl-eyebrow">Étape 2 sur 2</div>
-              <h1>Saisissez le code</h1>
-              <p class="gl-lead">Envoyé à <strong>marco@exemple.fr</strong>. Il reste valable 10&nbsp;minutes.</p>
-              <label class="gl-field">
-                <span>Code à 6 chiffres</span>
-                <input class="gl-input gl-input--code is-focus" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="••••••" value="2048">
-              </label>
-              <label class="gl-check">
-                <input type="checkbox" name="remember">
-                <span><b>Rester connecté 90 jours</b><small>Sur cet appareil uniquement. À éviter sur un appareil partagé.</small></span>
-              </label>
-              <button class="gl-btn" type="submit">Se connecter</button>
-              <div class="gl-links">
-                <a href="#">Renvoyer le code</a>
-                <a href="#">Changer d'adresse</a>
-              </div>
-            </form>
-            <p class="gl-foot"><a href="/">← Retour au site</a></p>
-          </main>
-          </div>
-        </div>
-        <ul class="spec">
-          <li>Même panneau à toutes les étapes : seul le formulaire change d'un état à l'autre.</li>
-        </ul>
-      </div>
-
-      <div class="frame frame--desk">
-        <div class="frame-label"><b>B3</b> Code erroné — 1280 × 800</div>
-        <div class="screen">
-          <div class="gl-split">
-            <aside class="gl-panel" aria-hidden="true">
-              <div class="gl-panel-brand"><img src="assets/giulia-icon.png" alt=""><span>Espace pizzeria</span></div>
-              <h2 class="gl-panel-title">Le four est allumé. <em>Et la carte&nbsp;?</em></h2>
-              <p class="gl-panel-lead">Pizzas, pizza du moment, horaires, fermetures exceptionnelles&nbsp;: tout ce que le site affiche, au même endroit.</p>
-              <img class="gl-panel-pizza" src="assets/pizza-margherita.webp" alt="">
-              <p class="gl-panel-foot">Giulia · Pizzeria napolitaine · Gorges</p>
-            </aside>
-            <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <form class="gl-card">
-              <div class="gl-eyebrow">Étape 2 sur 2</div>
-              <h1>Saisissez le code</h1>
-              <p class="gl-lead">Envoyé à <strong>marco@exemple.fr</strong>. Il reste valable 10&nbsp;minutes.</p>
-              <label class="gl-field">
-                <span>Code à 6 chiffres</span>
-                <input class="gl-input gl-input--code is-invalid" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="204851" aria-invalid="true" aria-describedby="b3-err">
-                <span class="gl-field-error" id="b3-err" role="alert">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a24b32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16h.01"/></svg>
-                  Code incorrect. Il vous reste 4 essais.
-                </span>
-              </label>
-              <label class="gl-check">
-                <input type="checkbox">
-                <span><b>Rester connecté 90 jours</b><small>Sur cet appareil uniquement. À éviter sur un appareil partagé.</small></span>
-              </label>
-              <button class="gl-btn" type="submit">Se connecter</button>
-              <div class="gl-links">
-                <a href="#">Renvoyer le code</a>
-                <a href="#">Changer d'adresse</a>
-              </div>
-            </form>
-            <p class="gl-foot"><a href="/">← Retour au site</a></p>
-          </main>
-          </div>
-        </div>
-        <ul class="spec">
-          <li>Erreur sous le champ, comme sur mobile (« Il vous reste 4 essais »).</li>
-        </ul>
-      </div>
-
-      <div class="frame frame--desk">
-        <div class="frame-label"><b>C1</b> Trop de tentatives — 1280 × 800</div>
-        <div class="screen">
-          <div class="gl-split">
-            <aside class="gl-panel" aria-hidden="true">
-              <div class="gl-panel-brand"><img src="assets/giulia-icon.png" alt=""><span>Espace pizzeria</span></div>
-              <h2 class="gl-panel-title">Le four est allumé. <em>Et la carte&nbsp;?</em></h2>
-              <p class="gl-panel-lead">Pizzas, pizza du moment, horaires, fermetures exceptionnelles&nbsp;: tout ce que le site affiche, au même endroit.</p>
-              <img class="gl-panel-pizza" src="assets/pizza-margherita.webp" alt="">
-              <p class="gl-panel-foot">Giulia · Pizzeria napolitaine · Gorges</p>
-            </aside>
-            <main class="gl-page">
-            <div class="gl-top"><img src="assets/giulia-icon.png" alt="Giulia"><span>Espace pizzeria</span></div>
-            <div class="gl-card gl-block" role="alert">
-              <div class="gl-block-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a24b32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>
-              </div>
-              <h1>Connexion suspendue</h1>
-              <p class="gl-lead">Trop de tentatives incorrectes. Par sécurité, la connexion est bloquée pendant 15&nbsp;minutes pour cette adresse ou cet appareil.</p>
-              <p class="gl-until">Réessayez à partir de <b>18:57</b></p>
-              <a class="gl-btn gl-btn--ghost" href="/">Retour au site</a>
+              <a class="gd-back" href="/">← Retour au site</a>
             </div>
-            <p class="gl-foot">Un souci&nbsp;? Appelez la pizzeria au <a href="tel:+33285528742">02&nbsp;85&nbsp;52&nbsp;87&nbsp;42</a>.</p>
-          </main>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
           </div>
         </div>
-        <ul class="spec">
-          <li>Le blocage garde le panneau : on reste « chez Giulia », sans effet d'alarme plein écran.</li>
-        </ul>
       </div>
+      <ul class="spec">
+      <li>Seule erreur possible à cette étape : le format. Une adresse bien formée mais non autorisée passe à l’étape B comme les autres.</li>
+      </ul>
+    </div>
+    <div class="frame" id="A3">
+      <div class="frame-label"><b>A3</b>Trop de demandes · 390 × 844</div>
+      <div class="screen" style="width: 390px; height: 844px;">
+        <div class="gd-viewport" style="width: 390px; height: 844px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 1 sur 2</span>
+            <div><h1>Connexion</h1><p>Accédez à l'espace d'administration de Giulia.</p></div>
+          </div>
+          <div class="gd-alert gd-alert--warning" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <div><b>Trop de demandes depuis cet appareil.</b><p>Patientez quelques minutes avant de demander un nouveau code.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="email-a3-m">
+              <span class="gd-label">Adresse e-mail</span>
+              <span class="gd-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                <input class="gd-input gd-input--icon" id="email-a3-m" type="email" autocomplete="email" value="marco@exemple.fr">
+              </span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="button" disabled>Réessayer à 18:57</button>
+          </form>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Un code à 6 chiffres, valable 10 minutes.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Limite de demandes par appareil (seuil et durée côté limiteur). Bouton désactivé jusqu’à l’heure de reprise.</li>
+      </ul>
+    </div>
+    <div class="frame" id="A4">
+      <div class="frame-label"><b>A4</b>Déconnecté · 390 × 844</div>
+      <div class="screen" style="width: 390px; height: 844px;">
+        <div class="gd-viewport" style="width: 390px; height: 844px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 1 sur 2</span>
+            <div><h1>Connexion</h1><p>Accédez à l'espace d'administration de Giulia.</p></div>
+          </div>
+          <div class="gd-alert gd-alert--success" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg>
+            <div><b>Vous êtes déconnecté.</b><p>Votre session est fermée sur cet appareil.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="email-a4-m">
+              <span class="gd-label">Adresse e-mail</span>
+              <span class="gd-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                <input class="gd-input gd-input--icon" id="email-a4-m" type="email" autocomplete="email" placeholder="prenom@exemple.fr">
+              </span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="button">Recevoir un code<kbd class="gd-kbd">↵</kbd></button>
+          </form>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Un code à 6 chiffres, valable 10 minutes.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Atteint après <code>POST /admin/deconnexion</code> (jeton CSRF) ; la déconnexion révoque aussi « Rester connecté » sur l’appareil.</li>
+      </ul>
+    </div>
+    <div class="frame" id="B1">
+      <div class="frame-label"><b>B1</b>Code envoyé · 390 × 844</div>
+      <div class="screen" style="width: 390px; height: 844px;">
+        <div class="gd-viewport" style="width: 390px; height: 844px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 2 sur 2</span>
+            <div><h1>Vérifiez vos e-mails</h1><p>Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d'y être envoyé.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="code-b1-m">
+              <span class="gd-label">Code de vérification</span>
+              <input class="gd-input gd-input--code is-focus" id="code-b1-m" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="2048">
+            </label>
+            <label class="gd-check" for="remember-b1-m">
+              <input id="remember-b1-m" type="checkbox">
+              <span class="gd-check-text"><span class="gd-check-title">Rester connecté 90 jours</span><span class="gd-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="submit">Se connecter<kbd class="gd-kbd">↵</kbd></button>
+            <div class="gd-actions">
+              <button class="gd-link" type="button">Renvoyer le code</button>
+              <button class="gd-link" type="button">Changer d'adresse</button>
+            </div>
+          </form>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Le code expire 10 minutes après son envoi.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Message neutre : identique que l’adresse soit autorisée ou non.</li>
+      <li>Un seul champ : <code>inputmode="numeric"</code>, <code>autocomplete="one-time-code"</code>, <code>pattern="[0-9]{6}"</code>. Espaces et tirets collés ignorés.</li>
+      <li>Case « Rester connecté 90 jours » décochée par défaut.</li>
+      </ul>
+    </div>
+    <div class="frame" id="B2">
+      <div class="frame-label"><b>B2</b>Code renvoyé · 390 × 844</div>
+      <div class="screen" style="width: 390px; height: 844px;">
+        <div class="gd-viewport" style="width: 390px; height: 844px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 2 sur 2</span>
+            <div><h1>Vérifiez vos e-mails</h1><p>Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d'y être envoyé.</p></div>
+          </div>
+          <div class="gd-alert" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"></path><path d="M20 4v5h-5"></path></svg>
+            <div><b>Nouveau code envoyé.</b><p>Le précédent ne fonctionne plus.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="code-b2-m">
+              <span class="gd-label">Code de vérification</span>
+              <input class="gd-input gd-input--code" id="code-b2-m" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000">
+            </label>
+            <label class="gd-check" for="remember-b2-m">
+              <input id="remember-b2-m" type="checkbox">
+              <span class="gd-check-text"><span class="gd-check-title">Rester connecté 90 jours</span><span class="gd-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="submit">Se connecter<kbd class="gd-kbd">↵</kbd></button>
+            <div class="gd-actions">
+              <span class="gd-link" aria-disabled="true">Renvoyer dans 0:45</span>
+              <button class="gd-link" type="button">Changer d'adresse</button>
+            </div>
+          </form>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Le code expire 10 minutes après son envoi.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Le lien « Renvoyer » se grise avec un compte à rebours. Au-delà de la limite serveur : alerte A3.</li>
+      </ul>
+    </div>
+    <div class="frame" id="B3">
+      <div class="frame-label"><b>B3</b>Code incorrect · 390 × 844</div>
+      <div class="screen" style="width: 390px; height: 844px;">
+        <div class="gd-viewport" style="width: 390px; height: 844px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 2 sur 2</span>
+            <div><h1>Vérifiez vos e-mails</h1><p>Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d'y être envoyé.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="code-b3-m">
+              <span class="gd-label">Code de vérification</span>
+              <input class="gd-input gd-input--code" id="code-b3-m" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="204851" aria-invalid="true-m" aria-describedby="code-b3-err-m">
+              <span class="gd-error" id="code-b3-err-m" role="alert">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg>
+                Code incorrect. 4 essais restants.
+              </span>
+            </label>
+            <label class="gd-check" for="remember-b3-m">
+              <input id="remember-b3-m" type="checkbox">
+              <span class="gd-check-text"><span class="gd-check-title">Rester connecté 90 jours</span><span class="gd-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="submit">Se connecter<kbd class="gd-kbd">↵</kbd></button>
+            <div class="gd-actions">
+              <button class="gd-link" type="button">Renvoyer le code</button>
+              <button class="gd-link" type="button">Changer d'adresse</button>
+            </div>
+          </form>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Après 5 essais, la connexion est suspendue 15 minutes.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>5 essais par code. Au dernier : « Code incorrect. Dernier essai avant une suspension de 15 minutes. »</li>
+      </ul>
+    </div>
+    <div class="frame" id="B4">
+      <div class="frame-label"><b>B4</b>Code expiré · 390 × 844</div>
+      <div class="screen" style="width: 390px; height: 844px;">
+        <div class="gd-viewport" style="width: 390px; height: 844px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 2 sur 2</span>
+            <div><h1>Code expiré</h1><p>Pour <strong>marco@exemple.fr</strong>.</p></div>
+          </div>
+          <div class="gd-alert gd-alert--warning" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <div><b>Ce code n'est plus valable.</b><p>Un code expire 10 minutes après son envoi.</p></div>
+          </div>
+          <form class="gd-form">
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="button">Recevoir un nouveau code<kbd class="gd-kbd">↵</kbd></button>
+            <div class="gd-actions">
+              <span></span>
+              <button class="gd-link" type="button">Changer d'adresse</button>
+            </div>
+          </form>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Un code à 6 chiffres, valable 10 minutes.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Code soumis après 10 minutes ou déjà utilisé. Le bouton renvoie un code à la même adresse → B2.</li>
+      </ul>
+    </div>
+    <div class="frame" id="C1">
+      <div class="frame-label"><b>C1</b>Connexion suspendue · 390 × 844</div>
+      <div class="screen" style="width: 390px; height: 844px;">
+        <div class="gd-viewport" style="width: 390px; height: 844px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <div><h1>Connexion suspendue</h1><p>Trop de tentatives incorrectes pour cette adresse ou cet appareil.</p></div>
+          </div>
+          <div class="gd-alert gd-alert--danger" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+            <div><b>Réessayez à 18:57.</b><p>Par sécurité, aucun code ne peut être demandé pendant 15 minutes.</p></div>
+          </div>
+          <a class="gd-btn gd-btn--secondary gd-btn--block" href="#">Retour au site</a>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Besoin d’aide ? Appelez la pizzeria au 02 85 52 87 42.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>15 minutes, pour l’adresse ou l’appareil, sans dire lequel. Heure de reprise en heure de Paris.</li>
+      </ul>
+    </div>
     </div>
   </section>
-
+  <section class="group">
+    <h2>Ordinateur</h2>
+    <p>À partir de 640 px : dégradé élargi, grille fine qui s’efface, carte de 420 px max, touche ↵ sur le bouton principal.</p>
+    <div class="frames frames--desk">
+    <div class="frame" id="A1-ordinateur">
+      <div class="frame-label"><b>A1 </b>Adresse · 1280 × 800</div>
+      <div class="screen" style="width: 1280px; height: 800px;">
+        <div class="gd-viewport" style="width: 1280px; height: 800px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 1 sur 2</span>
+            <div><h1>Connexion</h1><p>Accédez à l'espace d'administration de Giulia.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="email-a1-d">
+              <span class="gd-label">Adresse e-mail</span>
+              <span class="gd-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                <input class="gd-input gd-input--icon is-focus" id="email-a1-d" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr">
+              </span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="button">Recevoir un code<kbd class="gd-kbd">↵</kbd></button>
+          </form>
+          <div class="gd-sep">Connexion sans mot de passe</div>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Un code à 6 chiffres, valable 10 minutes.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Champ <code>type="email"</code>, <code>autocomplete="email"</code>, <code>autocapitalize="none"</code>, focus automatique.</li>
+      <li>La touche ↵ du bouton n’apparaît qu’à partir de 640 px.</li>
+      </ul>
+    </div>
+    <div class="frame" id="A2-ordinateur">
+      <div class="frame-label"><b>A2 </b>Adresse invalide · 1280 × 800</div>
+      <div class="screen" style="width: 1280px; height: 800px;">
+        <div class="gd-viewport" style="width: 1280px; height: 800px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 1 sur 2</span>
+            <div><h1>Connexion</h1><p>Accédez à l'espace d'administration de Giulia.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="email-a2-d">
+              <span class="gd-label">Adresse e-mail</span>
+              <span class="gd-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                <input class="gd-input gd-input--icon" id="email-a2-d" type="email" autocomplete="email" value="marco@exemple" aria-invalid="true-d" aria-describedby="email-a2-err-d">
+              </span>
+              <span class="gd-error" id="email-a2-err-d">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg>
+                Adresse incomplète, par exemple prenom@exemple.fr.
+              </span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="button">Recevoir un code<kbd class="gd-kbd">↵</kbd></button>
+          </form>
+          <div class="gd-sep">Connexion sans mot de passe</div>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Un code à 6 chiffres, valable 10 minutes.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Seule erreur possible à cette étape : le format. Une adresse bien formée mais non autorisée passe à l’étape B comme les autres.</li>
+      </ul>
+    </div>
+    <div class="frame" id="A3-ordinateur">
+      <div class="frame-label"><b>A3 </b>Trop de demandes · 1280 × 800</div>
+      <div class="screen" style="width: 1280px; height: 800px;">
+        <div class="gd-viewport" style="width: 1280px; height: 800px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 1 sur 2</span>
+            <div><h1>Connexion</h1><p>Accédez à l'espace d'administration de Giulia.</p></div>
+          </div>
+          <div class="gd-alert gd-alert--warning" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <div><b>Trop de demandes depuis cet appareil.</b><p>Patientez quelques minutes avant de demander un nouveau code.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="email-a3-d">
+              <span class="gd-label">Adresse e-mail</span>
+              <span class="gd-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                <input class="gd-input gd-input--icon" id="email-a3-d" type="email" autocomplete="email" value="marco@exemple.fr">
+              </span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="button" disabled>Réessayer à 18:57</button>
+          </form>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Un code à 6 chiffres, valable 10 minutes.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Limite de demandes par appareil (seuil et durée côté limiteur). Bouton désactivé jusqu’à l’heure de reprise.</li>
+      </ul>
+    </div>
+    <div class="frame" id="A4-ordinateur">
+      <div class="frame-label"><b>A4 </b>Déconnecté · 1280 × 800</div>
+      <div class="screen" style="width: 1280px; height: 800px;">
+        <div class="gd-viewport" style="width: 1280px; height: 800px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 1 sur 2</span>
+            <div><h1>Connexion</h1><p>Accédez à l'espace d'administration de Giulia.</p></div>
+          </div>
+          <div class="gd-alert gd-alert--success" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m8.5 12 2.5 2.5 4.5-5"></path></svg>
+            <div><b>Vous êtes déconnecté.</b><p>Votre session est fermée sur cet appareil.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="email-a4-d">
+              <span class="gd-label">Adresse e-mail</span>
+              <span class="gd-input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                <input class="gd-input gd-input--icon" id="email-a4-d" type="email" autocomplete="email" placeholder="prenom@exemple.fr">
+              </span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="button">Recevoir un code<kbd class="gd-kbd">↵</kbd></button>
+          </form>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Un code à 6 chiffres, valable 10 minutes.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Atteint après <code>POST /admin/deconnexion</code> (jeton CSRF) ; la déconnexion révoque aussi « Rester connecté » sur l’appareil.</li>
+      </ul>
+    </div>
+    <div class="frame" id="B1-ordinateur">
+      <div class="frame-label"><b>B1 </b>Code envoyé · 1280 × 800</div>
+      <div class="screen" style="width: 1280px; height: 800px;">
+        <div class="gd-viewport" style="width: 1280px; height: 800px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 2 sur 2</span>
+            <div><h1>Vérifiez vos e-mails</h1><p>Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d'y être envoyé.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="code-b1-d">
+              <span class="gd-label">Code de vérification</span>
+              <input class="gd-input gd-input--code is-focus" id="code-b1-d" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="2048">
+            </label>
+            <label class="gd-check" for="remember-b1-d">
+              <input id="remember-b1-d" type="checkbox">
+              <span class="gd-check-text"><span class="gd-check-title">Rester connecté 90 jours</span><span class="gd-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="submit">Se connecter<kbd class="gd-kbd">↵</kbd></button>
+            <div class="gd-actions">
+              <button class="gd-link" type="button">Renvoyer le code</button>
+              <button class="gd-link" type="button">Changer d'adresse</button>
+            </div>
+          </form>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Le code expire 10 minutes après son envoi.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Message neutre : identique que l’adresse soit autorisée ou non.</li>
+      <li>Un seul champ : <code>inputmode="numeric"</code>, <code>autocomplete="one-time-code"</code>, <code>pattern="[0-9]{6}"</code>. Espaces et tirets collés ignorés.</li>
+      <li>Case « Rester connecté 90 jours » décochée par défaut.</li>
+      </ul>
+    </div>
+    <div class="frame" id="B2-ordinateur">
+      <div class="frame-label"><b>B2 </b>Code renvoyé · 1280 × 800</div>
+      <div class="screen" style="width: 1280px; height: 800px;">
+        <div class="gd-viewport" style="width: 1280px; height: 800px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 2 sur 2</span>
+            <div><h1>Vérifiez vos e-mails</h1><p>Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d'y être envoyé.</p></div>
+          </div>
+          <div class="gd-alert" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"></path><path d="M20 4v5h-5"></path></svg>
+            <div><b>Nouveau code envoyé.</b><p>Le précédent ne fonctionne plus.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="code-b2-d">
+              <span class="gd-label">Code de vérification</span>
+              <input class="gd-input gd-input--code" id="code-b2-d" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000">
+            </label>
+            <label class="gd-check" for="remember-b2-d">
+              <input id="remember-b2-d" type="checkbox">
+              <span class="gd-check-text"><span class="gd-check-title">Rester connecté 90 jours</span><span class="gd-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="submit">Se connecter<kbd class="gd-kbd">↵</kbd></button>
+            <div class="gd-actions">
+              <span class="gd-link" aria-disabled="true">Renvoyer dans 0:45</span>
+              <button class="gd-link" type="button">Changer d'adresse</button>
+            </div>
+          </form>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Le code expire 10 minutes après son envoi.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Le lien « Renvoyer » se grise avec un compte à rebours. Au-delà de la limite serveur : alerte A3.</li>
+      </ul>
+    </div>
+    <div class="frame" id="B3-ordinateur">
+      <div class="frame-label"><b>B3 </b>Code incorrect · 1280 × 800</div>
+      <div class="screen" style="width: 1280px; height: 800px;">
+        <div class="gd-viewport" style="width: 1280px; height: 800px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 2 sur 2</span>
+            <div><h1>Vérifiez vos e-mails</h1><p>Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d'y être envoyé.</p></div>
+          </div>
+          <form class="gd-form">
+            <label class="gd-field" for="code-b3-d">
+              <span class="gd-label">Code de vérification</span>
+              <input class="gd-input gd-input--code" id="code-b3-d" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="204851" aria-invalid="true-d" aria-describedby="code-b3-err-d">
+              <span class="gd-error" id="code-b3-err-d" role="alert">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg>
+                Code incorrect. 4 essais restants.
+              </span>
+            </label>
+            <label class="gd-check" for="remember-b3-d">
+              <input id="remember-b3-d" type="checkbox">
+              <span class="gd-check-text"><span class="gd-check-title">Rester connecté 90 jours</span><span class="gd-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="submit">Se connecter<kbd class="gd-kbd">↵</kbd></button>
+            <div class="gd-actions">
+              <button class="gd-link" type="button">Renvoyer le code</button>
+              <button class="gd-link" type="button">Changer d'adresse</button>
+            </div>
+          </form>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Après 5 essais, la connexion est suspendue 15 minutes.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>5 essais par code. Au dernier : « Code incorrect. Dernier essai avant une suspension de 15 minutes. »</li>
+      </ul>
+    </div>
+    <div class="frame" id="B4-ordinateur">
+      <div class="frame-label"><b>B4 </b>Code expiré · 1280 × 800</div>
+      <div class="screen" style="width: 1280px; height: 800px;">
+        <div class="gd-viewport" style="width: 1280px; height: 800px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <span class="gd-step">Étape 2 sur 2</span>
+            <div><h1>Code expiré</h1><p>Pour <strong>marco@exemple.fr</strong>.</p></div>
+          </div>
+          <div class="gd-alert gd-alert--warning" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <div><b>Ce code n'est plus valable.</b><p>Un code expire 10 minutes après son envoi.</p></div>
+          </div>
+          <form class="gd-form">
+            <button class="gd-btn gd-btn--primary gd-btn--block" type="button">Recevoir un nouveau code<kbd class="gd-kbd">↵</kbd></button>
+            <div class="gd-actions">
+              <span></span>
+              <button class="gd-link" type="button">Changer d'adresse</button>
+            </div>
+          </form>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Un code à 6 chiffres, valable 10 minutes.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>Code soumis après 10 minutes ou déjà utilisé. Le bouton renvoie un code à la même adresse → B2.</li>
+      </ul>
+    </div>
+    <div class="frame" id="C1-ordinateur">
+      <div class="frame-label"><b>C1 </b>Connexion suspendue · 1280 × 800</div>
+      <div class="screen" style="width: 1280px; height: 800px;">
+        <div class="gd-viewport" style="width: 1280px; height: 800px;">
+          <div class="gd gd-auth" style="height: 100%;">
+            <div class="gd-auth-stack">
+              <div class="gd-card">
+                <div class="gd-card-body">
+<div class="gd-auth-head">
+            <img src="assets/giulia-wordmark.png" alt="Giulia">
+            <div><h1>Connexion suspendue</h1><p>Trop de tentatives incorrectes pour cette adresse ou cet appareil.</p></div>
+          </div>
+          <div class="gd-alert gd-alert--danger" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+            <div><b>Réessayez à 18:57.</b><p>Par sécurité, aucun code ne peut être demandé pendant 15 minutes.</p></div>
+          </div>
+          <a class="gd-btn gd-btn--secondary gd-btn--block" href="#">Retour au site</a>
+                </div>
+                <div class="gd-card-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg>Besoin d’aide ? Appelez la pizzeria au 02 85 52 87 42.</div>
+              </div>
+              <a class="gd-back" href="/">← Retour au site</a>
+            </div>
+            <p class="gd-auth-foot" style="margin: 0;">Giulia · Pizzeria napolitaine · Gorges</p>
+          </div>
+        </div>
+      </div>
+      <ul class="spec">
+      <li>15 minutes, pour l’adresse ou l’appareil, sans dire lequel. Heure de reprise en heure de Paris.</li>
+      </ul>
+    </div>
+    </div>
+  </section>
 </div>
 </body>
 </html>
