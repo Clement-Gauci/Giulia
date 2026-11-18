@@ -1,0 +1,104 @@
+{% extends 'access/_layout.html.twig' %}
+
+{% block title 'Connexion' %}
+
+{% block body %}
+<main>
+    {% set type = notice.type ?? null %}
+
+    {% if type == 'logged_out' %}
+        <p role="status" data-notice="logged_out"><b>Vous êtes déconnecté.</b> À la prochaine fournée !</p>
+    {% elseif type == 'too_many_requests' %}
+        <p role="alert" data-notice="too_many_requests"><b>Trop de demandes de code depuis cet appareil.</b> Patientez quelques minutes avant de réessayer.</p>
+    {% elseif type == 'sent' %}
+        <p role="status" data-notice="sent">Si cette adresse est autorisée, un code vient d'être envoyé. Pensez à regarder dans les indésirables.</p>
+    {% elseif type == 'resent' %}
+        <p role="status" data-notice="resent">Si cette adresse est autorisée, un <b>nouveau code</b> vient d'être envoyé. Le précédent ne fonctionne plus.</p>
+    {% elseif type == 'expired' %}
+        <p role="alert" data-notice="expired"><b>Ce code a expiré.</b> Un code n'est valable que 10 minutes : demandez-en un nouveau.</p>
+    {% endif %}
+
+    {% if step == 'email' %}
+        <form method="post" action="{{ path('admin_login_request') }}" data-step="email">
+            <p>Étape 1 sur 2</p>
+            <h1>Connexion</h1>
+            <p>Entrez votre adresse e-mail : nous vous envoyons un code à 6 chiffres pour entrer.</p>
+            <label>
+                Adresse e-mail
+                <input type="email" name="email" value="{{ email }}" required autofocus
+                       autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"
+                       placeholder="prenom@exemple.fr"{% if invalid %} aria-invalid="true" aria-describedby="email-error"{% endif %}>
+            </label>
+            {% if invalid %}
+                <p id="email-error" data-error="email">Cette adresse ne semble pas complète.</p>
+            {% endif %}
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            {% if type == 'too_many_requests' %}
+                <button type="submit" disabled>Réessayer à {{ notice.retry_at|date('H:i') }}</button>
+            {% else %}
+                <button type="submit">Recevoir un code</button>
+            {% endif %}
+            <p>Pas de mot de passe : seul l'accès à votre boîte e-mail permet d'entrer.</p>
+        </form>
+
+    {% elseif step == 'code' %}
+        <form method="post" action="{{ path('admin_login_code') }}" data-step="code">
+            <p>Étape 2 sur 2</p>
+            <h1>Saisissez le code</h1>
+            <p>Envoyé à <strong>{{ email }}</strong>. Il reste valable 10 minutes.</p>
+            <label>
+                Code à 6 chiffres
+                <input type="text" name="code" required autofocus inputmode="numeric" autocomplete="one-time-code"
+                       pattern="[0-9 \-]*" maxlength="9" placeholder="••••••"{% if type == 'wrong' %} aria-invalid="true" aria-describedby="code-error"{% endif %}>
+            </label>
+            {% if type == 'wrong' %}
+                <p id="code-error" role="alert" data-error="code">
+                    {% if notice.attempts_left > 1 %}
+                        Code incorrect. Il vous reste {{ notice.attempts_left }} essais.
+                    {% else %}
+                        Code incorrect. Dernier essai avant un blocage de 15 minutes.
+                    {% endif %}
+                </p>
+            {% endif %}
+            <label>
+                <input type="checkbox" name="_remember_me" value="on">
+                Rester connecté 90 jours
+                <small>Sur cet appareil uniquement. À éviter sur un appareil partagé.</small>
+            </label>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <button type="submit">Se connecter</button>
+        </form>
+        <form method="post" action="{{ path('admin_login_resend') }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <button type="submit">Renvoyer le code</button>
+        </form>
+        <p><a href="{{ path('admin_login_change') }}">Changer d'adresse</a></p>
+
+    {% elseif step == 'expired' %}
+        <div data-step="expired">
+            <p>Étape 2 sur 2</p>
+            <h1>Code expiré</h1>
+            <p>Pour <strong>{{ email }}</strong>.</p>
+            <form method="post" action="{{ path('admin_login_resend') }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                <button type="submit">Recevoir un nouveau code</button>
+            </form>
+            <p><a href="{{ path('admin_login_change') }}">Changer d'adresse</a></p>
+        </div>
+
+    {% elseif step == 'blocked' %}
+        <div role="alert" data-step="blocked">
+            <h1>Connexion suspendue</h1>
+            <p>Trop de tentatives incorrectes. Par sécurité, la connexion est bloquée pendant 15 minutes pour cette adresse ou cet appareil.</p>
+            <p>Réessayez à partir de <b>{{ retry_at|date('H:i') }}</b></p>
+            <p><a href="{{ path('home') }}">Retour au site</a></p>
+        </div>
+    {% endif %}
+
+    {% if step != 'blocked' %}
+        <p><a href="{{ path('home') }}">← Retour au site</a></p>
+    {% else %}
+        <p>Un souci ? Appelez la pizzeria au <a href="tel:{{ establishment().phoneHref }}">{{ establishment().phone }}</a>.</p>
+    {% endif %}
+</main>
+{% endblock %}

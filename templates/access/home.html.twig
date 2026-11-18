@@ -1,0 +1,30 @@
+{% extends 'access/_layout.html.twig' %}
+
+{% block title 'Accueil' %}
+
+{% block body %}
+<header>
+    <p>Connecté : <span data-user>{{ app.user.userIdentifier }}</span></p>
+    <form method="post" action="{{ path('admin_logout') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+        <button type="submit">Se déconnecter</button>
+    </form>
+</header>
+<main>
+    <h1>Bonjour !</h1>
+    <p>Que voulez-vous mettre à jour sur le site aujourd'hui ?</p>
+    <nav aria-label="Rubriques">
+        <ul>
+            {% for rubric in [
+                {title: 'Pizzas', hint: 'La carte, les prix et les ingrédients'},
+                {title: 'Pizza du moment', hint: "Celle qu'on met en avant à l'accueil"},
+                {title: 'Horaires', hint: "Les horaires d'ouverture de la semaine"},
+                {title: 'Fermetures exceptionnelles', hint: 'Congés, jours fériés, imprévus'},
+            ] %}
+                <li aria-disabled="true"><b>{{ rubric.title }}</b> — {{ rubric.hint }} <small>Bientôt</small></li>
+            {% endfor %}
+        </ul>
+    </nav>
+    <p><a href="{{ path('home') }}">Voir le site public ↗</a></p>
+</main>
+{% endblock %}

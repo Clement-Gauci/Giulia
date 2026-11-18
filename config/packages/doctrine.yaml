@@ -10,10 +10,14 @@ doctrine:
 
         # Un mapping par contexte métier, plutôt qu'un `src/Entity` fourre-tout :
         # les entités vivent dans l'Infrastructure du contexte qu'elles servent,
-        # à côté du repository qui les traduit en objets du domaine. Aucun
-        # contexte n'est persisté pour l'instant.
+        # à côté du repository qui les traduit en objets du domaine.
         auto_mapping: false
-        mappings: {}
+        mappings:
+            Access:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Access/Infrastructure/Doctrine'
+                prefix: 'App\Access\Infrastructure\Doctrine'
 
 when@prod:
     doctrine:
