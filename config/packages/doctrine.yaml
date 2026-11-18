@@ -1,32 +1,19 @@
 doctrine:
     dbal:
-        # `serverVersion` est porté par le DSN (voir .env) : DBAL s'en sert pour
-        # adapter le SQL qu'il génère.
+        # SQLite : un fichier par environnement, sous var/ (voir .env).
         url: '%env(resolve:DATABASE_URL)%'
 
         profiling_collect_backtrace: '%kernel.debug%'
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore
-        identity_generation_preferences:
-            Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
 
         # Un mapping par contexte métier, plutôt qu'un `src/Entity` fourre-tout :
         # les entités vivent dans l'Infrastructure du contexte qu'elles servent,
-        # à côté du repository qui les traduit en objets du domaine.
+        # à côté du repository qui les traduit en objets du domaine. Aucun
+        # contexte n'est persisté pour l'instant.
         auto_mapping: false
-        mappings:
-            Account:
-                type: attribute
-                is_bundle: false
-                dir: '%kernel.project_dir%/src/Account/Infrastructure/Doctrine'
-                prefix: 'App\Account\Infrastructure\Doctrine'
-
-when@test:
-    doctrine:
-        dbal:
-            # "TEST_TOKEN" is typically set by ParaTest
-            dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+        mappings: {}
 
 when@prod:
     doctrine:

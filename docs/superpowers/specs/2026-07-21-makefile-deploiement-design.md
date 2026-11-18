@@ -61,3 +61,12 @@ Conséquences sur ce Makefile :
 
 En revanche, l'envoi **synchrone** des e-mails reste la règle : aucun worker
 Messenger n'est nécessaire, aucun service systemd à ajouter.
+
+## Mise à jour — 2026-11-18 : SQLite remplace PostgreSQL
+
+L'ancien dashboard est abandonné au profit d'un dashboard plus simple, et
+PostgreSQL cède la place à **SQLite** : un fichier par environnement sous `var/`
+(`var/data_prod.db` en production). La cible `db` et l'enchaînement de `deploy`
+sont inchangés ; il n'y a plus ni rôle ni base à créer sur le serveur, seulement
+l'extension PHP `pdo_sqlite` à activer. `.env.local.dist` documente désormais une
+sauvegarde par `sqlite3 … ".backup …"`.

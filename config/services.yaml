@@ -39,12 +39,6 @@ services:
     App\Contact\Domain\ContactMailerInterface: '@App\Contact\Infrastructure\SymfonyContactMailer'
     App\Menu\Domain\SpecialRepositoryInterface: '@App\Menu\Infrastructure\YamlSpecialRepository'
     App\Legal\Domain\LegalRepositoryInterface: '@App\Legal\Infrastructure\YamlLegalRepository'
-    App\Account\Domain\AccountRepositoryInterface: '@App\Account\Infrastructure\Doctrine\DoctrineAccountRepository'
-    App\Account\Domain\LoginCodeRepositoryInterface: '@App\Account\Infrastructure\Doctrine\DoctrineLoginCodeRepository'
-    App\Account\Domain\LoginAttemptRepositoryInterface: '@App\Account\Infrastructure\Doctrine\DoctrineLoginAttemptRepository'
-    App\Account\Domain\AccountMailerInterface: '@App\Account\Infrastructure\SymfonyAccountMailer'
-    App\Account\Domain\LoginCodeMailerInterface: '@App\Account\Infrastructure\SymfonyLoginCodeMailer'
-    App\Account\Domain\LoginCodeGenerator: '@App\Account\Infrastructure\RandomCodeGenerator'
 
     # Chemins des sources de données
     App\Opening\Infrastructure\YamlScheduleRepository:

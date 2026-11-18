@@ -1,7 +1,7 @@
 # Makefile de déploiement — Giulia (site vitrine Symfony)
 # À exécuter sur le serveur : prépare l'application pour la production
 # (dépendances, cache, base de données, assets).
-# Base PostgreSQL ; e-mails envoyés en synchrone (aucun worker Messenger).
+# Base SQLite (fichier sous var/) ; e-mails envoyés en synchrone (aucun worker Messenger).
 
 APP_ENV  ?= prod
 export APP_ENV
