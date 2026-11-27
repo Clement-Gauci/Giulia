@@ -10,6 +10,10 @@ parameters:
     giulia.data_dir: '%kernel.project_dir%/config/giulia'
     # Sauvegardes quotidiennes de la base (app:entretien), 7 au plus.
     giulia.backup_dir: '%kernel.project_dir%/var/sauvegardes'
+    # Sans console sur l'hébergement : la base se met à niveau et l'entretien
+    # se déclenche tout seuls, en production seulement.
+    giulia.auto_upgrade: false
+    giulia.auto_maintenance: false
     contact.from_email: '%env(CONTACT_FROM_EMAIL)%'
     contact.to_email: '%env(CONTACT_TO_EMAIL)%'
     giulia.ga_measurement_id: '%env(default::GA_MEASUREMENT_ID)%'
@@ -68,6 +72,11 @@ services:
 # remplaçable par un double qui échoue, afin de vérifier la gestion gracieuse
 # des erreurs d'envoi côté contrôleur. On répète les arguments car une seconde
 # définition du même service la remplace (elle ne la fusionne pas).
+when@prod:
+    parameters:
+        giulia.auto_upgrade: true
+        giulia.auto_maintenance: true
+
 when@test:
     parameters:
         giulia.backup_dir: '%kernel.cache_dir%/sauvegardes'
