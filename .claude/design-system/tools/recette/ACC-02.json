@@ -1,0 +1,80 @@
+{
+  "code": "ACC-02",
+  "title": "Accueil v2",
+  "screen": "../../dashboard/acces/ACC-02-accueil-v2.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "prerequis": [
+    "Mode démonstration : horloge figée au samedi 28/11/2026 18:42 (Europe/Paris) et données de démonstration, pour comparer à la maquette.",
+    "Mode parcours : l’accueil réel, connecté avec --cookie (copier le cookie de session depuis le navigateur) ; seul l’état du moment est comparable."
+  ],
+  "states": [
+    {
+      "id": "O1",
+      "label": "Ouvert",
+      "how": "Un jour d’ouverture, pendant un créneau, pizza du moment active.",
+      "demo": "/admin/_recette/accueil/ouvert",
+      "path": "/admin",
+      "hauteur": {
+        "375": 1300,
+        "1280": 1100
+      }
+    },
+    {
+      "id": "F1",
+      "label": "Fermé aujourd’hui",
+      "how": "Un lundi (aucun créneau).",
+      "demo": "/admin/_recette/accueil/ferme",
+      "hauteur": {
+        "375": 1300,
+        "1280": 1100
+      }
+    },
+    {
+      "id": "C1",
+      "label": "En congés",
+      "how": "Une fermeture exceptionnelle qui couvre aujourd’hui.",
+      "demo": "/admin/_recette/accueil/conges",
+      "hauteur": {
+        "375": 1300,
+        "1280": 1100
+      }
+    },
+    {
+      "id": "S1",
+      "label": "Signature à la place",
+      "how": "Aucune pizza du moment active (special.yaml active: false).",
+      "demo": "/admin/_recette/accueil/signature",
+      "hauteur": {
+        "375": 1300,
+        "1280": 1100
+      }
+    },
+    {
+      "id": "M1",
+      "label": "Menu ouvert (mobile)",
+      "how": "Mobile : ouvrir le menu.",
+      "demo": "/admin/_recette/accueil/ouvert",
+      "steps_demo": [
+        {
+          "click": ".ui-topbar button[aria-expanded]"
+        },
+        {
+          "wait": 250
+        }
+      ],
+      "path": "/admin",
+      "steps": [
+        {
+          "click": ".ui-topbar button[aria-expanded]"
+        },
+        {
+          "wait": 250
+        }
+      ],
+      "hauteur": {
+        "375": 844,
+        "1280": 800
+      }
+    }
+  ]
+}

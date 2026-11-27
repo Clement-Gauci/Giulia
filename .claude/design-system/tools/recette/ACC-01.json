@@ -1,0 +1,247 @@
+{
+  "code": "ACC-01",
+  "title": "Connexion v2",
+  "screen": "../../dashboard/acces/ACC-01-connexion-v2.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "variables": {
+    "email": "marco@exemple.fr"
+  },
+  "prerequis": [
+    "Environnement de dev (APP_ENV=dev), base SQLite de dev.",
+    "Adresse autorisée en base : --var email=… (par défaut marco@exemple.fr).",
+    "MAILER_DSN=null://null : le code se lit dans le profiler (/_profiler, dernière requête, onglet E-mails) ; aucun état de la recette n’a besoin du bon code.",
+    "Limiteurs remis à zéro entre deux passages (vider le cache : bin/console cache:pool:clear --all), sinon A3 et C1 apparaissent trop tôt."
+  ],
+  "states": [
+    {
+      "id": "A1",
+      "label": "Adresse",
+      "how": "Ouvrir /admin/connexion, saisir l’adresse (champ au focus).",
+      "demo": "/admin/_recette/connexion/a1",
+      "path": "/admin/connexion",
+      "steps": [
+        {
+          "fill": "form[data-step=email] input[type=email]",
+          "value": "{email}"
+        }
+      ]
+    },
+    {
+      "id": "A1c",
+      "label": "Envoi en cours",
+      "how": "Saisir l’adresse et envoyer ; la soumission est retenue pour figer l’état de chargement.",
+      "demo": "/admin/_recette/connexion/a1c",
+      "path": "/admin/connexion",
+      "steps": [
+        {
+          "fill": "form[data-step=email] input[type=email]",
+          "value": "{email}"
+        },
+        {
+          "eval": "window.addEventListener('submit', (e) => e.preventDefault())"
+        },
+        {
+          "click": "form[data-step=email] button[type=submit]"
+        },
+        {
+          "wait": 150
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "label": "Adresse invalide",
+      "how": "Envoyer « marco@exemple » (sans validation du navigateur).",
+      "demo": "/admin/_recette/connexion/a2",
+      "path": "/admin/connexion",
+      "steps": [
+        {
+          "fill": "form[data-step=email] input[type=email]",
+          "value": "marco@exemple"
+        },
+        {
+          "submit": "form[data-step=email]"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "label": "Trop de demandes",
+      "how": "Demander un code 6 fois de suite depuis le même appareil (au-delà de la limite de l’appareil), puis revenir à l’étape de l’adresse.",
+      "demo": "/admin/_recette/connexion/a3",
+      "path": "/admin/connexion",
+      "steps": [
+        {
+          "repeat": 6,
+          "steps": [
+            {
+              "goto": "/admin/connexion/changer"
+            },
+            {
+              "fill": "form[data-step=email] input[type=email]",
+              "value": "{email}"
+            },
+            {
+              "submit": "form[data-step=email]"
+            }
+          ]
+        },
+        {
+          "goto": "/admin/connexion/changer"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "label": "Après déconnexion",
+      "how": "Connecté (--cookie de session), envoyer le formulaire « Se déconnecter » de /admin.",
+      "demo": "/admin/_recette/connexion/a4",
+      "path": "/admin",
+      "steps": [
+        {
+          "submit": "form[action$='/admin/deconnexion']"
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "label": "Code envoyé",
+      "how": "Demander un code pour l’adresse autorisée.",
+      "demo": "/admin/_recette/connexion/b1",
+      "path": "/admin/connexion",
+      "steps": [
+        {
+          "fill": "form[data-step=email] input[type=email]",
+          "value": "{email}"
+        },
+        {
+          "submit": "form[data-step=email]"
+        },
+        {
+          "waitFor": "form[data-step=code]"
+        }
+      ]
+    },
+    {
+      "id": "B1c",
+      "label": "Vérification en cours",
+      "how": "Saisir un code et envoyer ; la soumission est retenue pour figer l’état de chargement.",
+      "demo": "/admin/_recette/connexion/b1c",
+      "path": "/admin/connexion",
+      "steps": [
+        {
+          "fill": "form[data-step=email] input[type=email]",
+          "value": "{email}"
+        },
+        {
+          "submit": "form[data-step=email]"
+        },
+        {
+          "waitFor": "form[data-step=code]"
+        },
+        {
+          "fill": "form[data-step=code] input[name=code]",
+          "value": "204815"
+        },
+        {
+          "eval": "window.addEventListener('submit', (e) => e.preventDefault())"
+        },
+        {
+          "click": "form[data-step=code] button[type=submit]:not([formaction])"
+        },
+        {
+          "wait": 150
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "label": "Code renvoyé",
+      "how": "Sur l’étape du code, cliquer « Renvoyer le code » (disponible après 60 s).",
+      "demo": "/admin/_recette/connexion/b2",
+      "path": "/admin/connexion",
+      "steps": [
+        {
+          "fill": "form[data-step=email] input[type=email]",
+          "value": "{email}"
+        },
+        {
+          "submit": "form[data-step=email]"
+        },
+        {
+          "waitFor": "form[data-step=code]"
+        },
+        {
+          "wait": 61000
+        },
+        {
+          "click": "button[formaction*='renvoi']",
+          "nav": true
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "label": "Code incorrect",
+      "how": "Saisir 000000 une fois.",
+      "demo": "/admin/_recette/connexion/b3",
+      "path": "/admin/connexion",
+      "steps": [
+        {
+          "fill": "form[data-step=email] input[type=email]",
+          "value": "{email}"
+        },
+        {
+          "submit": "form[data-step=email]"
+        },
+        {
+          "waitFor": "form[data-step=code]"
+        },
+        {
+          "fill": "form[data-step=code] input[name=code]",
+          "value": "000000"
+        },
+        {
+          "submit": "form[data-step=code]"
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "label": "Code expiré",
+      "how": "Attendre 10 minutes après l’envoi (ou le mode démonstration).",
+      "demo": "/admin/_recette/connexion/b4"
+    },
+    {
+      "id": "C1",
+      "label": "Connexion suspendue",
+      "how": "Saisir 000000 cinq fois.",
+      "demo": "/admin/_recette/connexion/c1",
+      "path": "/admin/connexion",
+      "steps": [
+        {
+          "fill": "form[data-step=email] input[type=email]",
+          "value": "{email}"
+        },
+        {
+          "submit": "form[data-step=email]"
+        },
+        {
+          "waitFor": "form[data-step=code]"
+        },
+        {
+          "repeat": 5,
+          "steps": [
+            {
+              "fill": "form[data-step=code] input[name=code]",
+              "value": "000000"
+            },
+            {
+              "submit": "form[data-step=code]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

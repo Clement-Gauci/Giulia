@@ -126,6 +126,30 @@ python3 tools/export.py components <scratch>/project/components/bundle.css  dash
 python3 tools/export.py screen     dashboard/acces/ACC-01-connexion-v2.json   # planche d'un écran validé
 ```
 
+### Recette visuelle (étape 8 du process)
+
+`tools/recette.py` compare le vrai écran, en dev, à sa maquette validée. Pour chaque état et chaque largeur
+(375 et 1280px par défaut) : capture de la maquette, capture du vrai écran (Chrome sans interface piloté par
+`tools/recette/capture.mjs`, Node 22+, sans dépendance), carte des différences en rouge (Pillow) et pourcentage
+de pixels différents. Rapport : `<sortie>/index.html`, avec une colonne pour classer chaque écart (conforme,
+mineur, bloquant). Animations figées, barre de débogage Symfony retirée, fuseau Europe/Paris.
+
+```
+python3 tools/recette.py tools/recette/ACC-01.json --out /tmp/recette-acc01                 # mode démonstration
+python3 tools/recette.py tools/recette/ACC-01.json --out /tmp/recette-acc01 --mode parcours --etats A1,A2,B3
+python3 tools/recette.py tools/recette/ACC-02.json --out /tmp/recette-acc02 --mode parcours --cookie PHPSESSID=…
+```
+
+Les plans `tools/recette/<CODE>.json` listent, état par état, comment l'atteindre :
+- **mode démonstration** (`demo`) : une URL de dev, `/admin/_recette/<écran>/<état>`, qui rend le vrai gabarit
+  dans l'état voulu avec des données et une horloge figées (route de dev seulement, à fournir par giulia-dashboard) ;
+  c'est le seul moyen fiable pour les états liés au temps ou aux limiteurs (A3, B4, C1, accueil fermé ou en congés) ;
+- **mode parcours** (`path` + `steps`) : le vrai parcours, rempli et cliqué par le pilote (états « code
+  incorrect », « suspendue »…). Il crée de vraies demandes de code dans la base de dev : vider les limiteurs
+  entre deux passages. `prerequis` dans chaque plan dit quoi préparer.
+
+Le pourcentage est un indicateur, pas un verdict : on lit toujours les trois images.
+
 Les planches v1 (`*-v1.*`) ont été produites le 2026-11-18 par l'ancien script, puis déplacées
 telles quelles le 2026-11-27 ; les écrans suivants passent par `export.py screen`.
 
