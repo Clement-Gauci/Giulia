@@ -54,13 +54,13 @@ final class HomePageTest extends PublicSiteTestCase
     public function test_pizza_du_moment_shows_its_photo(): void
     {
         $client = static::createClient();
-        $this->useSpecial($client, self::aSpecial('bosphore'));
+        $this->useSpecial($client, self::aSpecial('anatra'));
 
         $crawler = $client->request('GET', '/');
 
         self::assertSelectorExists('.featured__photo');
         $img = $crawler->filter('.featured__photo img');
-        self::assertStringContainsString('images/specials/bosphore', $img->attr('src'));
+        self::assertStringContainsString('images/specials/anatra', $img->attr('src'));
         self::assertStringContainsString('La Diavola', $img->attr('alt'));
         self::assertNotEmpty($img->attr('width'), 'Les dimensions évitent un saut de mise en page au chargement.');
     }
