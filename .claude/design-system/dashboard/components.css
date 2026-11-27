@@ -644,3 +644,27 @@ a.ui-feature:hover { transform: translateY(-2px); }
   .ui-editrow.is-editing { grid-template-columns: minmax(0, 1fr) 140px; }
   .ui-editrow.is-editing .ui-editrow-detail-field, .ui-editrow.is-editing .ui-editrow-actions { grid-column: 1 / -1; }
 }
+
+/* ───── Niveau B des écrans de gestion (28/11) : icône de rubrique dans le titre ; variantes de CNT-01 (à valider) ───── */
+.ui-page-head[data-hue] h1 { display: flex; align-items: center; gap: 12px; }
+.ui-page-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: var(--ui-radius-md); background: var(--h); color: #ffffff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 4px 10px -4px var(--h); }
+.ui-page-head h1 .ui-page-icon { display: inline-grid; color: #ffffff; font-size: 0; line-height: 0; }
+.ui-page-icon svg { width: 18px; height: 18px; }
+.ui-sheet--page { box-shadow: none; }
+.ui-app:has(.ui-sheet--page) .ui-overlay { display: none; }
+.ui-lists--grid .ui-list-body { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 12px; padding: 12px; }
+.ui-lists--grid .ui-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 10px 8px; align-items: start; padding: 0 0 12px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); overflow: hidden; min-height: 0; }
+.ui-lists--grid .ui-row .ui-handle, .ui-lists--grid .ui-row .ui-row-desc, .ui-lists--grid .ui-row .ui-row-meta { display: none; }
+.ui-lists--grid .ui-row .ui-thumb { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 1; border-radius: 0; }
+.ui-lists--grid .ui-row .ui-row-main { grid-column: 1 / -1; padding: 0 12px; }
+.ui-lists--grid .ui-row .ui-row-price { text-align: left; padding-left: 12px; }
+.ui-lists--grid .ui-row .ui-switch { margin-right: 12px; }
+@media (min-width: 1024px) { .ui-sheet--page { left: 256px; width: auto; } }
+
+/* Liste éditable (ingrédients) — demandée par Clément le 28/11 : une ligne par élément, ajout, retrait, ordre */
+.ui-itemlist { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ui-item { display: grid; grid-template-columns: 24px minmax(0, 1fr) 40px; align-items: center; gap: 4px; }
+.ui-item .ui-input { height: 40px; }
+.ui-item .ui-icon-btn { color: var(--ui-muted-foreground); }
+.ui-item .ui-icon-btn:hover { color: var(--ui-destructive); background: var(--ui-destructive-subtle); }
+.ui-item-add { align-self: flex-start; margin-left: 28px; }
