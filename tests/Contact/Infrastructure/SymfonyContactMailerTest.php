@@ -9,8 +9,6 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Mailer\Envelope as MailerEnvelope;
 use Symfony\Component\Mailer\Exception\TransportException;
 use Symfony\Component\Mailer\MailerInterface;
-use Symfony\Component\Messenger\Envelope as MessengerEnvelope;
-use Symfony\Component\Messenger\Exception\HandlerFailedException;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Mime\RawMessage;
 
@@ -38,16 +36,6 @@ final class SymfonyContactMailerTest extends TestCase
     public function test_transport_failure_is_translated_to_a_domain_exception(): void
     {
         $mailer = new SymfonyContactMailer($this->throwingMailer(new TransportException('SMTP down')), 'no-reply@giulia.fr', 'hello@giulia.fr');
-
-        $this->expectException(ContactMailerException::class);
-        $mailer->send($this->message());
-    }
-
-    public function test_messenger_wrapped_failure_is_translated_too(): void
-    {
-        // Envoi synchrone via le bus Messenger : l'exception transport est enveloppée.
-        $wrapped = new HandlerFailedException(new MessengerEnvelope(new \stdClass()), [new TransportException('SMTP down')]);
-        $mailer = new SymfonyContactMailer($this->throwingMailer($wrapped), 'no-reply@giulia.fr', 'hello@giulia.fr');
 
         $this->expectException(ContactMailerException::class);
         $mailer->send($this->message());

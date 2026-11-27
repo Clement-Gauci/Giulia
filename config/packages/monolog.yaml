@@ -1,22 +1,18 @@
+# Sobriété disque : aucun journal ne grossit sans fin. Les fichiers tournent
+# chaque jour avec un nombre borné de copies ; en prod, les erreurs partent
+# sur stderr (journal du serveur, qui a sa propre rotation).
 monolog:
     channels:
         - deprecation # Deprecations are logged in the dedicated "deprecation" channel when it exists
-        - tracking # Scans des QR codes trackés (ex. lien antigaspi WhatsApp)
         - spam # Soumissions du formulaire de contact écartées par l'anti-spam
     handlers:
-        # Journal dédié aux scans trackés : actif dans tous les environnements,
-        # écrit toujours (pas de fingers_crossed) pour ne rien perdre.
-        tracking:
-            type: stream
-            path: "%kernel.logs_dir%/whatsapp_group_scans.log"
-            level: info
-            channels: ["tracking"]
-
         # Journal de l'anti-spam : chaque rejet avec son motif, pour pouvoir
         # mesurer ce qui est arrêté et ajuster les seuils sans deviner.
+        # 14 jours conservés.
         spam:
-            type: stream
+            type: rotating_file
             path: "%kernel.logs_dir%/contact_spam.log"
+            max_files: 14
             level: info
             channels: ["spam"]
 
@@ -24,10 +20,11 @@ when@dev:
     monolog:
         handlers:
             main:
-                type: stream
+                type: rotating_file
                 path: "%kernel.logs_dir%/%kernel.environment%.log"
+                max_files: 7
                 level: debug
-                channels: ["!event", "!tracking", "!spam"]
+                channels: ["!event", "!spam"]
             console:
                 type: console
                 process_psr_3_messages: false
@@ -36,15 +33,20 @@ when@dev:
 when@test:
     monolog:
         handlers:
+            # Les tests n'écrivent pas le journal anti-spam.
+            spam:
+                type: "null"
+                channels: ["spam"]
             main:
                 type: fingers_crossed
                 action_level: error
                 handler: nested
                 excluded_http_codes: [404, 405]
-                channels: ["!event", "!tracking", "!spam"]
+                channels: ["!event", "!spam"]
             nested:
-                type: stream
+                type: rotating_file
                 path: "%kernel.logs_dir%/%kernel.environment%.log"
+                max_files: 3
                 level: debug
 
 when@prod:
@@ -55,7 +57,7 @@ when@prod:
                 action_level: error
                 handler: nested
                 excluded_http_codes: [404, 405]
-                channels: ["!deprecation", "!tracking", "!spam"]
+                channels: ["!deprecation", "!spam"]
                 buffer_size: 50 # How many messages should be saved? Prevent memory leaks
             nested:
                 type: stream
