@@ -15,7 +15,7 @@ CONSOLE   = $(PHP) bin/console
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install env verifier deploy vendor cache db assets acces sauvegarde entretien
+.PHONY: help install env verifier deploy vendor cache db assets acces sauvegarde entretien diagnostic
 
 help: ## Affiche cette aide
 	@echo "Commandes disponibles (make <commande>) :"
@@ -74,3 +74,6 @@ sauvegarde: ## Sauvegarde la base maintenant (7 copies au plus, dans var/sauvega
 
 entretien: ## Entretien quotidien (sauvegarde, purge, cache) : à planifier, voir README
 	$(CONSOLE) app:entretien
+
+diagnostic: ## Prépare tools/diagnostic.php sous un nom aléatoire dans var/, à envoyer par FTP
+	@$(PHP) -r '$$f = "var/diagnostic-" . bin2hex(random_bytes(6)) . ".php"; @mkdir("var"); copy("tools/diagnostic.php", $$f); echo "✔ $$f : à envoyer par FTP, ouvrir, puis supprimer.\n";'
