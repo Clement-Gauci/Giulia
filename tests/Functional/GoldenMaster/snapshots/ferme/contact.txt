@@ -1,0 +1,322 @@
+HTTP 200
+Content-Type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact — Giulia, pizzeria napolitaine à Gorges (Clisson, Nantes)</title>
+    <meta name="description" content="Contactez la pizzeria Giulia à Gorges : question sur une commande, événement, allergie. Écrivez-nous ou appelez directement.">
+    <link rel="icon" href="/assets/images/giulia-EMPREINTE.png">
+    <meta name="ga-measurement-id" content="G-TEST00000">
+
+            <link rel="canonical" href="http://localhost/contact">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Giulia">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Contact — Giulia, pizzeria napolitaine à Gorges (Clisson, Nantes)">
+    <meta property="og:description" content="Contactez la pizzeria Giulia à Gorges : question sur une commande, événement, allergie. Écrivez-nous ou appelez directement.">
+    <meta property="og:url" content="http://localhost/contact">
+    <meta property="og:image" content="http://localhost/assets/images/giulia-EMPREINTE.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contact — Giulia, pizzeria napolitaine à Gorges (Clisson, Nantes)">
+    <meta name="twitter:description" content="Contactez la pizzeria Giulia à Gorges : question sur une commande, événement, allergie. Écrivez-nous ou appelez directement.">
+    <meta name="twitter:image" content="http://localhost/assets/images/giulia-EMPREINTE.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Giulia","url":"http://localhost","telephone":"+33285528742","servesCuisine":"Pizza napolitaine","priceRange":"€€","acceptsReservations":false,"image":"http://localhost/assets/images/giulia-EMPREINTE.png","hasMenu":"http://localhost/menu.pdf","address":{"@type":"PostalAddress","addressCountry":"FR","streetAddress":"1 rue de la Cité des Sports, Route de Saint-Fiacre","postalCode":"44190","addressLocality":"Gorges"},"geo":{"@type":"GeoCoordinates","latitude":47.1002191,"longitude":-1.3070557},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"18:00","closes":"21:30"}],"sameAs":["https://www.instagram.com/giulia_pizza_gorges/","https://www.facebook.com/GiuliaPizzaGorges/"]}</script>
+        
+<link rel="stylesheet" href="/assets/styles/app-EMPREINTE.css">
+<link rel="stylesheet" href="/assets/vendor/leaflet/dist/leaflet.min-EMPREINTE.css">
+<script type="importmap" data-turbo-track="reload">
+{
+    "imports": {
+        "app": "/assets/app-EMPREINTE.js",
+        "/assets/stimulus_bootstrap.js": "/assets/stimulus_bootstrap-EMPREINTE.js",
+        "/assets/styles/app.css": "data:application/javascript,",
+        "/assets/analytics/analytics.js": "/assets/analytics/analytics-EMPREINTE.js",
+        "@symfony/stimulus-bundle": "/assets/@symfony/stimulus-bundle/loader-EMPREINTE.js",
+        "/assets/consent/consent.js": "/assets/consent/consent-EMPREINTE.js",
+        "@hotwired/stimulus": "/assets/vendor/@hotwired/stimulus/stimulus.index-EMPREINTE.js",
+        "/assets/@symfony/stimulus-bundle/controllers.js": "/assets/@symfony/stimulus-bundle/controllers-EMPREINTE.js",
+        "/assets/@symfony/ux-turbo/turbo_controller.js": "/assets/@symfony/ux-turbo/turbo_controller-EMPREINTE.js",
+        "/assets/@symfony/ux-turbo/mercure_stream_source_element.js": "/assets/@symfony/ux-turbo/mercure_stream_source_element-EMPREINTE.js",
+        "/assets/controllers/char_counter_controller.js": "/assets/controllers/char_counter_controller-EMPREINTE.js",
+        "/assets/controllers/contact_form_controller.js": "/assets/controllers/contact_form_controller-EMPREINTE.js",
+        "/assets/controllers/cookie_consent_controller.js": "/assets/controllers/cookie_consent_controller-EMPREINTE.js",
+        "/assets/controllers/hello_controller.js": "/assets/controllers/hello_controller-EMPREINTE.js",
+        "/assets/controllers/live_status_controller.js": "/assets/controllers/live_status_controller-EMPREINTE.js",
+        "/assets/controllers/map_controller.js": "/assets/controllers/map_controller-EMPREINTE.js",
+        "/assets/controllers/pizza_slider_controller.js": "/assets/controllers/pizza_slider_controller-EMPREINTE.js",
+        "@hotwired/turbo": "/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js",
+        "leaflet": "/assets/vendor/leaflet/leaflet.index-EMPREINTE.js",
+        "leaflet/dist/leaflet.min.css": "data:application/javascript,",
+        "/assets/controllers/csrf_protection_controller.js": "/assets/controllers/csrf_protection_controller-EMPREINTE.js",
+        "admin": "/assets/admin-EMPREINTE.js",
+        "/assets/styles/admin.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'/assets/styles/admin-EMPREINTE.css'}))"
+    }
+}
+</script><script data-turbo-track="reload">
+if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (function () {
+    const script = document.createElement('script');
+    script.src = 'https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js';
+    if (document.currentScript?.nonce) script.nonce = document.currentScript.nonce;
+    script.setAttribute('crossorigin', 'anonymous');
+    script.setAttribute('integrity', 'sha384-ie1x72Xck445i0j4SlNJ5W5iGeL3Dpa0zD48MZopgWsjNB/lt60SuG1iduZGNnJn');
+    script.setAttribute('data-turbo-track', 'reload');
+    document.head.appendChild(script);
+})();
+</script>
+<link rel="modulepreload" href="/assets/app-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/stimulus_bootstrap-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/analytics/analytics-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/loader-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/consent/consent-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/vendor/@hotwired/stimulus/stimulus.index-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/controllers-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/@symfony/ux-turbo/turbo_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/@symfony/ux-turbo/mercure_stream_source_element-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/char_counter_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/contact_form_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/cookie_consent_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/hello_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/live_status_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/map_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/pizza_slider_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/vendor/leaflet/leaflet.index-EMPREINTE.js">
+<script type="module" data-turbo-track="reload">import 'app';</script></head>
+<body>
+    <div class="page" data-controller="cookie-consent">
+        <div class="container">
+            <div class="topbar">
+    <a href="/" class="brand">
+        <img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia" class="brand__logo">
+        <span class="brand__kicker">Pizzeria napolitaine · Gorges</span>
+    </a>
+    <div class="badge badge--closed"
+     data-controller="live-status" data-live-status-url-value="/api/status">
+    <span class="badge__dot"></span>
+    <span data-live-status-target="label">Fermé</span>
+</div>
+
+</div>
+<nav class="nav">
+    <a href="/">Accueil</a>
+    <a href="/nos-pizzas">Carte</a>
+    <a href="/contact" aria-current="page">Contact</a>
+</nav>
+                
+        <div class="crumbs">
+        <a href="/">Accueil</a>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+        <span class="crumbs__here">Contact</span>
+    </div>
+
+        <div class="page-head">
+        <div class="eyebrow"><span class="eyebrow__dot"></span><span class="eyebrow__label">On vous répond vite</span></div>
+        <h1 class="page-title">Contactez-nous</h1>
+        <p class="page-lede">Une question sur une commande, un événement à organiser, une allergie à signaler ? Écrivez-nous ou appelez la pizzeria directement — <strong>on trouve toujours une solution.</strong></p>
+    </div>
+
+        <div class="chips">
+        <a href="tel:+33285528742" class="chip chip--dark">
+            <span class="chip__icon ic-terra"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a3138" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+            <span class="chip__body"><span class="chip__k">Appeler</span><span class="chip__v">02 85 52 87 42</span></span>
+        </a>
+        <a href="mailto:hello@giulia-pizza-gorges.fr" class="chip chip--light">
+            <span class="chip__icon ic-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg></span>
+            <span class="chip__body"><span class="chip__k">Écrire</span><span class="chip__v">hello@giulia-pizza-gorges.fr</span></span>
+        </a>
+    </div>
+
+        <section class="panel panel--form">
+        
+        
+        <div class="panel__head panel__head--mb16">
+            <span class="panel__icon ic-warm"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+            <h2 class="panel__title">Écrivez-nous un mot</h2>
+        </div>
+
+        <form name="contact" method="post" data-controller="contact-form" data-action="submit-&gt;contact-form#submit">
+            <div class="field-row">
+                <label class="field">
+                    <span class="field__label">Votre nom</span>
+                    <input type="text" id="contact_name" name="contact[name]" required="required" class="field__input" placeholder="Prénom Nom" />
+                    
+                </label>
+                <label class="field">
+                    <span class="field__label">Téléphone <span class="field__opt">(facultatif)</span></span>
+                    <input type="tel" id="contact_phone" name="contact[phone]" class="field__input" placeholder="06 12 34 56 78" />
+                    
+                </label>
+            </div>
+            <label class="field field--mt">
+                <span class="field__label">Votre email</span>
+                <input type="email" id="contact_email" name="contact[email]" required="required" class="field__input" placeholder="vous@email.fr" />
+                
+            </label>
+            <label class="field field--mt">
+                <span class="field__label">Sujet</span>
+                <select id="contact_subject" name="contact[subject]" class="field__input"><option value="general" selected="selected">Une question générale</option><option value="cc">Une commande click &amp; collect</option><option value="event">Un événement / grande commande</option><option value="allergy">Une allergie ou un régime</option><option value="other">Autre</option></select>
+                
+            </label>
+            <label class="field field--mt" data-controller="char-counter" data-char-counter-max-value="600">
+                <span class="field__label field__label--row"><span>Votre message</span><span class="field__count" data-char-counter-target="out">0/600</span></span>
+                <textarea id="contact_message" name="contact[message]" required="required" class="field__input" rows="4" maxlength="600" placeholder="Dites-nous tout…" data-char-counter-target="input" data-action="input-&gt;char-counter#update"></textarea>
+                
+            </label>
+
+            <input type="hidden" id="contact_ts" name="contact[ts]" value="JETON" />
+                        <div class="field-extra" aria-hidden="true">
+                <input type="text" id="contact_site_53371d39" name="contact[site_53371d39]" autocomplete="off" tabindex="-1" />
+            </div>
+
+            <button type="submit" class="btn-send">
+                <span class="btn-send__label">
+                    Envoyer le message
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+                </span>
+                <span class="btn-send__loading">
+                    <span class="btn-send__spinner" aria-hidden="true"></span>
+                    Envoi en cours…
+                </span>
+            </button>
+            <p class="form-hint">Votre message nous est envoyé par e-mail. Nous vous répondons en général sous 24 h.</p>
+        <input type="hidden" id="contact__token" name="contact[_token]" data-controller="csrf-protection" value="csrf-token" /></form>
+    </section>
+
+        <section class="panel">
+        <div class="panel__head">
+            <span class="panel__icon ic-blue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+            <h2 class="panel__title">Nous trouver</h2>
+        </div>
+        <div class="map">
+            <div class="map__canvas"
+                 data-controller="map"
+                 data-map-lat-value="47.1002191"
+                 data-map-lng-value="-1.3070557"
+                 data-map-zoom-value="16"
+                 data-map-directions-url-value="https://www.google.com/maps/place/Giulia+Pizza/@47.1002227,-1.3092444,17z/data=!3m1!4b1!4m5!3m4!1s0x4805df923be8ea77:0xf414c4590f3252a1!8m2!3d47.1002191!4d-1.3070557?hl=fr"></div>
+                        <span class="map__pin"><svg width="30" height="30" viewBox="0 0 24 24" fill="#b3743f" stroke="#fffdf8" stroke-width="1.4" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3" fill="#fffdf8" stroke="none"></circle></svg></span>
+            <a href="https://www.google.com/maps/place/Giulia+Pizza/@47.1002227,-1.3092444,17z/data=!3m1!4b1!4m5!3m4!1s0x4805df923be8ea77:0xf414c4590f3252a1!8m2!3d47.1002191!4d-1.3070557?hl=fr" target="_blank" rel="noopener" class="map__open">Ouvrir dans Maps <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg></a>
+        </div>
+        <div class="access">
+            <div class="access__row"><svg class="ico--t2" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges<br><span class="access__sub">À 5 min de Clisson · 25 min de Nantes</span></span></div>
+            <div class="access__row"><svg class="ico--t2" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="16" r="1"></circle><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Parking gratuit devant la pizzeria</span></div>
+        </div>
+    </section>
+
+    <div id="contact" class="hours">
+    <h2 class="hours__title">Horaires d’ouverture · Giulia · Gorges</h2>
+            <div class="hours__row">
+            <span class="hours__day">Lundi (aujourd’hui)</span>
+            <span class="hours__val">Fermé</span>
+        </div>
+            <div class="hours__row">
+            <span class="hours__day">Mardi</span>
+            <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
+        </div>
+            <div class="hours__row">
+            <span class="hours__day">Mercredi</span>
+            <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
+        </div>
+            <div class="hours__row">
+            <span class="hours__day">Jeudi</span>
+            <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
+        </div>
+            <div class="hours__row">
+            <span class="hours__day">Vendredi</span>
+            <span class="hours__val">10h – 14h30 · 17h – 22h</span>
+        </div>
+            <div class="hours__row">
+            <span class="hours__day">Samedi</span>
+            <span class="hours__val">10h – 14h30 · 17h – 22h</span>
+        </div>
+            <div class="hours__row">
+            <span class="hours__day">Dimanche</span>
+            <span class="hours__val">18h – 21h30</span>
+        </div>
+        <div class="note note--tight">
+        <svg class="ico--t1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+        <p>Nous proposons les <strong>grandes pizzas à la demande</strong>, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.</p>
+    </div>
+    <div class="hours__coords">
+        <div class="coord coord--top"><svg class="ico--t2" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges</span></div>
+        <div class="coord"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a href="tel:+33285528742">02 85 52 87 42</a></div>
+        <div class="coord"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg><a href="mailto:hello@giulia-pizza-gorges.fr">hello@giulia-pizza-gorges.fr</a></div>
+    </div>
+</div>
+
+            <div class="footer">
+    <div class="footer__links">
+        <a href="/nos-pizzas">Nos pizzas</a>
+        <span class="footer__sep">·</span>
+        <a href="/menu.pdf?v=MTIME">Carte</a>
+        <span class="footer__sep">·</span>
+        <a href="/contact">Contact</a>
+        <span class="footer__sep">·</span>
+        <a href="/mentions-legales">Mentions légales</a>
+        <span class="footer__sep">·</span>
+        <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
+    </div>
+    <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges</div>
+    <div class="footer__credit">Photos et community management assurés avec <span class="footer__heart" aria-hidden="true">♥</span> par
+        <a href="https://www.instagram.com/comchloe_/" target="_blank" rel="noopener me">Chloé Laroche</a></div>
+</div>
+        </div>
+        <div class="cookie-zone">
+        <div class="cookie-banner" data-cookie-consent-target="banner" hidden>
+        <div class="cookie-banner__ghost" aria-hidden="true">🍪</div>
+        <div class="cookie-banner__head">
+            <div class="cookie-banner__badge" aria-hidden="true">🍪</div>
+            <div class="cookie-banner__head-body">
+                <div class="cookie-banner__eyebrow">Chez Giulia, on aime les cookies</div>
+                <h2 class="cookie-banner__title">Un p'tit cookie avec ça&nbsp;?</h2>
+                <p class="cookie-banner__text">Comme à la maison, on utilise quelques cookies pour que le site tourne bien et pour savoir quelles pizzas vous font de l'œil. Rien de piquant, promis&nbsp;— c'est vous qui choisissez la garniture. <a href="/mentions-legales">En savoir plus</a></p>
+            </div>
+        </div>
+
+        <div class="cookie-prefs" data-cookie-consent-target="prefs" hidden>
+            <div class="cookie-pref cookie-pref--locked">
+                <span class="cookie-pref__emoji" aria-hidden="true">🧀</span>
+                <span class="cookie-pref__body">
+                    <span class="cookie-pref__name">La pâte de base</span>
+                    <span class="cookie-pref__desc">Indispensables au bon fonctionnement du site.</span>
+                </span>
+                <span class="cookie-pref__tag">Toujours actif</span>
+            </div>
+            <button type="button" class="cookie-pref" data-action="cookie-consent#toggleAnalytics">
+                <span class="cookie-pref__emoji" aria-hidden="true">📊</span>
+                <span class="cookie-pref__body">
+                    <span class="cookie-pref__name">La garniture (mesure d'audience)</span>
+                    <span class="cookie-pref__desc">Pour voir quelles pages vous régalent le plus.</span>
+                </span>
+                <span class="ck-switch" role="switch" aria-checked="false" data-cookie-consent-target="analyticsToggle"></span>
+            </button>
+            <button type="button" class="cookie-pref" data-action="cookie-consent#toggleMarketing">
+                <span class="cookie-pref__emoji" aria-hidden="true">🌶️</span>
+                <span class="cookie-pref__body">
+                    <span class="cookie-pref__name">Le supplément piquant (marketing)</span>
+                    <span class="cookie-pref__desc">Des offres et nouveautés qui vous ressemblent.</span>
+                </span>
+                <span class="ck-switch" role="switch" aria-checked="false" data-cookie-consent-target="marketingToggle"></span>
+            </button>
+        </div>
+
+        <div class="cookie-actions">
+            <button type="button" class="cookie-btn cookie-btn--accept" data-action="cookie-consent#acceptAll">Tout accepter, régalez-moi&nbsp;!</button>
+            <button type="button" class="cookie-btn cookie-btn--refuse" data-action="cookie-consent#refuseAll">Le strict nécessaire</button>
+        </div>
+        <button type="button" class="cookie-link" data-cookie-consent-target="prefsButton" data-action="cookie-consent#openPrefs">Composer ma recette</button>
+        <button type="button" class="cookie-link" data-cookie-consent-target="saveButton" data-action="cookie-consent#saveChoices" hidden>Enregistrer mes choix</button>
+    </div>
+
+        <button type="button" class="cookie-chip" data-cookie-consent-target="chip" data-action="cookie-consent#reopen" hidden>
+        <span class="cookie-chip__emoji" aria-hidden="true">🍪</span>
+        Gérer les cookies
+    </button>
+</div>
+
+    </div>
+</body>
+</html>

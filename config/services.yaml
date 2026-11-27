@@ -91,3 +91,20 @@ when@test:
         App\Menu\Infrastructure\YamlSpecialRepository:
             public: true
             arguments: { $file: '%giulia.data_dir%/special.yaml' }
+
+        # Golden master du site public : chaque scénario remplace l'horloge et
+        # les sources de contenu (public = non inliné, donc remplaçable).
+        App\Shared\Infrastructure\SystemClock:
+            public: true
+        App\Menu\Infrastructure\YamlMenuRepository:
+            public: true
+            arguments: { $file: '%giulia.data_dir%/menu.yaml' }
+        App\Opening\Infrastructure\YamlScheduleRepository:
+            public: true
+            arguments: { $file: '%giulia.data_dir%/hours.yaml' }
+        App\Opening\Infrastructure\YamlClosureRepository:
+            public: true
+            arguments: { $file: '%giulia.data_dir%/closures.yaml' }
+        App\Shared\Infrastructure\YamlEstablishmentRepository:
+            public: true
+            arguments: { $file: '%giulia.data_dir%/establishment.yaml' }
