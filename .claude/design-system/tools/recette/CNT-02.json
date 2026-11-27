@@ -1,7 +1,7 @@
 {
   "code": "CNT-02",
   "title": "Pizza du moment",
-  "screen": "../../dashboard/contenus/CNT-02-pizza-du-moment.json",
+  "screen": "../../dashboard/contenus/CNT-02-pizza-du-moment-v1.json",
   "base_url": "http://giulia-pizza-gorges.local",
   "prerequis": [
     "Connecté au dashboard : passer --cookie NOM=valeur (cookie de session copié du navigateur) pour le mode parcours.",

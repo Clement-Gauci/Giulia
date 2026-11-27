@@ -104,6 +104,8 @@ dashboard/
     ├── ACC-02-accueil-v2.specs.md    sources des blocs vedettes, couleurs de rubrique, checklist d'acceptation
     ├── ACC-02-accueil-v2.json        configuration de la planche
     ├── src/AccueilValide.dc.html     composant du canevas, source de la planche
+    ├── ACC-04-acces-v1.html          adresses autorisées : ajout, retrait, seule adresse (validé v1) + .specs.md, .json
+    ├── src/Acces.dc.html             composant du canevas « Dashboard · Contenus » (lot 2)
     ├── ACC-01-connexion-v1.html      v1 en production jusqu'au portage de la v2 (archives)
     ├── ACC-02-accueil-v1.html        /admin v1, en production jusqu'au portage de la v2 (archives)
     ├── ACC-03-email-v1.html          gabarit e-mail du code (tableaux, mode sombre, CID, aucun lien)
@@ -113,6 +115,12 @@ dashboard/
     ├── CNT-01-pizzas-v1.html         /admin/pizzas : liste, tiroir, photo, suppression… (validé v1)
     ├── CNT-01-pizzas-v1.specs.md     données, comportements, patterns communs réutilisables, checklist
     ├── CNT-01-pizzas-v1.json         configuration de la planche
+    ├── CNT-02-pizza-du-moment-v1.*   formulaire unique, interrupteur, photo (validé v1, lot 1)
+    ├── CNT-04-fermetures-v1.*        liste datée, ajout en fenêtre, passées gardées 30 jours (validé v1, lot 1)
+    ├── CNT-05-annonce-v1.*           message unique, programmation facultative, aperçu (validé v1, lot 1)
+    ├── CNT-06-carte-pdf-v1.*         remplacement du PDF à la même adresse (validé v1, lot 2)
+    ├── CNT-08-liens-v1.*             liens et coordonnées, un interrupteur par lien (validé v1, lot 2)
+    ├── CNT-03-horaires.json, CNT-07-supplements.json   en cours de validation
     └── src/                          composants du canevas (sources des planches, y compris écrans en validation)
 ```
 

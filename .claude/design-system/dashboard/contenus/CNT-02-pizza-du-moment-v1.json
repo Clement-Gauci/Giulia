@@ -2,8 +2,8 @@
   "title": "CNT-02 Pizza du moment",
   "code": "CNT-02",
   "version": "v1",
-  "status": "À valider",
-  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "status": "Validé v1 · 28/11/2026",
+  "intro": "Validé par Clément le 28/11/2026. Specs : CNT-02-pizza-du-moment-v1.specs.md.",
   "component": "src/PizzaDuMoment.dc.html",
   "tokens_css": "../tokens.css",
   "components_css": "../components.css",
@@ -44,7 +44,7 @@
         "dirty": false,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Formulaire unique : interrupteur « Afficher sur le site », nom, prix, accroche (40 car.), présentation (400 car.), ingrédients en liste éditable, tags, photo facultative."
     },
     {
       "id": "B",
@@ -63,7 +63,7 @@
         "dirty": false,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Interrupteur coupé : pastille « Masquée » ; l’accueil du site montre alors la pizza signature. Les champs restent enregistrés."
     },
     {
       "id": "C",
@@ -82,7 +82,7 @@
         "dirty": true,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Barre flottante « Modifications non enregistrées » dès le premier changement : Annuler / Enregistrer (choix 1A)."
     },
     {
       "id": "D",
@@ -101,7 +101,7 @@
         "dirty": true,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Erreur : alerte récapitulative + message sous le champ ; rien n’est enregistré."
     },
     {
       "id": "E",
@@ -120,7 +120,7 @@
         "dirty": false,
         "showToast": true
       },
-      "spec": ""
+      "spec": "Toast « Pizza du moment enregistrée. » avec « Voir sur le site »."
     },
     {
       "id": "F",
@@ -139,8 +139,8 @@
         "dirty": true,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Photo en cours d’optimisation (même composant que CNT-01)."
     }
   ],
-  "out": "CNT-02-pizza-du-moment.html"
+  "out": "CNT-02-pizza-du-moment-v1.html"
 }

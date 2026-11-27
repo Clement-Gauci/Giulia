@@ -1,7 +1,7 @@
 {
   "code": "CNT-08",
   "title": "Liens et coordonnées",
-  "screen": "../../dashboard/contenus/CNT-08-liens.json",
+  "screen": "../../dashboard/contenus/CNT-08-liens-v1.json",
   "base_url": "http://giulia-pizza-gorges.local",
   "prerequis": [
     "Connecté au dashboard : passer --cookie NOM=valeur (cookie de session copié du navigateur) pour le mode parcours.",

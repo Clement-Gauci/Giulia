@@ -2,8 +2,8 @@
   "title": "CNT-05 Annonce",
   "code": "CNT-05",
   "version": "v1",
-  "status": "À valider",
-  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "status": "Validé v1 · 28/11/2026",
+  "intro": "Validé par Clément le 28/11/2026. Specs : CNT-05-annonce-v1.specs.md.",
   "component": "src/Annonce.dc.html",
   "tokens_css": "../tokens.css",
   "components_css": "../components.css",
@@ -49,7 +49,7 @@
         "showToast": false,
         "toastText": "Annonce enregistrée et affichée sur le site."
       },
-      "spec": ""
+      "spec": "Interrupteur, titre (60 car.), texte facultatif (200 car.), aperçu du bandeau tel qu’affiché en haut du site."
     },
     {
       "id": "B",
@@ -73,7 +73,7 @@
         "showToast": false,
         "toastText": "Annonce enregistrée et affichée sur le site."
       },
-      "spec": ""
+      "spec": "Programmation facultative du … au … inclus : pastille « Programmée · 1er – 31 déc. »."
     },
     {
       "id": "C",
@@ -97,7 +97,7 @@
         "showToast": false,
         "toastText": "Annonce enregistrée et affichée sur le site."
       },
-      "spec": ""
+      "spec": "Inactive : aperçu « Aucune annonce : le haut du site reste vide »."
     },
     {
       "id": "D",
@@ -121,7 +121,7 @@
         "showToast": false,
         "toastText": "Annonce enregistrée et affichée sur le site."
       },
-      "spec": ""
+      "spec": "Barre « Modifications non enregistrées » (1A)."
     },
     {
       "id": "E",
@@ -145,8 +145,8 @@
         "showToast": true,
         "toastText": "Annonce enregistrée et affichée sur le site."
       },
-      "spec": ""
+      "spec": "Toast « Annonce enregistrée et affichée sur le site »."
     }
   ],
-  "out": "CNT-05-annonce.html"
+  "out": "CNT-05-annonce-v1.html"
 }

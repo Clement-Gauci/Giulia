@@ -2,8 +2,8 @@
   "title": "CNT-04 Fermetures exceptionnelles",
   "code": "CNT-04",
   "version": "v1",
-  "status": "À valider",
-  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "status": "Validé v1 · 28/11/2026",
+  "intro": "Validé par Clément le 28/11/2026. Specs : CNT-04-fermetures-v1.specs.md.",
   "component": "src/Fermetures.dc.html",
   "tokens_css": "../tokens.css",
   "components_css": "../components.css",
@@ -49,7 +49,7 @@
         "errAria": "false",
         "reopen": "dimanche 27 décembre"
       },
-      "spec": ""
+      "spec": "Aucune fermeture (état réel aujourd’hui) : état vide et « Ajouter une fermeture »."
     },
     {
       "id": "B",
@@ -73,7 +73,7 @@
         "errAria": "false",
         "reopen": "dimanche 27 décembre"
       },
-      "spec": ""
+      "spec": "À venir puis passées ; passées gardées 30 jours puis effacées automatiquement (3A). Exemples."
     },
     {
       "id": "C",
@@ -97,7 +97,7 @@
         "errAria": "false",
         "reopen": "dimanche 27 décembre"
       },
-      "spec": ""
+      "spec": "Fermeture en cours : alerte « Le site affiche « En congés » jusqu’au … » et badge « En cours »."
     },
     {
       "id": "D",
@@ -121,7 +121,7 @@
         "errAria": "false",
         "reopen": "dimanche 27 décembre"
       },
-      "spec": ""
+      "spec": "Ajout en petite fenêtre (2A) : Du, Au inclus, motif interne, aperçu de l’affichage du site."
     },
     {
       "id": "E",
@@ -145,7 +145,7 @@
         "errAria": "true",
         "reopen": "dimanche 27 décembre"
       },
-      "spec": ""
+      "spec": "Chevauchement : alerte, rien n’est enregistré."
     },
     {
       "id": "F",
@@ -169,7 +169,7 @@
         "errAria": "false",
         "reopen": "dimanche 27 décembre"
       },
-      "spec": ""
+      "spec": "Suppression confirmée (alertdialog)."
     },
     {
       "id": "G",
@@ -193,8 +193,8 @@
         "errAria": "false",
         "reopen": "dimanche 27 décembre"
       },
-      "spec": ""
+      "spec": "Toast « Fermeture ajoutée : du … au … »."
     }
   ],
-  "out": "CNT-04-fermetures.html"
+  "out": "CNT-04-fermetures-v1.html"
 }

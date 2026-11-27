@@ -2,8 +2,8 @@
   "title": "CNT-06 Carte PDF",
   "code": "CNT-06",
   "version": "v1",
-  "status": "À valider",
-  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "status": "Validé v1 · 28/11/2026",
+  "intro": "Validé par Clément le 28/11/2026. Specs : CNT-06-carte-pdf-v1.specs.md.",
   "component": "src/CartePDF.dc.html",
   "tokens_css": "../tokens.css",
   "components_css": "../components.css",
@@ -39,7 +39,7 @@
         "hasErr": false,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Fichier en ligne : nom, poids, date de mise en ligne, « Voir » ; zone d’envoi (PDF, 20 Mo au plus)."
     },
     {
       "id": "B",
@@ -53,7 +53,7 @@
         "hasErr": false,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Envoi avec barre de progression et « Annuler »."
     },
     {
       "id": "C",
@@ -67,7 +67,7 @@
         "hasErr": true,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Mauvais format : alerte, rien n’est remplacé."
     },
     {
       "id": "D",
@@ -81,8 +81,8 @@
         "hasErr": false,
         "showToast": true
       },
-      "spec": ""
+      "spec": "Carte remplacée à la même adresse (liens partagés toujours valables) ; toast."
     }
   ],
-  "out": "CNT-06-carte-pdf.html"
+  "out": "CNT-06-carte-pdf-v1.html"
 }

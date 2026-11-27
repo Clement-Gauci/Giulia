@@ -2,8 +2,8 @@
   "title": "CNT-08 Liens et coordonnées",
   "code": "CNT-08",
   "version": "v1",
-  "status": "À valider",
-  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "status": "Validé v1 · 28/11/2026",
+  "intro": "Validé par Clément le 28/11/2026. Specs : CNT-08-liens-v1.specs.md.",
   "component": "src/Liens.dc.html",
   "tokens_css": "../tokens.css",
   "components_css": "../components.css",
@@ -41,7 +41,7 @@
         "dirty": false,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Trois groupes ; chaque lien a son interrupteur, son champ et « Tester ↗ » (nouvel onglet). Aides : téléphone et e-mail jamais vides (mentions légales), itinéraire désactivé = lien Maps calculé depuis l’adresse."
     },
     {
       "id": "B",
@@ -57,7 +57,7 @@
         "dirty": true,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Lien désactivé : ligne atténuée, pastille « Masqué sur le site », adresse conservée et modifiable."
     },
     {
       "id": "C",
@@ -73,7 +73,7 @@
         "dirty": true,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Validation en ligne : https et domaine attendu ; message qui dit quoi copier."
     },
     {
       "id": "D",
@@ -89,8 +89,8 @@
         "dirty": false,
         "showToast": true
       },
-      "spec": ""
+      "spec": "Toast « Liens enregistrés »."
     }
   ],
-  "out": "CNT-08-liens.html"
+  "out": "CNT-08-liens-v1.html"
 }
