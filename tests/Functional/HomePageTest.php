@@ -3,12 +3,12 @@ namespace App\Tests\Functional;
 
 use App\Menu\Domain\MonthlySpecial;
 use App\Menu\Domain\SpecialRepositoryInterface;
-use App\Menu\Infrastructure\YamlSpecialRepository;
+use App\Menu\Infrastructure\Doctrine\DoctrineSpecialRepository;
 use App\Shared\Domain\Money;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Support\PublicSiteTestCase;
 
-final class HomePageTest extends WebTestCase
+final class HomePageTest extends PublicSiteTestCase
 {
     public function test_home_renders_key_blocks(): void
     {
@@ -97,7 +97,7 @@ final class HomePageTest extends WebTestCase
         $client->disableReboot();
         // HomeController dépend de l'interface, aliasée vers le service concret :
         // c'est ce dernier qu'il faut remplacer.
-        static::getContainer()->set(YamlSpecialRepository::class, new class($special) implements SpecialRepositoryInterface {
+        static::getContainer()->set(DoctrineSpecialRepository::class, new class($special) implements SpecialRepositoryInterface {
             public function __construct(private ?MonthlySpecial $special) {}
 
             public function current(): ?MonthlySpecial

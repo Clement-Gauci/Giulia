@@ -20,10 +20,15 @@ final readonly class Money
         return $this->cents;
     }
 
+    /** Montant sans le symbole, par exemple « 1,50 ». */
+    public function amount(): string
+    {
+        return number_format($this->cents / 100, 2, ',', "\u{00A0}");
+    }
+
     public function format(): string
     {
-        $euros = number_format($this->cents / 100, 2, ',', "\u{00A0}");
-        return $euros . "\u{00A0}€";
+        return $this->amount() . "\u{00A0}€";
     }
 
     public function equals(self $other): bool

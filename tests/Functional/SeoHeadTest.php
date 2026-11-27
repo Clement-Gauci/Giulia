@@ -1,9 +1,9 @@
 <?php
 namespace App\Tests\Functional;
 
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Support\PublicSiteTestCase;
 
-final class SeoHeadTest extends WebTestCase
+final class SeoHeadTest extends PublicSiteTestCase
 {
     public function test_home_exposes_canonical_and_social_tags(): void
     {

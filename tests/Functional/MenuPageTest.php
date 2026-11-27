@@ -1,9 +1,9 @@
 <?php
 namespace App\Tests\Functional;
 
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Support\PublicSiteTestCase;
 
-final class MenuPageTest extends WebTestCase
+final class MenuPageTest extends PublicSiteTestCase
 {
     public function test_menu_index_lists_categories(): void
     {

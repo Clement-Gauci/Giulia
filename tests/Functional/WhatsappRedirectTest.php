@@ -2,9 +2,9 @@
 namespace App\Tests\Functional;
 
 use App\Shared\Domain\EstablishmentRepositoryInterface;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Support\PublicSiteTestCase;
 
-final class WhatsappRedirectTest extends WebTestCase
+final class WhatsappRedirectTest extends PublicSiteTestCase
 {
     public function test_join_whatsapp_group_redirects_to_configured_url(): void
     {
