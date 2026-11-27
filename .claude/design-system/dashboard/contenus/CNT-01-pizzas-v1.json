@@ -323,7 +323,7 @@
         "showToast": false,
         "toastText": "Margherita enregistrée."
       },
-      "spec": "Envoi d'une photo brute (JPG, PNG, HEIC ≤ 20 Mo) : barre de progression, poids avant / après."
+      "spec": "Envoi d’une photo (JPEG, PNG ou WebP, ≤ 20 Mo ; HEIC converti par le navigateur quand il le peut) : barre de progression, poids avant / après."
     },
     {
       "id": "P2",

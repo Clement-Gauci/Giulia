@@ -1,7 +1,7 @@
 # CNT-01 Pizzas v1 — specs et checklist d'acceptation
 
 **Statut : Validé v1 le 28/11/2026** (Clément : 1A tiroir latéral, 2A lignes par catégorie ; ingrédients en liste
-éditable et diamètre facultatif demandés en commentaire). Premier écran de gestion : il fixe les **patterns
+éditable et diamètre facultatif demandés en commentaire). Correction du 28/11 : formats photo JPEG, PNG, WebP (pas de HEIC côté serveur). Premier écran de gestion : il fixe les **patterns
 communs** réutilisés par tous les écrans Contenus (section dédiée plus bas).
 Référence visuelle : canevas « Dashboard · Contenus », page « CNT-01 Pizzas »
 (https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-cnt01). Planche statique : `CNT-01-pizzas-v1.html`.
@@ -57,13 +57,16 @@ T1 pizza masquée (toast) · R1 réordonner. Mobile 390px et ordinateur 1280px p
 
 ## Envoi de photo (composant commun)
 
-- Formats JPG, PNG, HEIC, jusqu'à 20 Mo ; glisser-déposer ou galerie (mobile : appareil photo ou galerie).
+- Formats acceptés par le serveur : **JPEG, PNG et WebP**, jusqu'à 20 Mo (GD sur l'hébergement ne décode pas le HEIC).
+  Glisser-déposer ou galerie (mobile : appareil photo ou galerie). Le HEIC n'est pris que si le navigateur le convertit
+  avant l'envoi (iOS fournit du JPEG au champ fichier ; conversion par canvas quand le navigateur sait lire l'image) ;
+  sinon, message clair : « Format non pris en charge. Exportez la photo en JPEG. »
 - Pendant le traitement : vignette floutée, « Optimisation de la photo… », barre de progression, nom et poids.
 - Traitement serveur : recadrage carré (centre par défaut), puis 760px et 380px en WebP (comme les photos actuelles).
 - Photo en place : vignette 112px, « Carrée, 760 × 760 px, optimisée automatiquement », Remplacer, Recadrer, Supprimer.
 - **Recadrer** : fenêtre avec l'image dans un carré, déplacement à la souris ou au doigt, zoom 100 à 300 %,
   Annuler / Appliquer ; au clavier, flèches pour déplacer et +/− pour zoomer.
-- Erreurs : « Ce fichier n'est pas une image. » / « Photo trop lourde (24 Mo) : 20 Mo au plus. »
+- Erreurs : « Format non pris en charge. Exportez la photo en JPEG. » / « Photo trop lourde (24 Mo) : 20 Mo au plus. »
 
 ## Patterns communs (à réutiliser)
 
@@ -98,7 +101,7 @@ Captures à **375px** et **1280px** comparées à `CNT-01-pizzas-v1.html` ; éca
 - [ ] Ingrédients : ajout, retrait, réordonnancement ; ordre repris sur le site.
 - [ ] Diamètre vide par défaut, placeholder 33, vide = 33 cm ; badge seulement si différent.
 - [ ] Une seule signature ; activer la signature d'une pizza la retire de l'autre.
-- [ ] Photo : HEIC accepté, progression, recadrage carré, 760 et 380px en WebP.
+- [ ] Photo : JPEG, PNG, WebP ; HEIC converti par le navigateur quand il le peut, sinon message « Format non pris en charge » ; progression, recadrage carré, 760 et 380px en WebP.
 - [ ] 14 allergènes, badge « Allergènes à renseigner » tant qu'aucun n'est coché.
 - [ ] Suppression confirmée, toast après enregistrement.
 - [ ] Focus visible partout, aucune couleur hors `tokens.css`.
