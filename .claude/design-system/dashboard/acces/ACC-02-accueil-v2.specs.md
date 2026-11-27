@@ -44,6 +44,7 @@ Seuils : 640px (2 colonnes), 1024px (barre latérale, bento 3/5 + 2/5).
 | Horaires | `s` | `ui-hue-sauge` |
 | Accès | `n` | `ui-hue-neutre` |
 
+Icône d’Annonce : **bandeau d’annonce** (remplace le mégaphone le 28/11, voir CNT-05).
 Même attribut sur l'entrée de navigation (icône colorée) et sur la carte (icône pleine, halo). Le texte reste en encre.
 
 ## Blocs vedettes : sources et états

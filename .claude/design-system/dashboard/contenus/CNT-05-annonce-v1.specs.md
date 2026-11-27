@@ -8,6 +8,11 @@
 - Coquille **Application** niveau B (voir ACC-02 et CNT-01) : entrée de la rubrique active, icône de rubrique dans le titre.
 - Composants communs de CNT-01 réutilisés tels quels (voir « Patterns communs » de `CNT-01-pizzas-v1.specs.md`).
 
+## Icône de la rubrique
+
+**Bandeau d’annonce** (rectangle avec une barre en haut et deux lignes de texte), choisi par Clément le 28/11 à la place du
+mégaphone (« on dirait un son »). Même tracé partout : barre latérale, pastille ambre du titre, carte de l’accueil.
+
 ## Données
 
 Un seul message : **afficher** (interrupteur), **titre** (60 car.), **texte** (facultatif, 200 car.), **programmation**

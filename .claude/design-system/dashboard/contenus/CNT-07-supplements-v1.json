@@ -1,9 +1,9 @@
 {
-  "title": "CNT-07 Suppléments",
+  "title": "CNT-07 Suppléments v1",
   "code": "CNT-07",
   "version": "v1",
-  "status": "À valider",
-  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "status": "Validé v1 · 28/11/2026",
+  "intro": "Liste éditable comme les ingrédients, validée par Clément le 28/11. Specs : CNT-07-supplements-v1.specs.md.",
   "component": "src/Supplements.dc.html",
   "tokens_css": "../tokens.css",
   "components_css": "../components.css",
@@ -39,7 +39,7 @@
         "dirty": false,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Une ligne par supplément : poignée, nom, prix (€), retrait ; détail facultatif dessous. « Ajouter un supplément » en bas."
     },
     {
       "id": "B",
@@ -53,7 +53,7 @@
         "dirty": true,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Prix modifié : champ marqué, barre « Modifications non enregistrées »."
     },
     {
       "id": "C",
@@ -67,7 +67,7 @@
         "dirty": true,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Nouvelle ligne vide au focus en bas de la liste."
     },
     {
       "id": "D",
@@ -81,7 +81,7 @@
         "dirty": true,
         "showToast": false
       },
-      "spec": ""
+      "spec": "Ligne retirée : disparaît, alerte « sera retiré à l’enregistrement » ; annulable jusqu’à l’enregistrement (pas de confirmation)."
     },
     {
       "id": "E",
@@ -95,8 +95,8 @@
         "dirty": false,
         "showToast": true
       },
-      "spec": ""
+      "spec": "Toast « Suppléments enregistrés. »"
     }
   ],
-  "out": "CNT-07-supplements.html"
+  "out": "CNT-07-supplements-v1.html"
 }

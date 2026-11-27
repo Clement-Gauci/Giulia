@@ -1,0 +1,221 @@
+{
+  "title": "CNT-03 Horaires v2",
+  "code": "CNT-03",
+  "version": "v2",
+  "status": "Validé v2 · 28/11/2026",
+  "intro": "Piste A « frise visuelle », validée par Clément le 28/11 (itération 2). Specs : CNT-03-horaires-v2.specs.md.",
+  "component": "src/HorairesV2.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-cnt03i2",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1500
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1500
+    }
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Semaine type",
+      "vals": {
+        "xClass": "",
+        "friNormal": true,
+        "friErr": false,
+        "friCls": "",
+        "showTip": false,
+        "showEdit": false,
+        "showPop": false,
+        "showGhost": false,
+        "dirty": false,
+        "showToast": false,
+        "noteOn": "true",
+        "noteShown": true,
+        "noteHidden": false,
+        "noteHelp": "Affichée sur le site, sous les horaires.",
+        "noteText": "Nous proposons les **grandes pizzas à la demande**, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.",
+        "noteLen": 102,
+        "noteTooLong": false,
+        "counterCls": "",
+        "noteErrAria": "false",
+        "noteErrMsg": "Texte trop long : 334 caractères pour 300 au plus. Raccourcissez-le de 34 caractères."
+      },
+      "spec": "Frise 0–24 h, une ligne par jour : interrupteur, créneaux en blocs sauge, menu de la ligne. Récapitulatif « tel qu’affiché sur le site » à droite (en tête en mobile)."
+    },
+    {
+      "id": "B",
+      "label": "Créneau sélectionné",
+      "vals": {
+        "xClass": "",
+        "friNormal": true,
+        "friErr": false,
+        "friCls": "is-active",
+        "showTip": true,
+        "showEdit": true,
+        "showPop": false,
+        "showGhost": true,
+        "dirty": true,
+        "showToast": false,
+        "noteOn": "true",
+        "noteShown": true,
+        "noteHidden": false,
+        "noteHelp": "Affichée sur le site, sous les horaires.",
+        "noteText": "Nous proposons les **grandes pizzas à la demande**, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.",
+        "noteLen": 102,
+        "noteTooLong": false,
+        "counterCls": "",
+        "noteErrAria": "false",
+        "noteErrMsg": "Texte trop long : 334 caractères pour 300 au plus. Raccourcissez-le de 34 caractères."
+      },
+      "spec": "Créneau au focus : poignées d’étirement, bulle « 17:00 → 22:00 · 5 h », champs d’heure de repli sous la ligne, « Retirer ». Zone vide au survol : « + » pour ajouter un créneau."
+    },
+    {
+      "id": "C",
+      "label": "Appliquer à…",
+      "vals": {
+        "xClass": "",
+        "friNormal": true,
+        "friErr": false,
+        "friCls": "is-active",
+        "showTip": false,
+        "showEdit": false,
+        "showPop": true,
+        "showGhost": false,
+        "dirty": true,
+        "showToast": false,
+        "noteOn": "true",
+        "noteShown": true,
+        "noteHidden": false,
+        "noteHelp": "Affichée sur le site, sous les horaires.",
+        "noteText": "Nous proposons les **grandes pizzas à la demande**, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.",
+        "noteLen": 102,
+        "noteTooLong": false,
+        "counterCls": "",
+        "noteErrAria": "false",
+        "noteErrMsg": "Texte trop long : 334 caractères pour 300 au plus. Raccourcissez-le de 34 caractères."
+      },
+      "spec": "Menu de la ligne › « Appliquer les horaires du vendredi à… » : jours à cocher, Annuler / Appliquer."
+    },
+    {
+      "id": "D",
+      "label": "Chevauchement",
+      "vals": {
+        "xClass": "",
+        "friNormal": false,
+        "friErr": true,
+        "friCls": "",
+        "showTip": false,
+        "showEdit": false,
+        "showPop": false,
+        "showGhost": false,
+        "dirty": true,
+        "showToast": false,
+        "noteOn": "true",
+        "noteShown": true,
+        "noteHidden": false,
+        "noteHelp": "Affichée sur le site, sous les horaires.",
+        "noteText": "Nous proposons les **grandes pizzas à la demande**, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.",
+        "noteLen": 102,
+        "noteTooLong": false,
+        "counterCls": "",
+        "noteErrAria": "false",
+        "noteErrMsg": "Texte trop long : 334 caractères pour 300 au plus. Raccourcissez-le de 34 caractères."
+      },
+      "spec": "Créneau qui chevauche l’autre : bloc rouge, message sous la ligne, alerte récapitulative ; rien n’est enregistré."
+    },
+    {
+      "id": "E",
+      "label": "Enregistrés",
+      "vals": {
+        "xClass": "",
+        "friNormal": true,
+        "friErr": false,
+        "friCls": "",
+        "showTip": false,
+        "showEdit": false,
+        "showPop": false,
+        "showGhost": false,
+        "dirty": false,
+        "showToast": true,
+        "noteOn": "true",
+        "noteShown": true,
+        "noteHidden": false,
+        "noteHelp": "Affichée sur le site, sous les horaires.",
+        "noteText": "Nous proposons les **grandes pizzas à la demande**, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.",
+        "noteLen": 102,
+        "noteTooLong": false,
+        "counterCls": "",
+        "noteErrAria": "false",
+        "noteErrMsg": "Texte trop long : 334 caractères pour 300 au plus. Raccourcissez-le de 34 caractères."
+      },
+      "spec": "Toast « Horaires enregistrés. Le site est à jour. »"
+    },
+    {
+      "id": "F",
+      "label": "Note masquée",
+      "vals": {
+        "xClass": "",
+        "friNormal": true,
+        "friErr": false,
+        "friCls": "",
+        "showTip": false,
+        "showEdit": false,
+        "showPop": false,
+        "showGhost": false,
+        "dirty": true,
+        "showToast": false,
+        "noteOn": "false",
+        "noteShown": false,
+        "noteHidden": true,
+        "noteHelp": "Masquée : le texte reste enregistré ici.",
+        "noteText": "Nous proposons les **grandes pizzas à la demande**, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.",
+        "noteLen": 102,
+        "noteTooLong": false,
+        "counterCls": "",
+        "noteErrAria": "false",
+        "noteErrMsg": "Texte trop long : 334 caractères pour 300 au plus. Raccourcissez-le de 34 caractères."
+      },
+      "spec": "Interrupteur de la note coupé : le texte reste enregistré, l’aperçu indique « Note masquée »."
+    },
+    {
+      "id": "G",
+      "label": "Note trop longue",
+      "vals": {
+        "xClass": "",
+        "friNormal": true,
+        "friErr": false,
+        "friCls": "",
+        "showTip": false,
+        "showEdit": false,
+        "showPop": false,
+        "showGhost": false,
+        "dirty": true,
+        "showToast": false,
+        "noteOn": "true",
+        "noteShown": true,
+        "noteHidden": false,
+        "noteHelp": "Affichée sur le site, sous les horaires.",
+        "noteText": "Nous proposons les **grandes pizzas à la demande**, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture. Pensez à les commander au moins une heure à l’avance par téléphone ou sur place ; certaines garnitures peuvent manquer en fin de service, et les week-ends de forte affluence le délai peut s’allonger un peu, merci de votre patience.",
+        "noteLen": 334,
+        "noteTooLong": true,
+        "counterCls": "is-over",
+        "noteErrAria": "true",
+        "noteErrMsg": "Texte trop long : 334 caractères pour 300 au plus. Raccourcissez-le de 34 caractères."
+      },
+      "spec": "Plus de 300 caractères : compteur en rouge, message qui donne le dépassement ; l’aperçu garde la dernière version valide ; rien n’est enregistré."
+    }
+  ],
+  "out": "CNT-03-horaires-v2.html"
+}
