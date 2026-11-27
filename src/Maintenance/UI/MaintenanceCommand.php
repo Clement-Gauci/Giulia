@@ -49,9 +49,8 @@ final readonly class MaintenanceCommand
         if (!$sauvegarde) {
             $purged = $this->closures->purgeEndedBefore($now->modify(sprintf('-%d days', self::CLOSURE_RETENTION_DAYS)));
             $pruned = $this->cache instanceof PruneableInterface && $this->cache->prune();
-            // WAL : lectures du site jamais bloquées par une écriture du
-            // dashboard ; le checkpoint ramène le fichier -wal à zéro.
-            $this->connection->executeQuery('PRAGMA journal_mode=WAL')->free();
+            // Le journal WAL est activé à la connexion (SqlitePragmasMiddleware) ;
+            // le checkpoint ramène ici le fichier -wal à zéro.
             $this->connection->executeQuery('PRAGMA wal_checkpoint(TRUNCATE)')->free();
 
             $summary .= sprintf(', %d fermeture(s) purgée(s), cache %s, journal WAL vidé', $purged, $pruned ? 'nettoyé' : 'non nettoyable');
