@@ -1,0 +1,4 @@
+HTTP 200
+Content-Type: application/json
+
+{"open":false,"label":"En cong\u00e9s","detail":"R\u00e9ouverture le lundi 28 d\u00e9cembre"}

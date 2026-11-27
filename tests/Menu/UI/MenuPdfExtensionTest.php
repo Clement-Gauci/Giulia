@@ -2,14 +2,14 @@
 namespace App\Tests\Menu\UI;
 
 use App\Menu\UI\MenuPdfExtension;
-use App\Shared\Infrastructure\YamlEstablishmentRepository;
+use App\Tests\Support\FixtureEstablishments;
 use PHPUnit\Framework\TestCase;
 
 final class MenuPdfExtensionTest extends TestCase
 {
-    private function repo(): YamlEstablishmentRepository
+    private function repo(): FixtureEstablishments
     {
-        return new YamlEstablishmentRepository(__DIR__ . '/fixtures/establishment.yaml');
+        return new FixtureEstablishments(__DIR__ . '/fixtures/establishment.yaml');
     }
 
     public function test_appends_mtime_version_when_file_exists(): void

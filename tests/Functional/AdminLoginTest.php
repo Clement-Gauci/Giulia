@@ -3,8 +3,7 @@ namespace App\Tests\Functional;
 
 use App\Access\Domain\AllowedEmailRepositoryInterface;
 use App\Access\Domain\EmailAddress;
-use App\Tests\Support\DatabaseTestCase;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Tests\Support\ContentFixtures;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -28,7 +27,8 @@ final class AdminLoginTest extends WebTestCase
         $this->client->setServerParameter('HTTP_ORIGIN', 'http://localhost');
 
         $container = static::getContainer();
-        DatabaseTestCase::resetSchema($container->get(EntityManagerInterface::class));
+        // Le pied de l'e-mail affiche l'adresse de l'établissement.
+        ContentFixtures::seed($container);
         $container->get(AllowedEmailRepositoryInterface::class)->add(EmailAddress::fromString(self::ALLOWED));
         // Codes et limiteurs vivent dans le cache : on repart net à chaque test.
         /** @var CacheItemPoolInterface $pool */

@@ -43,30 +43,22 @@ cache et compilation des assets.
   `cache:clear` / `assets:install` / `importmap:install` en post-install ; ces
   commandes sont idempotentes, donc sans effet de bord.
 
-## Mise à jour — 2026-09-09 : arrivée d'une base de données
+## Mise à jour — base de données SQLite (2026-09-09, revue le 2026-11-18)
 
-La décision « pas de base de données » ci-dessus est **caduque**. Le projet se dote
-d'un dashboard d'administration (pizzas, horaires, congés), ce qui impose de
-persister le contenu éditorial et les accès du back-office. Moteur retenu :
-**PostgreSQL**.
+La décision « pas de base de données » ci-dessus est **caduque** : le dashboard
+d'administration persiste les contenus du site et les accès. La base est un
+fichier **SQLite** par environnement sous `var/` (`var/data_prod.db` en
+production) ; il n'y a ni serveur ni rôle à créer, seulement l'extension PHP
+`pdo_sqlite` à activer.
 
-Conséquences sur ce Makefile :
+- cible `db` — migrations Doctrine, puis reprise des contenus si la base est
+  vide — insérée dans `deploy` entre `cache` et `assets` ;
+- l'envoi **synchrone** des e-mails reste la règle : aucun worker, aucun
+  service systemd à ajouter.
 
-- nouvelle cible `db` — `doctrine:migrations:migrate --no-interaction
-  --allow-no-migration` — insérée dans `deploy` entre `cache` et `assets` ;
-- `deploy` enchaîne donc `vendor` → `cache` → `db` → `assets` ;
-- `.env.local.dist` documente la création du rôle et de la base sur le serveur,
-  le réglage de `serverVersion` et une ligne de crontab `pg_dump` pour la
-  sauvegarde.
+## Mise à jour — 2026-11-28 : Makefile remis à plat
 
-En revanche, l'envoi **synchrone** des e-mails reste la règle : aucun worker
-Messenger n'est nécessaire, aucun service systemd à ajouter.
-
-## Mise à jour — 2026-11-18 : SQLite remplace PostgreSQL
-
-L'ancien dashboard est abandonné au profit d'un dashboard plus simple, et
-PostgreSQL cède la place à **SQLite** : un fichier par environnement sous `var/`
-(`var/data_prod.db` en production). La cible `db` et l'enchaînement de `deploy`
-sont inchangés ; il n'y a plus ni rôle ni base à créer sur le serveur, seulement
-l'extension PHP `pdo_sqlite` à activer. `.env.local.dist` documente désormais une
-sauvegarde par `sqlite3 … ".backup …"`.
+Voir `make help` et le README : `install`, `env`, `verifier`, `deploy`,
+`acces`, `sauvegarde`, `entretien`. La sauvegarde de la base et le ménage
+quotidien (cache expiré, fermetures passées, journal WAL) passent par une seule
+commande planifiée, `app:entretien`, aux fichiers bornés en nombre.

@@ -3,9 +3,9 @@
 namespace App\Tests\Functional;
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Support\PublicSiteTestCase;
 
-final class RoutesSmokeTest extends WebTestCase
+final class RoutesSmokeTest extends PublicSiteTestCase
 {
     #[DataProvider('routes')]
     public function test_route_renders_successfully(string $path): void

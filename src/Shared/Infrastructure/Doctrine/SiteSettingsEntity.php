@@ -1,0 +1,47 @@
+<?php
+
+namespace App\Shared\Infrastructure\Doctrine;
+
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * Coordonnées et liens modifiables depuis le dashboard : une seule ligne
+ * (id = 1). Chaque lien a son interrupteur : désactivé, il disparaît du site
+ * mais son adresse est conservée. Le reste de l'établissement (nom, adresse,
+ * coordonnées GPS…) reste dans config/giulia/establishment.yaml.
+ */
+#[ORM\Entity]
+#[ORM\Table(name: 'site_settings')]
+class SiteSettingsEntity
+{
+    public const ID = 1;
+
+    #[ORM\Id]
+    #[ORM\Column]
+    public int $id = self::ID;
+
+    public function __construct(
+        #[ORM\Column(length: 30)]
+        public string $phone,
+        #[ORM\Column(length: 20)]
+        public string $phoneHref,
+        #[ORM\Column(length: 254)]
+        public string $email,
+        #[ORM\Column(length: 500)]
+        public string $orderUrl,
+        #[ORM\Column(length: 500)]
+        public string $directionsUrl,
+        #[ORM\Column(length: 500)]
+        public string $googleReviewsUrl,
+        #[ORM\Column(length: 500)]
+        public string $whatsappUrl,
+        #[ORM\Column]
+        public bool $orderActive = true,
+        #[ORM\Column]
+        public bool $directionsActive = true,
+        #[ORM\Column]
+        public bool $googleReviewsActive = true,
+        #[ORM\Column]
+        public bool $whatsappActive = true,
+    ) {}
+}

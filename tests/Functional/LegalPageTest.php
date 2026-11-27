@@ -2,9 +2,9 @@
 
 namespace App\Tests\Functional;
 
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Support\PublicSiteTestCase;
 
-final class LegalPageTest extends WebTestCase
+final class LegalPageTest extends PublicSiteTestCase
 {
     public function test_legal_page_renders_official_data(): void
     {

@@ -2,9 +2,9 @@
 
 namespace App\Tests\Functional;
 
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Support\PublicSiteTestCase;
 
-final class AnalyticsConfigTest extends WebTestCase
+final class AnalyticsConfigTest extends PublicSiteTestCase
 {
     public function test_measurement_id_meta_is_rendered(): void
     {

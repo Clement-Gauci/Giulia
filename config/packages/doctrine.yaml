@@ -18,6 +18,21 @@ doctrine:
                 is_bundle: false
                 dir: '%kernel.project_dir%/src/Access/Infrastructure/Doctrine'
                 prefix: 'App\Access\Infrastructure\Doctrine'
+            Menu:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Menu/Infrastructure/Doctrine'
+                prefix: 'App\Menu\Infrastructure\Doctrine'
+            Opening:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Opening/Infrastructure/Doctrine'
+                prefix: 'App\Opening\Infrastructure\Doctrine'
+            Shared:
+                type: attribute
+                is_bundle: false
+                dir: '%kernel.project_dir%/src/Shared/Infrastructure/Doctrine'
+                prefix: 'App\Shared\Infrastructure\Doctrine'
 
 when@prod:
     doctrine:

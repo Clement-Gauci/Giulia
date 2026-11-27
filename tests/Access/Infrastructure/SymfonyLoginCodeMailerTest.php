@@ -4,6 +4,7 @@ namespace App\Tests\Access\Infrastructure;
 use App\Access\Domain\EmailAddress;
 use App\Access\Domain\LoginCodeMailerException;
 use App\Access\Infrastructure\SymfonyLoginCodeMailer;
+use App\Tests\Support\ContentFixtures;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Mailer\Envelope;
 use Symfony\Component\Mailer\Exception\TransportException;
@@ -15,6 +16,7 @@ final class SymfonyLoginCodeMailerTest extends KernelTestCase
     public function test_the_mail_carries_the_code_and_the_request_time_in_paris(): void
     {
         self::bootKernel();
+        ContentFixtures::seed(self::getContainer());
         /** @var SymfonyLoginCodeMailer $mailer */
         $mailer = self::getContainer()->get(SymfonyLoginCodeMailer::class);
 

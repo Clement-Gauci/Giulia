@@ -1,9 +1,9 @@
 <?php
 namespace App\Tests\Functional;
 
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Support\PublicSiteTestCase;
 
-final class SitemapTest extends WebTestCase
+final class SitemapTest extends PublicSiteTestCase
 {
     public function test_sitemap_is_served_as_xml(): void
     {

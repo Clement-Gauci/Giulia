@@ -8,6 +8,8 @@
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
     giulia.data_dir: '%kernel.project_dir%/config/giulia'
+    # Sauvegardes quotidiennes de la base (app:entretien), 7 au plus.
+    giulia.backup_dir: '%kernel.project_dir%/var/sauvegardes'
     contact.from_email: '%env(CONTACT_FROM_EMAIL)%'
     contact.to_email: '%env(CONTACT_TO_EMAIL)%'
     giulia.ga_measurement_id: '%env(default::GA_MEASUREMENT_ID)%'
@@ -32,12 +34,13 @@ services:
 
     # Alias ports → adapters
     App\Shared\Domain\Clock: '@App\Shared\Infrastructure\SystemClock'
-    App\Opening\Domain\ScheduleRepositoryInterface: '@App\Opening\Infrastructure\YamlScheduleRepository'
-    App\Opening\Domain\ClosureRepositoryInterface: '@App\Opening\Infrastructure\YamlClosureRepository'
-    App\Menu\Domain\MenuRepositoryInterface: '@App\Menu\Infrastructure\YamlMenuRepository'
-    App\Shared\Domain\EstablishmentRepositoryInterface: '@App\Shared\Infrastructure\YamlEstablishmentRepository'
+    App\Opening\Domain\ScheduleRepositoryInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineScheduleRepository'
+    App\Opening\Domain\ClosureRepositoryInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineClosureRepository'
+    App\Menu\Domain\MenuRepositoryInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineMenuRepository'
+    App\Menu\Domain\SupplementRepositoryInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineSupplementRepository'
+    App\Shared\Domain\EstablishmentRepositoryInterface: '@App\Shared\Infrastructure\EstablishmentRepository'
     App\Contact\Domain\ContactMailerInterface: '@App\Contact\Infrastructure\SymfonyContactMailer'
-    App\Menu\Domain\SpecialRepositoryInterface: '@App\Menu\Infrastructure\YamlSpecialRepository'
+    App\Menu\Domain\SpecialRepositoryInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineSpecialRepository'
     App\Legal\Domain\LegalRepositoryInterface: '@App\Legal\Infrastructure\YamlLegalRepository'
     App\Access\Domain\AllowedEmailRepositoryInterface: '@App\Access\Infrastructure\Doctrine\DoctrineAllowedEmailRepository'
     App\Access\Domain\LoginCodeStoreInterface: '@App\Access\Infrastructure\CacheLoginCodeStore'
@@ -45,16 +48,9 @@ services:
     App\Access\Domain\LoginCodeMailerInterface: '@App\Access\Infrastructure\DeferredLoginCodeMailer'
     App\Access\Domain\LoginThrottle: '@App\Access\Infrastructure\RateLimiterLoginThrottle'
 
-    # Chemins des sources de données
-    App\Opening\Infrastructure\YamlScheduleRepository:
-        arguments: { $file: '%giulia.data_dir%/hours.yaml' }
-    App\Opening\Infrastructure\YamlClosureRepository:
-        arguments: { $file: '%giulia.data_dir%/closures.yaml' }
-    App\Menu\Infrastructure\YamlMenuRepository:
-        arguments: { $file: '%giulia.data_dir%/menu.yaml' }
-    App\Menu\Infrastructure\YamlSpecialRepository:
-        arguments: { $file: '%giulia.data_dir%/special.yaml' }
-    App\Shared\Infrastructure\YamlEstablishmentRepository:
+    # Sources restées en YAML (identité fixe, mentions légales). Le reste des
+    # contenus est en base : voir migrations/reprise/ pour leur reprise.
+    App\Shared\Infrastructure\EstablishmentRepository:
         arguments: { $file: '%giulia.data_dir%/establishment.yaml' }
     App\Legal\Infrastructure\YamlLegalRepository:
         arguments: { $file: '%giulia.data_dir%/legal.yaml' }
@@ -73,6 +69,9 @@ services:
 # des erreurs d'envoi côté contrôleur. On répète les arguments car une seconde
 # définition du même service la remplace (elle ne la fusionne pas).
 when@test:
+    parameters:
+        giulia.backup_dir: '%kernel.cache_dir%/sauvegardes'
+
     services:
         # Les tests fonctionnels antidatent le jeton du formulaire pour simuler
         # un visiteur qui prend le temps de le remplir.
@@ -86,8 +85,17 @@ when@test:
             arguments: { $fromEmail: '%contact.from_email%', $toEmail: '%contact.to_email%' }
 
         # Même raison pour la pizza du moment : les tests de la page d'accueil
-        # injectent un double plutôt que de dépendre de l'état éditorial de
-        # special.yaml (qui s'active et se désactive au fil des éditions).
-        App\Menu\Infrastructure\YamlSpecialRepository:
+        # injectent un double plutôt que de dépendre de l'état éditorial du
+        # contenu en base.
+        App\Menu\Infrastructure\Doctrine\DoctrineSpecialRepository:
             public: true
-            arguments: { $file: '%giulia.data_dir%/special.yaml' }
+            autowire: true
+
+        # Golden master du site public : chaque scénario remplace l'horloge et
+        # le fichier d'identité de l'établissement (public = non inliné).
+        App\Shared\Infrastructure\SystemClock:
+            public: true
+        App\Shared\Infrastructure\EstablishmentRepository:
+            public: true
+            autowire: true
+            arguments: { $file: '%giulia.data_dir%/establishment.yaml' }

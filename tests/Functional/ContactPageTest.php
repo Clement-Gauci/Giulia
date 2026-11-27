@@ -8,10 +8,10 @@ use App\Contact\Domain\ContactMessage;
 use App\Contact\Infrastructure\SymfonyContactMailer;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Support\PublicSiteTestCase;
 use Symfony\Component\DomCrawler\Form;
 
-final class ContactPageTest extends WebTestCase
+final class ContactPageTest extends PublicSiteTestCase
 {
     /** Valeurs d'un message parfaitement ordinaire ; chaque test n'écrase que ce qui l'intéresse. */
     private const array LEGITIMATE = [

@@ -6,14 +6,14 @@ use App\Opening\Domain\TimeRange;
 use App\Opening\Domain\WeeklySchedule;
 use App\Seo\Application\StructuredDataBuilder;
 use App\Shared\Domain\Weekday;
-use App\Shared\Infrastructure\YamlEstablishmentRepository;
+use App\Tests\Support\FixtureEstablishments;
 use PHPUnit\Framework\TestCase;
 
 final class StructuredDataBuilderTest extends TestCase
 {
     private function builder(): StructuredDataBuilder
     {
-        $establishments = new YamlEstablishmentRepository(__DIR__ . '/fixtures/establishment.yaml');
+        $establishments = new FixtureEstablishments(__DIR__ . '/fixtures/establishment.yaml');
 
         $schedule = new class implements ScheduleRepositoryInterface {
             public function schedule(): WeeklySchedule

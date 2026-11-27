@@ -2,10 +2,10 @@
 
 namespace App\Tests\Functional;
 
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Support\PublicSiteTestCase;
 use Symfony\Component\HttpFoundation\Request;
 
-final class ErrorPageTest extends WebTestCase
+final class ErrorPageTest extends PublicSiteTestCase
 {
     public function test_route_inexistante_renvoie_404(): void
     {

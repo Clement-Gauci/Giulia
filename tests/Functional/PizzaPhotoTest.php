@@ -1,9 +1,9 @@
 <?php
 namespace App\Tests\Functional;
 
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Support\PublicSiteTestCase;
 
-final class PizzaPhotoTest extends WebTestCase
+final class PizzaPhotoTest extends PublicSiteTestCase
 {
     public function test_home_renders_the_photo_of_a_pizza_that_has_one(): void
     {

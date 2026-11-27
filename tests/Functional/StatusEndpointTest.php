@@ -1,9 +1,9 @@
 <?php
 namespace App\Tests\Functional;
 
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Support\PublicSiteTestCase;
 
-final class StatusEndpointTest extends WebTestCase
+final class StatusEndpointTest extends PublicSiteTestCase
 {
     public function test_status_endpoint_returns_json(): void
     {

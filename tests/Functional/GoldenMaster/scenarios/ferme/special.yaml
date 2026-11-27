@@ -1,0 +1,14 @@
+active: true
+name: "L’Anatra"
+period: "Alerte au banger"
+price: 1690
+pitch: "Anatra, c’est « canard » en italien : magret fumé, caciotta de chèvre (un fromage italien à pâte tendre, doux et fondant), éclats de groseille acidulée et croquant des noix. Notre création du moment, en édition limitée."
+ingredients:
+  - "Crème onctueuse"
+  - "Mozzarella fior di latte"
+  - "Magret de canard fumé"
+  - "Caciotta de chèvre, fromage italien à pâte tendre"
+  - "Groseilles rouges"
+  - "Cerneaux de noix"
+  - "Basilic frais"
+tags: [veg, spicy]
