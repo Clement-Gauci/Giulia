@@ -1,0 +1,146 @@
+{
+  "title": "CNT-02 Pizza du moment",
+  "code": "CNT-02",
+  "version": "v1",
+  "status": "À valider",
+  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "component": "src/PizzaDuMoment.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-lot1",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1100
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1400
+    }
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Affichée",
+      "vals": {
+        "xClass": "ui-x-b",
+        "actif": "true",
+        "badgeClass": "ui-badge--success",
+        "badgeText": "En ligne",
+        "switchHelp": "L’accueil du site met en avant cette pizza.",
+        "prix": "16,90",
+        "hasErrors": false,
+        "errAria": "false",
+        "photoEmpty": true,
+        "photoProc": false,
+        "dirty": false,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "B",
+      "label": "Masquée",
+      "vals": {
+        "xClass": "ui-x-b",
+        "actif": "false",
+        "badgeClass": "",
+        "badgeText": "Masquée",
+        "switchHelp": "Masquée : l’accueil du site n’affiche pas de pizza du moment. Les informations restent enregistrées ici.",
+        "prix": "16,90",
+        "hasErrors": false,
+        "errAria": "false",
+        "photoEmpty": true,
+        "photoProc": false,
+        "dirty": false,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "C",
+      "label": "Modifications non enregistrées",
+      "vals": {
+        "xClass": "ui-x-b",
+        "actif": "true",
+        "badgeClass": "ui-badge--success",
+        "badgeText": "En ligne",
+        "switchHelp": "L’accueil du site met en avant cette pizza.",
+        "prix": "16,90",
+        "hasErrors": false,
+        "errAria": "false",
+        "photoEmpty": true,
+        "photoProc": false,
+        "dirty": true,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "D",
+      "label": "Champ à corriger",
+      "vals": {
+        "xClass": "ui-x-b",
+        "actif": "true",
+        "badgeClass": "ui-badge--success",
+        "badgeText": "En ligne",
+        "switchHelp": "L’accueil du site met en avant cette pizza.",
+        "prix": "",
+        "hasErrors": true,
+        "errAria": "true",
+        "photoEmpty": true,
+        "photoProc": false,
+        "dirty": true,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "E",
+      "label": "Enregistrée",
+      "vals": {
+        "xClass": "ui-x-b",
+        "actif": "true",
+        "badgeClass": "ui-badge--success",
+        "badgeText": "En ligne",
+        "switchHelp": "L’accueil du site met en avant cette pizza.",
+        "prix": "16,90",
+        "hasErrors": false,
+        "errAria": "false",
+        "photoEmpty": true,
+        "photoProc": false,
+        "dirty": false,
+        "showToast": true
+      },
+      "spec": ""
+    },
+    {
+      "id": "F",
+      "label": "Photo en cours d’optimisation",
+      "vals": {
+        "xClass": "ui-x-b",
+        "actif": "true",
+        "badgeClass": "ui-badge--success",
+        "badgeText": "En ligne",
+        "switchHelp": "L’accueil du site met en avant cette pizza.",
+        "prix": "16,90",
+        "hasErrors": false,
+        "errAria": "false",
+        "photoEmpty": false,
+        "photoProc": true,
+        "dirty": true,
+        "showToast": false
+      },
+      "spec": ""
+    }
+  ],
+  "out": "CNT-02-pizza-du-moment.html"
+}

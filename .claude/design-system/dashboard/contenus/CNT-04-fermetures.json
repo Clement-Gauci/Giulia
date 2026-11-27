@@ -1,0 +1,200 @@
+{
+  "title": "CNT-04 Fermetures exceptionnelles",
+  "code": "CNT-04",
+  "version": "v1",
+  "status": "À valider",
+  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "component": "src/Fermetures.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-lot1",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1100
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1400
+    }
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Aucune fermeture",
+      "vals": {
+        "xClass": "ui-x-b",
+        "isEmpty": true,
+        "hasList": false,
+        "isCurrent": false,
+        "notCurrent": true,
+        "nUp": "2",
+        "showDlg": false,
+        "showDel": false,
+        "showToast": false,
+        "dlgTitle": "Nouvelle fermeture",
+        "saveLabel": "Ajouter la fermeture",
+        "du": "2026-12-24",
+        "au": "2026-12-26",
+        "motif": "Congés de Noël",
+        "dateErr": false,
+        "errAria": "false",
+        "reopen": "dimanche 27 décembre"
+      },
+      "spec": ""
+    },
+    {
+      "id": "B",
+      "label": "À venir et passées",
+      "vals": {
+        "xClass": "ui-x-b",
+        "isEmpty": false,
+        "hasList": true,
+        "isCurrent": false,
+        "notCurrent": true,
+        "nUp": "2",
+        "showDlg": false,
+        "showDel": false,
+        "showToast": false,
+        "dlgTitle": "Nouvelle fermeture",
+        "saveLabel": "Ajouter la fermeture",
+        "du": "2026-12-24",
+        "au": "2026-12-26",
+        "motif": "Congés de Noël",
+        "dateErr": false,
+        "errAria": "false",
+        "reopen": "dimanche 27 décembre"
+      },
+      "spec": ""
+    },
+    {
+      "id": "C",
+      "label": "Fermeture en cours",
+      "vals": {
+        "xClass": "ui-x-b",
+        "isEmpty": false,
+        "hasList": true,
+        "isCurrent": true,
+        "notCurrent": false,
+        "nUp": "3",
+        "showDlg": false,
+        "showDel": false,
+        "showToast": false,
+        "dlgTitle": "Nouvelle fermeture",
+        "saveLabel": "Ajouter la fermeture",
+        "du": "2026-12-24",
+        "au": "2026-12-26",
+        "motif": "Congés de Noël",
+        "dateErr": false,
+        "errAria": "false",
+        "reopen": "dimanche 27 décembre"
+      },
+      "spec": ""
+    },
+    {
+      "id": "D",
+      "label": "Ajouter une fermeture",
+      "vals": {
+        "xClass": "ui-x-b",
+        "isEmpty": true,
+        "hasList": false,
+        "isCurrent": false,
+        "notCurrent": true,
+        "nUp": "2",
+        "showDlg": true,
+        "showDel": false,
+        "showToast": false,
+        "dlgTitle": "Nouvelle fermeture",
+        "saveLabel": "Ajouter la fermeture",
+        "du": "2026-12-24",
+        "au": "2026-12-26",
+        "motif": "Congés de Noël",
+        "dateErr": false,
+        "errAria": "false",
+        "reopen": "dimanche 27 décembre"
+      },
+      "spec": ""
+    },
+    {
+      "id": "E",
+      "label": "Dates qui se chevauchent",
+      "vals": {
+        "xClass": "ui-x-b",
+        "isEmpty": false,
+        "hasList": true,
+        "isCurrent": false,
+        "notCurrent": true,
+        "nUp": "2",
+        "showDlg": true,
+        "showDel": false,
+        "showToast": false,
+        "dlgTitle": "Nouvelle fermeture",
+        "saveLabel": "Ajouter la fermeture",
+        "du": "2026-12-24",
+        "au": "2026-12-26",
+        "motif": "Congés de Noël",
+        "dateErr": true,
+        "errAria": "true",
+        "reopen": "dimanche 27 décembre"
+      },
+      "spec": ""
+    },
+    {
+      "id": "F",
+      "label": "Suppression",
+      "vals": {
+        "xClass": "ui-x-b",
+        "isEmpty": false,
+        "hasList": true,
+        "isCurrent": false,
+        "notCurrent": true,
+        "nUp": "2",
+        "showDlg": false,
+        "showDel": true,
+        "showToast": false,
+        "dlgTitle": "Nouvelle fermeture",
+        "saveLabel": "Ajouter la fermeture",
+        "du": "2026-12-24",
+        "au": "2026-12-26",
+        "motif": "Congés de Noël",
+        "dateErr": false,
+        "errAria": "false",
+        "reopen": "dimanche 27 décembre"
+      },
+      "spec": ""
+    },
+    {
+      "id": "G",
+      "label": "Fermeture ajoutée",
+      "vals": {
+        "xClass": "ui-x-b",
+        "isEmpty": false,
+        "hasList": true,
+        "isCurrent": false,
+        "notCurrent": true,
+        "nUp": "2",
+        "showDlg": false,
+        "showDel": false,
+        "showToast": true,
+        "dlgTitle": "Nouvelle fermeture",
+        "saveLabel": "Ajouter la fermeture",
+        "du": "2026-12-24",
+        "au": "2026-12-26",
+        "motif": "Congés de Noël",
+        "dateErr": false,
+        "errAria": "false",
+        "reopen": "dimanche 27 décembre"
+      },
+      "spec": ""
+    }
+  ],
+  "out": "CNT-04-fermetures.html"
+}

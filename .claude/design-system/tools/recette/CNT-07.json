@@ -1,0 +1,45 @@
+{
+  "code": "CNT-07",
+  "title": "Suppléments",
+  "screen": "../../dashboard/contenus/CNT-07-supplements.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "prerequis": [
+    "Connecté au dashboard : passer --cookie NOM=valeur (cookie de session copié du navigateur) pour le mode parcours.",
+    "Le mode démonstration (/admin/_recette/…) rend le vrai gabarit avec des données figées : c'est la référence pour comparer à la maquette.",
+    "Route réelle supposée : /admin/supplements (à confirmer à l'intégration)."
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Liste",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/supplements/liste",
+      "path": "/admin/supplements",
+      "steps": []
+    },
+    {
+      "id": "B",
+      "label": "Modifier en ligne",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/supplements/edition"
+    },
+    {
+      "id": "C",
+      "label": "Ajouter en ligne",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/supplements/ajout"
+    },
+    {
+      "id": "D",
+      "label": "Suppression",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/supplements/suppression"
+    },
+    {
+      "id": "E",
+      "label": "Enregistré",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/supplements/enregistre"
+    }
+  ]
+}

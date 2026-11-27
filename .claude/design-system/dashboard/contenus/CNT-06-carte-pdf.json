@@ -1,0 +1,88 @@
+{
+  "title": "CNT-06 Carte PDF",
+  "code": "CNT-06",
+  "version": "v1",
+  "status": "À valider",
+  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "component": "src/CartePDF.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-lot2",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1100
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1400
+    }
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Carte en ligne",
+      "vals": {
+        "xClass": "ui-x-b",
+        "fileName": "menu.pdf",
+        "fileMeta": "1,5 Mo · en ligne depuis le 22/07/2026",
+        "showDrop": true,
+        "uploading": false,
+        "hasErr": false,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "B",
+      "label": "Envoi en cours",
+      "vals": {
+        "xClass": "ui-x-b",
+        "fileName": "menu.pdf",
+        "fileMeta": "1,5 Mo · en ligne depuis le 22/07/2026",
+        "showDrop": false,
+        "uploading": true,
+        "hasErr": false,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "C",
+      "label": "Mauvais format",
+      "vals": {
+        "xClass": "ui-x-b",
+        "fileName": "menu.pdf",
+        "fileMeta": "1,5 Mo · en ligne depuis le 22/07/2026",
+        "showDrop": true,
+        "uploading": false,
+        "hasErr": true,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "D",
+      "label": "Carte remplacée",
+      "vals": {
+        "xClass": "ui-x-b",
+        "fileName": "carte-hiver-2026.pdf",
+        "fileMeta": "2,1 Mo · en ligne depuis aujourd’hui, 18:42",
+        "showDrop": true,
+        "uploading": false,
+        "hasErr": false,
+        "showToast": true
+      },
+      "spec": ""
+    }
+  ],
+  "out": "CNT-06-carte-pdf.html"
+}

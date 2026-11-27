@@ -1,0 +1,130 @@
+{
+  "code": "CNT-01",
+  "title": "Pizzas v1",
+  "screen": "../../dashboard/contenus/CNT-01-pizzas-v1.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "prerequis": [
+    "Connecté au dashboard : passer --cookie NOM=valeur (cookie de session copié du navigateur) pour le mode parcours.",
+    "Le mode démonstration (/admin/_recette/…) rend le vrai gabarit avec des données figées : c'est la référence pour comparer à la maquette.",
+    "Parcours : les 15 pizzas de la carte en base ; la recherche « burrata » ne doit rien trouver."
+  ],
+  "states": [
+    {
+      "id": "L1",
+      "label": "Liste",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/pizzas/liste",
+      "path": "/admin/pizzas",
+      "steps": []
+    },
+    {
+      "id": "C1",
+      "label": "Chargement",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/pizzas/chargement"
+    },
+    {
+      "id": "C2",
+      "label": "Erreur de chargement",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/pizzas/erreur"
+    },
+    {
+      "id": "C3",
+      "label": "Recherche sans résultat",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/pizzas/recherche-vide",
+      "path": "/admin/pizzas",
+      "steps": [
+        {
+          "fill": ".ui-search input",
+          "value": "burrata"
+        },
+        {
+          "wait": 400
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "label": "Modifier une pizza",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/pizzas/edition",
+      "path": "/admin/pizzas",
+      "steps": [
+        {
+          "click": ".ui-row"
+        },
+        {
+          "waitFor": ".ui-sheet"
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "label": "Nouvelle pizza, champs à corriger",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/pizzas/creation-erreurs",
+      "path": "/admin/pizzas",
+      "steps": [
+        {
+          "click": ".ui-page-head .ui-btn--primary"
+        },
+        {
+          "waitFor": ".ui-sheet"
+        },
+        {
+          "click": ".ui-sheet-foot .ui-btn--primary"
+        },
+        {
+          "waitFor": ".ui-error"
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "label": "Photo en cours d’optimisation",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/pizzas/photo-traitement"
+    },
+    {
+      "id": "P2",
+      "label": "Recadrage carré",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/pizzas/recadrage"
+    },
+    {
+      "id": "S1",
+      "label": "Confirmation de suppression",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/pizzas/suppression",
+      "path": "/admin/pizzas",
+      "steps": [
+        {
+          "click": ".ui-row"
+        },
+        {
+          "waitFor": ".ui-sheet"
+        },
+        {
+          "click": ".ui-sheet-foot .ui-btn--ghost"
+        },
+        {
+          "waitFor": "[role=alertdialog]"
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "label": "Pizza masquée",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/pizzas/masquee"
+    },
+    {
+      "id": "R1",
+      "label": "Réordonner",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/pizzas/glisser"
+    }
+  ]
+}

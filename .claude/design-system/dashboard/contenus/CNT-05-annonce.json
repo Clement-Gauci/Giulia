@@ -1,0 +1,152 @@
+{
+  "title": "CNT-05 Annonce",
+  "code": "CNT-05",
+  "version": "v1",
+  "status": "À valider",
+  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "component": "src/Annonce.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-lot1",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1100
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1400
+    }
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Affichée",
+      "vals": {
+        "xClass": "ui-x-b",
+        "actif": "true",
+        "prog": "false",
+        "isProg": false,
+        "badgeClass": "ui-badge--success",
+        "badgeText": "En ligne",
+        "switchHelp": "Activée : elle est affichée sur le site.",
+        "titre": "La pizza du moment est arrivée",
+        "texte": "L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.",
+        "nTitre": 30,
+        "nTexte": 65,
+        "hasText": true,
+        "noText": false,
+        "previewLabel": "En haut de toutes les pages du site",
+        "dirty": false,
+        "showToast": false,
+        "toastText": "Annonce enregistrée et affichée sur le site."
+      },
+      "spec": ""
+    },
+    {
+      "id": "B",
+      "label": "Programmée",
+      "vals": {
+        "xClass": "ui-x-b",
+        "actif": "true",
+        "prog": "true",
+        "isProg": true,
+        "badgeClass": "ui-badge--brand",
+        "badgeText": "Programmée · 1er – 31 déc.",
+        "switchHelp": "Activée : elle s’affichera du mardi 1er au jeudi 31 décembre.",
+        "titre": "La pizza du moment est arrivée",
+        "texte": "L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.",
+        "nTitre": 30,
+        "nTexte": 65,
+        "hasText": true,
+        "noText": false,
+        "previewLabel": "En haut du site, du 1er au 31 décembre",
+        "dirty": false,
+        "showToast": false,
+        "toastText": "Annonce enregistrée et affichée sur le site."
+      },
+      "spec": ""
+    },
+    {
+      "id": "C",
+      "label": "Aucune annonce",
+      "vals": {
+        "xClass": "ui-x-b",
+        "actif": "false",
+        "prog": "false",
+        "isProg": false,
+        "badgeClass": "",
+        "badgeText": "Inactive",
+        "switchHelp": "Désactivée : aucune annonce n’est affichée.",
+        "titre": "",
+        "texte": "",
+        "nTitre": 0,
+        "nTexte": 0,
+        "hasText": false,
+        "noText": true,
+        "previewLabel": "En haut de toutes les pages du site",
+        "dirty": false,
+        "showToast": false,
+        "toastText": "Annonce enregistrée et affichée sur le site."
+      },
+      "spec": ""
+    },
+    {
+      "id": "D",
+      "label": "Modifications non enregistrées",
+      "vals": {
+        "xClass": "ui-x-b",
+        "actif": "true",
+        "prog": "false",
+        "isProg": false,
+        "badgeClass": "ui-badge--success",
+        "badgeText": "En ligne",
+        "switchHelp": "Activée : elle est affichée sur le site.",
+        "titre": "La pizza du moment est arrivée",
+        "texte": "L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.",
+        "nTitre": 30,
+        "nTexte": 65,
+        "hasText": true,
+        "noText": false,
+        "previewLabel": "En haut de toutes les pages du site",
+        "dirty": true,
+        "showToast": false,
+        "toastText": "Annonce enregistrée et affichée sur le site."
+      },
+      "spec": ""
+    },
+    {
+      "id": "E",
+      "label": "Enregistrée",
+      "vals": {
+        "xClass": "ui-x-b",
+        "actif": "true",
+        "prog": "false",
+        "isProg": false,
+        "badgeClass": "ui-badge--success",
+        "badgeText": "En ligne",
+        "switchHelp": "Activée : elle est affichée sur le site.",
+        "titre": "La pizza du moment est arrivée",
+        "texte": "L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.",
+        "nTitre": 30,
+        "nTexte": 65,
+        "hasText": true,
+        "noText": false,
+        "previewLabel": "En haut de toutes les pages du site",
+        "dirty": false,
+        "showToast": true,
+        "toastText": "Annonce enregistrée et affichée sur le site."
+      },
+      "spec": ""
+    }
+  ],
+  "out": "CNT-05-annonce.html"
+}

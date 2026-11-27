@@ -1,0 +1,112 @@
+{
+  "title": "ACC-04 Accès",
+  "code": "ACC-04",
+  "version": "v1",
+  "status": "À valider",
+  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "component": "src/Acces.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-lot2",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1100
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1400
+    }
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Adresses autorisées",
+      "vals": {
+        "xClass": "ui-x-b",
+        "two": true,
+        "alone": false,
+        "n": "2",
+        "hasErr": false,
+        "errAria": "false",
+        "newVal": "",
+        "showDel": false,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "B",
+      "label": "Adresse déjà autorisée",
+      "vals": {
+        "xClass": "ui-x-b",
+        "two": true,
+        "alone": false,
+        "n": "2",
+        "hasErr": true,
+        "errAria": "true",
+        "newVal": "giulia@exemple.fr",
+        "showDel": false,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "C",
+      "label": "Retirer un accès",
+      "vals": {
+        "xClass": "ui-x-b",
+        "two": true,
+        "alone": false,
+        "n": "2",
+        "hasErr": false,
+        "errAria": "false",
+        "newVal": "",
+        "showDel": true,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "D",
+      "label": "Seule adresse",
+      "vals": {
+        "xClass": "ui-x-b",
+        "two": false,
+        "alone": true,
+        "n": "1",
+        "hasErr": false,
+        "errAria": "false",
+        "newVal": "",
+        "showDel": false,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "E",
+      "label": "Adresse ajoutée",
+      "vals": {
+        "xClass": "ui-x-b",
+        "two": true,
+        "alone": false,
+        "n": "2",
+        "hasErr": false,
+        "errAria": "false",
+        "newVal": "",
+        "showDel": false,
+        "showToast": true
+      },
+      "spec": ""
+    }
+  ],
+  "out": "ACC-04-acces.html"
+}

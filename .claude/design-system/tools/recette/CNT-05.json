@@ -1,0 +1,45 @@
+{
+  "code": "CNT-05",
+  "title": "Annonce",
+  "screen": "../../dashboard/contenus/CNT-05-annonce.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "prerequis": [
+    "Connecté au dashboard : passer --cookie NOM=valeur (cookie de session copié du navigateur) pour le mode parcours.",
+    "Le mode démonstration (/admin/_recette/…) rend le vrai gabarit avec des données figées : c'est la référence pour comparer à la maquette.",
+    "Route réelle supposée : /admin/annonce (à confirmer à l'intégration)."
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Affichée",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/annonce/active",
+      "path": "/admin/annonce",
+      "steps": []
+    },
+    {
+      "id": "B",
+      "label": "Programmée",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/annonce/programmee"
+    },
+    {
+      "id": "C",
+      "label": "Aucune annonce",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/annonce/vide"
+    },
+    {
+      "id": "D",
+      "label": "Modifications non enregistrées",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/annonce/modifiee"
+    },
+    {
+      "id": "E",
+      "label": "Enregistrée",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/annonce/enregistree"
+    }
+  ]
+}

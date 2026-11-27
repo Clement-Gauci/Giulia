@@ -1,0 +1,96 @@
+{
+  "title": "CNT-08 Liens et coordonnées",
+  "code": "CNT-08",
+  "version": "v1",
+  "status": "À valider",
+  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "component": "src/Liens.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-lot2",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1100
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1400
+    }
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Tous les liens",
+      "vals": {
+        "xClass": "ui-x-b",
+        "offWa": "",
+        "swWa": "true",
+        "waOff": false,
+        "hasErr": false,
+        "errAria": "false",
+        "avisVal": "https://g.page/r/CaFSMg9ZxBT0EB0/review",
+        "dirty": false,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "B",
+      "label": "Lien masqué sur le site",
+      "vals": {
+        "xClass": "ui-x-b",
+        "offWa": "is-off",
+        "swWa": "false",
+        "waOff": true,
+        "hasErr": false,
+        "errAria": "false",
+        "avisVal": "https://g.page/r/CaFSMg9ZxBT0EB0/review",
+        "dirty": true,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "C",
+      "label": "Lien à corriger",
+      "vals": {
+        "xClass": "ui-x-b",
+        "offWa": "",
+        "swWa": "true",
+        "waOff": false,
+        "hasErr": true,
+        "errAria": "true",
+        "avisVal": "https://www.tripadvisor.fr/Restaurant_Review-giulia",
+        "dirty": true,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "D",
+      "label": "Enregistrés",
+      "vals": {
+        "xClass": "ui-x-b",
+        "offWa": "",
+        "swWa": "true",
+        "waOff": false,
+        "hasErr": false,
+        "errAria": "false",
+        "avisVal": "https://g.page/r/CaFSMg9ZxBT0EB0/review",
+        "dirty": false,
+        "showToast": true
+      },
+      "spec": ""
+    }
+  ],
+  "out": "CNT-08-liens.html"
+}

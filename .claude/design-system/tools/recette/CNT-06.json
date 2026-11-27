@@ -1,0 +1,39 @@
+{
+  "code": "CNT-06",
+  "title": "Carte PDF",
+  "screen": "../../dashboard/contenus/CNT-06-carte-pdf.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "prerequis": [
+    "Connecté au dashboard : passer --cookie NOM=valeur (cookie de session copié du navigateur) pour le mode parcours.",
+    "Le mode démonstration (/admin/_recette/…) rend le vrai gabarit avec des données figées : c'est la référence pour comparer à la maquette.",
+    "Route réelle supposée : /admin/carte-pdf (à confirmer à l'intégration)."
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Carte en ligne",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/carte-pdf/base",
+      "path": "/admin/carte-pdf",
+      "steps": []
+    },
+    {
+      "id": "B",
+      "label": "Envoi en cours",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/carte-pdf/envoi"
+    },
+    {
+      "id": "C",
+      "label": "Mauvais format",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/carte-pdf/erreur"
+    },
+    {
+      "id": "D",
+      "label": "Carte remplacée",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/carte-pdf/remplacee"
+    }
+  ]
+}

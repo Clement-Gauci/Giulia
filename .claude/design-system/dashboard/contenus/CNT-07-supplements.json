@@ -1,0 +1,102 @@
+{
+  "title": "CNT-07 Suppléments",
+  "code": "CNT-07",
+  "version": "v1",
+  "status": "À valider",
+  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "component": "src/Supplements.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-lot2",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1100
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1400
+    }
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Liste",
+      "vals": {
+        "xClass": "ui-x-b",
+        "editing": false,
+        "notEditing": true,
+        "fromPrix": "2,80",
+        "adding": false,
+        "showDel": false,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "B",
+      "label": "Modifier en ligne",
+      "vals": {
+        "xClass": "ui-x-b",
+        "editing": true,
+        "notEditing": false,
+        "fromPrix": "2,80",
+        "adding": false,
+        "showDel": false,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "C",
+      "label": "Ajouter en ligne",
+      "vals": {
+        "xClass": "ui-x-b",
+        "editing": false,
+        "notEditing": true,
+        "fromPrix": "2,80",
+        "adding": true,
+        "showDel": false,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "D",
+      "label": "Suppression",
+      "vals": {
+        "xClass": "ui-x-b",
+        "editing": false,
+        "notEditing": true,
+        "fromPrix": "2,80",
+        "adding": false,
+        "showDel": true,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "E",
+      "label": "Enregistré",
+      "vals": {
+        "xClass": "ui-x-b",
+        "editing": false,
+        "notEditing": true,
+        "fromPrix": "2,80",
+        "adding": false,
+        "showDel": false,
+        "showToast": true
+      },
+      "spec": ""
+    }
+  ],
+  "out": "CNT-07-supplements.html"
+}

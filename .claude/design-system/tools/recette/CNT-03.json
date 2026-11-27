@@ -1,0 +1,39 @@
+{
+  "code": "CNT-03",
+  "title": "Horaires",
+  "screen": "../../dashboard/contenus/CNT-03-horaires.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "prerequis": [
+    "Connecté au dashboard : passer --cookie NOM=valeur (cookie de session copié du navigateur) pour le mode parcours.",
+    "Le mode démonstration (/admin/_recette/…) rend le vrai gabarit avec des données figées : c'est la référence pour comparer à la maquette.",
+    "Route réelle supposée : /admin/horaires (à confirmer à l'intégration)."
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Semaine type",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/horaires/base",
+      "path": "/admin/horaires",
+      "steps": []
+    },
+    {
+      "id": "B",
+      "label": "Modifications non enregistrées",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/horaires/modifiee"
+    },
+    {
+      "id": "C",
+      "label": "Créneau incohérent",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/horaires/erreur"
+    },
+    {
+      "id": "D",
+      "label": "Enregistrés",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/horaires/enregistree"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "code": "CNT-04",
+  "title": "Fermetures exceptionnelles",
+  "screen": "../../dashboard/contenus/CNT-04-fermetures.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "prerequis": [
+    "Connecté au dashboard : passer --cookie NOM=valeur (cookie de session copié du navigateur) pour le mode parcours.",
+    "Le mode démonstration (/admin/_recette/…) rend le vrai gabarit avec des données figées : c'est la référence pour comparer à la maquette.",
+    "Route réelle supposée : /admin/fermetures (à confirmer à l'intégration)."
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Aucune fermeture",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/fermetures/vide",
+      "path": "/admin/fermetures",
+      "steps": []
+    },
+    {
+      "id": "B",
+      "label": "À venir et passées",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/fermetures/liste"
+    },
+    {
+      "id": "C",
+      "label": "Fermeture en cours",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/fermetures/en-cours"
+    },
+    {
+      "id": "D",
+      "label": "Ajouter une fermeture",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/fermetures/ajout"
+    },
+    {
+      "id": "E",
+      "label": "Dates qui se chevauchent",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/fermetures/erreur-dates"
+    },
+    {
+      "id": "F",
+      "label": "Suppression",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/fermetures/suppression"
+    },
+    {
+      "id": "G",
+      "label": "Fermeture ajoutée",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/fermetures/ajoutee"
+    }
+  ]
+}

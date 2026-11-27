@@ -1,0 +1,84 @@
+{
+  "title": "CNT-03 Horaires",
+  "code": "CNT-03",
+  "version": "v1",
+  "status": "À valider",
+  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "component": "src/Horaires.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-lot2",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1100
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1400
+    }
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Semaine type",
+      "vals": {
+        "xClass": "ui-x-b",
+        "dirty": false,
+        "hasErr": false,
+        "errAria": "false",
+        "friClose": "22:00",
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "B",
+      "label": "Modifications non enregistrées",
+      "vals": {
+        "xClass": "ui-x-b",
+        "dirty": true,
+        "hasErr": false,
+        "errAria": "false",
+        "friClose": "22:00",
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "C",
+      "label": "Créneau incohérent",
+      "vals": {
+        "xClass": "ui-x-b",
+        "dirty": true,
+        "hasErr": true,
+        "errAria": "true",
+        "friClose": "16:00",
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "D",
+      "label": "Enregistrés",
+      "vals": {
+        "xClass": "ui-x-b",
+        "dirty": false,
+        "hasErr": false,
+        "errAria": "false",
+        "friClose": "22:00",
+        "showToast": true
+      },
+      "spec": ""
+    }
+  ],
+  "out": "CNT-03-horaires.html"
+}
