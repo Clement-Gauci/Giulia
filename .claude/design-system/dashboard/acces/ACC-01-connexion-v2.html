@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACC-01 Connexion v2</title>
+<!-- Généré par .claude/design-system/tools/export.py depuis src/ConnexionV2.dc.html. Ne pas éditer à la main.
+     Référence visuelle : https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#page-acc01v2 · design system : https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf
+     .board, .frame, .spec : présentation uniquement. Le CSS à porter est dans tokens.css et components.css
+     (même contenu que le CSS embarqué ici, mais en @media au lieu de @container). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+/* Giulia — généré par .claude/design-system/tools/export.py depuis tokens.json. Ne pas éditer à la main. */
+:root, [data-theme="light"] {
+  --ui-background: #ffffff;
+  --ui-foreground: #09090b;
+  --ui-canvas: #fafafa;
+  --ui-muted: #f4f4f5;
+  --ui-muted-foreground: #71717a;
+  --ui-border: #e4e4e7;
+  --ui-input: #8e8e98;
+  --ui-primary: #18181b;
+  --ui-primary-hover: #3f3f46;
+  --ui-primary-foreground: #fafafa;
+  --ui-secondary: #f4f4f5;
+  --ui-secondary-hover: #e4e4e7;
+  --ui-ring: #c2773f;
+  --ui-brand-text: #a35f2c;
+  --ui-destructive: #b42318;
+  --ui-destructive-subtle: #fef3f2;
+  --ui-warning: #b54708;
+  --ui-warning-subtle: #fffaeb;
+  --ui-success: #3f6a32;
+  --ui-success-subtle: #f0fdf4;
+  --ui-mesh-terracotta: rgba(214, 150, 98, 0.32);
+  --ui-mesh-sage: rgba(150, 186, 138, 0.3);
+  --ui-mesh-ink: rgba(82, 118, 150, 0.2);
+  --admin-bg: #ffffff;
+  --admin-canvas: #fafafa;
+  --admin-surface: #ffffff;
+  --admin-subtle: #f4f4f5;
+  --admin-border: #ececee;
+  --admin-border-strong: #8e8e98;
+  --admin-fg: #18181b;
+  --admin-muted: #52525b;
+  --admin-faint: #71717a;
+  --admin-placeholder: #a1a1aa;
+  --admin-primary: #2a3138;
+  --admin-primary-top: #3b444d;
+  --admin-primary-bottom: #242a31;
+  --admin-on-primary: #ffffff;
+  --admin-accent: #c2773f;
+  --admin-accent-text: #a35f2c;
+  --admin-mesh-terracotta: rgba(214, 150, 98, 0.55);
+  --admin-mesh-sage: rgba(150, 186, 138, 0.5);
+  --admin-mesh-ink: rgba(82, 118, 150, 0.32);
+  --admin-mesh-cream: rgba(244, 222, 196, 0.7);
+  --admin-danger: #b42318;
+  --admin-danger-subtle: #fef3f2;
+  --admin-success: #3f6a32;
+  --admin-success-subtle: #f0fdf4;
+  --admin-warning: #b54708;
+  --admin-warning-subtle: #fffaeb;
+  --site-cream: #f4ede0;
+  --site-card: #fffdf8;
+  --site-card-alt: #fbf6ec;
+  --site-ink: #2a3138;
+  --site-text: #4a4339;
+  --site-text-muted: #6b6459;
+  --site-terracotta: #d3a273;
+  --site-link: #b3743f;
+  --site-taupe: #a08d72;
+  --site-green: #5c8a49;
+  --site-blue: #5786a0;
+  --site-red: #a24b32;
+  --site-border: #e7ddca;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --ui-radius-sm: 4px;
+  --ui-radius-md: 8px;
+  --ui-radius-lg: 12px;
+  --ui-radius-xl: 16px;
+  --ui-radius-full: 999px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --site-radius-control: 12px;
+  --site-radius-card: 22px;
+  --ui-shadow-xs: 0 1px 2px 0 rgba(9, 9, 11, 0.05);
+  --ui-shadow-sm: 0 0 0 1px rgba(9, 9, 11, 0.04), 0 1px 3px 0 rgba(9, 9, 11, 0.08), 0 1px 2px -1px rgba(9, 9, 11, 0.06);
+  --ui-shadow-lg: 0 0 0 1px rgba(9, 9, 11, 0.05), 0 4px 6px -2px rgba(9, 9, 11, 0.05), 0 16px 32px -8px rgba(9, 9, 11, 0.14);
+  --admin-shadow-card: 0 0 0 1px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px -6px rgba(24, 24, 27, 0.08), 0 32px 64px -16px rgba(42, 49, 56, 0.18);
+  --admin-shadow-raised: 0 0 0 1px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 12px -4px rgba(24, 24, 27, 0.06);
+  --admin-shadow-input: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --admin-shadow-button: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px #1d2329, 0 1px 2px rgba(24, 24, 27, 0.2), 0 4px 10px -2px rgba(42, 49, 56, 0.3);
+  --site-shadow-card: 0 22px 50px -32px rgba(42, 49, 56, 0.4);
+  --font-admin: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-admin-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-ui: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-ui-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+.ui-text-xs { font-family: var(--font-ui); font-size: 12px; line-height: 16px; font-weight: 400; }
+.ui-text-sm { font-family: var(--font-ui); font-size: 14px; line-height: 20px; font-weight: 400; }
+.ui-text-base { font-family: var(--font-ui); font-size: 16px; line-height: 24px; font-weight: 400; }
+.ui-text-lg { font-family: var(--font-ui); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.ui-text-xl { font-family: var(--font-ui); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.025em; }
+.ui-text-2xl { font-family: var(--font-ui); font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.03em; }
+.ui-code { font-family: var(--font-ui-mono); font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: 0.4em; }
+.admin-title { font-family: var(--font-admin); font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.03em; }
+.admin-heading { font-family: var(--font-admin); font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.admin-body { font-family: var(--font-admin); font-size: 15px; line-height: 22px; font-weight: 400; }
+.admin-label { font-family: var(--font-admin); font-size: 13px; line-height: 18px; font-weight: 500; }
+.admin-caption { font-family: var(--font-admin); font-size: 12px; line-height: 16px; font-weight: 400; }
+.admin-input { font-family: var(--font-admin); font-size: 16px; line-height: 24px; font-weight: 400; }
+.admin-code { font-family: var(--font-admin-mono); font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: 0.3em; }
+.admin-code-mail { font-family: var(--font-admin-mono); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: 0.18em; }
+.site-display { font-family: var(--font-display); font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1px; }
+.site-heading { font-family: var(--font-display); font-size: 22px; line-height: 1.15; font-weight: 700; letter-spacing: -0.5px; }
+.site-eyebrow { font-family: var(--font-display); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: 2px; }
+.site-body { font-family: var(--font-body); font-size: 15px; line-height: 1.6; font-weight: 400; }
+.site-small { font-family: var(--font-body); font-size: 12.5px; line-height: 1.5; font-weight: 500; }
+
+/* Composants du dashboard — généré par .claude/design-system/tools/export.py depuis bundle.css. Ne pas éditer à la main. */
+
+/* ───────────────────────── Dashboard (gd-*) — direction « Clair premium » ─────────────────────────
+   Fond blanc, cartes flottantes à ombres en couches, Instrument Sans, encre en relief, terracotta pour le focus.
+   Le dégradé maillé est réservé aux écrans de connexion ; l'application connectée reste sur un fond calme.
+   Rayons : 6 (pastilles), 10 (champs, boutons, alertes), 16 (cartes). Grille de 4px. */
+
+.gd { font-family: var(--font-admin); color: var(--admin-fg); font-size: 15px; line-height: 22px; -webkit-font-smoothing: antialiased; }
+.gd *, .gd *::before, .gd *::after { box-sizing: border-box; }
+.gd :focus-visible { outline: 2px solid var(--admin-accent); outline-offset: 2px; }
+
+/* Marque */
+.gd-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--admin-fg); text-decoration: none; }
+.gd-brand img { display: block; height: 18px; width: auto; }
+.gd-brand-sep { width: 1px; height: 16px; background: var(--admin-border); transform: skewX(-18deg); }
+.gd-brand-label { font-size: 13px; font-weight: 500; color: var(--admin-muted); }
+
+/* Boutons */
+.gd-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 10px; border: 0; font: 600 15px/22px var(--font-admin); cursor: pointer; text-decoration: none; white-space: nowrap; transition: filter .15s, background-color .15s, transform .05s; }
+.gd-btn:active { transform: translateY(1px); }
+.gd-btn--primary { background: linear-gradient(180deg, var(--admin-primary-top) 0%, var(--admin-primary-bottom) 100%); color: var(--admin-on-primary); box-shadow: var(--admin-shadow-button); }
+.gd-btn--primary:hover { filter: brightness(1.12); }
+.gd-btn--secondary { background: var(--admin-surface); color: var(--admin-fg); box-shadow: var(--admin-shadow-raised); }
+.gd-btn--secondary:hover { background: var(--admin-canvas); }
+.gd-btn--ghost { background: transparent; color: var(--admin-muted); font-weight: 500; }
+.gd-btn--ghost:hover { background: var(--admin-subtle); color: var(--admin-fg); }
+.gd-btn--block { width: 100%; }
+.gd-btn--sm { height: 34px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
+.gd-btn[disabled], .gd-btn[aria-disabled="true"] { background: var(--admin-subtle); color: var(--admin-faint); box-shadow: inset 0 0 0 1px var(--admin-border); cursor: not-allowed; filter: none; transform: none; }
+.gd-btn svg { width: 16px; height: 16px; flex: none; }
+.gd-kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); min-width: 22px; height: 20px; padding: 0 5px; border-radius: 5px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.14); font: 500 12px/18px var(--font-admin); color: rgba(255,255,255,0.85); text-align: center; display: none; }
+
+/* Lien d'action */
+.gd-link { color: var(--admin-accent-text); text-decoration: none; background: none; border: 0; padding: 4px 0; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.gd-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.gd-link[aria-disabled="true"] { color: var(--admin-faint); cursor: default; text-decoration: none; font-variant-numeric: tabular-nums; }
+
+/* Champs */
+.gd-field { display: flex; flex-direction: column; gap: 8px; }
+.gd-label { font-size: 13px; line-height: 16px; font-weight: 500; color: #3f3f46; }
+.gd-input-wrap { position: relative; display: block; }
+.gd-input-wrap > svg { position: absolute; left: 14px; top: 14px; width: 16px; height: 16px; color: var(--admin-placeholder); pointer-events: none; }
+.gd-input { width: 100%; height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--admin-border-strong); background: var(--admin-surface); box-shadow: var(--admin-shadow-input); color: var(--admin-fg); font: 400 16px/22px var(--font-admin); transition: border-color .15s, box-shadow .15s; }
+.gd-input--icon { padding-left: 40px; }
+.gd-input::placeholder { color: var(--admin-placeholder); }
+.gd-input:hover { border-color: #71717a; }
+.gd-input:focus, .gd-input.is-focus { outline: none; border-color: var(--admin-accent); box-shadow: 0 0 0 4px rgba(194, 119, 63, 0.16), var(--admin-shadow-input); }
+.gd-input[aria-invalid="true"] { border-color: var(--admin-danger); box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.10), var(--admin-shadow-input); }
+.gd-input--code { height: 56px; text-align: center; font: 500 26px/32px var(--font-admin-mono); letter-spacing: .32em; padding-left: calc(14px + .32em); font-variant-numeric: tabular-nums; }
+.gd-input--code::placeholder { letter-spacing: .32em; color: #d4d4d8; }
+.gd-help { font-size: 13px; line-height: 18px; color: var(--admin-faint); }
+.gd-error { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--admin-danger); }
+.gd-error svg { width: 14px; height: 14px; flex: none; }
+
+/* Case à cocher */
+.gd-check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.gd-check input { appearance: none; flex: none; width: 18px; height: 18px; margin: 2px 0 0; border-radius: 5px; border: 1px solid var(--admin-border-strong); background: var(--admin-surface); box-shadow: var(--admin-shadow-input); display: grid; place-content: center; cursor: pointer; }
+.gd-check input::after { content: ""; width: 9px; height: 5px; border-left: 2px solid var(--admin-on-primary); border-bottom: 2px solid var(--admin-on-primary); transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
+.gd-check input:checked { background: var(--admin-primary); border-color: var(--admin-primary); }
+.gd-check input:checked::after { opacity: 1; }
+.gd-check-text { display: flex; flex-direction: column; gap: 2px; }
+.gd-check-title { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--admin-fg); }
+.gd-check-hint { font-size: 13px; line-height: 18px; color: var(--admin-faint); }
+
+/* Séparateur titré */
+.gd-sep { display: flex; align-items: center; gap: 12px; font-size: 12px; line-height: 16px; color: var(--admin-faint); }
+.gd-sep::before, .gd-sep::after { content: ""; flex: 1; height: 1px; }
+.gd-sep::before { background: linear-gradient(90deg, transparent, #d4d4d8); }
+.gd-sep::after { background: linear-gradient(90deg, #d4d4d8, transparent); }
+
+/* Alertes */
+.gd-alert { display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: var(--admin-canvas); box-shadow: inset 0 0 0 1px var(--admin-border); font-size: 14px; line-height: 20px; color: var(--admin-fg); text-align: left; }
+.gd-alert svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--admin-muted); }
+.gd-alert b { font-weight: 600; }
+.gd-alert p { margin: 2px 0 0; color: var(--admin-muted); font-size: 13px; line-height: 18px; }
+.gd-alert--danger { background: var(--admin-danger-subtle); box-shadow: inset 0 0 0 1px rgba(180,35,24,0.14); }
+.gd-alert--danger svg, .gd-alert--danger b { color: var(--admin-danger); }
+.gd-alert--warning { background: var(--admin-warning-subtle); box-shadow: inset 0 0 0 1px rgba(181,71,8,0.16); }
+.gd-alert--warning svg, .gd-alert--warning b { color: var(--admin-warning); }
+.gd-alert--success { background: var(--admin-success-subtle); box-shadow: inset 0 0 0 1px rgba(63,106,50,0.16); }
+.gd-alert--success svg, .gd-alert--success b { color: var(--admin-success); }
+
+/* Écran de connexion : dégradé maillé + carte flottante centrée */
+.gd-auth { position: relative; overflow: hidden; min-height: 100%; background: var(--admin-bg); display: flex; flex-direction: column; align-items: center; padding: 72px 16px 56px; }
+.gd-auth::before { content: ""; position: absolute; left: 50%; top: 42%; width: 560px; height: 620px; transform: translate(-50%, -50%); filter: blur(56px); opacity: .85; pointer-events: none;
+  background: radial-gradient(40% 40% at 25% 30%, var(--admin-mesh-terracotta), transparent 70%), radial-gradient(38% 40% at 78% 36%, var(--admin-mesh-sage), transparent 70%), radial-gradient(44% 36% at 55% 80%, var(--admin-mesh-ink), transparent 70%), radial-gradient(30% 30% at 45% 55%, var(--admin-mesh-cream), transparent 70%); }
+.gd-auth > * { position: relative; }
+.gd-auth-stack { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.gd-card { width: 100%; border-radius: 16px; background: var(--admin-surface); box-shadow: var(--admin-shadow-card); overflow: hidden; }
+.gd-card-body { padding: 32px 24px 28px; display: flex; flex-direction: column; gap: 24px; }
+.gd-card-foot { padding: 14px 24px; background: var(--admin-canvas); border-top: 1px solid var(--admin-border); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; line-height: 18px; color: var(--admin-muted); text-align: center; }
+.gd-card-foot svg { width: 15px; height: 15px; flex: none; color: var(--admin-success); }
+.gd-auth-head { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.gd-auth-head > img { height: 20px; width: auto; display: block; }
+.gd-auth-head h1 { margin: 0; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -0.03em; }
+.gd-auth-head p { margin: 8px 0 0; font-size: 15px; line-height: 22px; color: var(--admin-muted); }
+.gd-auth-head strong { color: var(--admin-fg); font-weight: 600; word-break: break-all; }
+.gd-step { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; background: var(--admin-canvas); box-shadow: inset 0 0 0 1px var(--admin-border); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--admin-muted); font-variant-numeric: tabular-nums; }
+.gd-step::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--admin-accent); }
+.gd-form { display: flex; flex-direction: column; gap: 16px; }
+.gd-actions { display: flex; justify-content: space-between; gap: 12px; }
+.gd-back { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--admin-muted); text-decoration: none; }
+.gd-back:hover { color: var(--admin-fg); }
+.gd-auth-foot { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; font-size: 12px; line-height: 16px; color: var(--admin-faint); }
+@container (min-width: 640px) {
+  .gd-auth { justify-content: flex-start; padding-top: 112px; }
+  .gd-auth::before { top: 50%; width: 980px; height: 760px; filter: blur(72px); }
+  .gd-auth::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(24,24,27,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(24,24,27,0.04) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 40%, #000 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 40%, #000 100%); }
+  .gd-card-body { padding: 40px 36px 32px; gap: 28px; }
+  .gd-card-foot { padding: 14px 36px; }
+  .gd-auth-head > img { height: 22px; }
+  .gd-kbd { display: block; }
+  .gd-auth-head h1 { font-size: 26px; line-height: 32px; }
+}
+
+/* Pastilles d'état */
+.gd-badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; background: var(--admin-canvas); color: var(--admin-muted); box-shadow: inset 0 0 0 1px var(--admin-border); }
+.gd-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .7; }
+.gd-badge--live { color: var(--admin-success); background: var(--admin-success-subtle); box-shadow: inset 0 0 0 1px rgba(63,106,50,0.16); }
+
+/* Application connectée : fond calme, sans dégradé maillé */
+.gd-app { min-height: 100%; background: var(--admin-canvas); display: flex; flex-direction: column; }
+.gd-header { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 16px; background: rgba(255,255,255,0.85); border-bottom: 1px solid var(--admin-border); }
+.gd-header-spacer { flex: 1; }
+.gd-account { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; color: var(--admin-muted); }
+.gd-account span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gd-avatar { flex: none; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #e8c3a0, #a9c39a); box-shadow: inset 0 0 0 1px rgba(24,24,27,0.08); display: grid; place-content: center; font-size: 12px; font-weight: 600; color: #2a3138; text-transform: uppercase; }
+.gd-account-email { display: none; }
+.gd-app-body { flex: 1; display: flex; min-height: 0; }
+.gd-sidebar { display: none; }
+.gd-app-main { flex: 1; min-width: 0; padding: 28px 16px 32px; }
+.gd-app-content { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 28px; }
+.gd-page-head { display: flex; flex-direction: column; gap: 6px; }
+.gd-page-head h1 { margin: 0; font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.03em; }
+.gd-page-head p { margin: 0; color: var(--admin-muted); }
+.gd-section { display: flex; flex-direction: column; gap: 12px; }
+.gd-section-title { margin: 0; font-size: 13px; line-height: 16px; font-weight: 600; color: var(--admin-muted); }
+
+/* Navigation latérale */
+.gd-nav { display: flex; flex-direction: column; gap: 2px; }
+.gd-nav-title { padding: 0 10px 8px; font-size: 12px; font-weight: 600; color: var(--admin-faint); }
+.gd-nav-item { position: relative; display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--admin-muted); text-decoration: none; }
+.gd-nav-item svg { width: 16px; height: 16px; flex: none; }
+.gd-nav-item:hover { background: var(--admin-subtle); color: var(--admin-fg); }
+.gd-nav-item[aria-current="page"] { background: var(--admin-surface); color: var(--admin-fg); box-shadow: var(--admin-shadow-raised); }
+.gd-nav-item[aria-current="page"] svg { color: var(--admin-accent); }
+.gd-nav-item[aria-disabled="true"] { color: var(--admin-faint); cursor: default; }
+.gd-nav-item[aria-disabled="true"]:hover { background: transparent; color: var(--admin-faint); }
+.gd-nav-item .gd-nav-meta { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--admin-faint); }
+
+/* Liste des rubriques */
+.gd-list { background: var(--admin-surface); border-radius: 16px; box-shadow: var(--admin-shadow-raised); overflow: hidden; }
+.gd-row { display: flex; align-items: center; gap: 14px; padding: 16px; text-decoration: none; color: inherit; }
+.gd-row + .gd-row { border-top: 1px solid var(--admin-border); }
+a.gd-row:hover { background: var(--admin-canvas); }
+.gd-row-icon { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--admin-canvas); box-shadow: inset 0 0 0 1px var(--admin-border); display: grid; place-content: center; color: var(--admin-muted); }
+.gd-row-icon svg { width: 18px; height: 18px; }
+.gd-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gd-row-title { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--admin-fg); }
+.gd-row-desc { font-size: 13px; line-height: 18px; color: var(--admin-muted); }
+.gd-row-chevron { flex: none; width: 16px; height: 16px; color: var(--admin-placeholder); }
+
+@container (min-width: 640px) {
+  .gd-account-email { display: inline; }
+}
+@container (min-width: 1024px) {
+  .gd-header { padding: 0 24px; }
+  .gd-sidebar { display: flex; flex-direction: column; justify-content: space-between; flex: none; width: 240px; padding: 24px 16px; border-right: 1px solid var(--admin-border); background: var(--admin-canvas); }
+  .gd-app-main { padding: 48px 56px; background: var(--admin-bg); }
+  .gd-page-head h1 { font-size: 28px; line-height: 36px; }
+}
+
+/* ───────────────────────── Dashboard v2 (ui-*) — fondations shadcn/ui ─────────────────────────
+   Référence visuelle : shadcn/ui (style new-york, gamme zinc), en HTML et CSS natifs, sans dépendance.
+   Validé le 2026-11-27. Remplace gd-* écran par écran : une fois un écran porté, ses classes gd-* disparaissent.
+   Échelles fermées : espacements 4·8·12·16·24·32·48·64 ; texte 12·14·16·20·24·30 ; graisses 400·500·600 ;
+   rayons 4·8·12·16·999 ; ombres xs·sm·lg ; mouvement 120 ms / 200 ms, une seule courbe.
+   Focus : anneau terracotta de 2px décalé de 2px, identique partout. Écran ≥ 640px : règles en @container
+   sur .ui-viewport dans les maquettes, en @container (min-width: 640px) dans le code. */
+
+.ui { --ui-ease: cubic-bezier(.2, 0, 0, 1); --ui-fast: 120ms; --ui-base: 200ms;
+  font-family: var(--font-ui); color: var(--ui-foreground); font-size: 14px; line-height: 20px; -webkit-font-smoothing: antialiased; }
+.ui *, .ui *::before, .ui *::after { box-sizing: border-box; }
+.ui :focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+
+/* Bouton (shadcn Button) */
+.ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: var(--ui-radius-md);
+  font: 500 14px/20px var(--font-ui); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--ui-fast) var(--ui-ease), color var(--ui-fast) var(--ui-ease); }
+.ui-btn svg { width: 16px; height: 16px; flex: none; }
+.ui-btn--primary { background: var(--ui-primary); color: var(--ui-primary-foreground); box-shadow: var(--ui-shadow-xs); }
+.ui-btn--primary:hover { background: var(--ui-primary-hover); }
+.ui-btn--secondary { background: var(--ui-secondary); color: var(--ui-foreground); }
+.ui-btn--secondary:hover { background: var(--ui-secondary-hover); }
+.ui-btn--outline { background: var(--ui-background); color: var(--ui-foreground); box-shadow: inset 0 0 0 1px var(--ui-border), var(--ui-shadow-xs); }
+.ui-btn--outline:hover { background: var(--ui-muted); }
+.ui-btn--ghost { background: transparent; color: var(--ui-foreground); }
+.ui-btn--ghost:hover { background: var(--ui-muted); }
+.ui-btn--link { height: auto; padding: 0; background: none; color: var(--ui-foreground); text-decoration: underline; text-decoration-color: var(--ui-border); text-underline-offset: 4px; }
+.ui-btn--link:hover { text-decoration-color: currentColor; }
+.ui-btn--destructive { background: var(--ui-destructive); color: #ffffff; }
+.ui-btn--sm { height: 32px; padding: 0 12px; gap: 6px; }
+.ui-btn--block { width: 100%; }
+.ui-btn:disabled, .ui-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }
+.ui-btn--link[aria-disabled="true"] { opacity: 1; color: var(--ui-muted-foreground); text-decoration: none; font-variant-numeric: tabular-nums; }
+.ui-btn.is-loading { opacity: 1; pointer-events: none; }
+.ui-btn.is-loading.ui-btn--primary { background: var(--ui-primary-hover); }
+
+/* Chargement */
+.ui-spinner { width: 16px; height: 16px; flex: none; animation: ui-spin .8s linear infinite; }
+@keyframes ui-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ui-spinner { animation-duration: 2.4s; } }
+.ui-skeleton { display: block; border-radius: var(--ui-radius-md); background: var(--ui-muted); animation: ui-pulse 2s var(--ui-ease, ease) infinite; }
+@keyframes ui-pulse { 50% { opacity: .5; } }
+
+/* Touche clavier (ordinateur uniquement) */
+.ui-kbd { display: none; height: 20px; min-width: 20px; padding: 0 5px; border-radius: var(--ui-radius-sm); background: rgba(250, 250, 250, .14); font: 500 12px/20px var(--font-ui-mono); color: inherit; text-align: center; }
+
+/* Champ (shadcn Label + Input + FormMessage) */
+.ui-field { display: flex; flex-direction: column; gap: 8px; }
+.ui-label { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ui-foreground); }
+.ui-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.ui-input { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--ui-input); border-radius: var(--ui-radius-md); background: var(--ui-background);
+  box-shadow: var(--ui-shadow-xs); font: 400 16px/24px var(--font-ui); color: var(--ui-foreground); transition: border-color var(--ui-fast) var(--ui-ease); }
+.ui-input::placeholder { color: var(--ui-muted-foreground); }
+.ui-input:hover { border-color: #71717a; }
+.ui-input:focus-visible { border-color: var(--ui-ring); outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-input[aria-invalid="true"] { border-color: var(--ui-destructive); }
+.ui-input[aria-invalid="true"]:focus-visible { outline-color: var(--ui-destructive); }
+.ui-input:disabled { background: var(--ui-muted); opacity: .6; cursor: not-allowed; }
+.ui-input--code { height: 52px; padding: 0 12px 0 calc(12px + .4em); text-align: center; font: 500 24px/32px var(--font-ui-mono); letter-spacing: .4em; font-variant-numeric: tabular-nums; }
+.ui-input--code::placeholder { color: #d4d4d8; }
+.ui-help { font-size: 14px; line-height: 20px; color: var(--ui-muted-foreground); }
+.ui-error { display: flex; gap: 6px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ui-destructive); }
+.ui-error svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
+
+/* Case à cocher (shadcn Checkbox) */
+.ui-check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.ui-check input { appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; margin: 2px 0 0; border: 1px solid var(--ui-input); border-radius: var(--ui-radius-sm);
+  background: var(--ui-background) center / 12px 12px no-repeat; box-shadow: var(--ui-shadow-xs); cursor: pointer; }
+.ui-check input:checked { background-color: var(--ui-primary); border-color: var(--ui-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fafafa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+.ui-check-text { display: flex; flex-direction: column; gap: 2px; }
+.ui-check-title { font-size: 14px; line-height: 20px; font-weight: 500; }
+.ui-check-hint { font-size: 14px; line-height: 20px; color: var(--ui-muted-foreground); }
+
+/* Alerte (shadcn Alert, + variantes d'état) */
+.ui-alert { display: grid; grid-template-columns: 16px 1fr; gap: 2px 12px; padding: 12px 16px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md); background: var(--ui-background); font-size: 14px; line-height: 20px; }
+.ui-alert > svg { width: 16px; height: 16px; margin-top: 2px; color: var(--ui-foreground); }
+.ui-alert-title { font-weight: 500; }
+.ui-alert-desc { grid-column: 2; color: var(--ui-muted-foreground); }
+.ui-alert--success { border-color: #bbf7d0; background: var(--ui-success-subtle); }
+.ui-alert--success > svg, .ui-alert--success .ui-alert-title { color: var(--ui-success); }
+.ui-alert--warning { border-color: #fedf89; background: var(--ui-warning-subtle); }
+.ui-alert--warning > svg, .ui-alert--warning .ui-alert-title { color: var(--ui-warning); }
+.ui-alert--destructive { border-color: #fecdca; background: var(--ui-destructive-subtle); }
+.ui-alert--destructive > svg, .ui-alert--destructive .ui-alert-title { color: var(--ui-destructive); }
+.ui-alert--success .ui-alert-desc, .ui-alert--warning .ui-alert-desc, .ui-alert--destructive .ui-alert-desc { color: #3f3f46; }
+
+/* Carte (shadcn Card) */
+.ui-card { display: flex; flex-direction: column; gap: 24px; padding: 24px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); background: var(--ui-background); box-shadow: var(--ui-shadow-sm); }
+.ui-card-header { display: flex; flex-direction: column; gap: 6px; }
+.ui-card-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.ui-card-desc { margin: 0; color: var(--ui-muted-foreground); }
+.ui-card-desc strong { color: var(--ui-foreground); font-weight: 500; word-break: break-all; }
+.ui-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* Badge de statut */
+.ui-badge { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: var(--ui-radius-full); border: 1px solid var(--ui-border); background: var(--ui-background); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--ui-foreground); white-space: nowrap; }
+.ui-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ui-muted-foreground); }
+.ui-badge--success::before { background: var(--ui-success); }
+.ui-badge--warning::before { background: var(--ui-warning); }
+.ui-badge--destructive::before { background: var(--ui-destructive); }
+.ui-badge--brand::before { background: var(--ui-ring); }
+
+/* Formulaire */
+.ui-form { display: flex; flex-direction: column; gap: 24px; }
+.ui-form-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ui-sep { height: 1px; background: var(--ui-border); border: 0; margin: 0; }
+
+/* Pattern Authentification (shadcn « login-03 ») */
+.ui-auth { position: relative; overflow: hidden; min-height: 100%; display: flex; flex-direction: column; align-items: center; padding: 48px 16px 32px; background: var(--ui-background); }
+.ui-auth-stack { position: relative; width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 24px; }
+.ui-auth-brand { display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; color: var(--ui-foreground); }
+.ui-auth-brand img { height: 18px; width: auto; display: block; }
+.ui-auth-brand span { height: 22px; padding: 0 8px; border-radius: var(--ui-radius-full); border: 1px solid var(--ui-border); font-size: 12px; line-height: 20px; font-weight: 500; color: var(--ui-muted-foreground); }
+.ui-auth-inbrand { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.ui-auth-inbrand img { height: 16px; width: auto; display: block; }
+.ui-auth-note { margin: 0; text-align: center; font-size: 14px; line-height: 20px; color: var(--ui-muted-foreground); text-wrap: balance; }
+.ui-auth-note a { color: var(--ui-foreground); text-underline-offset: 4px; text-decoration-color: var(--ui-border); }
+.ui-auth-foot { margin: 0; position: relative; margin-top: auto; padding-top: 32px; text-align: center; font-size: 12px; line-height: 16px; color: var(--ui-muted-foreground); }
+/* Mobile : formulaire nu (pas de carte) par défaut ; .ui-auth--card-mobile garde la carte */
+.ui-auth .ui-card { border-color: transparent; box-shadow: none; padding: 0; background: transparent; }
+.ui-auth--card-mobile .ui-card { border-color: var(--ui-border); box-shadow: var(--ui-shadow-sm); padding: 24px; background: var(--ui-background); }
+.ui-auth--card-mobile { background: var(--ui-canvas); }
+/* Fonds de l'écran de connexion (ordinateur) */
+.ui-auth-bg { position: absolute; inset: 0; pointer-events: none; display: none; }
+@container (min-width: 640px) {
+  .ui-auth { padding: 96px 24px 32px; background: var(--ui-canvas); }
+  .ui-auth .ui-card { border-color: var(--ui-border); box-shadow: var(--ui-shadow-lg); padding: 32px; background: var(--ui-background); }
+  .ui-auth-bg { display: block; }
+  .ui-auth--fond-maille .ui-auth-bg { background: radial-gradient(28% 34% at 38% 38%, var(--ui-mesh-terracotta), transparent 70%), radial-gradient(26% 32% at 63% 42%, var(--ui-mesh-sage), transparent 70%), radial-gradient(30% 28% at 52% 72%, var(--ui-mesh-ink), transparent 70%); filter: blur(48px); }
+  .ui-auth--fond-points .ui-auth-bg { background-image: radial-gradient(rgba(9, 9, 11, .12) 1px, transparent 1px); background-size: 16px 16px; -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 40%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 55% 60% at 50% 40%, #000 20%, transparent 75%); }
+  .ui-kbd { display: inline-block; }
+  .ui-input { height: 40px; font-size: 14px; line-height: 20px; }
+  .ui-input--code { height: 52px; font-size: 24px; line-height: 32px; }
+}
+
+/* Maquette uniquement : état focus figé sur un cadre. */
+.ui .is-focus { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-input.is-focus { border-color: var(--ui-ring); }
+</style>
+<style>
+  body { margin: 0; background: #f4f4f5; font-family: 'Instrument Sans', Arial, sans-serif; color: #09090b; }
+  .board { padding: 48px 32px 96px; }
+  .board-head { max-width: 880px; margin-bottom: 40px; }
+  .board-head h1 { margin: 0 0 8px; font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.03em; }
+  .board-head p { margin: 0; font-size: 14px; line-height: 20px; color: #52525b; }
+  .board-head a { color: #a35f2c; }
+  .status { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; border: 1px solid #e4e4e7; background: #fff; font-size: 12px; vertical-align: middle; }
+  h2 { margin: 48px 0 16px; font-size: 20px; line-height: 28px; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .frame { margin: 0; }
+  .frame figcaption { margin-bottom: 8px; font-size: 13px; color: #52525b; }
+  .frame figcaption b { color: #09090b; margin-right: 4px; }
+  .frame-box { overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(9,9,11,.08), 0 16px 32px -16px rgba(9,9,11,.25); container-type: inline-size; }
+  .frame-box > * { height: 100%; }
+  .spec { max-width: 390px; margin: 10px 0 0; font-size: 13px; line-height: 20px; color: #52525b; }
+</style>
+</head>
+<body>
+<div class="board">
+<div class="board-head">
+<h1>ACC-01 Connexion v2<span class="status">Validé v2 · 28/11/2026</span></h1>
+<p>Page /admin/connexion, 11 états en mobile (390px) et sur ordinateur (1280px). Choix retenus : 1A dégradé maillé atténué sur ordinateur, 2B formulaire nu sur mobile, 3A mot-signe au-dessus de la carte, 6A sans pastille d&#x27;étape. Specs et checklist d&#x27;acceptation : ACC-01-connexion-v2.specs.md. Référence visuelle : <a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#page-acc01v2">canevas</a> · <a href="https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf">design system</a>.</p>
+</div>
+<h2>Mobile</h2>
+<div class="row">
+<figure class="frame">
+<figcaption><b>A1</b> Adresse · 390×844</figcaption>
+<div class="frame-box" style="width:390px;height:844px"><div class="ui-viewport" style="width: 100%; height: 844px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a1">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input is-focus" id="email-a1" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr">
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Recevoir un code<kbd class="ui-kbd">↵</kbd></button>
+          </form>
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Saisie de l&#x27;adresse (focus). Bouton « Recevoir un code », touche ↵ visible à partir de 640px. Entrée valide le formulaire.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>A1c</b> Envoi en cours · 390×844</figcaption>
+<div class="frame-box" style="width:390px;height:844px"><div class="ui-viewport" style="width: 100%; height: 844px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a1c">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input" id="email-a1c" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr" readonly>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block is-loading" type="button" aria-busy="true"><svg class="ui-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"></path></svg>Envoi du code…</button>
+          </form>
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Après envoi : champ en lecture seule, bouton occupé (aria-busy, icône qui tourne) « Envoi du code… ». Aucune double soumission.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>A2</b> Adresse invalide · 390×844</figcaption>
+<div class="frame-box" style="width:390px;height:844px"><div class="ui-viewport" style="width: 100%; height: 844px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a2">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input" id="email-a2" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple" aria-invalid="true" aria-describedby="email-a2-err">
+              <span class="ui-error" id="email-a2-err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>Adresse incomplète, par exemple prenom@exemple.fr.</span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Recevoir un code<kbd class="ui-kbd">↵</kbd></button>
+          </form>
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Validation côté serveur et navigateur (type=email). Champ aria-invalid + message relié par aria-describedby. Le focus revient au champ.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>A3</b> Trop de demandes · 390×844</figcaption>
+<div class="frame-box" style="width:390px;height:844px"><div class="ui-viewport" style="width: 100%; height: 844px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <div class="ui-alert ui-alert--warning" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><div class="ui-alert-title">Trop de demandes depuis cet appareil.</div><div class="ui-alert-desc">Patientez quelques minutes avant de demander un nouveau code.</div></div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a3">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input" id="email-a3" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr">
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button" disabled>Réessayer à 18:57</button>
+          </form>
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Limite par appareil atteinte. Alerte avertissement (role=alert), bouton désactivé « Réessayer à HH:MM » (heure de Paris).</p>
+</figure>
+<figure class="frame">
+<figcaption><b>A4</b> Après déconnexion · 390×844</figcaption>
+<div class="frame-box" style="width:390px;height:844px"><div class="ui-viewport" style="width: 100%; height: 844px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <div class="ui-alert ui-alert--success" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><div class="ui-alert-title">Vous êtes déconnecté.</div><div class="ui-alert-desc">Votre session est fermée sur cet appareil.</div></div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a4">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input" id="email-a4" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr">
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Recevoir un code<kbd class="ui-kbd">↵</kbd></button>
+          </form>
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Arrivée après POST /admin/deconnexion. Alerte succès (role=status), champ vide.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>B1</b> Code envoyé · 390×844</figcaption>
+<div class="frame-box" style="width:390px;height:844px"><div class="ui-viewport" style="width: 100%; height: 844px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b1">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code is-focus" id="code-b1" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="2048">
+            </label>
+            <label class="ui-check" for="remember-b1">
+              <input id="remember-b1" type="checkbox">
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Se connecter<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><button class="ui-btn ui-btn--link" type="button">Renvoyer le code</button><button class="ui-btn ui-btn--link" type="button">Changer d’adresse</button></div>
+          </form>
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Réponse neutre, identique que l&#x27;adresse soit autorisée ou non. Champ unique inputmode=numeric, autocomplete=one-time-code, 6 chiffres. « Rester connecté 90 jours » décoché.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>B1c</b> Vérification en cours · 390×844</figcaption>
+<div class="frame-box" style="width:390px;height:844px"><div class="ui-viewport" style="width: 100%; height: 844px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b1c">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code" id="code-b1c" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="204815" readonly>
+            </label>
+            <label class="ui-check" for="remember-b1c">
+              <input id="remember-b1c" type="checkbox" disabled>
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block is-loading" type="button" aria-busy="true"><svg class="ui-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"></path></svg>Vérification…</button>
+            <div class="ui-form-row"><button class="ui-btn ui-btn--link" type="button">Renvoyer le code</button><button class="ui-btn ui-btn--link" type="button">Changer d’adresse</button></div>
+          </form>
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Après saisie : champ et case en lecture seule, bouton occupé « Vérification… ».</p>
+</figure>
+<figure class="frame">
+<figcaption><b>B2</b> Code renvoyé · 390×844</figcaption>
+<div class="frame-box" style="width:390px;height:844px"><div class="ui-viewport" style="width: 100%; height: 844px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <div class="ui-alert" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg><div class="ui-alert-title">Nouveau code envoyé.</div><div class="ui-alert-desc">Le précédent ne fonctionne plus.</div></div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b2">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code" id="code-b2" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000">
+            </label>
+            <label class="ui-check" for="remember-b2">
+              <input id="remember-b2" type="checkbox">
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Se connecter<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><span class="ui-btn ui-btn--link" aria-disabled="true">Renvoyer dans 0:45</span><button class="ui-btn ui-btn--link" type="button">Changer d’adresse</button></div>
+          </form>
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Nouveau code envoyé, le précédent est invalidé. Alerte neutre (role=status). « Renvoyer dans 0:45 » : compte à rebours de 60 s, puis le lien revient.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>B3</b> Code incorrect · 390×844</figcaption>
+<div class="frame-box" style="width:390px;height:844px"><div class="ui-viewport" style="width: 100%; height: 844px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b3">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code" id="code-b3" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="204851" aria-invalid="true" aria-describedby="code-b3-err">
+              <span class="ui-error" id="code-b3-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>Code incorrect. 4 essais restants.</span>
+            </label>
+            <label class="ui-check" for="remember-b3">
+              <input id="remember-b3" type="checkbox">
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Se connecter<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><button class="ui-btn ui-btn--link" type="button">Renvoyer le code</button><button class="ui-btn ui-btn--link" type="button">Changer d’adresse</button></div>
+          </form>
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Après 5 essais, la connexion est suspendue 15 minutes.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Message « Code incorrect. N essais restants. » (N = 4 à 1), role=alert. Au 5e échec : C1.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>B4</b> Code expiré · 390×844</figcaption>
+<div class="frame-box" style="width:390px;height:844px"><div class="ui-viewport" style="width: 100%; height: 844px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Code expiré</h1>
+            <p class="ui-card-desc">Pour <strong>marco@exemple.fr</strong>.</p>
+          </div>
+          <div class="ui-alert ui-alert--warning" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><div class="ui-alert-title">Ce code n’est plus valable.</div><div class="ui-alert-desc">Un code expire 10 minutes après son envoi.</div></div>
+          <form class="ui-form">
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Recevoir un nouveau code<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><span></span><button class="ui-btn ui-btn--link" type="button">Changer d’adresse</button></div>
+          </form>
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Un nouveau code annule le précédent.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Code de plus de 10 minutes. Alerte avertissement ; bouton « Recevoir un nouveau code » (mène à B2).</p>
+</figure>
+<figure class="frame">
+<figcaption><b>C1</b> Connexion suspendue · 390×844</figcaption>
+<div class="frame-box" style="width:390px;height:844px"><div class="ui-viewport" style="width: 100%; height: 844px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Connexion suspendue</h1>
+            <p class="ui-card-desc">Trop de tentatives incorrectes pour cette adresse ou cet appareil.</p>
+          </div>
+          <div class="ui-alert ui-alert--destructive" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><div class="ui-alert-title">Réessayez à 18:57.</div><div class="ui-alert-desc">Par sécurité, aucun code ne peut être demandé pendant 15 minutes.</div></div>
+          <a class="ui-btn ui-btn--outline ui-btn--block" href="#">Retour au site</a>
+        
+    </div>
+    <p class="ui-auth-note">Besoin d’aide ? Appelez la pizzeria au 02 85 52 87 42.</p>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">15 minutes de suspension pour l&#x27;adresse ou l&#x27;appareil, sans dire lequel. Alerte erreur, bouton contour « Retour au site » (lien vers /).</p>
+</figure>
+</div>
+<h2>Ordinateur</h2>
+<div class="row">
+<figure class="frame">
+<figcaption><b>A1</b> Adresse · 1280×800</figcaption>
+<div class="frame-box" style="width:1280px;height:800px"><div class="ui-viewport" style="width: 100%; height: 800px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a1">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input is-focus" id="email-a1" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr">
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Recevoir un code<kbd class="ui-kbd">↵</kbd></button>
+          </form>
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Saisie de l&#x27;adresse (focus). Bouton « Recevoir un code », touche ↵ visible à partir de 640px. Entrée valide le formulaire.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>A1c</b> Envoi en cours · 1280×800</figcaption>
+<div class="frame-box" style="width:1280px;height:800px"><div class="ui-viewport" style="width: 100%; height: 800px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a1c">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input" id="email-a1c" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr" readonly>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block is-loading" type="button" aria-busy="true"><svg class="ui-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"></path></svg>Envoi du code…</button>
+          </form>
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Après envoi : champ en lecture seule, bouton occupé (aria-busy, icône qui tourne) « Envoi du code… ». Aucune double soumission.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>A2</b> Adresse invalide · 1280×800</figcaption>
+<div class="frame-box" style="width:1280px;height:800px"><div class="ui-viewport" style="width: 100%; height: 800px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a2">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input" id="email-a2" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple" aria-invalid="true" aria-describedby="email-a2-err">
+              <span class="ui-error" id="email-a2-err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>Adresse incomplète, par exemple prenom@exemple.fr.</span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Recevoir un code<kbd class="ui-kbd">↵</kbd></button>
+          </form>
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Validation côté serveur et navigateur (type=email). Champ aria-invalid + message relié par aria-describedby. Le focus revient au champ.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>A3</b> Trop de demandes · 1280×800</figcaption>
+<div class="frame-box" style="width:1280px;height:800px"><div class="ui-viewport" style="width: 100%; height: 800px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <div class="ui-alert ui-alert--warning" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><div class="ui-alert-title">Trop de demandes depuis cet appareil.</div><div class="ui-alert-desc">Patientez quelques minutes avant de demander un nouveau code.</div></div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a3">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input" id="email-a3" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr">
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button" disabled>Réessayer à 18:57</button>
+          </form>
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Limite par appareil atteinte. Alerte avertissement (role=alert), bouton désactivé « Réessayer à HH:MM » (heure de Paris).</p>
+</figure>
+<figure class="frame">
+<figcaption><b>A4</b> Après déconnexion · 1280×800</figcaption>
+<div class="frame-box" style="width:1280px;height:800px"><div class="ui-viewport" style="width: 100%; height: 800px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <div class="ui-alert ui-alert--success" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><div class="ui-alert-title">Vous êtes déconnecté.</div><div class="ui-alert-desc">Votre session est fermée sur cet appareil.</div></div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a4">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input" id="email-a4" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr">
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Recevoir un code<kbd class="ui-kbd">↵</kbd></button>
+          </form>
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Arrivée après POST /admin/deconnexion. Alerte succès (role=status), champ vide.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>B1</b> Code envoyé · 1280×800</figcaption>
+<div class="frame-box" style="width:1280px;height:800px"><div class="ui-viewport" style="width: 100%; height: 800px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b1">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code is-focus" id="code-b1" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="2048">
+            </label>
+            <label class="ui-check" for="remember-b1">
+              <input id="remember-b1" type="checkbox">
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Se connecter<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><button class="ui-btn ui-btn--link" type="button">Renvoyer le code</button><button class="ui-btn ui-btn--link" type="button">Changer d’adresse</button></div>
+          </form>
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Réponse neutre, identique que l&#x27;adresse soit autorisée ou non. Champ unique inputmode=numeric, autocomplete=one-time-code, 6 chiffres. « Rester connecté 90 jours » décoché.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>B1c</b> Vérification en cours · 1280×800</figcaption>
+<div class="frame-box" style="width:1280px;height:800px"><div class="ui-viewport" style="width: 100%; height: 800px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b1c">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code" id="code-b1c" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="204815" readonly>
+            </label>
+            <label class="ui-check" for="remember-b1c">
+              <input id="remember-b1c" type="checkbox" disabled>
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block is-loading" type="button" aria-busy="true"><svg class="ui-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"></path></svg>Vérification…</button>
+            <div class="ui-form-row"><button class="ui-btn ui-btn--link" type="button">Renvoyer le code</button><button class="ui-btn ui-btn--link" type="button">Changer d’adresse</button></div>
+          </form>
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Après saisie : champ et case en lecture seule, bouton occupé « Vérification… ».</p>
+</figure>
+<figure class="frame">
+<figcaption><b>B2</b> Code renvoyé · 1280×800</figcaption>
+<div class="frame-box" style="width:1280px;height:800px"><div class="ui-viewport" style="width: 100%; height: 800px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <div class="ui-alert" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg><div class="ui-alert-title">Nouveau code envoyé.</div><div class="ui-alert-desc">Le précédent ne fonctionne plus.</div></div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b2">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code" id="code-b2" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000">
+            </label>
+            <label class="ui-check" for="remember-b2">
+              <input id="remember-b2" type="checkbox">
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Se connecter<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><span class="ui-btn ui-btn--link" aria-disabled="true">Renvoyer dans 0:45</span><button class="ui-btn ui-btn--link" type="button">Changer d’adresse</button></div>
+          </form>
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Nouveau code envoyé, le précédent est invalidé. Alerte neutre (role=status). « Renvoyer dans 0:45 » : compte à rebours de 60 s, puis le lien revient.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>B3</b> Code incorrect · 1280×800</figcaption>
+<div class="frame-box" style="width:1280px;height:800px"><div class="ui-viewport" style="width: 100%; height: 800px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b3">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code" id="code-b3" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="204851" aria-invalid="true" aria-describedby="code-b3-err">
+              <span class="ui-error" id="code-b3-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>Code incorrect. 4 essais restants.</span>
+            </label>
+            <label class="ui-check" for="remember-b3">
+              <input id="remember-b3" type="checkbox">
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Se connecter<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><button class="ui-btn ui-btn--link" type="button">Renvoyer le code</button><button class="ui-btn ui-btn--link" type="button">Changer d’adresse</button></div>
+          </form>
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Après 5 essais, la connexion est suspendue 15 minutes.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Message « Code incorrect. N essais restants. » (N = 4 à 1), role=alert. Au 5e échec : C1.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>B4</b> Code expiré · 1280×800</figcaption>
+<div class="frame-box" style="width:1280px;height:800px"><div class="ui-viewport" style="width: 100%; height: 800px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Code expiré</h1>
+            <p class="ui-card-desc">Pour <strong>marco@exemple.fr</strong>.</p>
+          </div>
+          <div class="ui-alert ui-alert--warning" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><div class="ui-alert-title">Ce code n’est plus valable.</div><div class="ui-alert-desc">Un code expire 10 minutes après son envoi.</div></div>
+          <form class="ui-form">
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Recevoir un nouveau code<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><span></span><button class="ui-btn ui-btn--link" type="button">Changer d’adresse</button></div>
+          </form>
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Un nouveau code annule le précédent.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">Code de plus de 10 minutes. Alerte avertissement ; bouton « Recevoir un nouveau code » (mène à B2).</p>
+</figure>
+<figure class="frame">
+<figcaption><b>C1</b> Connexion suspendue · 1280×800</figcaption>
+<div class="frame-box" style="width:1280px;height:800px"><div class="ui-viewport" style="width: 100%; height: 800px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Connexion suspendue</h1>
+            <p class="ui-card-desc">Trop de tentatives incorrectes pour cette adresse ou cet appareil.</p>
+          </div>
+          <div class="ui-alert ui-alert--destructive" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><div class="ui-alert-title">Réessayez à 18:57.</div><div class="ui-alert-desc">Par sécurité, aucun code ne peut être demandé pendant 15 minutes.</div></div>
+          <a class="ui-btn ui-btn--outline ui-btn--block" href="#">Retour au site</a>
+        
+    </div>
+    <p class="ui-auth-note">Besoin d’aide ? Appelez la pizzeria au 02 85 52 87 42.</p>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">15 minutes de suspension pour l&#x27;adresse ou l&#x27;appareil, sans dire lequel. Alerte erreur, bouton contour « Retour au site » (lien vers /).</p>
+</figure>
+</div>
+</div>
+</body>
+</html>

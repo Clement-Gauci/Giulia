@@ -1,0 +1,164 @@
+{
+  "title": "ACC-01 Connexion v2",
+  "code": "ACC-01",
+  "version": "v2",
+  "status": "Validé v2 · 28/11/2026",
+  "intro": "Page /admin/connexion, 11 états en mobile (390px) et sur ordinateur (1280px). Choix retenus : 1A dégradé maillé atténué sur ordinateur, 2B formulaire nu sur mobile, 3A mot-signe au-dessus de la carte, 6A sans pastille d'étape. Specs et checklist d'acceptation : ACC-01-connexion-v2.specs.md.",
+  "component": "src/ConnexionV2.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "6ce7f6b001a72ce6a994510eb3a544c5": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#page-acc01v2",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "states": [
+    {
+      "id": "A1",
+      "label": "Adresse",
+      "vals": {
+        "isA1": true,
+        "logoDessus": true,
+        "authClass": "ui-auth--fond-maille",
+        "note": "Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.",
+        "showBack": true
+      },
+      "spec": "Saisie de l'adresse (focus). Bouton « Recevoir un code », touche ↵ visible à partir de 640px. Entrée valide le formulaire."
+    },
+    {
+      "id": "A1c",
+      "label": "Envoi en cours",
+      "vals": {
+        "isA1c": true,
+        "logoDessus": true,
+        "authClass": "ui-auth--fond-maille",
+        "note": "Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.",
+        "showBack": true
+      },
+      "spec": "Après envoi : champ en lecture seule, bouton occupé (aria-busy, icône qui tourne) « Envoi du code… ». Aucune double soumission."
+    },
+    {
+      "id": "A2",
+      "label": "Adresse invalide",
+      "vals": {
+        "isA2": true,
+        "logoDessus": true,
+        "authClass": "ui-auth--fond-maille",
+        "note": "Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.",
+        "showBack": true
+      },
+      "spec": "Validation côté serveur et navigateur (type=email). Champ aria-invalid + message relié par aria-describedby. Le focus revient au champ."
+    },
+    {
+      "id": "A3",
+      "label": "Trop de demandes",
+      "vals": {
+        "isA3": true,
+        "logoDessus": true,
+        "authClass": "ui-auth--fond-maille",
+        "note": "Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.",
+        "showBack": true
+      },
+      "spec": "Limite par appareil atteinte. Alerte avertissement (role=alert), bouton désactivé « Réessayer à HH:MM » (heure de Paris)."
+    },
+    {
+      "id": "A4",
+      "label": "Après déconnexion",
+      "vals": {
+        "isA4": true,
+        "logoDessus": true,
+        "authClass": "ui-auth--fond-maille",
+        "note": "Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.",
+        "showBack": true
+      },
+      "spec": "Arrivée après POST /admin/deconnexion. Alerte succès (role=status), champ vide."
+    },
+    {
+      "id": "B1",
+      "label": "Code envoyé",
+      "vals": {
+        "isB1": true,
+        "logoDessus": true,
+        "authClass": "ui-auth--fond-maille",
+        "note": "Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.",
+        "showBack": true
+      },
+      "spec": "Réponse neutre, identique que l'adresse soit autorisée ou non. Champ unique inputmode=numeric, autocomplete=one-time-code, 6 chiffres. « Rester connecté 90 jours » décoché."
+    },
+    {
+      "id": "B1c",
+      "label": "Vérification en cours",
+      "vals": {
+        "isB1c": true,
+        "logoDessus": true,
+        "authClass": "ui-auth--fond-maille",
+        "note": "Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.",
+        "showBack": true
+      },
+      "spec": "Après saisie : champ et case en lecture seule, bouton occupé « Vérification… »."
+    },
+    {
+      "id": "B2",
+      "label": "Code renvoyé",
+      "vals": {
+        "isB2": true,
+        "logoDessus": true,
+        "authClass": "ui-auth--fond-maille",
+        "note": "Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.",
+        "showBack": true
+      },
+      "spec": "Nouveau code envoyé, le précédent est invalidé. Alerte neutre (role=status). « Renvoyer dans 0:45 » : compte à rebours de 60 s, puis le lien revient."
+    },
+    {
+      "id": "B3",
+      "label": "Code incorrect",
+      "vals": {
+        "isB3": true,
+        "logoDessus": true,
+        "authClass": "ui-auth--fond-maille",
+        "note": "Après 5 essais, la connexion est suspendue 15 minutes.",
+        "showBack": true
+      },
+      "spec": "Message « Code incorrect. N essais restants. » (N = 4 à 1), role=alert. Au 5e échec : C1."
+    },
+    {
+      "id": "B4",
+      "label": "Code expiré",
+      "vals": {
+        "isB4": true,
+        "logoDessus": true,
+        "authClass": "ui-auth--fond-maille",
+        "note": "Un nouveau code annule le précédent.",
+        "showBack": true
+      },
+      "spec": "Code de plus de 10 minutes. Alerte avertissement ; bouton « Recevoir un nouveau code » (mène à B2)."
+    },
+    {
+      "id": "C1",
+      "label": "Connexion suspendue",
+      "vals": {
+        "isC1": true,
+        "logoDessus": true,
+        "authClass": "ui-auth--fond-maille",
+        "note": "Besoin d’aide ? Appelez la pizzeria au 02 85 52 87 42.",
+        "showBack": false
+      },
+      "spec": "15 minutes de suspension pour l'adresse ou l'appareil, sans dire lequel. Alerte erreur, bouton contour « Retour au site » (lien vers /)."
+    }
+  ],
+  "out": "ACC-01-connexion-v2.html"
+}

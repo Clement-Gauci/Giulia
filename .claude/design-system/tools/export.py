@@ -97,10 +97,10 @@ SCREEN_CONFIG = """
 {
   "title": "ACC-01 Connexion v2",                // titre de la planche
   "code": "ACC-01", "version": "v2", "status": "Validé v2",
-  "component": "canvas/project/ConnexionV2.dc.html",   // composant du canevas (sc-if + {{trous}})
-  "tokens_css": "../dashboard/tokens.css",        // embarqué dans la planche
-  "bundle_css": "ds/project/components/bundle.css",  // bundle du design system, AVEC ses @container :
-                                                  // chaque cadre réagit à sa propre largeur (embarqué)
+  "component": "src/ConnexionV2.dc.html",   // copie versionnée du composant du canevas (sc-if + {{trous}})
+  "tokens_css": "../tokens.css",                  // embarqué dans la planche
+  "components_css": "../components.css",          // embarqué, @media (min/max-width) réécrit en @container :
+                                                  // chaque cadre réagit à sa propre largeur
   "blobs": {"6ce7f6b0…": "../../assets/giulia-wordmark.png"},  // /_blob/<id> -> fichier local
   "links": {"canvas": "https://claude.ai/artifact/…", "ds": "https://claude.ai/artifact/…"},
   "sizes": [{"name": "Mobile", "width": 390, "height": 844}, {"name": "Ordinateur", "width": 1280, "height": 800}],
@@ -108,7 +108,7 @@ SCREEN_CONFIG = """
     {"id": "A1", "label": "Adresse", "vals": {"isA1": true, "hauteur": "100%", "footNote": "…"},
      "spec": "Texte de spec sous le cadre."}
   ],
-  "out": "dashboard/acces/ACC-01-connexion.html"
+  "out": "ACC-01-connexion-v2.html"
 }
 """
 
@@ -154,7 +154,11 @@ def screen(cfg_path: str) -> None:
 
     links = cfg.get("links", {})
     tokens = (base / cfg["tokens_css"]).read_text(encoding="utf-8")
-    bundle = (base / cfg["bundle_css"]).read_text(encoding="utf-8")
+    if "bundle_css" in cfg:  # bundle du design system, déjà en @container
+        bundle = (base / cfg["bundle_css"]).read_text(encoding="utf-8")
+    else:  # components.css du miroir : on rétablit les @container de maquette
+        bundle = (base / cfg["components_css"]).read_text(encoding="utf-8")
+        bundle = re.sub(r"@media \((min|max)-width:", r"@container (\1-width:", bundle)
     bundle = re.sub(r'^@import url\([^)]*\);\n', "", bundle, flags=re.M)
     page = f"""<!DOCTYPE html>
 <html lang="fr">
@@ -172,6 +176,9 @@ def screen(cfg_path: str) -> None:
 <style>
 {tokens}
 {bundle}
+/* Maquette uniquement : état focus figé sur un cadre. */
+.ui .is-focus {{ outline: 2px solid var(--ui-ring); outline-offset: 2px; }}
+.ui-input.is-focus {{ border-color: var(--ui-ring); }}
 </style>
 <style>
   body {{ margin: 0; background: #f4f4f5; font-family: 'Instrument Sans', Arial, sans-serif; color: #09090b; }}

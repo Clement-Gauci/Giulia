@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ACC-01 Connexion v2</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/giulia/tokens.css">
+<link rel="stylesheet" href="ds/giulia/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Geist+Mono:wght@500&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="ui-viewport" style="width: 100%; height: {{hauteur}}px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth {{authClass}}" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    <sc-if value="{{logoDessus}}" hint-placeholder-val="{{true}}">
+      <a class="ui-auth-brand" href="#"><img src="/_blob/6ce7f6b001a72ce6a994510eb3a544c5" alt="Giulia"><span>Admin</span></a>
+    </sc-if>
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        <sc-if value="{{isA1}}" hint-placeholder-val="{{true}}">
+          <div class="ui-card-header">
+            <sc-if value="{{logoDedans}}" hint-placeholder-val="{{false}}"><div class="ui-auth-inbrand"><img src="/_blob/6ce7f6b001a72ce6a994510eb3a544c5" alt="Giulia"><span class="ui-auth-brand"><span>Admin</span></span></div></sc-if>
+            <sc-if value="{{etape}}" hint-placeholder-val="{{false}}"><span class="ui-badge ui-badge--brand" style="align-self: flex-start;">Étape 1 sur 2</span></sc-if>
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a1">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input is-focus" id="email-a1" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr">
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button" onClick="{{goA1c}}">Recevoir un code<kbd class="ui-kbd">↵</kbd></button>
+          </form>
+        </sc-if>
+        <!-- A1 · envoi en cours -->
+        <sc-if value="{{isA1c}}" hint-placeholder-val="{{false}}">
+          <div class="ui-card-header">
+            <sc-if value="{{logoDedans}}" hint-placeholder-val="{{false}}"><div class="ui-auth-inbrand"><img src="/_blob/6ce7f6b001a72ce6a994510eb3a544c5" alt="Giulia"><span class="ui-auth-brand"><span>Admin</span></span></div></sc-if>
+            <sc-if value="{{etape}}" hint-placeholder-val="{{false}}"><span class="ui-badge ui-badge--brand" style="align-self: flex-start;">Étape 1 sur 2</span></sc-if>
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a1c">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input" id="email-a1c" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr" readonly>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block is-loading" type="button" aria-busy="true"><svg class="ui-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"></path></svg>Envoi du code…</button>
+          </form>
+        </sc-if>
+        <!-- A2 · adresse invalide -->
+        <sc-if value="{{isA2}}" hint-placeholder-val="{{false}}">
+          <div class="ui-card-header">
+            <sc-if value="{{logoDedans}}" hint-placeholder-val="{{false}}"><div class="ui-auth-inbrand"><img src="/_blob/6ce7f6b001a72ce6a994510eb3a544c5" alt="Giulia"><span class="ui-auth-brand"><span>Admin</span></span></div></sc-if>
+            <sc-if value="{{etape}}" hint-placeholder-val="{{false}}"><span class="ui-badge ui-badge--brand" style="align-self: flex-start;">Étape 1 sur 2</span></sc-if>
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a2">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input" id="email-a2" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple" aria-invalid="true" aria-describedby="email-a2-err">
+              <span class="ui-error" id="email-a2-err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>Adresse incomplète, par exemple prenom@exemple.fr.</span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button" onClick="{{goB1}}">Recevoir un code<kbd class="ui-kbd">↵</kbd></button>
+          </form>
+        </sc-if>
+        <!-- A3 · trop de demandes -->
+        <sc-if value="{{isA3}}" hint-placeholder-val="{{false}}">
+          <div class="ui-card-header">
+            <sc-if value="{{logoDedans}}" hint-placeholder-val="{{false}}"><div class="ui-auth-inbrand"><img src="/_blob/6ce7f6b001a72ce6a994510eb3a544c5" alt="Giulia"><span class="ui-auth-brand"><span>Admin</span></span></div></sc-if>
+            <sc-if value="{{etape}}" hint-placeholder-val="{{false}}"><span class="ui-badge ui-badge--brand" style="align-self: flex-start;">Étape 1 sur 2</span></sc-if>
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <div class="ui-alert ui-alert--warning" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><div class="ui-alert-title">Trop de demandes depuis cet appareil.</div><div class="ui-alert-desc">Patientez quelques minutes avant de demander un nouveau code.</div></div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a3">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input" id="email-a3" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" value="marco@exemple.fr">
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button" disabled>Réessayer à 18:57</button>
+          </form>
+        </sc-if>
+        <!-- A4 · après déconnexion -->
+        <sc-if value="{{isA4}}" hint-placeholder-val="{{false}}">
+          <div class="ui-card-header">
+            <sc-if value="{{logoDedans}}" hint-placeholder-val="{{false}}"><div class="ui-auth-inbrand"><img src="/_blob/6ce7f6b001a72ce6a994510eb3a544c5" alt="Giulia"><span class="ui-auth-brand"><span>Admin</span></span></div></sc-if>
+            <sc-if value="{{etape}}" hint-placeholder-val="{{false}}"><span class="ui-badge ui-badge--brand" style="align-self: flex-start;">Étape 1 sur 2</span></sc-if>
+            <h1 class="ui-card-title">Connexion</h1>
+            <p class="ui-card-desc">Saisissez votre adresse e-mail pour recevoir un code de connexion.</p>
+          </div>
+          <div class="ui-alert ui-alert--success" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><div class="ui-alert-title">Vous êtes déconnecté.</div><div class="ui-alert-desc">Votre session est fermée sur cet appareil.</div></div>
+          <form class="ui-form">
+            <label class="ui-field" for="email-a4">
+              <span class="ui-label">Adresse e-mail</span>
+              <input class="ui-input" id="email-a4" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr">
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button" onClick="{{goB1}}">Recevoir un code<kbd class="ui-kbd">↵</kbd></button>
+          </form>
+        </sc-if>
+        <!-- B1 · code envoyé -->
+        <sc-if value="{{isB1}}" hint-placeholder-val="{{false}}">
+          <div class="ui-card-header">
+            <sc-if value="{{logoDedans}}" hint-placeholder-val="{{false}}"><div class="ui-auth-inbrand"><img src="/_blob/6ce7f6b001a72ce6a994510eb3a544c5" alt="Giulia"><span class="ui-auth-brand"><span>Admin</span></span></div></sc-if>
+            <sc-if value="{{etape}}" hint-placeholder-val="{{false}}"><span class="ui-badge ui-badge--brand" style="align-self: flex-start;">Étape 2 sur 2</span></sc-if>
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b1">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code is-focus" id="code-b1" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="2048">
+            </label>
+            <label class="ui-check" for="remember-b1">
+              <input id="remember-b1" type="checkbox">
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button" onClick="{{goB1c}}">Se connecter<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><button class="ui-btn ui-btn--link" type="button" onClick="{{goB2}}">Renvoyer le code</button><button class="ui-btn ui-btn--link" type="button" onClick="{{goA1}}">Changer d’adresse</button></div>
+          </form>
+        </sc-if>
+        <!-- B1 · vérification en cours -->
+        <sc-if value="{{isB1c}}" hint-placeholder-val="{{false}}">
+          <div class="ui-card-header">
+            <sc-if value="{{logoDedans}}" hint-placeholder-val="{{false}}"><div class="ui-auth-inbrand"><img src="/_blob/6ce7f6b001a72ce6a994510eb3a544c5" alt="Giulia"><span class="ui-auth-brand"><span>Admin</span></span></div></sc-if>
+            <sc-if value="{{etape}}" hint-placeholder-val="{{false}}"><span class="ui-badge ui-badge--brand" style="align-self: flex-start;">Étape 2 sur 2</span></sc-if>
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b1c">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code" id="code-b1c" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="204815" readonly>
+            </label>
+            <label class="ui-check" for="remember-b1c">
+              <input id="remember-b1c" type="checkbox" disabled>
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block is-loading" type="button" aria-busy="true"><svg class="ui-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"></path></svg>Vérification…</button>
+            <div class="ui-form-row"><button class="ui-btn ui-btn--link" type="button" onClick="{{goB2}}">Renvoyer le code</button><button class="ui-btn ui-btn--link" type="button" onClick="{{goA1}}">Changer d’adresse</button></div>
+          </form>
+        </sc-if>
+        <!-- B2 · code renvoyé -->
+        <sc-if value="{{isB2}}" hint-placeholder-val="{{false}}">
+          <div class="ui-card-header">
+            <sc-if value="{{logoDedans}}" hint-placeholder-val="{{false}}"><div class="ui-auth-inbrand"><img src="/_blob/6ce7f6b001a72ce6a994510eb3a544c5" alt="Giulia"><span class="ui-auth-brand"><span>Admin</span></span></div></sc-if>
+            <sc-if value="{{etape}}" hint-placeholder-val="{{false}}"><span class="ui-badge ui-badge--brand" style="align-self: flex-start;">Étape 2 sur 2</span></sc-if>
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <div class="ui-alert" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg><div class="ui-alert-title">Nouveau code envoyé.</div><div class="ui-alert-desc">Le précédent ne fonctionne plus.</div></div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b2">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code" id="code-b2" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000">
+            </label>
+            <label class="ui-check" for="remember-b2">
+              <input id="remember-b2" type="checkbox">
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button" onClick="{{goB1c}}">Se connecter<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><span class="ui-btn ui-btn--link" aria-disabled="true">Renvoyer dans 0:45</span><button class="ui-btn ui-btn--link" type="button" onClick="{{goA1}}">Changer d’adresse</button></div>
+          </form>
+        </sc-if>
+        <!-- B3 · code incorrect -->
+        <sc-if value="{{isB3}}" hint-placeholder-val="{{false}}">
+          <div class="ui-card-header">
+            <sc-if value="{{logoDedans}}" hint-placeholder-val="{{false}}"><div class="ui-auth-inbrand"><img src="/_blob/6ce7f6b001a72ce6a994510eb3a544c5" alt="Giulia"><span class="ui-auth-brand"><span>Admin</span></span></div></sc-if>
+            <sc-if value="{{etape}}" hint-placeholder-val="{{false}}"><span class="ui-badge ui-badge--brand" style="align-self: flex-start;">Étape 2 sur 2</span></sc-if>
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b3">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code" id="code-b3" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="204851" aria-invalid="true" aria-describedby="code-b3-err">
+              <span class="ui-error" id="code-b3-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>Code incorrect. 4 essais restants.</span>
+            </label>
+            <label class="ui-check" for="remember-b3">
+              <input id="remember-b3" type="checkbox">
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button" onClick="{{goB1c}}">Se connecter<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><button class="ui-btn ui-btn--link" type="button" onClick="{{goB2}}">Renvoyer le code</button><button class="ui-btn ui-btn--link" type="button" onClick="{{goA1}}">Changer d’adresse</button></div>
+          </form>
+        </sc-if>
+        <!-- B4 · code expiré -->
+        <sc-if value="{{isB4}}" hint-placeholder-val="{{false}}">
+          <div class="ui-card-header">
+            <sc-if value="{{logoDedans}}" hint-placeholder-val="{{false}}"><div class="ui-auth-inbrand"><img src="/_blob/6ce7f6b001a72ce6a994510eb3a544c5" alt="Giulia"><span class="ui-auth-brand"><span>Admin</span></span></div></sc-if>
+            <sc-if value="{{etape}}" hint-placeholder-val="{{false}}"><span class="ui-badge ui-badge--brand" style="align-self: flex-start;">Étape 2 sur 2</span></sc-if>
+            <h1 class="ui-card-title">Code expiré</h1>
+            <p class="ui-card-desc">Pour <strong>marco@exemple.fr</strong>.</p>
+          </div>
+          <div class="ui-alert ui-alert--warning" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg><div class="ui-alert-title">Ce code n’est plus valable.</div><div class="ui-alert-desc">Un code expire 10 minutes après son envoi.</div></div>
+          <form class="ui-form">
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button" onClick="{{goB2}}">Recevoir un nouveau code<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><span></span><button class="ui-btn ui-btn--link" type="button" onClick="{{goA1}}">Changer d’adresse</button></div>
+          </form>
+        </sc-if>
+        <!-- C1 · connexion suspendue -->
+        <sc-if value="{{isC1}}" hint-placeholder-val="{{false}}">
+          <div class="ui-card-header">
+            <sc-if value="{{logoDedans}}" hint-placeholder-val="{{false}}"><div class="ui-auth-inbrand"><img src="/_blob/6ce7f6b001a72ce6a994510eb3a544c5" alt="Giulia"><span class="ui-auth-brand"><span>Admin</span></span></div></sc-if>
+            
+            <h1 class="ui-card-title">Connexion suspendue</h1>
+            <p class="ui-card-desc">Trop de tentatives incorrectes pour cette adresse ou cet appareil.</p>
+          </div>
+          <div class="ui-alert ui-alert--destructive" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><div class="ui-alert-title">Réessayez à 18:57.</div><div class="ui-alert-desc">Par sécurité, aucun code ne peut être demandé pendant 15 minutes.</div></div>
+          <a class="ui-btn ui-btn--outline ui-btn--block" href="#">Retour au site</a>
+        </sc-if>
+    </div>
+    <p class="ui-auth-note">{{note}}</p>
+    <sc-if value="{{showBack}}" hint-placeholder-val="{{true}}">
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    </sc-if>
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"etat":{"editor":"enum","options":["a1", "a1c", "a2", "a3", "a4", "b1", "b1c", "b2", "b3", "b4", "c1"],"default":"a1"},"fond":{"editor":"enum","options":["maille","points","uni"],"default":"maille"},"logo":{"editor":"enum","options":["dessus","dedans"],"default":"dessus"},"carteMobile":{"editor":"enum","options":["non","oui"],"default":"non"},"etape":{"editor":"enum","options":["non","oui"],"default":"non"},"hauteur":{"editor":"int","default":844,"min":400,"max":2000},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const etat = (this.state && this.state.etat) || this.props.etat || 'a1';
+    const go = (e) => () => this.setState({ etat: e });
+    const yes = (v) => v === true || v === 'oui';
+    const fond = this.props.fond || 'maille';
+    const logo = this.props.logo || 'dessus';
+    const notes = {
+      b1: 'Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.',
+      b1c: 'Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.',
+      b2: 'Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.',
+      b3: 'Après 5 essais, la connexion est suspendue 15 minutes.',
+      b4: 'Un nouveau code annule le précédent.',
+      c1: 'Besoin d’aide ? Appelez la pizzeria au 02 85 52 87 42.'
+    };
+    const v = {
+      hauteur: this.props.hauteur || 844,
+      authClass: 'ui-auth--fond-' + fond + (yes(this.props.carteMobile) ? ' ui-auth--card-mobile' : ''),
+      logoDessus: logo === 'dessus', logoDedans: logo === 'dedans', etape: yes(this.props.etape), showBack: etat !== 'c1',
+      note: notes[etat] || 'Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.',
+      goA1: go('a1'), goA1c: go('a1c'), goB1: go('b1'), goB1c: go('b1c'), goB2: go('b2')
+    };
+    ["a1", "a1c", "a2", "a3", "a4", "b1", "b1c", "b2", "b3", "b4", "c1"].forEach((e) => { v['is' + e.charAt(0).toUpperCase() + e.slice(1)] = e === etat; });
+    return v;
+  }
+}
+</script>
+</body>
+</html>

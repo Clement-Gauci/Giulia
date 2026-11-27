@@ -82,7 +82,7 @@ ce dossier n'en est que l'export, **généré par `tools/export.py`, jamais édi
 |---|---|
 | **Index design Giulia** — https://claude.ai/artifact/Jd7G1UWGHVYASp39ZoHMVz | Point d'entrée : tous les écrans (codes ACC-xx, CNT-xx), leur statut, leurs liens, le process et le **journal des décisions**. |
 | **Design system « Giulia »** — https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf | Fondations, composants, patterns. Dashboard v2 : tokens et classes `ui-*`, **shadcn/ui comme référence visuelle** (modèle, pas dépendance), validé le 2026-11-27. v1 « Clair premium » (`admin-*`, `gd-*`) gardée tant qu'elle est en production. Registre du site public (`site-*`, `gs-*`). |
-| **Canevas « Dashboard · Accès »** — https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2 | Une page par écran et par version, statut dans le nom de la page : ACC-01 Connexion v2 (À valider), ACC-01 v1, ACC-02 Accueil v1, ACC-03 E-mail v1 (Développé), archives des directions du 18/11. |
+| **Canevas « Dashboard · Accès »** — https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2 | Une page par écran et par version, statut dans le nom de la page : ACC-01 Connexion v2 (Validé v2, 28/11), ACC-02 Accueil v1 et ACC-03 E-mail v1 (Développé), archives (ACC-01 v1 et variantes, directions du 18/11). |
 
 Organisation : **un canevas par module** (Accès, puis Contenus), **un code stable par écran**
 (ACC-01 Connexion, ACC-02 Accueil, ACC-03 E-mail, ACC-04 Accès ; CNT-01 Pizzas … CNT-08 Liens et
@@ -95,7 +95,11 @@ dashboard/
 ├── tokens.css        variables CSS (ui-*, admin-*, site-*) + classes de styles de texte
 ├── components.css    composants ui-* (v2) et gd-* (v1), règles « ordinateur » déjà en @media
 └── acces/            module Accès : une planche par écran et par version
-    ├── ACC-01-connexion-v1.html      /admin/connexion, 9 états, mobile et ordinateur (développé)
+    ├── ACC-01-connexion-v2.html      /admin/connexion, 11 états, mobile et ordinateur (validé v2, à intégrer)
+    ├── ACC-01-connexion-v2.specs.md  structure, textes exacts, accessibilité, checklist d'acceptation
+    ├── ACC-01-connexion-v2.json      configuration de la planche pour tools/export.py
+    ├── src/ConnexionV2.dc.html       copie du composant du canevas, source de la planche
+    ├── ACC-01-connexion-v1.html      v1 en production jusqu'au portage de la v2 (archives)
     ├── ACC-02-accueil-v1.html        /admin (développé)
     ├── ACC-03-email-v1.html          gabarit e-mail du code (tableaux, mode sombre, CID, aucun lien)
     ├── ACC-03-email-v1.txt           partie text/plain du même e-mail
@@ -115,7 +119,7 @@ dashboard/
 ```
 python3 tools/export.py tokens     <scratch>/project/tokens.json            dashboard/tokens.css
 python3 tools/export.py components <scratch>/project/components/bundle.css  dashboard/components.css
-python3 tools/export.py screen     <config d'écran>.json   # planche d'un écran validé (voir --help)
+python3 tools/export.py screen     dashboard/acces/ACC-01-connexion-v2.json   # planche d'un écran validé
 ```
 
 Les planches v1 (`*-v1.*`) ont été produites le 2026-11-18 par l'ancien script, puis déplacées
