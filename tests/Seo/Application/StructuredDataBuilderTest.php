@@ -11,9 +11,9 @@ use PHPUnit\Framework\TestCase;
 
 final class StructuredDataBuilderTest extends TestCase
 {
-    private function builder(): StructuredDataBuilder
+    private function builder(string $fixture = 'establishment.yaml'): StructuredDataBuilder
     {
-        $establishments = new FixtureEstablishments(__DIR__ . '/fixtures/establishment.yaml');
+        $establishments = new FixtureEstablishments(__DIR__ . '/fixtures/' . $fixture);
 
         $schedule = new class implements ScheduleRepositoryInterface {
             public function schedule(): WeeklySchedule
@@ -44,7 +44,7 @@ final class StructuredDataBuilderTest extends TestCase
         self::assertSame(47.1002191, $data['geo']['latitude']);
         self::assertSame(-1.3070557, $data['geo']['longitude']);
         self::assertSame('https://giulia-pizza-gorges.fr/img.png', $data['image']);
-        self::assertSame('https://giulia-pizza-gorges.fr/menu.pdf', $data['hasMenu']);
+        self::assertSame('https://giulia-pizza-gorges.fr/nos-pizzas', $data['hasMenu']);
     }
 
     public function test_it_splits_the_french_address(): void
@@ -76,5 +76,15 @@ final class StructuredDataBuilderTest extends TestCase
         self::assertContains('https://www.instagram.com/giulia_pizza_gorges/', $data['sameAs']);
         self::assertContains('https://www.facebook.com/GiuliaPizzaGorges/', $data['sameAs']);
         self::assertArrayNotHasKey('aggregateRating', $data);
+    }
+
+    public function test_disabled_links_leave_no_empty_key(): void
+    {
+        $data = $this->builder('establishment_disabled.yaml')->build('https://x/i.png');
+
+        self::assertArrayNotHasKey('telephone', $data);
+        self::assertArrayNotHasKey('sameAs', $data);
+        // La carte HTML reste annoncée même quand le PDF est masqué.
+        self::assertSame('https://giulia-pizza-gorges.fr/nos-pizzas', $data['hasMenu']);
     }
 }

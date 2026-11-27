@@ -60,6 +60,7 @@
 
     {# CTA #}
     {% set e = establishment() %}
+    {%~ if e.orderUrl %}
     <a href="{{ e.orderUrl }}" class="cta" data-ga-event="click_and_collect" data-ga-location="pizza">
         <div class="cta__row">
             <div class="cta__left">
@@ -72,6 +73,9 @@
             <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </div>
     </a>
+    {%~ elseif e.phoneHref %}
+    {{ include('components/_phone_cta.html.twig', { e: e, ga_location: 'pizza' }, with_context = false) }}
+    {%~ endif %}
 
     <a href="{{ path('menu_index') }}" class="back-cta back-cta--tight">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>

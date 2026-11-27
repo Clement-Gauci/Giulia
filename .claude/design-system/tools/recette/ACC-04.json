@@ -1,0 +1,45 @@
+{
+  "code": "ACC-04",
+  "title": "Accès",
+  "screen": "../../dashboard/acces/ACC-04-acces-v1.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "prerequis": [
+    "Connecté au dashboard : passer --cookie NOM=valeur (cookie de session copié du navigateur) pour le mode parcours.",
+    "Le mode démonstration (/admin/_recette/…) rend le vrai gabarit avec des données figées : c'est la référence pour comparer à la maquette.",
+    "Route réelle supposée : /admin/acces (à confirmer à l'intégration)."
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Adresses autorisées",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/acces/base",
+      "path": "/admin/acces",
+      "steps": []
+    },
+    {
+      "id": "B",
+      "label": "Adresse déjà autorisée",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/acces/erreur"
+    },
+    {
+      "id": "C",
+      "label": "Retirer un accès",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/acces/retrait"
+    },
+    {
+      "id": "D",
+      "label": "Seule adresse",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/acces/seul"
+    },
+    {
+      "id": "E",
+      "label": "Adresse ajoutée",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/acces/ajoutee"
+    }
+  ]
+}

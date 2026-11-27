@@ -82,6 +82,7 @@ ce dossier n'en est que l'export, **généré par `tools/export.py`, jamais édi
 |---|---|
 | **Index design Giulia** — https://claude.ai/artifact/Jd7G1UWGHVYASp39ZoHMVz | Point d'entrée : tous les écrans (codes ACC-xx, CNT-xx), leur statut, leurs liens, le process et le **journal des décisions**. |
 | **Design system « Giulia »** — https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf | Fondations, composants, patterns. Dashboard v2 : tokens et classes `ui-*`, **shadcn/ui comme référence visuelle** (modèle, pas dépendance), validé le 2026-11-27. v1 « Clair premium » (`admin-*`, `gd-*`) gardée tant qu'elle est en production. Registre du site public (`site-*`, `gs-*`). |
+| **Canevas « Dashboard · Contenus »** — https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5 | CNT-01 Pizzas (Validé v1, 28/11), lot 1 (CNT-02, 04, 05) et lot 2 (CNT-03, 07, 08, 06, ACC-04) à valider. |
 | **Canevas « Dashboard · Accès »** — https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2 | Une page par écran et par version, statut dans le nom de la page : ACC-01 Connexion v2 et ACC-02 Accueil v2 (Validé v2, 28/11), ACC-03 E-mail v1 (Développé), archives (v1, variantes et itérations, directions du 18/11). |
 
 Organisation : **un canevas par module** (Accès, puis Contenus), **un code stable par écran**
@@ -94,7 +95,7 @@ visuelle). Seuls les écrans **validés** sont exportés ici.
 dashboard/
 ├── tokens.css        variables CSS (ui-*, ui-hue-*, admin-*, site-*) + classes de styles de texte
 ├── components.css    composants ui-* (v2) et gd-* (v1), règles « ordinateur » déjà en @media
-└── acces/            module Accès : une planche par écran et par version
+├── acces/            module Accès : une planche par écran et par version
     ├── ACC-01-connexion-v2.html      /admin/connexion, 11 états, mobile et ordinateur (validé v2, à intégrer)
     ├── ACC-01-connexion-v2.specs.md  structure, textes exacts, accessibilité, checklist d'acceptation
     ├── ACC-01-connexion-v2.json      configuration de la planche pour tools/export.py
@@ -103,11 +104,24 @@ dashboard/
     ├── ACC-02-accueil-v2.specs.md    sources des blocs vedettes, couleurs de rubrique, checklist d'acceptation
     ├── ACC-02-accueil-v2.json        configuration de la planche
     ├── src/AccueilValide.dc.html     composant du canevas, source de la planche
+    ├── ACC-04-acces-v1.html          adresses autorisées : ajout, retrait, seule adresse (validé v1) + .specs.md, .json
+    ├── src/Acces.dc.html             composant du canevas « Dashboard · Contenus » (lot 2)
     ├── ACC-01-connexion-v1.html      v1 en production jusqu'au portage de la v2 (archives)
     ├── ACC-02-accueil-v1.html        /admin v1, en production jusqu'au portage de la v2 (archives)
     ├── ACC-03-email-v1.html          gabarit e-mail du code (tableaux, mode sombre, CID, aucun lien)
     ├── ACC-03-email-v1.txt           partie text/plain du même e-mail
     └── ACC-03-email-v1-apercus.html  le gabarit en client mail, téléphone et mode sombre
+└── contenus/          module Contenus (canevas « Dashboard · Contenus »)
+    ├── CNT-01-pizzas-v1.html         /admin/pizzas : liste, tiroir, photo, suppression… (validé v1)
+    ├── CNT-01-pizzas-v1.specs.md     données, comportements, patterns communs réutilisables, checklist
+    ├── CNT-01-pizzas-v1.json         configuration de la planche
+    ├── CNT-02-pizza-du-moment-v1.*   formulaire unique, interrupteur, photo (validé v1, lot 1)
+    ├── CNT-04-fermetures-v1.*        liste datée, ajout en fenêtre, passées gardées 30 jours (validé v1, lot 1)
+    ├── CNT-05-annonce-v1.*           message unique, programmation facultative, aperçu (validé v1, lot 1)
+    ├── CNT-06-carte-pdf-v1.*         remplacement du PDF à la même adresse (validé v1, lot 2)
+    ├── CNT-08-liens-v1.*             liens et coordonnées, un interrupteur par lien (validé v1, lot 2)
+    ├── CNT-03-horaires.json, CNT-07-supplements.json   en cours de validation
+    └── src/                          composants du canevas (sources des planches, y compris écrans en validation)
 ```
 
 **Pour giulia-dashboard :** à chaque livraison, recopier `dashboard/tokens.css` et

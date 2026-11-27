@@ -1,0 +1,112 @@
+{
+  "title": "ACC-04 Accès",
+  "code": "ACC-04",
+  "version": "v1",
+  "status": "Validé v1 · 28/11/2026",
+  "intro": "Validé par Clément le 28/11/2026. Specs : ACC-04-acces-v1.specs.md.",
+  "component": "src/Acces.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-lot2",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1100
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1400
+    }
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Adresses autorisées",
+      "vals": {
+        "xClass": "ui-x-b",
+        "two": true,
+        "alone": false,
+        "n": "2",
+        "hasErr": false,
+        "errAria": "false",
+        "newVal": "",
+        "showDel": false,
+        "showToast": false
+      },
+      "spec": "Ajout en ligne d’une adresse ; liste avec dernière connexion ; « Vous » non retirable."
+    },
+    {
+      "id": "B",
+      "label": "Adresse déjà autorisée",
+      "vals": {
+        "xClass": "ui-x-b",
+        "two": true,
+        "alone": false,
+        "n": "2",
+        "hasErr": true,
+        "errAria": "true",
+        "newVal": "giulia@exemple.fr",
+        "showDel": false,
+        "showToast": false
+      },
+      "spec": "Adresse déjà autorisée : message sous le champ."
+    },
+    {
+      "id": "C",
+      "label": "Retirer un accès",
+      "vals": {
+        "xClass": "ui-x-b",
+        "two": true,
+        "alone": false,
+        "n": "2",
+        "hasErr": false,
+        "errAria": "false",
+        "newVal": "",
+        "showDel": true,
+        "showToast": false
+      },
+      "spec": "Retrait confirmé : l’adresse ne peut plus se connecter, ses sessions sont fermées."
+    },
+    {
+      "id": "D",
+      "label": "Seule adresse",
+      "vals": {
+        "xClass": "ui-x-b",
+        "two": false,
+        "alone": true,
+        "n": "1",
+        "hasErr": false,
+        "errAria": "false",
+        "newVal": "",
+        "showDel": false,
+        "showToast": false
+      },
+      "spec": "Seule adresse : on ne peut pas la retirer ; message d’aide."
+    },
+    {
+      "id": "E",
+      "label": "Adresse ajoutée",
+      "vals": {
+        "xClass": "ui-x-b",
+        "two": true,
+        "alone": false,
+        "n": "2",
+        "hasErr": false,
+        "errAria": "false",
+        "newVal": "",
+        "showDel": false,
+        "showToast": true
+      },
+      "spec": "Toast « … peut maintenant se connecter »."
+    }
+  ],
+  "out": "ACC-04-acces-v1.html"
+}

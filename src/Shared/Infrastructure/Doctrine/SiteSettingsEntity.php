@@ -43,5 +43,14 @@ class SiteSettingsEntity
         public bool $googleReviewsActive = true,
         #[ORM\Column]
         public bool $whatsappActive = true,
+        // Téléphone et courriel restent renseignés (mentions légales) : seul
+        // leur affichage sur le reste du site est désactivable.
+        #[ORM\Column(options: ['default' => true])]
+        public bool $phoneActive = true,
+        #[ORM\Column(options: ['default' => true])]
+        public bool $emailActive = true,
+        /** Lien vers la carte PDF ; son adresse (/menu.pdf, en YAML) ne change jamais. */
+        #[ORM\Column(options: ['default' => true])]
+        public bool $menuPdfActive = true,
     ) {}
 }

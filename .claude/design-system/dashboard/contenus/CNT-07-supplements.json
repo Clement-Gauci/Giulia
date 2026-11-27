@@ -1,0 +1,102 @@
+{
+  "title": "CNT-07 Suppléments",
+  "code": "CNT-07",
+  "version": "v1",
+  "status": "À valider",
+  "intro": "Configuration de planche (maquette de référence pour la recette).",
+  "component": "src/Supplements.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-cnt03i2",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1100
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1400
+    }
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Liste",
+      "vals": {
+        "xClass": "",
+        "isBase": true,
+        "isMod": false,
+        "isAdd": false,
+        "isRet": false,
+        "dirty": false,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "B",
+      "label": "Prix modifié",
+      "vals": {
+        "xClass": "",
+        "isBase": false,
+        "isMod": true,
+        "isAdd": false,
+        "isRet": false,
+        "dirty": true,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "C",
+      "label": "Ajouter un supplément",
+      "vals": {
+        "xClass": "",
+        "isBase": false,
+        "isMod": false,
+        "isAdd": true,
+        "isRet": false,
+        "dirty": true,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "D",
+      "label": "Retirer une ligne",
+      "vals": {
+        "xClass": "",
+        "isBase": false,
+        "isMod": false,
+        "isAdd": false,
+        "isRet": true,
+        "dirty": true,
+        "showToast": false
+      },
+      "spec": ""
+    },
+    {
+      "id": "E",
+      "label": "Enregistrés",
+      "vals": {
+        "xClass": "",
+        "isBase": true,
+        "isMod": false,
+        "isAdd": false,
+        "isRet": false,
+        "dirty": false,
+        "showToast": true
+      },
+      "spec": ""
+    }
+  ],
+  "out": "CNT-07-supplements.html"
+}

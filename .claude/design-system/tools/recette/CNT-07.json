@@ -1,0 +1,45 @@
+{
+  "code": "CNT-07",
+  "title": "Suppléments",
+  "screen": "../../dashboard/contenus/CNT-07-supplements.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "prerequis": [
+    "Connecté au dashboard : passer --cookie NOM=valeur (cookie de session copié du navigateur) pour le mode parcours.",
+    "Le mode démonstration (/admin/_recette/…) rend le vrai gabarit avec des données figées : c'est la référence pour comparer à la maquette.",
+    "Route réelle supposée : /admin/supplements (à confirmer à l'intégration)."
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Liste",
+      "demo": "/admin/_recette/supplements/liste",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "path": "/admin/supplements",
+      "steps": []
+    },
+    {
+      "id": "B",
+      "label": "Prix modifié",
+      "demo": "/admin/_recette/supplements/modifiee",
+      "how": "Mode démonstration."
+    },
+    {
+      "id": "C",
+      "label": "Ajouter un supplément",
+      "demo": "/admin/_recette/supplements/ajout",
+      "how": "Mode démonstration."
+    },
+    {
+      "id": "D",
+      "label": "Retirer une ligne",
+      "demo": "/admin/_recette/supplements/retrait",
+      "how": "Mode démonstration."
+    },
+    {
+      "id": "E",
+      "label": "Enregistrés",
+      "demo": "/admin/_recette/supplements/enregistre",
+      "how": "Mode démonstration."
+    }
+  ]
+}

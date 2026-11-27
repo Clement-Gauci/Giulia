@@ -1,0 +1,45 @@
+{
+  "code": "CNT-08",
+  "title": "Liens et coordonnées",
+  "screen": "../../dashboard/contenus/CNT-08-liens-v1.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "prerequis": [
+    "Connecté au dashboard : passer --cookie NOM=valeur (cookie de session copié du navigateur) pour le mode parcours.",
+    "Le mode démonstration (/admin/_recette/…) rend le vrai gabarit avec des données figées : c'est la référence pour comparer à la maquette.",
+    "Route réelle supposée : /admin/liens (à confirmer à l'intégration)."
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Tous les liens",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/liens/base",
+      "path": "/admin/liens",
+      "steps": []
+    },
+    {
+      "id": "B",
+      "label": "Lien masqué sur le site",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/liens/lien-masque"
+    },
+    {
+      "id": "C",
+      "label": "Lien à corriger",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/liens/erreur"
+    },
+    {
+      "id": "D",
+      "label": "Enregistrés",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/liens/enregistre"
+    },
+    {
+      "id": "E",
+      "label": "Plus aucun moyen de commander",
+      "demo": "/admin/_recette/liens/sans-commande",
+      "how": "Mode démonstration (ou désactiver commande et téléphone sans enregistrer)."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+HTTP 200
+Content-Type: application/json
+
+{"open":true,"label":"Ouvert","detail":"Ouvert jusqu\u2019\u00e0 14h30"}

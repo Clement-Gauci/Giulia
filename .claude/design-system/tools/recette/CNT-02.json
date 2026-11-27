@@ -1,0 +1,51 @@
+{
+  "code": "CNT-02",
+  "title": "Pizza du moment",
+  "screen": "../../dashboard/contenus/CNT-02-pizza-du-moment-v1.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "prerequis": [
+    "Connecté au dashboard : passer --cookie NOM=valeur (cookie de session copié du navigateur) pour le mode parcours.",
+    "Le mode démonstration (/admin/_recette/…) rend le vrai gabarit avec des données figées : c'est la référence pour comparer à la maquette.",
+    "Route réelle supposée : /admin/pizza-du-moment (à confirmer à l'intégration)."
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Affichée",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "demo": "/admin/_recette/pizza-du-moment/active",
+      "path": "/admin/pizza-du-moment",
+      "steps": []
+    },
+    {
+      "id": "B",
+      "label": "Masquée",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/pizza-du-moment/inactive"
+    },
+    {
+      "id": "C",
+      "label": "Modifications non enregistrées",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/pizza-du-moment/modifiee"
+    },
+    {
+      "id": "D",
+      "label": "Champ à corriger",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/pizza-du-moment/erreur"
+    },
+    {
+      "id": "E",
+      "label": "Enregistrée",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/pizza-du-moment/enregistree"
+    },
+    {
+      "id": "F",
+      "label": "Photo en cours d’optimisation",
+      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
+      "demo": "/admin/_recette/pizza-du-moment/photo-traitement"
+    }
+  ]
+}

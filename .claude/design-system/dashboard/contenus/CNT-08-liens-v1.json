@@ -1,0 +1,147 @@
+{
+  "title": "CNT-08 Liens et coordonnées",
+  "code": "CNT-08",
+  "version": "v1",
+  "status": "Validé v1 · 28/11/2026",
+  "intro": "Validé par Clément le 28/11/2026. Specs : CNT-08-liens-v1.specs.md.",
+  "component": "src/Liens.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-lot2",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1100
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1400
+    }
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Tous les liens",
+      "vals": {
+        "xClass": "ui-x-b",
+        "offWa": "",
+        "offCmd": "",
+        "offTel": "",
+        "swCmd": "true",
+        "swTel": "true",
+        "cmdOff": false,
+        "telOff": false,
+        "noOrder": false,
+        "swWa": "true",
+        "waOff": false,
+        "hasErr": false,
+        "errAria": "false",
+        "avisVal": "https://g.page/r/CaFSMg9ZxBT0EB0/review",
+        "dirty": false,
+        "showToast": false
+      },
+      "spec": "Trois groupes ; chaque lien a son interrupteur, son champ et « Tester ↗ » (nouvel onglet). Aides : téléphone et e-mail jamais vides (mentions légales), itinéraire désactivé = lien Maps calculé depuis l’adresse."
+    },
+    {
+      "id": "B",
+      "label": "Lien masqué sur le site",
+      "vals": {
+        "xClass": "ui-x-b",
+        "offWa": "is-off",
+        "offCmd": "",
+        "offTel": "",
+        "swCmd": "true",
+        "swTel": "true",
+        "cmdOff": false,
+        "telOff": false,
+        "noOrder": false,
+        "swWa": "false",
+        "waOff": true,
+        "hasErr": false,
+        "errAria": "false",
+        "avisVal": "https://g.page/r/CaFSMg9ZxBT0EB0/review",
+        "dirty": true,
+        "showToast": false
+      },
+      "spec": "Lien désactivé : ligne atténuée, pastille « Masqué sur le site », adresse conservée et modifiable."
+    },
+    {
+      "id": "C",
+      "label": "Lien à corriger",
+      "vals": {
+        "xClass": "ui-x-b",
+        "offWa": "",
+        "offCmd": "",
+        "offTel": "",
+        "swCmd": "true",
+        "swTel": "true",
+        "cmdOff": false,
+        "telOff": false,
+        "noOrder": false,
+        "swWa": "true",
+        "waOff": false,
+        "hasErr": true,
+        "errAria": "true",
+        "avisVal": "https://www.tripadvisor.fr/Restaurant_Review-giulia",
+        "dirty": true,
+        "showToast": false
+      },
+      "spec": "Validation en ligne : https et domaine attendu ; message qui dit quoi copier."
+    },
+    {
+      "id": "D",
+      "label": "Enregistrés",
+      "vals": {
+        "xClass": "ui-x-b",
+        "offWa": "",
+        "offCmd": "",
+        "offTel": "",
+        "swCmd": "true",
+        "swTel": "true",
+        "cmdOff": false,
+        "telOff": false,
+        "noOrder": false,
+        "swWa": "true",
+        "waOff": false,
+        "hasErr": false,
+        "errAria": "false",
+        "avisVal": "https://g.page/r/CaFSMg9ZxBT0EB0/review",
+        "dirty": false,
+        "showToast": true
+      },
+      "spec": "Toast « Liens enregistrés »."
+    },
+    {
+      "id": "E",
+      "label": "Plus aucun moyen de commander",
+      "vals": {
+        "xClass": "ui-x-b",
+        "offWa": "",
+        "offCmd": "is-off",
+        "offTel": "is-off",
+        "swCmd": "false",
+        "swTel": "false",
+        "cmdOff": true,
+        "telOff": true,
+        "noOrder": true,
+        "swWa": "true",
+        "waOff": false,
+        "hasErr": false,
+        "errAria": "false",
+        "avisVal": "https://g.page/r/CaFSMg9ZxBT0EB0/review",
+        "dirty": true,
+        "showToast": false
+      },
+      "spec": "Lien de commande ET téléphone désactivés : alerte d’avertissement non bloquante « Plus aucun moyen de commander n’apparaîtra sur le site. » ; l’enregistrement reste possible."
+    }
+  ],
+  "out": "CNT-08-liens-v1.html"
+}

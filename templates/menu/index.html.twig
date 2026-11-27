@@ -68,6 +68,7 @@
 
     {# CTA Click & Collect #}
     {% set e = establishment() %}
+    {%~ if e.orderUrl %}
     <a id="commander" href="{{ e.orderUrl }}" class="cta" data-ga-event="click_and_collect" data-ga-location="menu">
         <div class="cta__row">
             <div class="cta__left">
@@ -80,7 +81,12 @@
             <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
         </div>
     </a>
+    {%~ if e.phoneHref %}
     <p class="cta-note">Plus de <strong>5 pizzas</strong> ? Appelez-nous au <a href="tel:{{ e.phoneHref }}" data-ga-event="phone">{{ e.phone }}</a>, on trouve toujours une solution.</p>
+    {%~ endif %}
+    {%~ elseif e.phoneHref %}
+    {{ include('components/_phone_cta.html.twig', { e: e, ga_location: 'menu', id: 'commander' }, with_context = false) }}
+    {%~ endif %}
 
     {{ include('components/_hours.html.twig') }}
 {% endblock %}
