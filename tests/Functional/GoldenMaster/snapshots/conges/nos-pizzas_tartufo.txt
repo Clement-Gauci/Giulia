@@ -43,7 +43,6 @@ Content-Type: text/html; charset=UTF-8
         "/assets/controllers/char_counter_controller.js": "/assets/controllers/char_counter_controller-EMPREINTE.js",
         "/assets/controllers/contact_form_controller.js": "/assets/controllers/contact_form_controller-EMPREINTE.js",
         "/assets/controllers/cookie_consent_controller.js": "/assets/controllers/cookie_consent_controller-EMPREINTE.js",
-        "/assets/controllers/hello_controller.js": "/assets/controllers/hello_controller-EMPREINTE.js",
         "/assets/controllers/live_status_controller.js": "/assets/controllers/live_status_controller-EMPREINTE.js",
         "/assets/controllers/map_controller.js": "/assets/controllers/map_controller-EMPREINTE.js",
         "/assets/controllers/pizza_slider_controller.js": "/assets/controllers/pizza_slider_controller-EMPREINTE.js",
@@ -78,7 +77,6 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/controllers/char_counter_controller-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/controllers/contact_form_controller-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/controllers/cookie_consent_controller-EMPREINTE.js">
-<link rel="modulepreload" href="/assets/controllers/hello_controller-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/controllers/live_status_controller-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/controllers/map_controller-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/controllers/pizza_slider_controller-EMPREINTE.js">
