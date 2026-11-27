@@ -20,7 +20,7 @@ final readonly class StructuredDataBuilder
         $e = $this->establishments->get();
         $base = rtrim($this->siteUrl, '/');
 
-        return [
+        $data = [
             '@context' => 'https://schema.org',
             '@type' => 'Restaurant',
             'name' => $e->name(),
@@ -30,7 +30,8 @@ final readonly class StructuredDataBuilder
             'priceRange' => '€€',
             'acceptsReservations' => false,
             'image' => $imageUrl,
-            'hasMenu' => $base . $e->menuPdfUrl(),
+            // La carte HTML, toujours en ligne (le PDF peut être masqué).
+            'hasMenu' => $base . '/nos-pizzas',
             'address' => $this->address($e->address()),
             'geo' => [
                 '@type' => 'GeoCoordinates',
@@ -43,6 +44,9 @@ final readonly class StructuredDataBuilder
                 $e->socialLinks(),
             )),
         ];
+
+        // Un lien désactivé (téléphone, réseaux) ne laisse pas de clé vide.
+        return array_filter($data, static fn ($value) => $value !== null && $value !== '' && $value !== []);
     }
 
     /** @return array<string, string> */

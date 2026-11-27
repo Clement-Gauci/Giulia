@@ -17,9 +17,13 @@ final class MenuPdfExtension extends AbstractExtension
         return [new TwigFunction('menu_pdf_url', $this->menuPdfUrl(...))];
     }
 
-    public function menuPdfUrl(): string
+    /** Null quand le lien vers la carte PDF est désactivé. */
+    public function menuPdfUrl(): ?string
     {
         $url = $this->repository->get()->menuPdfUrl();
+        if ($url === null) {
+            return null;
+        }
         $file = $this->publicDir . $url;
 
         return is_file($file) ? $url . '?v=' . filemtime($file) : $url;
