@@ -8,6 +8,13 @@ framework:
             interval: '1 hour'
 
         # Connexion au dashboard (voir src/Access/Infrastructure/RateLimiterLoginThrottle.php).
+        # Plafond global, toutes adresses et IP confondues : il borne le nombre
+        # de compteurs écrits (place disque) même sous une attaque distribuée.
+        # Large pour trois associés ; au-delà, chacun patiente au plus 15 minutes.
+        login_global:
+            policy: 'fixed_window'
+            limit: 60
+            interval: '15 minutes'
         # Demandes de code par IP, que l'adresse soit autorisée ou non.
         login_request:
             policy: 'fixed_window'

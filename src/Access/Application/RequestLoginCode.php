@@ -15,9 +15,9 @@ use App\Shared\Domain\Clock;
 /**
  * Étape 1 de la connexion : demander un code pour une adresse.
  *
- * L'issue visible est la même que l'adresse soit autorisée ou non. Seuls
- * diffèrent, en coulisse, l'envoi du mail et la nature du code rangé (vrai
- * code ou leurre).
+ * L'issue visible est la même que l'adresse soit autorisée ou non. Pour une
+ * adresse inconnue, rien n'est envoyé NI rangé : aucune écriture ne dépend
+ * d'une adresse saisie par un inconnu.
  */
 final readonly class RequestLoginCode
 {
@@ -32,10 +32,13 @@ final readonly class RequestLoginCode
 
     /**
      * @throws LoginBlocked        trop de codes erronés pour cette adresse depuis cette IP
-     * @throws TooManyCodeRequests trop de demandes depuis cette IP
+     * @throws TooManyCodeRequests trop de demandes depuis cette IP, ou sur tout le site
      */
     public function __invoke(EmailAddress $email, string $ip): void
     {
+        if (null !== $retryAt = $this->throttle->consumeGlobalAttempt()) {
+            throw new TooManyCodeRequests($retryAt);
+        }
         if (null !== $retryAt = $this->throttle->blockedUntil($email, $ip)) {
             throw new LoginBlocked($retryAt);
         }
@@ -53,8 +56,6 @@ final readonly class RequestLoginCode
         $now = $this->clock->now();
 
         if (!$this->allowedEmails->contains($email)) {
-            $this->codes->save(LoginCode::decoy($email, $now));
-
             return;
         }
 

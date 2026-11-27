@@ -46,15 +46,6 @@ final class LoginCodeTest extends TestCase
         self::assertFalse($code->withFailedAttempt()->isUsable($this->now));
     }
 
-    public function test_a_decoy_never_matches(): void
-    {
-        $decoy = LoginCode::decoy($this->email, $this->now);
-
-        self::assertFalse($decoy->matches('000000'));
-        self::assertFalse($decoy->matches(''));
-        self::assertTrue($decoy->isUsable($this->now));
-    }
-
     public function test_a_code_has_exactly_six_digits(): void
     {
         $this->expectException(\InvalidArgumentException::class);

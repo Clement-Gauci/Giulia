@@ -58,7 +58,7 @@ final class LoginCodeAuthenticator extends AbstractAuthenticator implements Auth
         // Le visiteur peut coller « 204 815 » ou « 204-815 » : seuls les
         // chiffres comptent.
         $candidate = preg_replace('/\D/', '', $request->request->getString('code')) ?? '';
-        $verification = ($this->verify)($email, $candidate, $request->getClientIp() ?? 'inconnue');
+        $verification = ($this->verify)($email, $candidate, $request->getClientIp() ?? 'inconnue', $this->session->requestedAt());
 
         if (VerificationOutcome::Accepted !== $verification->outcome) {
             throw new LoginCodeRejected($verification, $candidate);

@@ -8,6 +8,16 @@ namespace App\Access\Domain;
 interface LoginThrottle
 {
     /**
+     * Compte une tentative (demande de code ou saisie) sur l'ensemble du site,
+     * toutes adresses et IP confondues. Consulté AVANT tout autre compteur :
+     * au-delà du plafond, rien n'est écrit, ce qui borne la place prise par
+     * les compteurs même face à une attaque venue de nombreuses IP.
+     *
+     * @return \DateTimeImmutable|null null si la tentative est acceptée, sinon l'heure de reprise
+     */
+    public function consumeGlobalAttempt(): ?\DateTimeImmutable;
+
+    /**
      * Compte une demande de code depuis cette IP.
      *
      * @return \DateTimeImmutable|null null si la demande est acceptée, sinon l'heure de reprise

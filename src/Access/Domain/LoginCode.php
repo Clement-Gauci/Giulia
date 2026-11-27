@@ -4,9 +4,8 @@ namespace App\Access\Domain;
 /**
  * Code de connexion à 6 chiffres : valable 10 minutes, 5 essais, usage unique.
  *
- * Pour une adresse non autorisée, on tire un code « leurre » qui n'est jamais
- * envoyé et ne correspond à rien : le parcours reste identique à celui d'une
- * adresse autorisée, sans rien révéler.
+ * Seules les adresses autorisées en reçoivent un : pour une adresse inconnue,
+ * rien n'est rangé (voir VerifyLoginCode pour l'issue identique).
  */
 final readonly class LoginCode
 {
@@ -15,7 +14,7 @@ final readonly class LoginCode
 
     private function __construct(
         public EmailAddress $email,
-        private ?string $code,
+        private string $code,
         public \DateTimeImmutable $requestedAt,
         public int $attemptsLeft,
     ) {}
@@ -27,11 +26,6 @@ final readonly class LoginCode
         }
 
         return new self($email, $code, $now, self::MAX_ATTEMPTS);
-    }
-
-    public static function decoy(EmailAddress $email, \DateTimeImmutable $now): self
-    {
-        return new self($email, null, $now, self::MAX_ATTEMPTS);
     }
 
     public function expiresAt(): \DateTimeImmutable
@@ -47,7 +41,7 @@ final readonly class LoginCode
 
     public function matches(string $candidate): bool
     {
-        return null !== $this->code && hash_equals($this->code, $candidate);
+        return hash_equals($this->code, $candidate);
     }
 
     public function withFailedAttempt(): self
