@@ -1,11 +1,12 @@
 {% set e = establishment() %}
+{% set menu_pdf = menu_pdf_url() %}
 <div class="footer">
     <div class="footer__links">
         <a href="{{ path('menu_index') }}">Nos pizzas</a>
         <span class="footer__sep">·</span>
-        <a href="{{ menu_pdf_url() }}">Carte</a>
+        {% if menu_pdf %}<a href="{{ menu_pdf }}">Carte</a>
         <span class="footer__sep">·</span>
-        <a href="{{ path('contact') }}">Contact</a>
+        {% endif %}<a href="{{ path('contact') }}">Contact</a>
         <span class="footer__sep">·</span>
         <a href="{{ path('legal') }}">Mentions légales</a>
         <span class="footer__sep">·</span>

@@ -44,12 +44,26 @@ final class EstablishmentRepository implements EstablishmentRepositoryInterface,
             $this->em->getRepository(SocialLinkEntity::class)->findBy(['active' => true], ['position' => 'ASC', 'id' => 'ASC']),
         );
 
+        // Un lien désactivé vaut null : le site le masque. L'itinéraire, lui,
+        // retombe sur les coordonnées GPS et ne disparaît jamais.
+        $s = $settings;
+        $latitude = (float) $d['latitude'];
+        $longitude = (float) $d['longitude'];
+
         return $this->establishment = new Establishment(
-            $d['name'], $d['tagline'], $d['address'], (float) $d['latitude'], (float) $d['longitude'],
-            $settings->phone, $settings->phoneHref, $settings->email, $d['menu_pdf_url'],
-            $settings->orderUrl, $settings->directionsUrl, $settings->googleReviewsUrl, $settings->whatsappUrl,
+            $d['name'], $d['tagline'], $d['address'], $latitude, $longitude,
+            $s->phoneActive ? $s->phone : null,
+            $s->phoneActive ? $s->phoneHref : null,
+            $s->emailActive ? $s->email : null,
+            $s->menuPdfActive ? $d['menu_pdf_url'] : null,
+            $s->orderActive ? $s->orderUrl : null,
+            $s->directionsActive ? $s->directionsUrl : Establishment::directionsFromCoordinates($latitude, $longitude),
+            $s->googleReviewsActive ? $s->googleReviewsUrl : null,
+            $s->whatsappActive ? $s->whatsappUrl : null,
             $links,
             $this->announcement(),
+            $s->phone,
+            $s->email,
         );
     }
 
