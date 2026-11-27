@@ -27,6 +27,9 @@ help: ## Affiche cette aide
 install: APP_ENV = dev
 install: ## Poste de développement : dépendances, base, contenus, assets
 	$(COMPOSER) install --no-interaction
+	@# Un cache construit avec les anciennes dépendances fausserait la suite.
+	$(CONSOLE) cache:clear --env=dev --quiet
+	$(CONSOLE) cache:clear --env=test --quiet
 	$(PHP) bin/env-sync.php
 	$(MAKE) --no-print-directory db APP_ENV=dev
 	$(CONSOLE) importmap:install

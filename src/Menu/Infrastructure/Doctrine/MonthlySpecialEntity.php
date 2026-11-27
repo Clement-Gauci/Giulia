@@ -15,8 +15,12 @@ class MonthlySpecialEntity
 {
     public const ID = 1;
 
+    // Identifiant fixe (une seule ligne). « autoincrement » ne fait que
+    // refléter ce que SQLite déclare pour une clé INTEGER PRIMARY KEY :
+    // sans lui, doctrine:schema:validate voyait un faux écart.
     #[ORM\Id]
-    #[ORM\Column]
+    #[ORM\GeneratedValue(strategy: 'NONE')]
+    #[ORM\Column(options: ['autoincrement' => true])]
     public int $id = self::ID;
 
     /**
