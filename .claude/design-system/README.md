@@ -5,7 +5,9 @@ Miroir local **fidèle** du design de la pizzeria **Giulia** (Gorges), dont la
 l'arborescence distante, versionnée dans le dépôt, qui sert de référence pour
 porter le design dans l'app Symfony (`templates/`, `assets/`).
 
-> 📌 **Depuis le 2026-11-18, ce dossier local est la référence du design.** Claude Design
+> 📌 **Dashboard : la référence est dans les artefacts claude.ai** (index, design system,
+> canevas ; voir « Dashboard » plus bas) et `dashboard/` n'en est que l'export généré.
+> **Site public :** depuis le 2026-11-18, ce dossier local est la référence du design. Claude Design
 > en version autonome ferme le **14 décembre 2026** : les nouvelles maquettes sont
 > conçues **directement ici** (fichiers HTML statiques, sans runtime `x-dc`), et la
 > synchro pull ci-dessous ne sert plus qu'à rapatrier d'éventuelles retouches faites
@@ -71,35 +73,53 @@ reste cohérent tel quel.
 | `Cookies.dc.html` | Bandeau de consentement cookies (RGPD), sur le thème « on aime les cookies » : préférences dépliables (essentiels / mesure d'audience / marketing), boutons « Tout accepter » / « Le strict nécessaire » / « Composer ma recette », et pastille « Gérer les cookies » réouvrable. |
 | `Erreur.dc.html` | Page d'erreur paramétrable (prop `code` : 404/403/500/503), titre + message adaptés, CTA retour accueil / carte. |
 
-### Dashboard — direction B « Clair premium » (validée le 2026-11-18)
+### Dashboard — `dashboard/` (export pour le dev)
 
-**Référence visuelle** (artefacts claude.ai, privés au compte de Clément) :
-- canevas **« Dashboard Giulia »** : https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2 — pages
-  Connexion (prototype cliquable + 9 états, mobile et ordinateur), Accueil, E-mail ; la page
-  Directions garde les trois pistes présentées (A sombre, B clair premium retenue, C split produit) ;
-- design system **« Giulia »** : https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf — tokens
-  `admin-*` (dashboard) et `site-*` (site public), composants `gd-*` / `gs-*`, charte, logos.
+**La référence du dashboard est dans les artefacts claude.ai** (privés au compte de Clément) ;
+ce dossier n'en est que l'export, **généré par `tools/export.py`, jamais édité à la main** :
 
-Les fichiers ci-dessous en sont l'**export HTML** pour giulia-dashboard. Chaque planche embarque
-les **tokens** (`:root`, générés depuis `tokens.json`), le **CSS des composants `gd-*` prêt à porter**
-et des **notes de spec** sous chaque cadre ; `.board` / `.frame` / `.spec` ne sont que de la
-présentation. Les règles « ordinateur » y sont écrites en `@container` sur `.gd-viewport` pour que
-chaque cadre réagisse à sa largeur : en production, les écrire en `@media` avec les mêmes seuils
-(640 px, 1024 px). Polices : Instrument Sans + Geist Mono (Google Fonts) ; le dégradé maillé est
-en CSS pur, sans image.
-
-Direction : fond blanc, carte flottante à ombres en couches, encre de la charte en léger dégradé
-avec relief, terracotta `#c2773f` pour le focus (`#a35f2c` pour les liens), bordures de champ à
-`#8e8e98` (3,2:1, WCAG 1.4.11). Le **dégradé maillé** terracotta / sauge / encre est **réservé
-aux écrans de connexion** ; l'application connectée garde des fonds calmes.
-
-| Fichier | Rôle |
+| Artefact | Rôle |
 |---|---|
-| `Connexion dashboard.html` | Page **`/admin/connexion`**, e-mail → code à 6 chiffres, sans mot de passe ni inscription. 9 états en mobile (390×844) et en ordinateur (1280×800) : A1 saisie · A2 format invalide · A3 trop de demandes depuis l'appareil · A4 après déconnexion · B1 code envoyé (réponse **neutre**) · B2 code renvoyé · B3 code incorrect (**5 essais**) · B4 code expiré (**10 min**) · C1 suspension **15 min** (adresse ou appareil, sans dire lequel). Champ de code **unique** (`inputmode="numeric"`, `autocomplete="one-time-code"`), « Rester connecté 90 jours » **décoché**. |
-| `Accueil dashboard.html` | Page **`/admin`** : en-tête (marque, adresse connectée, « Se déconnecter » en **POST + CSRF**, qui révoque aussi « Rester connecté »), « Bonjour » suivi de l'**adresse** (aucun prénom n'est stocké), 4 rubriques (Pizzas, Pizza du moment, Horaires, Fermetures exceptionnelles) avec la pastille « Bientôt » tant qu'elles ne sont pas livrées. Barre latérale à partir de 1024 px. |
-| `Email - Code de connexion.html` | E-mail du code en **tableaux et styles en ligne**, fallback MSO, polices système (Menlo / Courier pour le code). Mot-signe en **CID** (`cid:giulia-wordmark`, et `cid:giulia-wordmark-light` en mode sombre). **Mode sombre forcé** géré (`color-scheme`, fonds explicites, `prefers-color-scheme`, `[data-ogsc]` / `[data-ogsb]`). **Aucun lien** (anti-hameçonnage). Objet : « Votre code de connexion : 204815 ». |
-| `Email - Code de connexion.txt` | Version **texte brut** du même e-mail (partie `text/plain`). |
-| `Email - Code de connexion (aperçus).html` | Planche de présentation : le gabarit en iframe dans un client mail d'ordinateur, sur téléphone et en mode sombre. |
+| **Index design Giulia** — https://claude.ai/artifact/Jd7G1UWGHVYASp39ZoHMVz | Point d'entrée : tous les écrans (codes ACC-xx, CNT-xx), leur statut, leurs liens, le process et le **journal des décisions**. |
+| **Design system « Giulia »** — https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf | Fondations, composants, patterns. Dashboard v2 : tokens et classes `ui-*`, **shadcn/ui comme référence visuelle** (modèle, pas dépendance), validé le 2026-11-27. v1 « Clair premium » (`admin-*`, `gd-*`) gardée tant qu'elle est en production. Registre du site public (`site-*`, `gs-*`). |
+| **Canevas « Dashboard · Accès »** — https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2 | Une page par écran et par version, statut dans le nom de la page : ACC-01 Connexion v2 (À valider), ACC-01 v1, ACC-02 Accueil v1, ACC-03 E-mail v1 (Développé), archives des directions du 18/11. |
+
+Organisation : **un canevas par module** (Accès, puis Contenus), **un code stable par écran**
+(ACC-01 Connexion, ACC-02 Accueil, ACC-03 E-mail, ACC-04 Accès ; CNT-01 Pizzas … CNT-08 Liens et
+coordonnées), repris par le dev dans ses commits. Statuts : À dessiner → Brouillon → À valider →
+Validé vN (figé ; toute retouche ouvre vN+1 et une entrée au journal) → Développé (après recette
+visuelle). Seuls les écrans **validés** sont exportés ici.
+
+```
+dashboard/
+├── tokens.css        variables CSS (ui-*, admin-*, site-*) + classes de styles de texte
+├── components.css    composants ui-* (v2) et gd-* (v1), règles « ordinateur » déjà en @media
+└── acces/            module Accès : une planche par écran et par version
+    ├── ACC-01-connexion-v1.html      /admin/connexion, 9 états, mobile et ordinateur (développé)
+    ├── ACC-02-accueil-v1.html        /admin (développé)
+    ├── ACC-03-email-v1.html          gabarit e-mail du code (tableaux, mode sombre, CID, aucun lien)
+    ├── ACC-03-email-v1.txt           partie text/plain du même e-mail
+    └── ACC-03-email-v1-apercus.html  le gabarit en client mail, téléphone et mode sombre
+```
+
+**Pour giulia-dashboard :** à chaque livraison, recopier `dashboard/tokens.css` et
+`dashboard/components.css` dans `assets/` (le CSS ne se réécrit pas). Les planches montrent chaque
+état, tailles réelles, avec une note de spec sous chaque cadre ; leur CSS embarqué est le même que
+`components.css`, en `@container` pour que chaque cadre réagisse à sa largeur. Seuils : 640px
+(et 1024px pour la barre latérale v1).
+
+**Régénérer** (après une modification validée dans le design system ou le canevas) : récupérer
+`project/tokens.json` et `project/components/bundle.css` du design system (Artifact `read` avec
+`paths`) dans le scratchpad, puis :
+
+```
+python3 tools/export.py tokens     <scratch>/project/tokens.json            dashboard/tokens.css
+python3 tools/export.py components <scratch>/project/components/bundle.css  dashboard/components.css
+python3 tools/export.py screen     <config d'écran>.json   # planche d'un écran validé (voir --help)
+```
+
+Les planches v1 (`*-v1.*`) ont été produites le 2026-11-18 par l'ancien script, puis déplacées
+telles quelles le 2026-11-27 ; les écrans suivants passent par `export.py screen`.
 
 ### Maquettes retirées (2026-11-18)
 
@@ -115,8 +135,8 @@ console). Les cinq fichiers suivants, arrivés à la synchro du 2026-09-19, sont
 - `.image-slots.state.json` — sidecar du composant `<image-slot>` : sa seule image
   (slot `pizza-photo-regina`, dépôt accidentel sans rapport avec Giulia) servait
   l'ancien dashboard.
-- `Email - Code de connexion.html` (version Claude Design) — le nom est réutilisé par la
-  nouvelle maquette, conçue localement : **ne pas l'écraser** à la synchro.
+- `Email - Code de connexion.html` (version Claude Design) — remplacée par la maquette conçue
+  localement, aujourd'hui `dashboard/acces/ACC-03-email-v1.html` : **ne pas la ramener** à la synchro.
 
 Les trois incohérences qu'ils portaient sont tranchées : URL de connexion
 `/admin/connexion` ; adresse longue « 1 rue de la Cité des Sports, Route de
@@ -136,7 +156,7 @@ aucune mention de « commandes ».
 > **spécification visuelle**, à porter en Twig/Stimulus côté Symfony.
 
 ### Ressources
-- `assets/` — logos/icônes **utilisés** par les pages et l'e-mail : `giulia-icon.png`
+- `assets/` — logos/icônes **utilisés** par les pages, les planches du dashboard et l'e-mail : `giulia-icon.png`
   (500×500), `giulia-wordmark.png` (1000×315), `giulia-logo.png` (1000×315) ; et
   `giulia-wordmark-light.png` (1000×315, mot-signe clair `#fafafa`, conçu localement), embarqué
   en CID dans l'e-mail du code pour le mode sombre.
@@ -148,9 +168,8 @@ aucune mention de « commandes ».
 > ⚠️ **`assets/giulia-logo.png` a été écrasé le 2026-09-19** : il valait 1000×425 et
 > portait la baseline « PIZZERIA | TRATTORIA » ; il est désormais **identique bit à bit
 > à `uploads/pasted-1789773758471-0.png`** (1000×315) et ne montre plus que le mot
-> « GIULIA » — soit un doublon visuel de `giulia-wordmark.png`. Seul
-> `Email - Code de connexion.html` s'en sert (en 118×37, ratio taillé pour le nouveau
-> format). Le logo complet d'origine reste disponible sous `uploads/logo.png`.
+> « GIULIA » — soit un doublon visuel de `giulia-wordmark.png`. Plus aucune maquette
+> ne s'en sert depuis que l'e-mail du code embarque `giulia-wordmark.png` en CID. Le logo complet d'origine reste disponible sous `uploads/logo.png`.
 
 - `scraps/` — captures de la charte graphique (référence) : `charte-p3-1.png`,
   `charte-p4-2.png` (identique au précédent), `charte-p4-3.png`.

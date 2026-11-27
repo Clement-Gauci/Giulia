@@ -1,0 +1,119 @@
+/* Giulia — généré par .claude/design-system/tools/export.py depuis tokens.json. Ne pas éditer à la main. */
+:root, [data-theme="light"] {
+  --ui-background: #ffffff;
+  --ui-foreground: #09090b;
+  --ui-canvas: #fafafa;
+  --ui-muted: #f4f4f5;
+  --ui-muted-foreground: #71717a;
+  --ui-border: #e4e4e7;
+  --ui-input: #8e8e98;
+  --ui-primary: #18181b;
+  --ui-primary-hover: #3f3f46;
+  --ui-primary-foreground: #fafafa;
+  --ui-secondary: #f4f4f5;
+  --ui-secondary-hover: #e4e4e7;
+  --ui-ring: #c2773f;
+  --ui-brand-text: #a35f2c;
+  --ui-destructive: #b42318;
+  --ui-destructive-subtle: #fef3f2;
+  --ui-warning: #b54708;
+  --ui-warning-subtle: #fffaeb;
+  --ui-success: #3f6a32;
+  --ui-success-subtle: #f0fdf4;
+  --ui-mesh-terracotta: rgba(214, 150, 98, 0.32);
+  --ui-mesh-sage: rgba(150, 186, 138, 0.3);
+  --ui-mesh-ink: rgba(82, 118, 150, 0.2);
+  --admin-bg: #ffffff;
+  --admin-canvas: #fafafa;
+  --admin-surface: #ffffff;
+  --admin-subtle: #f4f4f5;
+  --admin-border: #ececee;
+  --admin-border-strong: #8e8e98;
+  --admin-fg: #18181b;
+  --admin-muted: #52525b;
+  --admin-faint: #71717a;
+  --admin-placeholder: #a1a1aa;
+  --admin-primary: #2a3138;
+  --admin-primary-top: #3b444d;
+  --admin-primary-bottom: #242a31;
+  --admin-on-primary: #ffffff;
+  --admin-accent: #c2773f;
+  --admin-accent-text: #a35f2c;
+  --admin-mesh-terracotta: rgba(214, 150, 98, 0.55);
+  --admin-mesh-sage: rgba(150, 186, 138, 0.5);
+  --admin-mesh-ink: rgba(82, 118, 150, 0.32);
+  --admin-mesh-cream: rgba(244, 222, 196, 0.7);
+  --admin-danger: #b42318;
+  --admin-danger-subtle: #fef3f2;
+  --admin-success: #3f6a32;
+  --admin-success-subtle: #f0fdf4;
+  --admin-warning: #b54708;
+  --admin-warning-subtle: #fffaeb;
+  --site-cream: #f4ede0;
+  --site-card: #fffdf8;
+  --site-card-alt: #fbf6ec;
+  --site-ink: #2a3138;
+  --site-text: #4a4339;
+  --site-text-muted: #6b6459;
+  --site-terracotta: #d3a273;
+  --site-link: #b3743f;
+  --site-taupe: #a08d72;
+  --site-green: #5c8a49;
+  --site-blue: #5786a0;
+  --site-red: #a24b32;
+  --site-border: #e7ddca;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --ui-radius-sm: 4px;
+  --ui-radius-md: 8px;
+  --ui-radius-lg: 12px;
+  --ui-radius-xl: 16px;
+  --ui-radius-full: 999px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --site-radius-control: 12px;
+  --site-radius-card: 22px;
+  --ui-shadow-xs: 0 1px 2px 0 rgba(9, 9, 11, 0.05);
+  --ui-shadow-sm: 0 0 0 1px rgba(9, 9, 11, 0.04), 0 1px 3px 0 rgba(9, 9, 11, 0.08), 0 1px 2px -1px rgba(9, 9, 11, 0.06);
+  --ui-shadow-lg: 0 0 0 1px rgba(9, 9, 11, 0.05), 0 4px 6px -2px rgba(9, 9, 11, 0.05), 0 16px 32px -8px rgba(9, 9, 11, 0.14);
+  --admin-shadow-card: 0 0 0 1px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px -6px rgba(24, 24, 27, 0.08), 0 32px 64px -16px rgba(42, 49, 56, 0.18);
+  --admin-shadow-raised: 0 0 0 1px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 12px -4px rgba(24, 24, 27, 0.06);
+  --admin-shadow-input: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --admin-shadow-button: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 1px #1d2329, 0 1px 2px rgba(24, 24, 27, 0.2), 0 4px 10px -2px rgba(42, 49, 56, 0.3);
+  --site-shadow-card: 0 22px 50px -32px rgba(42, 49, 56, 0.4);
+  --font-admin: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-admin-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-ui: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-ui-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+.ui-text-xs { font-family: var(--font-ui); font-size: 12px; line-height: 16px; font-weight: 400; }
+.ui-text-sm { font-family: var(--font-ui); font-size: 14px; line-height: 20px; font-weight: 400; }
+.ui-text-base { font-family: var(--font-ui); font-size: 16px; line-height: 24px; font-weight: 400; }
+.ui-text-lg { font-family: var(--font-ui); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.ui-text-xl { font-family: var(--font-ui); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.025em; }
+.ui-text-2xl { font-family: var(--font-ui); font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.03em; }
+.ui-code { font-family: var(--font-ui-mono); font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: 0.4em; }
+.admin-title { font-family: var(--font-admin); font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.03em; }
+.admin-heading { font-family: var(--font-admin); font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }
+.admin-body { font-family: var(--font-admin); font-size: 15px; line-height: 22px; font-weight: 400; }
+.admin-label { font-family: var(--font-admin); font-size: 13px; line-height: 18px; font-weight: 500; }
+.admin-caption { font-family: var(--font-admin); font-size: 12px; line-height: 16px; font-weight: 400; }
+.admin-input { font-family: var(--font-admin); font-size: 16px; line-height: 24px; font-weight: 400; }
+.admin-code { font-family: var(--font-admin-mono); font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: 0.3em; }
+.admin-code-mail { font-family: var(--font-admin-mono); font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: 0.18em; }
+.site-display { font-family: var(--font-display); font-size: 30px; line-height: 1.05; font-weight: 800; letter-spacing: -1px; }
+.site-heading { font-family: var(--font-display); font-size: 22px; line-height: 1.15; font-weight: 700; letter-spacing: -0.5px; }
+.site-eyebrow { font-family: var(--font-display); font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: 2px; }
+.site-body { font-family: var(--font-body); font-size: 15px; line-height: 1.6; font-weight: 400; }
+.site-small { font-family: var(--font-body); font-size: 12.5px; line-height: 1.5; font-weight: 500; }
