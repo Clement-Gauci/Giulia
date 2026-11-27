@@ -1,7 +1,10 @@
-# Makefile de déploiement — Giulia (site vitrine Symfony)
-# À exécuter sur le serveur : prépare l'application pour la production
-# (dépendances, cache, base de données, assets).
-# Base SQLite (fichier sous var/) ; e-mails envoyés en synchrone (aucun worker Messenger).
+# Makefile — Giulia (site de la pizzeria et son dashboard)
+#
+# Sur le serveur : make env, puis make verifier, puis make deploy (voir README).
+# Sur un poste de développement : make install.
+#
+# Base SQLite (un fichier sous var/) ; e-mails envoyés en synchrone, sans
+# aucun service à faire tourner en plus de PHP.
 
 APP_ENV  ?= prod
 export APP_ENV
@@ -12,28 +15,62 @@ CONSOLE   = $(PHP) bin/console
 
 .DEFAULT_GOAL := help
 
-.PHONY: help deploy vendor cache db assets acces
+.PHONY: help install env verifier deploy vendor cache db assets acces sauvegarde entretien
 
 help: ## Affiche cette aide
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
-		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-8s\033[0m %s\n", $$1, $$2}'
+	@echo "Commandes disponibles (make <commande>) :"
+	@grep -E '^[a-z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
+		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-11s\033[0m %s\n", $$1, $$2}'
 
-deploy: vendor cache db assets ## Déploiement complet : dépendances + cache + base + assets
+# --- Installation et configuration -------------------------------------------
 
-vendor: ## Installe les dépendances PHP en mode production
+install: APP_ENV = dev
+install: ## Poste de développement : dépendances, base, contenus, assets
+	$(COMPOSER) install --no-interaction
+	$(PHP) bin/env-sync.php
+	$(MAKE) --no-print-directory db APP_ENV=dev
+	$(CONSOLE) importmap:install
+
+env: ## Crée ou complète .env.local depuis .env.local.dist (NETTOYER=1 : commente les clés obsolètes)
+	@$(PHP) bin/env-sync.php $(if $(NETTOYER),--nettoyer)
+
+verifier: ## Vérifie la configuration, PHP, les fichiers, la base et le serveur
+	@$(CONSOLE) app:verifier
+
+# --- Déploiement ---------------------------------------------------------------
+
+deploy: ## Mise en production : dépendances, vérifications, cache, base, assets
+	@test -f .env.local || { echo "✖ .env.local absent : lancer « make env » puis le renseigner."; exit 1; }
+	$(MAKE) --no-print-directory vendor
+	@# Les vérifications ont besoin des dépendances ; seules les bloquantes arrêtent ici.
+	@$(CONSOLE) app:verifier --avant-deploiement
+	$(MAKE) --no-print-directory cache db assets
+	@echo "✔ Déploiement terminé. Contrôle complet : make verifier"
+
+vendor: ## Installe les dépendances PHP (production)
 	$(COMPOSER) install --no-dev --optimize-autoloader --no-interaction
 
 cache: ## Vide et préchauffe le cache Symfony
 	$(CONSOLE) cache:clear
 	$(CONSOLE) cache:warmup
 
-db: ## Applique les migrations Doctrine (sans effet s'il n'y en a aucune)
+db: ## Applique les migrations, puis reprend les contenus si la base est vide
 	$(CONSOLE) doctrine:migrations:migrate --no-interaction --allow-no-migration
+	$(CONSOLE) app:contenus:importer --si-vide
 
-assets: ## Installe l'importmap et compile les assets (asset-mapper)
+assets: ## Compile les assets, puis supprime leurs anciennes versions
 	$(CONSOLE) importmap:install
 	$(CONSOLE) asset-map:compile
+	$(CONSOLE) app:assets:nettoyer
+
+# --- Exploitation --------------------------------------------------------------
 
 acces: ## Autorise une adresse au dashboard : make acces EMAIL=prenom@exemple.fr
 	@test -n "$(EMAIL)" || { echo "Indiquez l'adresse : make acces EMAIL=prenom@exemple.fr"; exit 1; }
 	$(CONSOLE) app:acces:ajouter "$(EMAIL)"
+
+sauvegarde: ## Sauvegarde la base maintenant (7 copies au plus, dans var/sauvegardes)
+	$(CONSOLE) app:entretien --sauvegarde
+
+entretien: ## Entretien quotidien (sauvegarde, purge, cache) : à planifier, voir README
+	$(CONSOLE) app:entretien
