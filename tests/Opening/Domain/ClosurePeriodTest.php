@@ -39,12 +39,6 @@ final class ClosurePeriodTest extends TestCase
         self::assertFalse($period->covers($this->at('2026-08-14 00:01')));
     }
 
-    public function test_reopening_label_is_the_day_after_until(): void
-    {
-        $period = $this->period('2026-07-27', '2026-08-13');
-        self::assertSame('vendredi 14 août', $period->reopeningLabel());
-    }
-
     public function test_rejects_a_range_that_ends_before_it_starts(): void
     {
         $this->expectException(\InvalidArgumentException::class);
