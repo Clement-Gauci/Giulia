@@ -1,0 +1,5 @@
+HTTP 200
+Content-Type: application/xml; charset=UTF-8
+Cache-Control: no-cache, private
+Link: (absent)
+Vary: (absent)
