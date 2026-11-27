@@ -26,6 +26,10 @@ final class PublicSiteGoldenMasterTest extends WebTestCase
         'conges' => '2026-12-24 19:00',
         // Lundi matin, fermé ; allergènes renseignés, pizza du moment avec tags.
         'ferme' => '2026-11-23 09:00',
+        // Données réelles, tous les liens désactivés depuis le dashboard.
+        'liens-desactives' => '2026-11-25 12:00',
+        // Données réelles, un seul réseau, un seul contact (téléphone), sans commande en ligne.
+        'un-seul-lien' => '2026-11-25 12:00',
     ];
 
     /** @return iterable<string, array{string, string}> */
