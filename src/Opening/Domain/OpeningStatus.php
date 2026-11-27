@@ -1,6 +1,7 @@
 <?php
 namespace App\Opening\Domain;
 
+use App\Shared\Domain\Month;
 use App\Shared\Domain\Weekday;
 
 final readonly class OpeningStatus
@@ -13,10 +14,16 @@ final readonly class OpeningStatus
 
     public static function compute(WeeklySchedule $schedule, \DateTimeImmutable $now, ?ClosureCalendar $closures = null): self
     {
-        // 0) Fermeture exceptionnelle (congés) en cours ?
-        $closure = $closures?->activeOn($now);
-        if ($closure !== null) {
-            return new self(false, 'En congés', 'Réouverture le ' . $closure->reopeningLabel());
+        $closures ??= new ClosureCalendar([]);
+
+        // 0) Fermeture exceptionnelle (congés) en cours : on annonce le premier
+        //    jour réellement ouvert, pas le simple lendemain de la fermeture.
+        if ($closures->activeOn($now) !== null) {
+            $reopening = $closures->nextOpeningDay($schedule, $now);
+            $detail = $reopening === null
+                ? ''
+                : 'Réouverture le ' . self::dateLabel($reopening) . ' à ' . self::firstOpening($schedule, $reopening);
+            return new self(false, 'En congés', $detail);
         }
 
         $day = Weekday::fromDate($now);
@@ -36,17 +43,30 @@ final readonly class OpeningStatus
             }
         }
 
-        // 3) Prochain jour ouvré.
-        for ($i = 1; $i <= 7; $i++) {
-            $nextDay = Weekday::from((($day->value - 1 + $i) % 7) + 1);
-            $ranges = $schedule->rangesFor($nextDay);
-            if ($ranges !== []) {
-                $when = $i === 1 ? 'demain' : strtolower($nextDay->label());
-                return new self(false, 'Fermé', 'Ouvre ' . $when . " à " . $ranges[0]->openLabel());
-            }
+        // 3) Prochain jour ouvert, fermetures à venir comprises.
+        $next = $closures->nextOpeningDay($schedule, $now);
+        if ($next === null) {
+            return new self(false, 'Fermé', '');
         }
+        $days = (int) $now->setTime(0, 0)->diff($next)->days;
+        $when = match (true) {
+            $days === 1 => 'demain',
+            $days < 7 => strtolower(Weekday::fromDate($next)->label()),
+            default => 'le ' . self::dateLabel($next),
+        };
 
-        return new self(false, 'Fermé', '');
+        return new self(false, 'Fermé', 'Ouvre ' . $when . ' à ' . self::firstOpening($schedule, $next));
+    }
+
+    /** « mardi 29 décembre » */
+    private static function dateLabel(\DateTimeImmutable $date): string
+    {
+        return strtolower(Weekday::fromDate($date)->label()) . ' ' . $date->format('j') . ' ' . Month::fromDate($date)->label();
+    }
+
+    private static function firstOpening(WeeklySchedule $schedule, \DateTimeImmutable $date): string
+    {
+        return $schedule->rangesFor(Weekday::fromDate($date))[0]->openLabel();
     }
 
     public function isOpen(): bool

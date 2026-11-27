@@ -108,7 +108,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia — Pizzeria napolitaine à Gorges (Clisson, Nantes)" class="hero__logo">
         <h1 class="hero__title">Giulia, pizzeria napolitaine &amp; pizzas à emporter à Gorges</h1>
         <p class="hero__lede">Vraies pizzas napolitaines, à emporter en <strong>click &amp; collect</strong> à Gorges, tout près de <strong>Clisson</strong> et <strong>Nantes</strong>.</p>
-        <div class="hero__status" data-controller="live-status" data-live-status-url-value="/api/status"><span data-live-status-target="detail">Réouverture le lundi 28 décembre</span></div>
+        <div class="hero__status" data-controller="live-status" data-live-status-url-value="/api/status"><span data-live-status-target="detail">Réouverture le mardi 29 décembre à 10h</span></div>
     </div>
 
                 <div class="motd">

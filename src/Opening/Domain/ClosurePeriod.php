@@ -1,8 +1,6 @@
 <?php
 namespace App\Opening\Domain;
 
-use App\Shared\Domain\Month;
-use App\Shared\Domain\Weekday;
 
 final readonly class ClosurePeriod
 {
@@ -19,12 +17,5 @@ final readonly class ClosurePeriod
     {
         $day = $date->format('Y-m-d');
         return $day >= $this->from->format('Y-m-d') && $day <= $this->until->format('Y-m-d');
-    }
-
-    public function reopeningLabel(): string
-    {
-        $reopening = $this->until->modify('+1 day');
-        $weekday = strtolower(Weekday::fromDate($reopening)->label());
-        return $weekday . ' ' . $reopening->format('j') . ' ' . Month::fromDate($reopening)->label();
     }
 }

@@ -37,7 +37,7 @@ final class DoctrineOpeningRepositoriesTest extends DatabaseTestCase
         $paris = new \DateTimeZone('Europe/Paris');
         self::assertNull($calendar->activeOn(new \DateTimeImmutable('2026-12-19 23:59', $paris)));
         self::assertNotNull($calendar->activeOn(new \DateTimeImmutable('2026-12-27 21:00', $paris)));
-        self::assertSame('lundi 28 décembre', $calendar->activeOn(new \DateTimeImmutable('2026-12-24 12:00', $paris))->reopeningLabel());
+        self::assertNull($calendar->activeOn(new \DateTimeImmutable('2026-12-28 00:01', $paris)));
     }
 
     public function test_ended_closures_are_purged(): void

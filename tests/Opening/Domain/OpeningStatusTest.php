@@ -92,7 +92,74 @@ final class OpeningStatusTest extends TestCase
         $status = OpeningStatus::compute($this->schedule(), $this->at('2026-08-05 12:00'), $this->summerBreak());
         self::assertFalse($status->isOpen());
         self::assertSame('En congés', $status->label());
-        self::assertSame('Réouverture le vendredi 14 août', $status->detail());
+        self::assertSame('Réouverture le vendredi 14 août à 10h', $status->detail());
+    }
+
+    private function closedFrom(string $from, string $until): ClosureCalendar
+    {
+        return new ClosureCalendar([new ClosurePeriod($this->at($from), $this->at($until))]);
+    }
+
+    public function test_closure_ending_on_saturday_reopens_on_sunday_evening(): void
+    {
+        // Fermeture jusqu’au samedi 2026-12-26 : le dimanche ouvre à 18h
+        $status = OpeningStatus::compute($this->schedule(), $this->at('2026-12-24 19:00'), $this->closedFrom('2026-12-20', '2026-12-26'));
+        self::assertSame('Réouverture le dimanche 27 décembre à 18h', $status->detail());
+    }
+
+    public function test_closure_ending_on_sunday_skips_the_closed_monday(): void
+    {
+        // Fermeture jusqu’au dimanche 2026-12-27 : lundi fermé, réouverture mardi
+        $status = OpeningStatus::compute($this->schedule(), $this->at('2026-12-24 19:00'), $this->closedFrom('2026-12-20', '2026-12-27'));
+        self::assertSame('Réouverture le mardi 29 décembre à 10h', $status->detail());
+    }
+
+    public function test_closure_ending_today_reopens_on_the_next_open_day(): void
+    {
+        // Dernier jour de fermeture : on est encore en congés, réouverture le lendemain ouvert
+        $status = OpeningStatus::compute($this->schedule(), $this->at('2026-08-13 12:00'), $this->summerBreak());
+        self::assertSame('En congés', $status->label());
+        self::assertSame('Réouverture le vendredi 14 août à 10h', $status->detail());
+    }
+
+    public function test_back_to_back_closures_are_both_skipped(): void
+    {
+        $closures = new ClosureCalendar([
+            new ClosurePeriod($this->at('2026-12-20'), $this->at('2026-12-27')),
+            new ClosurePeriod($this->at('2026-12-29'), $this->at('2027-01-03')),
+        ]);
+        // Le lundi 28 est fermé d’habitude, la seconde fermeture couvre jusqu’au dimanche 3
+        $status = OpeningStatus::compute($this->schedule(), $this->at('2026-12-24 19:00'), $closures);
+        self::assertSame('Réouverture le mardi 5 janvier à 10h', $status->detail());
+    }
+
+    public function test_closure_without_any_opening_slot_gives_no_reopening_date(): void
+    {
+        $status = OpeningStatus::compute(new WeeklySchedule([]), $this->at('2026-08-05 12:00'), $this->summerBreak());
+        self::assertSame('En congés', $status->label());
+        self::assertSame('', $status->detail());
+    }
+
+    public function test_no_opening_slot_at_all_gives_no_detail(): void
+    {
+        $status = OpeningStatus::compute(new WeeklySchedule([]), $this->at('2026-07-21 12:00'));
+        self::assertSame('Fermé', $status->label());
+        self::assertSame('', $status->detail());
+    }
+
+    public function test_tomorrow_is_not_announced_when_a_closure_starts_tomorrow(): void
+    {
+        // Samedi 2026-12-19 23h00, fermeture dès le dimanche 20 jusqu’au mardi 22 : ouvre mercredi
+        $status = OpeningStatus::compute($this->schedule(), $this->at('2026-12-19 23:00'), $this->closedFrom('2026-12-20', '2026-12-22'));
+        self::assertSame('Fermé', $status->label());
+        self::assertSame('Ouvre mercredi à 10h', $status->detail());
+    }
+
+    public function test_next_opening_beyond_a_week_is_given_as_a_date(): void
+    {
+        // Samedi 2026-12-19 23h00, fermeture du dimanche 20 au dimanche 27 : ouvre le mardi 29
+        $status = OpeningStatus::compute($this->schedule(), $this->at('2026-12-19 23:00'), $this->closedFrom('2026-12-20', '2026-12-27'));
+        self::assertSame('Ouvre le mardi 29 décembre à 10h', $status->detail());
     }
 
     public function test_after_a_closure_falls_back_to_weekly_schedule(): void
