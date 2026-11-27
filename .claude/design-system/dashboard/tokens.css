@@ -20,6 +20,19 @@
   --ui-warning-subtle: #fffaeb;
   --ui-success: #3f6a32;
   --ui-success-subtle: #f0fdf4;
+  --ui-hue-terracotta: #c2773f;
+  --ui-hue-terracotta-bg: #fbeee3;
+  --ui-hue-ambre: #a8781a;
+  --ui-hue-ambre-bg: #faf0d8;
+  --ui-hue-prune: #8a4f7d;
+  --ui-hue-prune-bg: #f4e7f1;
+  --ui-hue-encre: #3d6585;
+  --ui-hue-encre-bg: #e5edf4;
+  --ui-hue-sauge: #4f7a43;
+  --ui-hue-sauge-bg: #e8f1e3;
+  --ui-hue-neutre: #3f3f46;
+  --ui-hue-neutre-bg: #ececee;
+  --ui-feature-ink: #1d2731;
   --ui-mesh-terracotta: rgba(214, 150, 98, 0.32);
   --ui-mesh-sage: rgba(150, 186, 138, 0.3);
   --ui-mesh-ink: rgba(82, 118, 150, 0.2);
@@ -103,6 +116,7 @@
 .ui-text-lg { font-family: var(--font-ui); font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
 .ui-text-xl { font-family: var(--font-ui); font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.025em; }
 .ui-text-2xl { font-family: var(--font-ui); font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.03em; }
+.ui-text-3xl { font-family: var(--font-ui); font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.035em; }
 .ui-code { font-family: var(--font-ui-mono); font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: 0.4em; }
 .admin-title { font-family: var(--font-admin); font-size: 26px; line-height: 32px; font-weight: 600; letter-spacing: -0.03em; }
 .admin-heading { font-family: var(--font-admin); font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: -0.01em; }

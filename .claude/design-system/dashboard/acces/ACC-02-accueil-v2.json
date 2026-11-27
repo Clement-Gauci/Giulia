@@ -1,0 +1,137 @@
+{
+  "title": "ACC-02 Accueil v2",
+  "code": "ACC-02",
+  "version": "v2",
+  "status": "Validé v2 (C) · 28/11/2026",
+  "intro": "Page /admin, choix C « Audacieux » : grande accroche, deux blocs vedettes en bento (Aujourd’hui, Pizza du moment), rubriques en couleurs de rubrique. Specs : ACC-02-accueil-v2.specs.md.",
+  "component": "src/AccueilValide.dc.html",
+  "tokens_css": "../tokens.css",
+  "components_css": "../components.css",
+  "blobs": {
+    "6ce7f6b001a72ce6a994510eb3a544c5": "../../assets/giulia-wordmark.png"
+  },
+  "links": {
+    "canvas": "https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#page-acc02i2",
+    "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
+  },
+  "sizes": [
+    {
+      "name": "Ordinateur",
+      "width": 1280,
+      "height": 1100
+    },
+    {
+      "name": "Mobile",
+      "width": 390,
+      "height": 1300
+    }
+  ],
+  "states": [
+    {
+      "id": "O1",
+      "label": "Ouvert",
+      "vals": {
+        "menuClass": "",
+        "todayLabel": "Aujourd’hui · samedi 28 novembre",
+        "todayTitle": "Ouvert jusqu’à 22:00",
+        "todayText": "Midi 10:00 – 14:30 · soir 17:00 – 22:00. Aucune fermeture exceptionnelle prévue.",
+        "hasSlots": true,
+        "dotClass": "",
+        "todayClass": "",
+        "daylineLabel": "Ouvert de 10:00 à 14:30 et de 17:00 à 22:00, il est 18:42",
+        "specialClass": "",
+        "specialLabel": "Pizza du moment · Alerte au banger",
+        "specialName": "L’Anatra",
+        "specialText": "Magret de canard fumé, caciotta de chèvre, groseilles, cerneaux de noix.",
+        "specialPrice": "16,90 €",
+        "specialBadge": "En ligne"
+      },
+      "spec": "Bloc « Aujourd'hui » : OpeningStatus calculé sur les horaires et fermetures, à l'heure de Paris. Frise des créneaux du jour (8:00 à 24:00), repère de l'heure courante."
+    },
+    {
+      "id": "F1",
+      "label": "Fermé aujourd’hui",
+      "vals": {
+        "menuClass": "",
+        "todayLabel": "Aujourd’hui · lundi 30 novembre",
+        "todayTitle": "Fermé aujourd’hui",
+        "todayText": "Fermé le lundi, comme chaque semaine. Réouverture mardi à 10:00.",
+        "hasSlots": false,
+        "dotClass": "is-off",
+        "todayClass": "",
+        "daylineLabel": "Aucun créneau d’ouverture aujourd’hui",
+        "specialClass": "",
+        "specialLabel": "Pizza du moment · Alerte au banger",
+        "specialName": "L’Anatra",
+        "specialText": "Magret de canard fumé, caciotta de chèvre, groseilles, cerneaux de noix.",
+        "specialPrice": "16,90 €",
+        "specialBadge": "En ligne"
+      },
+      "spec": "Jour sans créneau (lundi) : titre « Fermé aujourd’hui », prochaine ouverture ; point gris, frise vide."
+    },
+    {
+      "id": "C1",
+      "label": "En congés",
+      "vals": {
+        "menuClass": "",
+        "todayLabel": "En congés · du samedi 28 au lundi 30 novembre",
+        "todayTitle": "En congés jusqu’au 30 novembre",
+        "todayText": "Le site affiche « En congés » et la réouverture le mardi 1er décembre à 10:00.",
+        "hasSlots": false,
+        "dotClass": "is-off",
+        "todayClass": "is-conges",
+        "daylineLabel": "Aucun créneau d’ouverture aujourd’hui",
+        "specialClass": "",
+        "specialLabel": "Pizza du moment · Alerte au banger",
+        "specialName": "L’Anatra",
+        "specialText": "Magret de canard fumé, caciotta de chèvre, groseilles, cerneaux de noix.",
+        "specialPrice": "16,90 €",
+        "specialBadge": "En ligne"
+      },
+      "spec": "Fermeture exceptionnelle en cours : fond prune, « En congés jusqu’au … » et la réouverture, comme sur le site."
+    },
+    {
+      "id": "S1",
+      "label": "Signature à la place",
+      "vals": {
+        "menuClass": "",
+        "todayLabel": "Aujourd’hui · samedi 28 novembre",
+        "todayTitle": "Ouvert jusqu’à 22:00",
+        "todayText": "Midi 10:00 – 14:30 · soir 17:00 – 22:00. Aucune fermeture exceptionnelle prévue.",
+        "hasSlots": true,
+        "dotClass": "",
+        "todayClass": "",
+        "daylineLabel": "Ouvert de 10:00 à 14:30 et de 17:00 à 22:00, il est 18:42",
+        "specialClass": "is-signature",
+        "specialLabel": "Pizza signature · aucune pizza du moment active",
+        "specialName": "Giulia",
+        "specialText": "Jambon de Parme, confiture de figues, éclats de noisettes, parmesan.",
+        "specialPrice": "15,90 €",
+        "specialBadge": "Signature"
+      },
+      "spec": "Aucune pizza du moment active : le bloc montre la pizza signature (MenuRepository::signature()), fond encre bleue, pastille « Signature »."
+    },
+    {
+      "id": "M1",
+      "label": "Menu ouvert (mobile)",
+      "vals": {
+        "menuClass": "is-menu-open",
+        "todayLabel": "Aujourd’hui · samedi 28 novembre",
+        "todayTitle": "Ouvert jusqu’à 22:00",
+        "todayText": "Midi 10:00 – 14:30 · soir 17:00 – 22:00. Aucune fermeture exceptionnelle prévue.",
+        "hasSlots": true,
+        "dotClass": "",
+        "todayClass": "",
+        "daylineLabel": "Ouvert de 10:00 à 14:30 et de 17:00 à 22:00, il est 18:42",
+        "specialClass": "",
+        "specialLabel": "Pizza du moment · Alerte au banger",
+        "specialName": "L’Anatra",
+        "specialText": "Magret de canard fumé, caciotta de chèvre, groseilles, cerneaux de noix.",
+        "specialPrice": "16,90 €",
+        "specialBadge": "En ligne"
+      },
+      "spec": "Mobile : menu en tiroir de 288px sur voile, fermable par le bouton ou le voile."
+    }
+  ],
+  "out": "ACC-02-accueil-v2.html"
+}
