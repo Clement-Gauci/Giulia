@@ -23,6 +23,12 @@
 
 Pas de dates, pas d’historique : une seule pizza du moment à la fois.
 
+**Ajout du 28/11 (sans retour en validation)** : la section Photo est **en tête du formulaire**, juste après l’interrupteur
+(cohérent avec le tiroir de CNT-01). Photo en place : vignette 160px, Remplacer, Recadrer, Supprimer, et à côté (ordinateur)
+ou dessous (mobile) l’**aperçu du bloc « pizza du moment » de l’accueil du site** (registre `site-*` : carte crème,
+surtitre « Pizza du moment · {accroche} », nom, présentation, prix), mis à jour en direct. Aide : « Facultative, mais
+conseillée : c’est l’image du bloc pizza du moment de l’accueil du site. »
+
 ## Comportements
 
 - **Enregistrement (choix 1A du lot 1)** : dès le premier changement, barre flottante « Modifications non enregistrées »
@@ -35,7 +41,7 @@ Pas de dates, pas d’historique : une seule pizza du moment à la fois.
 
 Captures à **375px** et **1280px** comparées à la planche (`tools/recette.py`), écarts classés bloquant ou mineur.
 
-- [ ] États A à F de la planche.
+- [ ] États A à G de la planche, dont G « avec photo » et l’aperçu du site.
 - [ ] Interrupteur coupé : le site montre la signature ; les champs restent.
 - [ ] Liste éditable des ingrédients identique à CNT-01.
 - [ ] Mobile 375px et ordinateur 1280px conformes à la planche.

@@ -11,7 +11,7 @@
     "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
   },
   "links": {
-    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-lot2",
+    "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-cnt03i2",
     "ds": "https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"
   },
   "sizes": [
@@ -31,68 +31,68 @@
       "id": "A",
       "label": "Liste",
       "vals": {
-        "xClass": "ui-x-b",
-        "editing": false,
-        "notEditing": true,
-        "fromPrix": "2,80",
-        "adding": false,
-        "showDel": false,
+        "xClass": "",
+        "isBase": true,
+        "isMod": false,
+        "isAdd": false,
+        "isRet": false,
+        "dirty": false,
         "showToast": false
       },
       "spec": ""
     },
     {
       "id": "B",
-      "label": "Modifier en ligne",
+      "label": "Prix modifié",
       "vals": {
-        "xClass": "ui-x-b",
-        "editing": true,
-        "notEditing": false,
-        "fromPrix": "2,80",
-        "adding": false,
-        "showDel": false,
+        "xClass": "",
+        "isBase": false,
+        "isMod": true,
+        "isAdd": false,
+        "isRet": false,
+        "dirty": true,
         "showToast": false
       },
       "spec": ""
     },
     {
       "id": "C",
-      "label": "Ajouter en ligne",
+      "label": "Ajouter un supplément",
       "vals": {
-        "xClass": "ui-x-b",
-        "editing": false,
-        "notEditing": true,
-        "fromPrix": "2,80",
-        "adding": true,
-        "showDel": false,
+        "xClass": "",
+        "isBase": false,
+        "isMod": false,
+        "isAdd": true,
+        "isRet": false,
+        "dirty": true,
         "showToast": false
       },
       "spec": ""
     },
     {
       "id": "D",
-      "label": "Suppression",
+      "label": "Retirer une ligne",
       "vals": {
-        "xClass": "ui-x-b",
-        "editing": false,
-        "notEditing": true,
-        "fromPrix": "2,80",
-        "adding": false,
-        "showDel": true,
+        "xClass": "",
+        "isBase": false,
+        "isMod": false,
+        "isAdd": false,
+        "isRet": true,
+        "dirty": true,
         "showToast": false
       },
       "spec": ""
     },
     {
       "id": "E",
-      "label": "Enregistré",
+      "label": "Enregistrés",
       "vals": {
-        "xClass": "ui-x-b",
-        "editing": false,
-        "notEditing": true,
-        "fromPrix": "2,80",
-        "adding": false,
-        "showDel": false,
+        "xClass": "",
+        "isBase": true,
+        "isMod": false,
+        "isAdd": false,
+        "isRet": false,
+        "dirty": false,
         "showToast": true
       },
       "spec": ""

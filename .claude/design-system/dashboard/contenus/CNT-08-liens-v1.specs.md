@@ -21,6 +21,8 @@
 - Validation en ligne : https obligatoire et domaine attendu (indiqué sous le champ) ; message qui dit quoi copier.
 - « Tester ↗ » ouvre le lien dans un nouvel onglet (`target="_blank" rel="noopener"`).
 - **Téléphone et e-mail ne peuvent jamais être vidés** (mentions légales), seulement masqués : aide explicite.
+- **Ajout du 28/11** : si le lien de commande **et** le téléphone sont tous deux désactivés, alerte d’avertissement non
+  bloquante en tête : « Plus aucun moyen de commander n’apparaîtra sur le site. » (l’enregistrement reste possible).
 - **Itinéraire désactivé** : le site utilise un lien Maps calculé depuis l’adresse officielle (aide explicite).
 - **Enregistrement (choix 1A du lot 1)** : dès le premier changement, barre flottante « Modifications non enregistrées »
   avec Annuler et Enregistrer (`.ui-savebar`, `role="region"`). Quitter la page avec des changements : demander
@@ -30,7 +32,7 @@
 
 Captures à **375px** et **1280px** comparées à la planche (`tools/recette.py`), écarts classés bloquant ou mineur.
 
-- [ ] États A à D de la planche.
+- [ ] États A à E de la planche, dont E (avertissement « plus aucun moyen de commander »).
 - [ ] Interrupteur par lien, adresse conservée quand il est désactivé.
 - [ ] Téléphone et e-mail impossibles à vider ; itinéraire de repli sur le site.
 - [ ] « Tester » dans un nouvel onglet ; domaines vérifiés.

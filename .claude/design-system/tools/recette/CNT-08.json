@@ -34,6 +34,12 @@
       "label": "Enregistrés",
       "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
       "demo": "/admin/_recette/liens/enregistre"
+    },
+    {
+      "id": "E",
+      "label": "Plus aucun moyen de commander",
+      "demo": "/admin/_recette/liens/sans-commande",
+      "how": "Mode démonstration (ou désactiver commande et téléphone sans enregistrer)."
     }
   ]
 }

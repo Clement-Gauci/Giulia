@@ -3,12 +3,13 @@
   "code": "CNT-02",
   "version": "v1",
   "status": "Validé v1 · 28/11/2026",
-  "intro": "Validé par Clément le 28/11/2026. Specs : CNT-02-pizza-du-moment-v1.specs.md.",
+  "intro": "Validé par Clément le 28/11/2026. Specs : CNT-02-pizza-du-moment-v1.specs.md. Ajout du 28/11 : état G « avec photo » et photo en tête du formulaire.",
   "component": "src/PizzaDuMoment.dc.html",
   "tokens_css": "../tokens.css",
   "components_css": "../components.css",
   "blobs": {
-    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png"
+    "aaed1bf985838c9da26ea5aadeb9b21b": "../../assets/giulia-wordmark.png",
+    "b34eeb3645dad8f336c2aa6c4307b9a9": "../../../../assets/images/pizzas/pistacchio.webp"
   },
   "links": {
     "canvas": "https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-lot1",
@@ -41,6 +42,7 @@
         "errAria": "false",
         "photoEmpty": true,
         "photoProc": false,
+        "photoOk": false,
         "dirty": false,
         "showToast": false
       },
@@ -60,6 +62,7 @@
         "errAria": "false",
         "photoEmpty": true,
         "photoProc": false,
+        "photoOk": false,
         "dirty": false,
         "showToast": false
       },
@@ -79,6 +82,7 @@
         "errAria": "false",
         "photoEmpty": true,
         "photoProc": false,
+        "photoOk": false,
         "dirty": true,
         "showToast": false
       },
@@ -98,6 +102,7 @@
         "errAria": "true",
         "photoEmpty": true,
         "photoProc": false,
+        "photoOk": false,
         "dirty": true,
         "showToast": false
       },
@@ -117,6 +122,7 @@
         "errAria": "false",
         "photoEmpty": true,
         "photoProc": false,
+        "photoOk": false,
         "dirty": false,
         "showToast": true
       },
@@ -136,10 +142,31 @@
         "errAria": "false",
         "photoEmpty": false,
         "photoProc": true,
+        "photoOk": false,
         "dirty": true,
         "showToast": false
       },
       "spec": "Photo en cours d’optimisation (même composant que CNT-01)."
+    },
+    {
+      "id": "G",
+      "label": "Avec photo",
+      "vals": {
+        "xClass": "ui-x-b",
+        "actif": "true",
+        "badgeClass": "ui-badge--success",
+        "badgeText": "En ligne",
+        "switchHelp": "L’accueil du site met en avant cette pizza.",
+        "prix": "16,90",
+        "hasErrors": false,
+        "errAria": "false",
+        "photoEmpty": false,
+        "photoProc": false,
+        "photoOk": true,
+        "dirty": false,
+        "showToast": false
+      },
+      "spec": "Photo en place (photo d’exemple : L’Anatra n’en a pas encore) : Remplacer, Recadrer, Supprimer, et l’aperçu du bloc « pizza du moment » de l’accueil du site."
     }
   ],
   "out": "CNT-02-pizza-du-moment-v1.html"

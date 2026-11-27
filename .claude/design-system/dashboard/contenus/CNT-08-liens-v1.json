@@ -33,6 +33,13 @@
       "vals": {
         "xClass": "ui-x-b",
         "offWa": "",
+        "offCmd": "",
+        "offTel": "",
+        "swCmd": "true",
+        "swTel": "true",
+        "cmdOff": false,
+        "telOff": false,
+        "noOrder": false,
         "swWa": "true",
         "waOff": false,
         "hasErr": false,
@@ -49,6 +56,13 @@
       "vals": {
         "xClass": "ui-x-b",
         "offWa": "is-off",
+        "offCmd": "",
+        "offTel": "",
+        "swCmd": "true",
+        "swTel": "true",
+        "cmdOff": false,
+        "telOff": false,
+        "noOrder": false,
         "swWa": "false",
         "waOff": true,
         "hasErr": false,
@@ -65,6 +79,13 @@
       "vals": {
         "xClass": "ui-x-b",
         "offWa": "",
+        "offCmd": "",
+        "offTel": "",
+        "swCmd": "true",
+        "swTel": "true",
+        "cmdOff": false,
+        "telOff": false,
+        "noOrder": false,
         "swWa": "true",
         "waOff": false,
         "hasErr": true,
@@ -81,6 +102,13 @@
       "vals": {
         "xClass": "ui-x-b",
         "offWa": "",
+        "offCmd": "",
+        "offTel": "",
+        "swCmd": "true",
+        "swTel": "true",
+        "cmdOff": false,
+        "telOff": false,
+        "noOrder": false,
         "swWa": "true",
         "waOff": false,
         "hasErr": false,
@@ -90,6 +118,29 @@
         "showToast": true
       },
       "spec": "Toast « Liens enregistrés »."
+    },
+    {
+      "id": "E",
+      "label": "Plus aucun moyen de commander",
+      "vals": {
+        "xClass": "ui-x-b",
+        "offWa": "",
+        "offCmd": "is-off",
+        "offTel": "is-off",
+        "swCmd": "false",
+        "swTel": "false",
+        "cmdOff": true,
+        "telOff": true,
+        "noOrder": true,
+        "swWa": "true",
+        "waOff": false,
+        "hasErr": false,
+        "errAria": "false",
+        "avisVal": "https://g.page/r/CaFSMg9ZxBT0EB0/review",
+        "dirty": true,
+        "showToast": false
+      },
+      "spec": "Lien de commande ET téléphone désactivés : alerte d’avertissement non bloquante « Plus aucun moyen de commander n’apparaîtra sur le site. » ; l’enregistrement reste possible."
     }
   ],
   "out": "CNT-08-liens-v1.html"

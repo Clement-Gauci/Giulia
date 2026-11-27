@@ -12,34 +12,34 @@
     {
       "id": "A",
       "label": "Liste",
-      "how": "Parcours réel possible (connecté avec --cookie).",
       "demo": "/admin/_recette/supplements/liste",
+      "how": "Parcours réel possible (connecté avec --cookie).",
       "path": "/admin/supplements",
       "steps": []
     },
     {
       "id": "B",
-      "label": "Modifier en ligne",
-      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
-      "demo": "/admin/_recette/supplements/edition"
+      "label": "Prix modifié",
+      "demo": "/admin/_recette/supplements/modifiee",
+      "how": "Mode démonstration."
     },
     {
       "id": "C",
-      "label": "Ajouter en ligne",
-      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
-      "demo": "/admin/_recette/supplements/ajout"
+      "label": "Ajouter un supplément",
+      "demo": "/admin/_recette/supplements/ajout",
+      "how": "Mode démonstration."
     },
     {
       "id": "D",
-      "label": "Suppression",
-      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
-      "demo": "/admin/_recette/supplements/suppression"
+      "label": "Retirer une ligne",
+      "demo": "/admin/_recette/supplements/retrait",
+      "how": "Mode démonstration."
     },
     {
       "id": "E",
-      "label": "Enregistré",
-      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
-      "demo": "/admin/_recette/supplements/enregistre"
+      "label": "Enregistrés",
+      "demo": "/admin/_recette/supplements/enregistre",
+      "how": "Mode démonstration."
     }
   ]
 }

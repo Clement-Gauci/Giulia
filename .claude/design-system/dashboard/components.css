@@ -752,3 +752,23 @@ a.ui-feature:hover { transform: translateY(-2px); }
   .hx-grid { grid-template-columns: 34px repeat(7, minmax(0, 1fr)); }
   .hx-paint { font-size: 0; padding: 0; }
 }
+/* Liste éditable à plusieurs champs (CNT-07 Suppléments, itération 2) */
+.ui-supp { display: grid; grid-template-columns: 24px minmax(0, 1fr) 112px 40px; gap: 6px 8px; align-items: center; padding: 12px 12px 12px 8px; border-top: 1px solid var(--ui-border); }
+.ui-list-head + .ui-supp { border-top: 0; }
+.ui-supp .ui-input { height: 40px; }
+.ui-supp .ui-supp-detail { grid-column: 2 / 4; }
+.ui-supp .ui-supp-detail .ui-input { height: 36px; font-size: 14px; color: var(--ui-muted-foreground); }
+.ui-supp.is-new { background: var(--ui-canvas); box-shadow: inset 2px 0 0 var(--ui-ring); }
+.ui-supp.is-changed .ui-affix .ui-input { border-color: var(--ui-ring); }
+.ui-supp .ui-icon-btn:hover { color: var(--ui-destructive); background: var(--ui-destructive-subtle); }
+.ui-list-foot { padding: 8px 12px 12px 40px; border-top: 1px solid var(--ui-border); }
+@media (max-width: 639px) { .ui-supp { grid-template-columns: 24px minmax(0, 1fr) 40px; } .ui-supp .ui-affix { grid-column: 2; } .ui-supp .ui-supp-detail { grid-column: 2 / 3; } }
+/* Aperçu du bloc « pizza du moment » du site public (registre site-*), dans CNT-02 */
+.ui-site-preview { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: var(--site-card); border: 1px solid var(--site-border); color: var(--site-ink); font-family: var(--font-body); box-shadow: var(--site-shadow-card); }
+.ui-site-preview img { width: 112px; height: 112px; border-radius: 14px; object-fit: cover; display: block; }
+.ui-site-preview .sp-eyebrow { font: 700 11px/16px var(--font-display); letter-spacing: 2px; text-transform: uppercase; color: var(--site-taupe); }
+.ui-site-preview .sp-name { margin: 2px 0 4px; font: 800 22px/1.1 var(--font-display); letter-spacing: -.5px; }
+.ui-site-preview .sp-text { margin: 0; font-size: 13px; line-height: 1.45; color: var(--site-text); }
+.ui-site-preview .sp-price { margin-top: 6px; font: 700 15px/1 var(--font-display); }
+.ui-photo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 1024px) { .ui-photo-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
