@@ -1,0 +1,12 @@
+# Hébergement OVH : le dossier racine reste www/, on sert Symfony depuis public/
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Forcer HTTPS (méthode recommandée par OVH sur l'hébergement mutualisé)
+    RewriteCond %{SERVER_PORT} 80
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+# Ne jamais servir les fichiers sensibles s'ils étaient demandés directement
+<FilesMatch "^\.(env|ovhconfig)">
+    Require all denied
+</FilesMatch>

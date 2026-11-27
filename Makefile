@@ -15,7 +15,7 @@ CONSOLE   = $(PHP) bin/console
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install env verifier deploy vendor cache db assets acces sauvegarde entretien diagnostic
+.PHONY: help install env verifier build deploy vendor cache db assets acces sauvegarde entretien diagnostic
 
 help: ## Affiche cette aide
 	@echo "Commandes disponibles (make <commande>) :"
@@ -38,6 +38,9 @@ verifier: ## Vérifie la configuration, PHP, les fichiers, la base et le serveur
 	@$(CONSOLE) app:verifier
 
 # --- Déploiement ---------------------------------------------------------------
+
+build: ## Construit dans var/build/<commit> le site prêt à envoyer (dernier commit, sans outils de dev)
+	@$(PHP) -d phar.readonly=0 tools/build.php
 
 deploy: ## Mise en production : dépendances, vérifications, cache, base, assets
 	@test -f .env.local || { echo "✖ .env.local absent : lancer « make env » puis le renseigner."; exit 1; }
