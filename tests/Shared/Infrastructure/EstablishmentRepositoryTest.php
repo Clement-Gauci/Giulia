@@ -56,6 +56,51 @@ final class EstablishmentRepositoryTest extends DatabaseTestCase
         self::assertSame(['Instagram'], array_map(static fn ($l) => $l->label(), $this->repository()->get()->socialLinks()));
     }
 
+    public function test_all_links_are_shown_by_default(): void
+    {
+        $e = $this->repository()->get();
+
+        self::assertSame('02 85 52 87 42', $e->phone());
+        self::assertSame('+33285528742', $e->phoneHref());
+        self::assertSame('hello@giulia-pizza-gorges.fr', $e->email());
+        self::assertSame('/menu.pdf', $e->menuPdfUrl());
+        self::assertStringStartsWith('https://giuliapizzas.foxorders.com/', $e->orderUrl());
+        self::assertStringStartsWith('https://www.google.com/maps/place/Giulia+Pizza/', $e->directionsUrl());
+        self::assertSame('https://g.page/r/CaFSMg9ZxBT0EB0/review', $e->googleReviewsUrl());
+        self::assertSame('https://chat.whatsapp.com/FzecMAws5b81lwGz9Ce7Fa', $e->whatsappUrl());
+    }
+
+    public function test_disabled_links_are_null_but_legal_contacts_remain(): void
+    {
+        $s = $this->em->find(SiteSettingsEntity::class, SiteSettingsEntity::ID);
+        $s->phoneActive = $s->emailActive = $s->menuPdfActive = false;
+        $s->orderActive = $s->googleReviewsActive = $s->whatsappActive = false;
+        $this->em->flush();
+
+        $e = $this->repository()->get();
+
+        self::assertNull($e->phone());
+        self::assertNull($e->phoneHref());
+        self::assertNull($e->email());
+        self::assertNull($e->menuPdfUrl());
+        self::assertNull($e->orderUrl());
+        self::assertNull($e->googleReviewsUrl());
+        self::assertNull($e->whatsappUrl());
+        self::assertSame('02 85 52 87 42', $e->legalPhone());
+        self::assertSame('hello@giulia-pizza-gorges.fr', $e->legalEmail());
+    }
+
+    public function test_disabled_directions_fall_back_to_the_coordinates(): void
+    {
+        $this->em->find(SiteSettingsEntity::class, SiteSettingsEntity::ID)->directionsActive = false;
+        $this->em->flush();
+
+        self::assertSame(
+            'https://www.google.com/maps/dir/?api=1&destination=47.1002191,-1.3070557',
+            $this->repository()->get()->directionsUrl(),
+        );
+    }
+
     public function test_an_active_announcement_is_bounded_by_its_dates(): void
     {
         $a = $this->em->find(AnnouncementEntity::class, AnnouncementEntity::ID);

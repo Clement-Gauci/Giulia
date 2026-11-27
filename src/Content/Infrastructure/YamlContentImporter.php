@@ -192,12 +192,18 @@ final class YamlContentImporter
     /** Coordonnées et liens ; renvoie le nombre de réseaux sociaux. */
     private function importSettings(array $e): int
     {
+        // Interrupteurs facultatifs (`*_active`, `active` par réseau) : actifs
+        // s'ils sont absents, comme dans la reprise des contenus réels.
+        $active = static fn (array $data, string $key): bool => (bool) ($data[$key] ?? true);
         $this->em->persist(new SiteSettingsEntity(
             $e['phone'], $e['phone_href'], $e['email'],
             $e['order_url'], $e['directions_url'], $e['google_reviews_url'], $e['whatsapp_url'],
+            $active($e, 'order_active'), $active($e, 'directions_active'),
+            $active($e, 'google_reviews_active'), $active($e, 'whatsapp_active'),
+            $active($e, 'phone_active'), $active($e, 'email_active'), $active($e, 'menu_pdf_active'),
         ));
         foreach (array_values($e['social_links'] ?? []) as $i => $l) {
-            $this->em->persist(new SocialLinkEntity($l['label'], $l['url'], $l['icon'], $i));
+            $this->em->persist(new SocialLinkEntity($l['label'], $l['url'], $l['icon'], $i, $active($l, 'active')));
         }
 
         return count($e['social_links'] ?? []);

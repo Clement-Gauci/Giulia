@@ -24,6 +24,8 @@ final readonly class FixtureEstablishments implements EstablishmentRepositoryInt
             $d['directions_url'], $d['google_reviews_url'], $d['whatsapp_url'],
             array_map(static fn (array $l) => new SocialLink($l['label'], $l['url'], $l['icon']), $d['social_links'] ?? []),
             new Announcement((bool) $a['active'], $a['title'], $a['text']),
+            $d['phone'],
+            $d['email'],
         );
     }
 }
