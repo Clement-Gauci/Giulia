@@ -14,6 +14,8 @@ parameters:
     # se déclenche tout seuls, en production seulement.
     giulia.auto_upgrade: false
     giulia.auto_maintenance: false
+    # Quota disque de l'hébergement en octets (0 : aucune limite).
+    giulia.disk_quota: 0
     contact.from_email: '%env(CONTACT_FROM_EMAIL)%'
     contact.to_email: '%env(CONTACT_TO_EMAIL)%'
     giulia.ga_measurement_id: '%env(default::GA_MEASUREMENT_ID)%'
@@ -76,6 +78,7 @@ when@prod:
     parameters:
         giulia.auto_upgrade: true
         giulia.auto_maintenance: true
+        giulia.disk_quota: 104857600 # offre Start 100M
 
 when@test:
     parameters:
