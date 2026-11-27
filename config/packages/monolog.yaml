@@ -1,6 +1,7 @@
-# Sobriété disque : aucun journal ne grossit sans fin. Les fichiers tournent
-# chaque jour avec un nombre borné de copies ; en prod, les erreurs partent
-# sur stderr (journal du serveur, qui a sa propre rotation).
+# Sobriété disque : aucun journal ne grossit sans fin. En production, le seul
+# fichier écrit (anti-spam) est plafonné en taille ; les erreurs partent sur
+# stderr (journal de l'hébergeur, hors du site). En dev et en test, rotation
+# quotidienne avec un nombre borné de copies.
 monolog:
     channels:
         - deprecation # Deprecations are logged in the dedicated "deprecation" channel when it exists
@@ -8,12 +9,10 @@ monolog:
     handlers:
         # Journal de l'anti-spam : chaque rejet avec son motif, pour pouvoir
         # mesurer ce qui est arrêté et ajuster les seuils sans deviner.
-        # 14 jours conservés.
+        # Plafonné en taille : 2 × 512 Ko au plus (voir services.yaml).
         spam:
-            type: rotating_file
-            path: "%kernel.logs_dir%/contact_spam.log"
-            max_files: 14
-            level: info
+            type: service
+            id: App\Shared\Infrastructure\Logging\SizeCappedFileHandler
             channels: ["spam"]
 
 when@dev:
@@ -37,6 +36,7 @@ when@test:
             spam:
                 type: "null"
                 channels: ["spam"]
+                id: ~
             main:
                 type: fingers_crossed
                 action_level: error

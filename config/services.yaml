@@ -67,6 +67,9 @@ services:
     App\Contact\AntiSpam\FormSignature:
         arguments: { $secret: '%kernel.secret%' }
 
+    App\Shared\Infrastructure\Logging\SizeCappedFileHandler:
+        arguments: { $path: '%kernel.logs_dir%/contact_spam.log', $maxBytes: 524288, $level: 'info' }
+
     App\Menu\UI\MenuPdfExtension:
         arguments: { $publicDir: '%kernel.project_dir%/public' }
 
