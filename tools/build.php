@@ -18,7 +18,7 @@
 
 declare(strict_types=1);
 
-const RUNTIME_FILES = ['.env', 'composer.json', 'config', 'migrations', 'public', 'src', 'templates'];
+const RUNTIME_FILES = ['.env', '.env.local.dist', 'composer.json', 'config', 'migrations', 'public', 'src', 'templates'];
 
 $root = dirname(__DIR__);
 chdir($root);

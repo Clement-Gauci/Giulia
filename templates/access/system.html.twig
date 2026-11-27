@@ -1,0 +1,44 @@
+{% extends 'access/_shell.html.twig' %}
+
+{% block title 'Système' %}
+
+{% set current = 'system' %}
+
+{% block content %}
+{% set icons = {ok: '✔', warning: '⚠', error: '✖'} %}
+                <div class="gd-page-head">
+                    <h1>Système</h1>
+                    <p>
+                        {% if errors > 0 %}{{ errors }} problème(s) à corriger{% else %}Rien de bloquant{% endif %}{% if warnings > 0 %}, {{ warnings }} point(s) à surveiller{% endif %}.
+                        Le site se sauvegarde et s'entretient tout seul, chaque jour.
+                    </p>
+                </div>
+
+                <section class="gd-section">
+                    <h2 class="gd-section-title">Sauvegarde de la base</h2>
+                    <div class="gd-list">
+                        <div class="gd-row">
+                            {% if backup %}
+                                <span class="gd-row-text"><span class="gd-row-title">{{ backup.name }}</span><span class="gd-row-desc">{{ backup.date|date('d/m/Y à H:i') }} · {{ (backup.size / 1024)|round(1) }} Ko</span></span>
+                                <a class="gd-btn gd-btn--sm" href="{{ path('admin_system_backup') }}" download>Télécharger</a>
+                            {% else %}
+                                <span class="gd-row-text"><span class="gd-row-title">Aucune sauvegarde pour l'instant</span><span class="gd-row-desc">La première sera faite par l'entretien quotidien.</span></span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </section>
+
+                {% for section, rows in sections %}
+                    <section class="gd-section">
+                        <h2 class="gd-section-title">{{ section }}</h2>
+                        <div class="gd-list">
+                            {% for row in rows %}
+                                <div class="gd-row" data-level="{{ row.level }}">
+                                    <span class="gd-row-icon" aria-hidden="true">{{ icons[row.level] }}</span>
+                                    <span class="gd-row-text"><span class="gd-row-title">{{ row.message }}</span></span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endfor %}
+{% endblock %}
