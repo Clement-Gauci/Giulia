@@ -11,6 +11,8 @@ use App\Shared\Domain\Clock;
 use App\Tests\Support\ContentFixtures;
 use App\Tests\Support\DatabaseTestCase;
 use Doctrine\DBAL\Connection;
+use App\Shared\Infrastructure\Photo\FilesystemPhotoStorage;
+use App\Shared\Infrastructure\Photo\OrphanPhotoPurger;
 use Psr\Log\NullLogger;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
@@ -45,6 +47,7 @@ final class MaintenanceTriggerTest extends DatabaseTestCase
             $c->get(Connection::class),
             $c->get(Clock::class),
             new DiskBudget($this->dir, $quota),
+            new OrphanPhotoPurger(new FilesystemPhotoStorage($this->dir . '/public/media'), $c->get(Connection::class)),
             new NullLogger(),
             $c->get('cache.app'),
             $this->dir . '/var',
