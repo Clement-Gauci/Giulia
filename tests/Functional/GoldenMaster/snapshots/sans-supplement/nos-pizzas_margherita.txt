@@ -143,16 +143,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <div class="meta-chip"><div class="meta-chip__v">1–2</div><div class="meta-chip__l">Personnes</div></div>
     </div>
 
-        <section class="supp" aria-labelledby="supp-title">
-    <div class="supp__head">
-        <div class="eyebrow"><span class="eyebrow__dot"></span><span class="eyebrow__label">À la carte</span></div>
-        <h2 class="supp__title" id="supp-title">Suppléments</h2>
-        <p class="supp__intro">Composez votre pizza — à préciser au moment de la commande.</p>
-    </div>
-    <ul class="supp__list">
-            </ul>
-</section>
-
+        
 
         <div class="note u-mt14">
         <svg class="ico--t2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
