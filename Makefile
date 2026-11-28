@@ -57,7 +57,7 @@ tests: ## Suite complète (golden master compris) sur un cache de test neuf
 	$(CONSOLE) cache:clear --env=test --quiet
 	$(PHP) bin/phpunit
 
-deploy: tests build ## Met en ligne le dernier commit de main, seulement si la suite est verte
+deploy: tests build ## Met en ligne le commit de main (depuis un worktree détaché), seulement si la suite est verte
 	@$(PHP) tools/deploy.php --hote=$(DEPLOY_HOST)
 
 simulation: build ## Simule make deploy : rien n'est écrit sur le serveur, liste des changements
