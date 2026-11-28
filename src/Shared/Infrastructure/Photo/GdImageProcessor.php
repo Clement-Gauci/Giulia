@@ -10,54 +10,59 @@ use App\Shared\Domain\Photo\ProcessedPhoto;
 /**
  * Traitement des photos avec GD (présent sur l'hébergement, sans dépendance).
  *
- * Tout est contrôlé AVANT le décodage (getimagesize ne lit que l'en-tête) :
- * format, dimensions et mémoire nécessaire. Une image piégée ou démesurée est
- * refusée sans être chargée. Le réencodage retire toutes les métadonnées
- * (EXIF, GPS…), après avoir appliqué l'orientation de l'appareil photo.
+ * Règle : on ne refuse pas un envoi pour son poids ou sa taille. Seuls sont
+ * refusés un format non pris en charge, un fichier abîmé, ou une image que la
+ * mémoire de l'hébergement ne peut vraiment pas ouvrir. Une photo trop petite
+ * est acceptée, sans agrandissement, avec un avertissement.
+ *
+ * L'en-tête est lu d'abord (getimagesize) : format et mémoire nécessaire sont
+ * connus avant tout décodage. GD ne sait pas décoder en sous-échantillonnant :
+ * pour limiter la mémoire de crête, l'image décodée est aussitôt réduite (côté
+ * long ≤ 2 × la cible), puis libérée avant toute rotation. Le réencodage retire
+ * toutes les métadonnées (EXIF, GPS…), après avoir appliqué l'orientation.
  */
 final class GdImageProcessor implements ImageProcessorInterface
 {
-    public const MAX_FILE_BYTES = 20 * 1024 * 1024;
-    /** 25 mégapixels : au-delà, GD dépasserait la mémoire d'un hébergement mutualisé. */
-    public const MAX_PIXELS = 25_000_000;
+    /** Octets par pixel d'une image GD en couleurs vraies, marge comprise (mesuré). */
+    private const BYTES_PER_PIXEL = 5;
+    /** Plafond absolu : au-delà, c'est une image piégée, pas une photo (capteurs de 200 Mpx compris). */
+    public const MAX_PIXELS = 250_000_000;
+    /** On peut demander plus de mémoire à PHP, jamais au-delà. */
+    private const MEMORY_CEILING = 1024 ** 3;
     private const QUALITIES = [82, 76, 70, 64, 58, 52, 46, 40, 34, 28];
 
     public function process(string $path, PhotoKind $kind): ProcessedPhoto
     {
-        $type = $this->inspect($path);
-        $image = $this->decode($path, $type);
+        [$type, $width, $height] = $this->inspect($path);
+        [$mainW, $mainH] = $kind->main();
 
-        try {
-            $image = $this->orient($image, $path, $type);
-            [$mainW, $mainH] = $kind->main();
-            // Après l'orientation : une photo en portrait ne remplit pas un cadre en paysage.
-            if (imagesx($image) < $mainW || imagesy($image) < $mainH) {
-                throw new PhotoRejected($mainW === $mainH
-                    ? sprintf('Photo trop petite : %d × %d px au minimum.', $mainW, $mainH)
-                    : sprintf('Photo trop petite : %d × %d px au minimum, en paysage.', $mainW, $mainH));
-            }
-            $main = $this->cover($image, $mainW, $mainH);
-            $small = $kind->small() === null ? null : $this->cover($main, ...$kind->small());
-            $blur = $this->cover($main, ...$kind->blur());
+        $image = $this->decodeReduced($path, $type, $width, $height, 2 * max($mainW, $mainH));
+        $image = $this->orient($image, $path, $type);
 
-            return new ProcessedPhoto(
-                $this->encode($main, 'webp', $kind->maxMainBytes()),
-                $small === null ? null : $this->encode($small, 'webp', $kind->maxSmallBytes()),
-                $this->encode($blur, 'jpeg', $kind->maxBlurBytes()),
-            );
-        } finally {
-            unset($image);
-        }
+        // Pas d'agrandissement : une photo plus petite que le cadre garde sa taille.
+        $lowResolution = imagesx($image) < $mainW || imagesy($image) < $mainH;
+        $main = $this->cover($image, $mainW, $mainH);
+        unset($image);
+        $small = $kind->small() === null ? null : $this->cover($main, ...$kind->small());
+        $blur = $this->cover($main, ...$kind->blur());
+
+        return new ProcessedPhoto(
+            $this->encode($main, 'webp', $kind->maxMainBytes()),
+            $small === null ? null : $this->encode($small, 'webp', $kind->maxSmallBytes()),
+            $this->encode($blur, 'jpeg', $kind->maxBlurBytes()),
+            $lowResolution,
+        );
     }
 
-    /** Contrôles sur l'en-tête seul ; renvoie le type d'image. */
-    private function inspect(string $path): int
+    /**
+     * Contrôles sur l'en-tête seul.
+     *
+     * @return array{int, int, int} type, largeur, hauteur
+     */
+    private function inspect(string $path): array
     {
         if (!is_file($path) || !is_readable($path)) {
             throw new PhotoRejected('La photo n’a pas pu être lue : renvoyez-la.');
-        }
-        if (filesize($path) > self::MAX_FILE_BYTES) {
-            throw new PhotoRejected('Photo trop lourde : 20 Mo au maximum.');
         }
 
         $info = @getimagesize($path);
@@ -68,23 +73,26 @@ final class GdImageProcessor implements ImageProcessorInterface
         if (!in_array($type, [\IMAGETYPE_JPEG, \IMAGETYPE_PNG, \IMAGETYPE_WEBP], true)) {
             throw new PhotoRejected('Format non pris en charge : envoyez une photo JPEG, PNG ou WebP.');
         }
-        if ($width * $height > self::MAX_PIXELS || !$this->fitsInMemory($width, $height)) {
-            throw new PhotoRejected('Photo trop grande pour être traitée : réduisez-la à 4000 px de côté au plus.');
+        if ($width < 1 || $height < 1 || $width * $height > self::MAX_PIXELS || !$this->reserveMemory($width * $height)) {
+            throw new PhotoRejected('Photo trop grande pour être ouverte sur l’hébergement : enregistrez-la en plus petit (4000 px de côté suffisent).');
         }
 
-        return $type;
+        return [$type, $width, $height];
     }
 
-    private function fitsInMemory(int $width, int $height): bool
+    /** Vérifie que l'image décodée tient en mémoire ; à défaut, demande plus à PHP si c'est permis. */
+    private function reserveMemory(int $pixels): bool
     {
+        $needed = memory_get_usage() + $pixels * self::BYTES_PER_PIXEL + 32 * 1024 ** 2;
         $limit = self::bytes((string) ini_get('memory_limit'));
-        if ($limit <= 0) {
+        if ($limit < 0 || $needed <= $limit) {
             return true;
         }
-        // Image décodée (4 octets par pixel) + copie de travail + marge.
-        $needed = (int) ($width * $height * 4 * 2.2);
+        if ($needed > self::MEMORY_CEILING) {
+            return false;
+        }
 
-        return memory_get_usage() + $needed < $limit;
+        return @ini_set('memory_limit', (string) $needed) !== false && self::bytes((string) ini_get('memory_limit')) >= $needed;
     }
 
     private static function bytes(string $value): int
@@ -103,23 +111,30 @@ final class GdImageProcessor implements ImageProcessorInterface
         };
     }
 
-    private function decode(string $path, int $type): \GdImage
+    /**
+     * Décode, puis réduit aussitôt (côté long ≤ `$maxSide`) sur fond blanc :
+     * la transparence est aplatie au passage et l'original libéré.
+     */
+    private function decodeReduced(string $path, int $type, int $width, int $height, int $maxSide): \GdImage
     {
-        $image = match ($type) {
+        $decoded = match ($type) {
             \IMAGETYPE_JPEG => @imagecreatefromjpeg($path),
             \IMAGETYPE_PNG => @imagecreatefrompng($path),
             \IMAGETYPE_WEBP => @imagecreatefromwebp($path),
         };
-        if (!$image instanceof \GdImage) {
+        if (!$decoded instanceof \GdImage) {
             throw new PhotoRejected('La photo est abîmée et ne peut pas être lue : renvoyez-la.');
         }
 
-        // Transparence (PNG, WebP) aplatie sur fond blanc : le JPEG du flou n'en a pas.
-        $flat = imagecreatetruecolor(imagesx($image), imagesy($image));
-        imagefill($flat, 0, 0, imagecolorallocate($flat, 255, 255, 255));
-        imagecopy($flat, $image, 0, 0, 0, 0, imagesx($image), imagesy($image));
+        $scale = min(1, $maxSide / max($width, $height));
+        $w = max(1, (int) round($width * $scale));
+        $h = max(1, (int) round($height * $scale));
+        $reduced = imagecreatetruecolor($w, $h);
+        imagefill($reduced, 0, 0, imagecolorallocate($reduced, 255, 255, 255));
+        imagecopyresampled($reduced, $decoded, 0, 0, 0, 0, $w, $h, imagesx($decoded), imagesy($decoded));
+        unset($decoded);
 
-        return $flat;
+        return $reduced;
     }
 
     /** Applique l'orientation EXIF de l'appareil photo (JPEG uniquement). */
@@ -144,17 +159,22 @@ final class GdImageProcessor implements ImageProcessorInterface
         return $angle === 0 ? $image : (imagerotate($image, $angle, 0) ?: $image);
     }
 
-    /** Recadrage centré au format voulu, puis redimensionnement. */
+    /**
+     * Recadrage centré au format voulu, puis réduction ; jamais d'agrandissement :
+     * une source trop petite donne une image plus petite que la cible, au même format.
+     */
     private function cover(\GdImage $source, int $width, int $height): \GdImage
     {
         $sw = imagesx($source);
         $sh = imagesy($source);
         $scale = max($width / $sw, $height / $sh);
-        $cropW = (int) round($width / $scale);
-        $cropH = (int) round($height / $scale);
+        $cropW = min($sw, (int) round($width / $scale));
+        $cropH = min($sh, (int) round($height / $scale));
+        $outW = $scale > 1 ? $cropW : $width;
+        $outH = $scale > 1 ? $cropH : $height;
 
-        $target = imagecreatetruecolor($width, $height);
-        imagecopyresampled($target, $source, 0, 0, intdiv($sw - $cropW, 2), intdiv($sh - $cropH, 2), $width, $height, $cropW, $cropH);
+        $target = imagecreatetruecolor($outW, $outH);
+        imagecopyresampled($target, $source, 0, 0, intdiv($sw - $cropW, 2), intdiv($sh - $cropH, 2), $outW, $outH, $cropW, $cropH);
 
         return $target;
     }
@@ -172,6 +192,7 @@ final class GdImageProcessor implements ImageProcessorInterface
             }
         }
 
-        throw new PhotoRejected('Cette photo ne peut pas être allégée sous le poids prévu : essayez-en une autre.');
+        // Même à la qualité la plus basse : on garde la photo, un peu au-dessus du plafond.
+        return $data;
     }
 }

@@ -8,5 +8,7 @@ final readonly class ProcessedPhoto
         public string $main,
         public ?string $small,
         public string $blur,
+        /** Source plus petite que le cadre : gardée telle quelle, sans agrandissement. */
+        public bool $lowResolution = false,
     ) {}
 }
