@@ -61,7 +61,7 @@ final class AdminLoginTest extends WebTestCase
         if ('/admin/connexion/code' !== $this->client->getRequest()->getPathInfo()) {
             $this->client->request('GET', '/admin/connexion/code');
         }
-        $form = $this->client->getCrawler()->filter('form[data-step="code"] .gd-btn--primary')->form(['code' => $code]);
+        $form = $this->client->getCrawler()->filter('form[data-step="code"] .ui-btn--primary')->form(['code' => $code]);
         if ($remember) {
             $form['_remember_me']->tick();
         }
@@ -102,7 +102,7 @@ final class AdminLoginTest extends WebTestCase
         $code = $this->receivedCode();
 
         $this->client->followRedirect();
-        self::assertSelectorTextContains('.gd-auth-head p', 'Si hello@giulia-pizza-gorges.fr est autorisée');
+        self::assertSelectorTextContains('.ui-card-desc', 'Si hello@giulia-pizza-gorges.fr est autorisée');
         self::assertSelectorExists('input[name="code"][inputmode="numeric"][autocomplete="one-time-code"]');
         self::assertSelectorExists('input[name="_remember_me"]:not([checked])');
 
@@ -185,7 +185,7 @@ final class AdminLoginTest extends WebTestCase
         $this->client->followRedirect();
         self::assertSelectorTextContains('[data-error="code"]', 'Code incorrect. 4 essais restants.');
 
-        foreach (['3 essais restants', '2 essais restants', 'Dernier essai avant une suspension de 15 minutes.'] as $message) {
+        foreach (['3 essais restants', '2 essais restants', 'Code incorrect. 1 essai restant.'] as $message) {
             $this->enterCode($wrong);
             $this->client->followRedirect();
             self::assertSelectorTextContains('[data-error="code"]', $message);
@@ -195,7 +195,7 @@ final class AdminLoginTest extends WebTestCase
         $this->client->followRedirect();
         self::assertResponseStatusCodeSame(Response::HTTP_TOO_MANY_REQUESTS);
         self::assertSelectorTextContains('h1', 'Connexion suspendue');
-        self::assertSelectorTextContains('.gd-auth-head', 'cette adresse ou cet appareil');
+        self::assertSelectorTextContains('.ui-card-header', 'cette adresse ou cet appareil');
         self::assertSelectorTextContains('[data-step="blocked"]', 'Réessayez à');
 
         // Pendant le blocage, une nouvelle demande ramène ici sans envoyer de code.
@@ -222,7 +222,7 @@ final class AdminLoginTest extends WebTestCase
 
         $this->enterCode('999999' === $code ? '888888' : '999999');
         $this->client->followRedirect();
-        self::assertSelectorTextContains('[data-error="code"]', 'Dernier essai');
+        self::assertSelectorTextContains('[data-error="code"]', '1 essai restant');
 
         $this->enterCode('999999' === $code ? '888888' : '999999');
         $this->client->followRedirect();
@@ -266,7 +266,7 @@ final class AdminLoginTest extends WebTestCase
 
         $this->enterCode($code);
         $this->client->followRedirect();
-        self::assertSelectorTextContains('[data-notice="expired"]', 'Ce code n\'est plus valable.');
+        self::assertSelectorTextContains('[data-notice="expired"]', 'Ce code n’est plus valable.');
         self::assertSelectorTextContains('h1', 'Code expiré');
 
         $this->client->submit($this->client->getCrawler()->filter('form[data-step="expired"] button')->form());
@@ -374,7 +374,7 @@ final class AdminLoginTest extends WebTestCase
         $this->requestCode('marco@exemple.fr');
         $this->client->followRedirect();
 
-        $this->client->clickLink('Changer d\'adresse');
+        $this->client->clickLink('Changer d’adresse');
         $this->client->followRedirect();
         self::assertSelectorExists('[data-step="email"]');
         self::assertInputValueSame('email', 'marco@exemple.fr');

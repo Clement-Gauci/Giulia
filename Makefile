@@ -66,9 +66,6 @@ simulation: build ## Simule make deploy : rien n'est écrit sur le serveur, list
 nettoyer-deploiements: ## Ne garde que le dernier build et la dernière copie (fait tout seul après chaque make deploy réussi)
 	@$(PHP) tools/nettoyer-deploiements.php
 
-nettoyer-deploiements: ## Ne garde que le dernier build et la dernière copie (fait tout seul après chaque make deploy réussi)
-	@$(PHP) tools/nettoyer-deploiements.php
-
 diagnostic: ## Prépare tools/diagnostic.php sous un nom aléatoire dans var/, à envoyer par SFTP
 	@$(PHP) -r '$$f = "var/diagnostic-" . bin2hex(random_bytes(6)) . ".php"; @mkdir("var"); copy("tools/diagnostic.php", $$f); echo "✔ $$f : à envoyer, ouvrir, puis supprimer.\n";'
 
