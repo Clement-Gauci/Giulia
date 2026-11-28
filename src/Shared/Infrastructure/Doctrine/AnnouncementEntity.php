@@ -34,5 +34,10 @@ class AnnouncementEntity
         public ?\DateTimeImmutable $startsOn = null,
         #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
         public ?\DateTimeImmutable $endsOn = null,
+        /** Dernière modification depuis le dashboard (null : reprise initiale). */
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+        public ?\DateTimeImmutable $updatedAt = null,
+        #[ORM\Column(length: 254, nullable: true)]
+        public ?string $updatedBy = null,
     ) {}
 }
