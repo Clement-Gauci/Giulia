@@ -16,7 +16,7 @@ DEPLOY_HOST ?= ovh-giulia
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install env verifier db build deploy nettoyer-deploiements acces sauvegarde entretien diagnostic
+.PHONY: help install env verifier db build deploy simulation nettoyer-deploiements acces sauvegarde entretien diagnostic
 
 help: ## Affiche cette aide
 	@echo "Commandes disponibles (make <commande>) :"
@@ -49,8 +49,11 @@ db: ## Applique les migrations, puis reprend les contenus si la base est vide
 build: ## Construit le site prêt à envoyer (var/build/<commit>, depuis le dernier commit)
 	@$(PHP) -d phar.readonly=0 tools/build.php
 
-deploy: build ## Envoie le build par SFTP : simulation, ou CONFIRMER=1 pour de vrai
-	@$(PHP) tools/deploy.php $(if $(CONFIRMER),--confirmer) --hote=$(DEPLOY_HOST)
+deploy: build ## Met en ligne le dernier commit de main (sauvegarde de www/, envoi par SFTP, contrôle)
+	@$(PHP) tools/deploy.php --hote=$(DEPLOY_HOST)
+
+simulation: build ## Simule make deploy : rien n'est écrit sur le serveur, liste des changements
+	@$(PHP) tools/deploy.php --simulation --hote=$(DEPLOY_HOST)
 
 nettoyer-deploiements: ## Ne garde que le dernier build et la dernière copie de retour arrière (var/)
 	@$(PHP) tools/nettoyer-deploiements.php
