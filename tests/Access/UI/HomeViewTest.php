@@ -80,9 +80,26 @@ final class HomeViewTest extends TestCase
         self::assertSame(66.88, $today['now']);
     }
 
-    public function test_before_opening_the_title_announces_the_first_slot_end(): void
+    /** Horaires de test : 10:00 – 14:30 et 17:00 – 22:00, lundi fermé. */
+    public static function hoursOfTheDay(): iterable
     {
-        self::assertSame('Ouvert jusqu’à 14:30', $this->view('2026-11-28 09:00')->today()['title']);
+        yield 'nuit, avant l’ouverture' => ['02:00', 'closed', 'Fermé · ouvre à 10:00'];
+        yield 'juste avant l’ouverture' => ['09:59', 'closed', 'Fermé · ouvre à 10:00'];
+        yield 'à l’ouverture' => ['10:00', 'open', 'Ouvert jusqu’à 14:30'];
+        yield 'midi' => ['12:00', 'open', 'Ouvert jusqu’à 14:30'];
+        yield 'à la fermeture du midi' => ['14:30', 'closed', 'Fermé · rouvre à 17:00'];
+        yield 'entre deux créneaux' => ['15:00', 'closed', 'Fermé · rouvre à 17:00'];
+        yield 'soir' => ['18:00', 'open', 'Ouvert jusqu’à 22:00'];
+        yield 'après la fermeture' => ['23:00', 'closed', 'Fermé · réouverture demain à 10:00'];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('hoursOfTheDay')]
+    public function test_the_state_follows_the_public_opening_status_all_day(string $time, string $state, string $title): void
+    {
+        $today = $this->view("2026-11-28 $time")->today();
+
+        self::assertSame($state, $today['state'], $time);
+        self::assertSame($title, $today['title'], $time);
     }
 
     public function test_after_the_last_slot_it_announces_the_reopening(): void
