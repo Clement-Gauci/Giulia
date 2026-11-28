@@ -174,9 +174,20 @@ if ($confirm) {
     // La page d'abord, puis la règle qui l'active (nouveau .htaccess).
     lftp($host, sprintf("put %s -o %s/maintenance.html\nput %s -o %s/.htaccess", escapeshellarg(dirname(__DIR__) . '/deploy/maintenance.html'), REMOTE, escapeshellarg("$build/.htaccess"), REMOTE));
     $maintenance = true;
-    exec(sprintf('curl -s -o /dev/null -w %%{http_code} %s', escapeshellarg(SITE . '/')), $res);
-    if ((int) end($res) !== 503) {
-        fail('La page de maintenance ne répond pas (code ' . end($res) . ') : arrêt avant tout envoi.');
+    // L'hébergeur met quelques secondes à prendre en compte les nouveaux
+    // fichiers : on attend la maintenance jusqu'à une minute.
+    $code = 0;
+    for ($try = 0; $try < 20 && $code !== 503; ++$try) {
+        $try > 0 && sleep(3);
+        $res = [];
+        exec(sprintf('curl -s -o /dev/null -w %%{http_code} %s', escapeshellarg(SITE . '/')), $res);
+        $code = (int) end($res);
+    }
+    if ($code !== 503) {
+        // Rien n'a été envoyé : on retire la page pour ne pas laisser le site en maintenance.
+        lftp($host, sprintf('rm -f %s/maintenance.html', REMOTE));
+        $maintenance = false;
+        fail("La maintenance ne s'active pas (code $code au bout d'une minute) : arrêt avant tout envoi, site laissé en service.");
     }
     echo "✔ Site en maintenance (503, page statique).\n";
 } else {
