@@ -13,6 +13,17 @@ final readonly class ClosurePeriod
         }
     }
 
+    public function from(): \DateTimeImmutable
+    {
+        return $this->from;
+    }
+
+    /** Dernier jour fermé (inclus). */
+    public function until(): \DateTimeImmutable
+    {
+        return $this->until;
+    }
+
     public function covers(\DateTimeImmutable $date): bool
     {
         $day = $date->format('Y-m-d');

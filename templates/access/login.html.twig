@@ -80,7 +80,7 @@
                                inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="9" placeholder="000000"
                                {%- if type == 'wrong' %} value="{{ notice.entered ?? '' }}" aria-invalid="true" aria-describedby="code-error"{% endif %}>
                         {% if type == 'wrong' %}
-                            <span class="ui-error" id="code-error" role="alert" data-error="code">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}Code incorrect. {{ notice.attempts_left }} {{ notice.attempts_left > 1 ? 'essais restants' : 'essai restant' }}.</span>
+                            <span class="ui-error" id="code-error" role="alert" data-error="code">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{% if notice.attempts_left > 1 %}Code incorrect. {{ notice.attempts_left }} essais restants.{% else %}Code incorrect. Dernier essai avant une suspension de 15 minutes.{% endif %}</span>
                         {% endif %}
                     </label>
                     <label class="ui-check" for="remember">

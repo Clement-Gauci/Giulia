@@ -185,7 +185,7 @@ final class AdminLoginTest extends WebTestCase
         $this->client->followRedirect();
         self::assertSelectorTextContains('[data-error="code"]', 'Code incorrect. 4 essais restants.');
 
-        foreach (['3 essais restants', '2 essais restants', 'Code incorrect. 1 essai restant.'] as $message) {
+        foreach (['3 essais restants', '2 essais restants', 'Code incorrect. Dernier essai avant une suspension de 15 minutes.'] as $message) {
             $this->enterCode($wrong);
             $this->client->followRedirect();
             self::assertSelectorTextContains('[data-error="code"]', $message);
@@ -222,7 +222,7 @@ final class AdminLoginTest extends WebTestCase
 
         $this->enterCode('999999' === $code ? '888888' : '999999');
         $this->client->followRedirect();
-        self::assertSelectorTextContains('[data-error="code"]', '1 essai restant');
+        self::assertSelectorTextContains('[data-error="code"]', 'Dernier essai avant une suspension de 15 minutes.');
 
         $this->enterCode('999999' === $code ? '888888' : '999999');
         $this->client->followRedirect();

@@ -1,0 +1,7 @@
+/* Mise en page propre à l'application, hors design system (aucune couleur ni
+   valeur hors tokens.css). Les planches posent ces règles sur leurs cadres
+   d'aperçu (.ui-viewport) ; ici, c'est la fenêtre entière. */
+html, body { margin: 0; }
+.ui-auth, .ui-app { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; }
+/* « ← Retour au site » sous la carte de connexion (style en ligne des planches). */
+.ui-auth-back { align-self: center; color: var(--ui-muted-foreground); }

@@ -24,6 +24,20 @@ final readonly class ClosureCalendar
         return null;
     }
 
+    /** Prochaine fermeture qui commence après `$date` (jour exclu), la plus proche. */
+    public function nextAfter(\DateTimeImmutable $date): ?ClosurePeriod
+    {
+        $day = $date->format('Y-m-d');
+        $next = null;
+        foreach ($this->periods as $period) {
+            if ($period->from()->format('Y-m-d') > $day && ($next === null || $period->from() < $next->from())) {
+                $next = $period;
+            }
+        }
+
+        return $next;
+    }
+
     /**
      * Premier jour qui suit `$after`, hors fermeture, où l'établissement a au
      * moins un créneau ; null si aucun dans l'horizon (horaires vides ou
