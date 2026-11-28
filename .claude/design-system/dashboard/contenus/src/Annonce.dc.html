@@ -31,7 +31,7 @@ body{margin:0}
   </section>
   <section class="ui-form-card"><h2>Message</h2>
     <label class="ui-field" for="titre"><span class="ui-label-row"><span class="ui-label">Titre</span><span class="ui-counter">{{nTitre}}/60</span></span><input class="ui-input" id="titre" type="text" value="{{titre}}" placeholder="Nouveau : la pizza du moment"></label>
-    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span><span class="ui-help">Facultatif</span></span><textarea class="ui-textarea" id="texte" rows="3" placeholder="Une ou deux phrases.">{{texte}}</textarea><span class="ui-counter" style="align-self: flex-end;">{{nTexte}}/200</span></label>
+    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span></span><textarea class="ui-textarea" id="texte" rows="3" required maxlength="300" placeholder="Une ou deux phrases.">{{texte}}</textarea><span class="ui-counter" style="align-self: flex-end;">{{nTexte}}/300</span></label>
   </section>
   <section class="ui-form-card"><h2>Programmation</h2><p>Facultative : sans dates, l’annonce reste affichée tant qu’elle est activée.</p>
     <div class="ui-switch-row"><span class="ui-switch-text"><span class="ui-check-title">Afficher seulement entre deux dates</span></span><button class="ui-switch" type="button" role="switch" aria-checked="{{prog}}" aria-label="Programmer l’annonce" onClick="{{toggleProg}}"></button></div>
