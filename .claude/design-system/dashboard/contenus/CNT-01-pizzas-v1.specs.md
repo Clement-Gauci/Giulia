@@ -57,7 +57,7 @@ T1 pizza masquée (toast) · R1 réordonner. Mobile 390px et ordinateur 1280px p
 
 ## Envoi de photo (composant commun)
 
-- Formats acceptés par le serveur : **JPEG, PNG et WebP**, jusqu'à 20 Mo (GD sur l'hébergement ne décode pas le HEIC).
+- Formats acceptés par le serveur : **JPEG, PNG et WebP**, de toute taille : aucune photo n'est refusée pour son poids ni faute de place (GD sur l'hébergement ne décode pas le HEIC).
   Glisser-déposer ou galerie (mobile : appareil photo ou galerie). Le HEIC n'est pris que si le navigateur le convertit
   avant l'envoi (iOS fournit du JPEG au champ fichier ; conversion par canvas quand le navigateur sait lire l'image) ;
   sinon, message clair : « Format non pris en charge. Exportez la photo en JPEG. »
@@ -66,7 +66,8 @@ T1 pizza masquée (toast) · R1 réordonner. Mobile 390px et ordinateur 1280px p
 - Photo en place : vignette 112px, « Carrée, 760 × 760 px, optimisée automatiquement », Remplacer, Recadrer, Supprimer.
 - **Recadrer** : fenêtre avec l'image dans un carré, déplacement à la souris ou au doigt, zoom 100 à 300 %,
   Annuler / Appliquer ; au clavier, flèches pour déplacer et +/− pour zoomer.
-- Erreurs : « Format non pris en charge. Exportez la photo en JPEG. » / « Photo trop lourde (24 Mo) : 20 Mo au plus. »
+- Seule erreur : « Format non pris en charge. Exportez la photo en JPEG. » Jamais de refus pour le poids ni faute de place
+  (décision du 28/11 : à 85 Mo, le site fait le ménage automatiquement, voir SYS-01).
 
 ## Patterns communs (à réutiliser)
 

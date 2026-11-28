@@ -1,0 +1,37 @@
+{
+  "code": "SYS-01",
+  "title": "Santé du site",
+  "screen": "../../dashboard/contenus/SYS-01-sante.json",
+  "base_url": "http://giulia-pizza-gorges.local",
+  "prerequis": [
+    "Connecté (--cookie) pour le mode parcours."
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Tout va bien",
+      "demo": "/admin/_recette/systeme/ok",
+      "how": "Parcours réel possible (connecté avec --cookie).",
+      "path": "/admin/systeme",
+      "steps": []
+    },
+    {
+      "id": "B",
+      "label": "Sauvegarde trop ancienne",
+      "demo": "/admin/_recette/systeme/avertissement",
+      "how": "Mode démonstration."
+    },
+    {
+      "id": "C",
+      "label": "Base mal configurée",
+      "demo": "/admin/_recette/systeme/erreur",
+      "how": "Mode démonstration."
+    },
+    {
+      "id": "D",
+      "label": "Place presque pleine",
+      "demo": "/admin/_recette/systeme/plein",
+      "how": "Mode démonstration."
+    }
+  ]
+}
