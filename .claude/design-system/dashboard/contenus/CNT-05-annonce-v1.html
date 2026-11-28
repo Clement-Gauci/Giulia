@@ -903,8 +903,8 @@ a.ui-feature:hover { transform: translateY(-2px); }
 .ui-list-foot { padding: 8px 12px 12px 40px; border-top: 1px solid var(--ui-border); }
 @container (max-width: 639px) { .ui-supp { grid-template-columns: 24px minmax(0, 1fr) 40px; } .ui-supp .ui-affix { grid-column: 2; } .ui-supp .ui-supp-detail { grid-column: 2 / 3; } }
 /* Aperçu du bloc « pizza du moment » du site public (registre site-*), dans CNT-02 */
-.ui-site-preview { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: var(--site-card); border: 1px solid var(--site-border); color: var(--site-ink); font-family: var(--font-body, var(--font-ui)); box-shadow: var(--site-shadow-card); }
-.ui-site-preview img { width: 112px; height: 112px; border-radius: 14px; object-fit: cover; display: block; }
+.ui-site-preview { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: var(--site-card); border: 1px solid var(--site-border); color: var(--site-ink); font-family: var(--font-body, var(--font-ui)); box-shadow: var(--site-shadow-card); }
+.ui-site-preview img { width: 128px; height: 96px; aspect-ratio: 4 / 3; border-radius: 14px; object-fit: cover; display: block; }
 .ui-site-preview .sp-eyebrow { font: 600 11px/16px var(--font-display, var(--font-ui)); letter-spacing: 2px; text-transform: uppercase; color: var(--site-taupe); }
 .ui-site-preview .sp-name { margin: 2px 0 4px; font: 600 22px/1.1 var(--font-display, var(--font-ui)); letter-spacing: -.5px; }
 .ui-site-preview .sp-text { margin: 0; font-size: 13px; line-height: 1.45; color: var(--site-text); }
@@ -1031,7 +1031,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
   </section>
   <section class="ui-form-card"><h2>Message</h2>
     <label class="ui-field" for="titre"><span class="ui-label-row"><span class="ui-label">Titre</span><span class="ui-counter">30/60</span></span><input class="ui-input" id="titre" type="text" value="La pizza du moment est arrivée" placeholder="Nouveau : la pizza du moment"></label>
-    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span><span class="ui-help">Facultatif</span></span><textarea class="ui-textarea" id="texte" rows="3" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/200</span></label>
+    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span></span><textarea class="ui-textarea" id="texte" rows="3" required maxlength="300" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/300</span></label>
   </section>
   <section class="ui-form-card"><h2>Programmation</h2><p>Facultative : sans dates, l’annonce reste affichée tant qu’elle est activée.</p>
     <div class="ui-switch-row"><span class="ui-switch-text"><span class="ui-check-title">Afficher seulement entre deux dates</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Programmer l’annonce"></button></div>
@@ -1066,7 +1066,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
   </section>
   <section class="ui-form-card"><h2>Message</h2>
     <label class="ui-field" for="titre"><span class="ui-label-row"><span class="ui-label">Titre</span><span class="ui-counter">30/60</span></span><input class="ui-input" id="titre" type="text" value="La pizza du moment est arrivée" placeholder="Nouveau : la pizza du moment"></label>
-    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span><span class="ui-help">Facultatif</span></span><textarea class="ui-textarea" id="texte" rows="3" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/200</span></label>
+    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span></span><textarea class="ui-textarea" id="texte" rows="3" required maxlength="300" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/300</span></label>
   </section>
   <section class="ui-form-card"><h2>Programmation</h2><p>Facultative : sans dates, l’annonce reste affichée tant qu’elle est activée.</p>
     <div class="ui-switch-row"><span class="ui-switch-text"><span class="ui-check-title">Afficher seulement entre deux dates</span></span><button class="ui-switch" type="button" role="switch" aria-checked="true" aria-label="Programmer l’annonce"></button></div>
@@ -1101,7 +1101,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
   </section>
   <section class="ui-form-card"><h2>Message</h2>
     <label class="ui-field" for="titre"><span class="ui-label-row"><span class="ui-label">Titre</span><span class="ui-counter">0/60</span></span><input class="ui-input" id="titre" type="text" value="" placeholder="Nouveau : la pizza du moment"></label>
-    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span><span class="ui-help">Facultatif</span></span><textarea class="ui-textarea" id="texte" rows="3" placeholder="Une ou deux phrases."></textarea><span class="ui-counter" style="align-self: flex-end;">0/200</span></label>
+    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span></span><textarea class="ui-textarea" id="texte" rows="3" required maxlength="300" placeholder="Une ou deux phrases."></textarea><span class="ui-counter" style="align-self: flex-end;">0/300</span></label>
   </section>
   <section class="ui-form-card"><h2>Programmation</h2><p>Facultative : sans dates, l’annonce reste affichée tant qu’elle est activée.</p>
     <div class="ui-switch-row"><span class="ui-switch-text"><span class="ui-check-title">Afficher seulement entre deux dates</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Programmer l’annonce"></button></div>
@@ -1136,7 +1136,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
   </section>
   <section class="ui-form-card"><h2>Message</h2>
     <label class="ui-field" for="titre"><span class="ui-label-row"><span class="ui-label">Titre</span><span class="ui-counter">30/60</span></span><input class="ui-input" id="titre" type="text" value="La pizza du moment est arrivée" placeholder="Nouveau : la pizza du moment"></label>
-    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span><span class="ui-help">Facultatif</span></span><textarea class="ui-textarea" id="texte" rows="3" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/200</span></label>
+    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span></span><textarea class="ui-textarea" id="texte" rows="3" required maxlength="300" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/300</span></label>
   </section>
   <section class="ui-form-card"><h2>Programmation</h2><p>Facultative : sans dates, l’annonce reste affichée tant qu’elle est activée.</p>
     <div class="ui-switch-row"><span class="ui-switch-text"><span class="ui-check-title">Afficher seulement entre deux dates</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Programmer l’annonce"></button></div>
@@ -1171,7 +1171,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
   </section>
   <section class="ui-form-card"><h2>Message</h2>
     <label class="ui-field" for="titre"><span class="ui-label-row"><span class="ui-label">Titre</span><span class="ui-counter">30/60</span></span><input class="ui-input" id="titre" type="text" value="La pizza du moment est arrivée" placeholder="Nouveau : la pizza du moment"></label>
-    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span><span class="ui-help">Facultatif</span></span><textarea class="ui-textarea" id="texte" rows="3" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/200</span></label>
+    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span></span><textarea class="ui-textarea" id="texte" rows="3" required maxlength="300" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/300</span></label>
   </section>
   <section class="ui-form-card"><h2>Programmation</h2><p>Facultative : sans dates, l’annonce reste affichée tant qu’elle est activée.</p>
     <div class="ui-switch-row"><span class="ui-switch-text"><span class="ui-check-title">Afficher seulement entre deux dates</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Programmer l’annonce"></button></div>
@@ -1209,7 +1209,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
   </section>
   <section class="ui-form-card"><h2>Message</h2>
     <label class="ui-field" for="titre"><span class="ui-label-row"><span class="ui-label">Titre</span><span class="ui-counter">30/60</span></span><input class="ui-input" id="titre" type="text" value="La pizza du moment est arrivée" placeholder="Nouveau : la pizza du moment"></label>
-    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span><span class="ui-help">Facultatif</span></span><textarea class="ui-textarea" id="texte" rows="3" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/200</span></label>
+    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span></span><textarea class="ui-textarea" id="texte" rows="3" required maxlength="300" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/300</span></label>
   </section>
   <section class="ui-form-card"><h2>Programmation</h2><p>Facultative : sans dates, l’annonce reste affichée tant qu’elle est activée.</p>
     <div class="ui-switch-row"><span class="ui-switch-text"><span class="ui-check-title">Afficher seulement entre deux dates</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Programmer l’annonce"></button></div>
@@ -1244,7 +1244,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
   </section>
   <section class="ui-form-card"><h2>Message</h2>
     <label class="ui-field" for="titre"><span class="ui-label-row"><span class="ui-label">Titre</span><span class="ui-counter">30/60</span></span><input class="ui-input" id="titre" type="text" value="La pizza du moment est arrivée" placeholder="Nouveau : la pizza du moment"></label>
-    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span><span class="ui-help">Facultatif</span></span><textarea class="ui-textarea" id="texte" rows="3" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/200</span></label>
+    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span></span><textarea class="ui-textarea" id="texte" rows="3" required maxlength="300" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/300</span></label>
   </section>
   <section class="ui-form-card"><h2>Programmation</h2><p>Facultative : sans dates, l’annonce reste affichée tant qu’elle est activée.</p>
     <div class="ui-switch-row"><span class="ui-switch-text"><span class="ui-check-title">Afficher seulement entre deux dates</span></span><button class="ui-switch" type="button" role="switch" aria-checked="true" aria-label="Programmer l’annonce"></button></div>
@@ -1279,7 +1279,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
   </section>
   <section class="ui-form-card"><h2>Message</h2>
     <label class="ui-field" for="titre"><span class="ui-label-row"><span class="ui-label">Titre</span><span class="ui-counter">0/60</span></span><input class="ui-input" id="titre" type="text" value="" placeholder="Nouveau : la pizza du moment"></label>
-    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span><span class="ui-help">Facultatif</span></span><textarea class="ui-textarea" id="texte" rows="3" placeholder="Une ou deux phrases."></textarea><span class="ui-counter" style="align-self: flex-end;">0/200</span></label>
+    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span></span><textarea class="ui-textarea" id="texte" rows="3" required maxlength="300" placeholder="Une ou deux phrases."></textarea><span class="ui-counter" style="align-self: flex-end;">0/300</span></label>
   </section>
   <section class="ui-form-card"><h2>Programmation</h2><p>Facultative : sans dates, l’annonce reste affichée tant qu’elle est activée.</p>
     <div class="ui-switch-row"><span class="ui-switch-text"><span class="ui-check-title">Afficher seulement entre deux dates</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Programmer l’annonce"></button></div>
@@ -1314,7 +1314,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
   </section>
   <section class="ui-form-card"><h2>Message</h2>
     <label class="ui-field" for="titre"><span class="ui-label-row"><span class="ui-label">Titre</span><span class="ui-counter">30/60</span></span><input class="ui-input" id="titre" type="text" value="La pizza du moment est arrivée" placeholder="Nouveau : la pizza du moment"></label>
-    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span><span class="ui-help">Facultatif</span></span><textarea class="ui-textarea" id="texte" rows="3" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/200</span></label>
+    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span></span><textarea class="ui-textarea" id="texte" rows="3" required maxlength="300" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/300</span></label>
   </section>
   <section class="ui-form-card"><h2>Programmation</h2><p>Facultative : sans dates, l’annonce reste affichée tant qu’elle est activée.</p>
     <div class="ui-switch-row"><span class="ui-switch-text"><span class="ui-check-title">Afficher seulement entre deux dates</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Programmer l’annonce"></button></div>
@@ -1349,7 +1349,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
   </section>
   <section class="ui-form-card"><h2>Message</h2>
     <label class="ui-field" for="titre"><span class="ui-label-row"><span class="ui-label">Titre</span><span class="ui-counter">30/60</span></span><input class="ui-input" id="titre" type="text" value="La pizza du moment est arrivée" placeholder="Nouveau : la pizza du moment"></label>
-    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span><span class="ui-help">Facultatif</span></span><textarea class="ui-textarea" id="texte" rows="3" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/200</span></label>
+    <label class="ui-field" for="texte"><span class="ui-label-row"><span class="ui-label">Texte</span></span><textarea class="ui-textarea" id="texte" rows="3" required maxlength="300" placeholder="Une ou deux phrases.">L’Anatra : magret fumé, chèvre et groseilles, en édition limitée.</textarea><span class="ui-counter" style="align-self: flex-end;">65/300</span></label>
   </section>
   <section class="ui-form-card"><h2>Programmation</h2><p>Facultative : sans dates, l’annonce reste affichée tant qu’elle est activée.</p>
     <div class="ui-switch-row"><span class="ui-switch-text"><span class="ui-check-title">Afficher seulement entre deux dates</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Programmer l’annonce"></button></div>

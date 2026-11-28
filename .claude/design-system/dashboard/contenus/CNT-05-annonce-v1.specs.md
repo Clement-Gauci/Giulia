@@ -15,8 +15,14 @@ mégaphone (« on dirait un son »). Même tracé partout : barre latérale, pas
 
 ## Données
 
-Un seul message : **afficher** (interrupteur), **titre** (60 car.), **texte** (facultatif, 200 car.), **programmation**
+Un seul message : **afficher** (interrupteur), **titre** (60 car.), **texte** (300 car.), **programmation**
 facultative du … au … inclus. Sans dates, l’annonce reste affichée tant qu’elle est activée.
+
+**Correction du 28/11 (sans nouvelle validation)** : le **texte** fait **300 caractères au maximum** (et non 200) et il est
+**obligatoire quand l’annonce est active**, comme le titre. Annonce active et texte vide : message sous le champ
+« Saisissez le texte de l’annonce. » (`aria-invalid`, `aria-describedby`), alerte récapitulative et focus sur le champ,
+comme les autres erreurs. Compteur « n/300 » ; plus de mention « Facultatif ». Annonce inactive : titre et texte peuvent
+rester vides.
 
 ## Comportements
 
@@ -33,7 +39,8 @@ facultative du … au … inclus. Sans dates, l’annonce reste affichée tant q
 Captures à **375px** et **1280px** comparées à la planche (`tools/recette.py`), écarts classés bloquant ou mineur.
 
 - [ ] États A à E de la planche.
-- [ ] Compteurs de caractères, aperçu en direct.
+- [ ] Compteurs de caractères (titre /60, texte /300), aperçu en direct.
+- [ ] Annonce active : titre et texte obligatoires ; inactive : les deux peuvent rester vides.
 - [ ] Programmation respectée côté site (fuseau Europe/Paris).
 - [ ] Mobile 375px et ordinateur 1280px conformes à la planche.
 - [ ] Couleur de la rubrique dans la navigation et le titre ; aucune couleur hors `tokens.css`.

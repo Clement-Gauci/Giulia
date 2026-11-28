@@ -7,6 +7,7 @@ use App\Menu\Domain\SpecialRepositoryInterface;
 use App\Opening\Domain\ClosureCalendar;
 use App\Opening\Domain\ClosurePeriod;
 use App\Opening\Domain\ClosureRepositoryInterface;
+use App\Opening\Domain\OpeningStatus;
 use App\Opening\Domain\ScheduleRepositoryInterface;
 use App\Opening\Domain\TimeRange;
 use App\Opening\Domain\WeeklySchedule;
@@ -83,27 +84,43 @@ final readonly class HomeView
         ], $ranges);
         $aria = sprintf('Ouvert %s, il est %s', implode(' et ', array_map(static fn (TimeRange $r) => 'de ' . self::hm($r->openMinute()) . ' à ' . self::hm($r->closeMinute()), $ranges)), self::hm($minute));
 
+        $ranges = array_values($ranges);
         $last = end($ranges);
-        if ($minute >= $last->closeMinute()) {
+
+        // Ouvert ou fermé : même verdict que le site public et /api/status.
+        if (OpeningStatus::compute($schedule, $now, $calendar)->isOpen()) {
+            $current = $last;
+            foreach ($ranges as $range) {
+                if ($range->contains($minute)) {
+                    $current = $range;
+                    break;
+                }
+            }
+
             return [
-                'state' => 'closed', 'label' => $label,
-                'title' => 'Fermé' . ($reopening === null ? '' : ' · réouverture ' . $reopening),
+                'state' => 'open', 'label' => $label,
+                'title' => 'Ouvert jusqu’à ' . self::hm($current->closeMinute()),
                 'text' => $slots . ' ' . $next,
                 'slots' => $timeline, 'now' => self::percent($minute), 'aria' => $aria,
             ];
         }
 
-        $current = $last;
+        // Fermé avant l'ouverture ou entre deux créneaux : l'heure du prochain.
+        $nextRange = null;
         foreach ($ranges as $range) {
-            if ($minute < $range->closeMinute()) {
-                $current = $range;
+            if ($minute < $range->openMinute()) {
+                $nextRange = $range;
                 break;
             }
         }
+        $title = match (true) {
+            $nextRange === null => 'Fermé' . ($reopening === null ? '' : ' · réouverture ' . $reopening),
+            $nextRange === $ranges[0] => 'Fermé · ouvre à ' . self::hm($nextRange->openMinute()),
+            default => 'Fermé · rouvre à ' . self::hm($nextRange->openMinute()),
+        };
 
         return [
-            'state' => 'open', 'label' => $label,
-            'title' => 'Ouvert jusqu’à ' . self::hm($current->closeMinute()),
+            'state' => 'closed', 'label' => $label, 'title' => $title,
             'text' => $slots . ' ' . $next,
             'slots' => $timeline, 'now' => self::percent($minute), 'aria' => $aria,
         ];

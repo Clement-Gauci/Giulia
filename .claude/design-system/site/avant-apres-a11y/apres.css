@@ -1,0 +1,21 @@
+/* Corrections visuelles proposées (audit d'accessibilité du 28/11/2026) — injectées pour l'aperçu « après » */
+/* (1) Contrastes : mêmes teintes, plus foncées, ≥ 4,6:1 sur la carte #fffdf8 et sur le fond crème #f4ede0 */
+:root {
+  --text-muted: #706a60;    /* était #8a8377 */
+  --green-kicker: #606e59;  /* était #8a9a82 */
+  --sand: #786851;          /* était #a08d72 */
+}
+.footer__copy, .chip--light .chip__k, .field__count, .form-hint { color: #726957; }  /* était #a59b88 */
+.cookie-banner__eyebrow { color: #786851; }                                          /* était #a08d72 */
+.cookie-pref__desc, .cookie-link { color: #706a60; }                                 /* était #8a8377 */
+.cookie-pref__tag { color: #606e59; }                                                /* était #8a9a82 */
+.badge--closed { color: #7a624d; }                                                   /* était #8a6f57 */
+.legend__tag--sig { color: #7f662b; }                                                /* était #8a6f2f */
+
+/* (2) Liens dans le texte des mentions légales : soulignés */
+.legal-text a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* (4) Anneau de focus terracotta, crème sur les fonds sombres */
+:focus-visible { outline: 2px solid var(--terracotta-link); outline-offset: 2px; }
+.field__input:focus-visible { outline: 2px solid var(--terracotta-link); outline-offset: 2px; }
+.featured :focus-visible { outline-color: var(--cream); }

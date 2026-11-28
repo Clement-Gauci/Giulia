@@ -99,9 +99,11 @@ if ($hasLftp !== 0) {
 // 0. Le build du dernier commit.
 exec('git -C ' . escapeshellarg($root) . ' rev-parse --short HEAD', $head);
 $commit = $head[0] ?? '';
-exec('git -C ' . escapeshellarg($root) . ' rev-parse --abbrev-ref HEAD', $branch);
-if ($confirm && ($branch[0] ?? '') !== 'main') {
-    fail('Un vrai déploiement part de main (branche actuelle : ' . ($branch[0] ?? '?') . ').');
+// Un vrai déploiement part du commit de main : depuis main, ou depuis un
+// worktree détaché sur ce commit (règle : jamais de tests dans l'arbre de main).
+exec('git -C ' . escapeshellarg($root) . ' rev-parse HEAD main', $revs);
+if ($confirm && (count($revs) !== 2 || $revs[0] !== $revs[1])) {
+    fail('Un vrai déploiement part du commit de main (git worktree add --detach … main).');
 }
 $build = "$root/var/build/$commit";
 if (!is_dir($build)) {

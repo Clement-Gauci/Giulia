@@ -4,6 +4,7 @@ namespace App\Maintenance\Infrastructure;
 
 use App\Opening\Infrastructure\Doctrine\DoctrineClosureRepository;
 use App\Shared\Domain\Clock;
+use App\Shared\Infrastructure\Photo\OrphanPhotoPurger;
 use Doctrine\DBAL\Connection;
 use Psr\Cache\CacheItemPoolInterface;
 use Psr\Log\LoggerInterface;
@@ -26,6 +27,7 @@ final readonly class Maintenance
         private Connection $connection,
         private Clock $clock,
         private DiskBudget $disk,
+        private OrphanPhotoPurger $photos,
         private LoggerInterface $logger,
         #[Autowire(service: 'cache.app')]
         private CacheItemPoolInterface $cache,
@@ -39,6 +41,7 @@ final readonly class Maintenance
         $summary = $this->backupWithinBudget();
         $purged = $this->closures->purgeEndedBefore($this->clock->now()->modify(sprintf('-%d days', self::CLOSURE_RETENTION_DAYS)));
         $pruned = $this->pruneCache();
+        $photos = $this->photos->purge($this->clock->now());
         // Le journal WAL est activé à la connexion (SqlitePragmasMiddleware) ;
         // le checkpoint ramène ici le fichier -wal à zéro.
         $this->connection->executeQuery('PRAGMA wal_checkpoint(TRUNCATE)')->free();
@@ -46,8 +49,8 @@ final readonly class Maintenance
         @file_put_contents($this->varDir . '/entretien.last', (string) time());
 
         return sprintf(
-            '%s, %d fermeture(s) purgée(s), cache %s, journal WAL vidé, site : %.1f Mo.',
-            $summary, $purged, $pruned ? 'nettoyé' : 'non nettoyable', $size / 1048576,
+            '%s, %d fermeture(s) purgée(s), %d photo(s) orpheline(s) supprimée(s), cache %s, journal WAL vidé, site : %.1f Mo.',
+            $summary, $purged, $photos, $pruned ? 'nettoyé' : 'non nettoyable', $size / 1048576,
         );
     }
 
