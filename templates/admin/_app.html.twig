@@ -49,7 +49,7 @@
 {% block body %}
 {% from _self import svg %}
 {% set email = demo_email ?? app.user.userIdentifier %}
-{% set health = demo_health ?? admin_health() %}
+{% set nav_health = demo_health ?? admin_health() %}
 <div class="ui ui-app{% if home|default(false) %} ui-home{% endif %}" data-app>
     <header class="ui-topbar">
         <button class="ui-icon-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="ui-sidebar" data-menu-open>{{ svg(icons.menu) }}</button>
@@ -72,7 +72,7 @@
                     {% endfor %}
                     {% if group.label == 'Réglages' %}
                         <a class="ui-nav-item" href="{{ path('admin_system') }}" data-hue="n"{% if current == 'system' %} aria-current="page"{% endif %}>{{ svg(icons.health) }}Santé du site
-                            {%- if health != 'ok' %}<span class="ui-nav-dot{% if health == 'error' %} is-error{% endif %}" role="img" aria-label="{{ health == 'error' ? 'Un problème' : 'Un point à vérifier' }}"></span>{% endif %}</a>
+                            {%- if nav_health != 'ok' %}<span class="ui-nav-dot{% if nav_health == 'error' %} is-error{% endif %}" role="img" aria-label="{{ nav_health == 'error' ? 'Un problème' : 'Un point à vérifier' }}"></span>{% endif %}</a>
                     {% endif %}
                 </nav>
             {% endfor %}

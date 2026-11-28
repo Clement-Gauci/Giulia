@@ -2,9 +2,7 @@
 // back-office ne charge ni le CSS du site public, ni les mesures d'audience —
 // on ne suit pas l'activité de l'équipe. Pas de Stimulus non plus : quelques
 // comportements en JS natif suffisent, et tout fonctionne sans eux.
-// Une seule feuille importée : elle charge le design system par @import. Les
-// imports de cette entrée apparaissent dans l'importmap de TOUTES les pages,
-// site public compris : en ajouter changerait son HTML.
+// Une seule feuille importée (voir admin.css).
 import './styles/admin.css';
 
 const formatDelay = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;

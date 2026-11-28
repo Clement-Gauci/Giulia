@@ -1,58 +1,78 @@
+{#
+    SYS-01 Santé du site (.claude/design-system/dashboard/systeme/SYS-01-sante-v1.*) :
+    résumé, contrôles groupés repliables (ouverts d'office s'ils contiennent
+    un point à voir), place utilisée et dernière sauvegarde.
+#}
 {% extends 'admin/_app.html.twig' %}
 
-{% block title 'Système' %}
+{% block title 'Santé du site' %}
 
 {% set current = 'system' %}
 
 {% block content %}
-{% set icons = {ok: '✔', warning: '⚠', error: '✖'} %}
-                <div class="gd-page-head">
-                    <h1>Système</h1>
-                    <p>
-                        {% if errors > 0 %}{{ errors }} problème(s) à corriger{% else %}Rien de bloquant{% endif %}{% if warnings > 0 %}, {{ warnings }} point(s) à surveiller{% endif %}.
-                        Le site se sauvegarde et s'entretient tout seul, chaque jour.
-                    </p>
-                </div>
+{% from 'admin/_app.html.twig' import svg %}
+{% set st = {
+    ok: {label: 'Correct', path: '<path d="M20 6 9 17l-5-5"></path>'},
+    warn: {label: 'À vérifier', path: '<path d="M12 7v6"></path><path d="M12 17h.01"></path>'},
+    error: {label: 'Problème', path: '<path d="M18 6 6 18M6 6l12 12"></path>'},
+} %}
+{% set names = {code: 'Code du site', photos: 'Photos', pdf: 'Carte PDF', sauvegardes: 'Sauvegardes', journaux: 'Journaux'} %}
+{% set colors = {code: '#a1a1aa', photos: 'var(--ui-hue-terracotta)', pdf: 'var(--ui-hue-encre)', sauvegardes: 'var(--ui-hue-sauge)', journaux: 'var(--ui-hue-ambre)'} %}
+{% macro mo(bytes) %}{{ (bytes / 1048576)|number_format(bytes >= 10485760 or bytes % 1048576 == 0 ? 0 : 1, ',', ' ') }} Mo{% endmacro %}
+{% from _self import mo %}
+{% set disk = health.disk %}
 
-                <section class="gd-section">
-                    <h2 class="gd-section-title">Sauvegarde de la base</h2>
-                    <div class="gd-list">
-                        <div class="gd-row">
-                            {% if backup %}
-                                <span class="gd-row-text"><span class="gd-row-title">{{ backup.name }}</span><span class="gd-row-desc">{{ backup.date|date('d/m/Y à H:i') }} · {{ (backup.size / 1024)|round(1) }} Ko</span></span>
-                                <a class="gd-btn gd-btn--sm" href="{{ path('admin_system_backup') }}" download>Télécharger</a>
-                            {% else %}
-                                <span class="gd-row-text"><span class="gd-row-title">Aucune sauvegarde pour l'instant</span><span class="gd-row-desc">La première sera faite par l'entretien quotidien.</span></span>
-                            {% endif %}
-                        </div>
+<div class="ui-content-narrow-sys">
+<div class="ui-page-head" data-hue="n"><div><h1><span class="ui-page-icon" aria-hidden="true">{{ svg(icons.health) }}</span>Santé du site</h1><p>L’état technique du site, vérifié automatiquement. Rien à faire tant que tout est au vert.</p></div></div>
+
+<section class="sys-hero is-{{ health.status }}" aria-live="polite" data-status="{{ health.status }}">
+    <span class="sys-hero-icon">{{ svg(st[health.status].path) }}</span>
+    <div><h2>{{ health.title }}</h2><p>{{ health.summary }}</p></div>
+    <a class="ui-btn ui-btn--outline ui-btn--sm" href="{{ app.request.requestUri }}">Vérifier à nouveau</a>
+</section>
+
+<div class="sys-grid">
+    <div class="sys-groups">
+        {% for group in health.groups %}
+            {% set good = group.checks|filter(c => c.status == 'ok')|length %}
+            {% set alert = good < group.checks|length %}
+            <details class="sys-group"{% if alert %} open{% endif %}>
+                <summary>{{ svg('<path d="m9 6 6 6-6 6"></path>')|replace({'<svg ': '<svg class="sys-chev" '})|raw }}{{ group.label }}<span class="sys-count">{% if alert %}{{ group.checks|length - good }} à vérifier{% else %}{{ good }} sur {{ group.checks|length }} au vert{% endif %}</span></summary>
+                {% for check in group.checks %}
+                    <div class="sys-check" data-level="{{ check.status }}">
+                        <span class="sys-st {{ check.status }}" role="img" aria-label="{{ st[check.status].label }}">{{ svg(st[check.status].path) }}</span>
+                        <b>{{ check.label }}</b><span class="sys-val">{{ check.value }}</span>
+                        <span class="sys-help{% if check.status != 'ok' %} is-{{ check.status }}{% endif %}">{{ check.help }}</span>
                     </div>
-                </section>
-
-                {% if disk %}
-                    <section class="gd-section">
-                        <h2 class="gd-section-title">Place sur l'hébergement</h2>
-                        <p>{{ (disk.used / 1048576)|round(1) }} Mo utilisés sur {{ (disk.quota / 1048576)|round }} Mo · ménage automatique au-delà de {{ (disk.limit / 1048576)|round }} Mo.</p>
-                        <meter min="0" max="{{ disk.quota }}" low="{{ disk.warning }}" high="{{ disk.limit }}" optimum="0" value="{{ disk.used }}" style="width: 100%">{{ (disk.used / 1048576)|round(1) }} Mo</meter>
-                        <div class="gd-list">
-                            {% for name, bytes in disk.parts %}
-                                <div class="gd-row"><span class="gd-row-text"><span class="gd-row-title">{{ {code: 'Site et logiciels', photos: 'Photos', pdf: 'Carte PDF', sauvegardes: 'Sauvegardes', journaux: 'Journaux'}[name] ?? name }}</span><span class="gd-row-desc">{{ (bytes / 1048576)|round(2) }} Mo</span></span></div>
-                            {% endfor %}
-                        </div>
-                    </section>
-                {% endif %}
-
-                {% for section, rows in sections %}
-                    {% set alert = rows|filter(r => r.level != 'ok')|length > 0 %}
-                    <details class="gd-section"{% if alert %} open{% endif %}>
-                        <summary class="gd-section-title" style="cursor: pointer;">{{ section }}{% if alert %} — à vérifier{% endif %}</summary>
-                        <div class="gd-list">
-                            {% for row in rows %}
-                                <div class="gd-row" data-level="{{ row.level }}">
-                                    <span class="gd-row-icon" aria-hidden="true">{{ icons[row.level] }}</span>
-                                    <span class="gd-row-text"><span class="gd-row-title">{{ row.message }}</span></span>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    </details>
                 {% endfor %}
+            </details>
+        {% endfor %}
+    </div>
+
+    <aside class="sys-disk" aria-label="Place utilisée">
+        <h3>Place utilisée</h3>
+        <div class="sys-disk-big">{{ mo(disk.used) }} <small>sur {{ mo(disk.quota) }}</small></div>
+        <div class="sys-bar" role="img" aria-label="{{ mo(disk.used) }} utilisés sur {{ mo(disk.quota) }} ; presque plein à {{ mo(disk.warning) }}, ménage automatique à {{ mo(disk.limit) }}">
+            {% for name in ['code', 'photos', 'pdf', 'sauvegardes', 'journaux'] %}<span style="width: {{ (disk.parts[name] / disk.quota * 100)|round(2) }}%; background: {{ colors[name] }};"></span>{% endfor %}
+            <span class="sys-limit is-75" style="left: {{ (disk.warning / disk.quota * 100)|round }}%;" aria-hidden="true"></span><span class="sys-limit" style="left: {{ (disk.limit / disk.quota * 100)|round }}%;" aria-hidden="true"></span>
+        </div>
+        <ul class="sys-legend">
+            {% for name in ['code', 'photos', 'pdf', 'sauvegardes', 'journaux'] %}<li><i style="background: {{ colors[name] }};"></i>{{ names[name] }}<span>{{ mo(disk.parts[name]) }}</span></li>{% endfor %}
+        </ul>
+        {% if disk.used >= disk.warning %}
+            <div class="ui-alert ui-alert--warning" role="status">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">Place presque pleine.</div><div class="ui-alert-desc">Rien à faire : à {{ mo(disk.limit) }}, le site fait le ménage tout seul (sauvegardes réduites, journaux et cache vidés).</div></div>
+        {% endif %}
+        <p class="ui-help sys-note">Repère orange : presque plein ({{ mo(disk.warning) }}). Repère noir : ménage automatique ({{ mo(disk.limit) }}). Les envois ne sont jamais refusés faute de place ; les photos sont optimisées pour en prendre le moins possible.</p>
+        <div class="sys-backup">
+            <b>Sauvegarde</b>
+            {% if health.backup %}
+                <span class="ui-help">{{ health.backup.name }} · {{ (health.backup.size / 1024)|number_format(0, ',', ' ') }} Ko · {{ health.backup.date|date('d/m/Y, H:i') }}</span>
+                <a class="ui-btn ui-btn--outline ui-btn--block" href="{{ demo_backup_url ?? path('admin_system_backup') }}" download>{{ svg('<path d="M12 4v12"></path><path d="m7 11 5 5 5-5"></path><path d="M4 20h16"></path>') }}Télécharger la dernière sauvegarde</a>
+            {% else %}
+                <span class="ui-help">Aucune sauvegarde pour l’instant : la première sera faite à la prochaine visite du site.</span>
+            {% endif %}
+        </div>
+    </aside>
+</div>
+</div>
 {% endblock %}
