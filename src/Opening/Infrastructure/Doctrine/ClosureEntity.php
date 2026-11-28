@@ -24,5 +24,10 @@ class ClosureEntity
         /** Motif interne, jamais affiché sur le site. */
         #[ORM\Column(length: 120, nullable: true)]
         public ?string $reason = null,
+        /** Dernière modification depuis le dashboard (null : reprise initiale). */
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+        public ?\DateTimeImmutable $updatedAt = null,
+        #[ORM\Column(length: 254, nullable: true)]
+        public ?string $updatedBy = null,
     ) {}
 }
