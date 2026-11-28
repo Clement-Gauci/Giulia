@@ -28,9 +28,23 @@
                     </div>
                 </section>
 
-                {% for section, rows in sections %}
+                {% if disk %}
                     <section class="gd-section">
-                        <h2 class="gd-section-title">{{ section }}</h2>
+                        <h2 class="gd-section-title">Place sur l'hébergement</h2>
+                        <p>{{ (disk.used / 1048576)|round(1) }} Mo utilisés sur {{ (disk.quota / 1048576)|round }} Mo · ménage automatique au-delà de {{ (disk.limit / 1048576)|round }} Mo.</p>
+                        <meter min="0" max="{{ disk.quota }}" low="{{ disk.warning }}" high="{{ disk.limit }}" optimum="0" value="{{ disk.used }}" style="width: 100%">{{ (disk.used / 1048576)|round(1) }} Mo</meter>
+                        <div class="gd-list">
+                            {% for name, bytes in disk.parts %}
+                                <div class="gd-row"><span class="gd-row-text"><span class="gd-row-title">{{ {code: 'Site et logiciels', photos: 'Photos', pdf: 'Carte PDF', sauvegardes: 'Sauvegardes', journaux: 'Journaux'}[name] ?? name }}</span><span class="gd-row-desc">{{ (bytes / 1048576)|round(2) }} Mo</span></span></div>
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endif %}
+
+                {% for section, rows in sections %}
+                    {% set alert = rows|filter(r => r.level != 'ok')|length > 0 %}
+                    <details class="gd-section"{% if alert %} open{% endif %}>
+                        <summary class="gd-section-title">{{ section }}{% if alert %} — à vérifier{% endif %}</summary>
                         <div class="gd-list">
                             {% for row in rows %}
                                 <div class="gd-row" data-level="{{ row.level }}">
@@ -39,6 +53,6 @@
                                 </div>
                             {% endfor %}
                         </div>
-                    </section>
+                    </details>
                 {% endfor %}
 {% endblock %}

@@ -19,7 +19,7 @@ final class HealthCheck
 {
     private const PLACEHOLDERS = ['UTILISATEUR', 'MOTDEPASSE', 'HOTE', 'XXXXXXXXXX'];
     private const MIN_UPLOAD_BYTES = 2 * 1024 * 1024;
-    private const BACKUP_MAX_AGE_HOURS = 48;
+    private const BACKUP_MAX_AGE_HOURS = 36;
 
     /** @var list<array{section: string, level: 'ok'|'warning'|'error', message: string}> */
     private array $rows = [];
@@ -231,10 +231,8 @@ final class HealthCheck
 
         if ($this->disk->quota() > 0) {
             $used = $this->disk->lastMeasure()['octets'] ?? $this->disk->measure();
-            $line = sprintf('Place utilisée : %.1f Mo sur %d Mo (écritures refusées au-delà de %d Mo).', $used / 1048576, $this->disk->quota() / 1048576, $this->disk->limit() / 1048576);
-            if ($used > $this->disk->limit()) {
-                $this->error($line);
-            } elseif ($used > 0.7 * $this->disk->quota()) {
+            $line = sprintf('Place utilisée : %.1f Mo sur %d Mo (ménage automatique au-delà de %d Mo).', $used / 1048576, $this->disk->quota() / 1048576, $this->disk->limit() / 1048576);
+            if ($used >= $this->disk->warningLevel()) {
                 $this->warning($line);
             } else {
                 $this->ok($line);

@@ -52,6 +52,33 @@ vérifier dans sa configuration.
 - Rien ne s'accumule : journaux en rotation (14 jours pour l'anti-spam), et
   `make deploy` supprime les anciennes versions des assets compilés.
 
+### Budget disque : le site plein tient dans l'offre Start 100M
+
+Rien n'est jamais refusé pour manque de place (seule limite d'envoi : une carte
+PDF de plus de 10 Mo). Ce sont les plafonds qui garantissent le budget ; le
+pire cas, site rempli à tous les plafonds, mesuré sur le build de production :
+
+| Poste | Plafond | Pire cas |
+|---|---|---|
+| Code et dépendances (`vendor.phar` 23 Mo, assets compilés 2 Mo, reste 3 Mo) | fixe | 28 Mo |
+| Cache de l'application (`var/cache/prod`, français seul) | fixe | 3,5 Mo |
+| Photos : 80 pizzas + la pizza du moment, une seule série de 3 variantes réencodées (760 px ≤ 100 Ko, 380 px ≤ 32 Ko, flou ≤ 4 Ko) | 81 × 136 Ko | 11 Mo |
+| Carte PDF : un seul fichier | 10 Mo | 10 Mo |
+| Base SQLite (80 pizzas, 30 suppléments, 50 fermetures, 20 accès) | lignes plafonnées | 1 Mo |
+| Sauvegardes : 7 copies gzip de la base | 7 × 0,3 Mo | 2 Mo |
+| Journaux : anti-spam plafonné en taille (2 × 512 Ko) ; erreurs dans le journal de l'hébergeur | 1 Mo | 1 Mo |
+| Cache des codes de connexion et des limiteurs (plafond global de tentatives, purge horaire) | borné | < 1 Mo |
+| **Total** | | **≈ 58 Mo sur 100** |
+
+Les sessions sont rangées par l'hébergeur hors du site (`/tmp`), hors quota.
+La page Système du dashboard affiche la place utilisée : « presque plein » à
+75 Mo ; au-delà de 85 Mo, le ménage se fait tout seul, par étapes, en
+s'arrêtant dès que c'est suffisant (sauvegardes réduites à 3 puis à la plus
+récente, journaux vidés, cache expiré, fichiers temporaires). Le cache de
+l'application n'est jamais vidé par ce ménage : le reconstruire demanderait
+de la place. En dernier recours, une écriture que l'hébergeur refuse échoue
+proprement (fichier écrit à part puis renommé) sans toucher au site public.
+
 ## Accès au dashboard
 
 Le dashboard est sur `/admin`. Il n'y a ni mot de passe ni inscription : on

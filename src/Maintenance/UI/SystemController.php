@@ -2,6 +2,7 @@
 
 namespace App\Maintenance\UI;
 
+use App\Maintenance\Infrastructure\DiskBudget;
 use App\Maintenance\Infrastructure\HealthCheck;
 use App\Maintenance\Infrastructure\SqliteBackup;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -18,7 +19,7 @@ use Symfony\Component\Routing\Attribute\Route;
 final class SystemController extends AbstractController
 {
     #[Route('/admin/systeme', name: 'admin_system', methods: ['GET'])]
-    public function status(HealthCheck $health, SqliteBackup $backup): Response
+    public function status(HealthCheck $health, SqliteBackup $backup, DiskBudget $disk): Response
     {
         $rows = $health->run();
         $sections = [];
@@ -26,11 +27,16 @@ final class SystemController extends AbstractController
             $sections[$row['section']][] = $row;
         }
         $latest = $backup->latest();
+        $measure = $disk->quota() > 0 ? ($disk->lastMeasure() ?? ($disk->measure() ? $disk->lastMeasure() : null)) : null;
 
         return $this->render('access/system.html.twig', [
             'sections' => $sections,
             'errors' => count(array_filter($rows, static fn (array $r) => $r['level'] === 'error')),
             'warnings' => count(array_filter($rows, static fn (array $r) => $r['level'] === 'warning')),
+            'disk' => $measure === null ? null : [
+                'used' => $measure['octets'], 'parts' => $measure['repartition'],
+                'quota' => $disk->quota(), 'limit' => $disk->limit(), 'warning' => $disk->warningLevel(),
+            ],
             'backup' => $latest === null ? null : ['name' => basename($latest), 'size' => filesize($latest), 'date' => (new \DateTimeImmutable('@' . filemtime($latest)))->setTimezone(new \DateTimeZone('Europe/Paris'))],
         ]);
     }

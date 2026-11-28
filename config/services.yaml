@@ -14,8 +14,11 @@ parameters:
     # se déclenche tout seuls, en production seulement.
     giulia.auto_upgrade: false
     giulia.auto_maintenance: false
-    # Quota disque de l'hébergement en octets (0 : aucune limite).
+    # Quota disque de l'hébergement en octets (0 : aucun suivi).
     giulia.disk_quota: 0
+    # Seule limite d'envoi restante : la carte PDF (une photo est toujours
+    # réencodée, jamais refusée pour son poids).
+    giulia.pdf_max_bytes: 10485760
     contact.from_email: '%env(CONTACT_FROM_EMAIL)%'
     contact.to_email: '%env(CONTACT_TO_EMAIL)%'
     giulia.ga_measurement_id: '%env(default::GA_MEASUREMENT_ID)%'

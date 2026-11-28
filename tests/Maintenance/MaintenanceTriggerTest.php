@@ -104,16 +104,39 @@ final class MaintenanceTriggerTest extends DatabaseTestCase
         flock($lock, LOCK_UN);
     }
 
-    public function test_when_space_runs_out_old_backups_go_first_then_backup_is_skipped(): void
+    public function test_when_space_runs_out_the_backup_is_still_made_and_room_is_made(): void
     {
         foreach (range(1, 5) as $day) {
             file_put_contents(sprintf('%s/var/sauvegardes/giulia-2026-11-%02d-030000.db.gz', $this->dir, $day), str_repeat('x', 1000));
         }
-        // Quota minuscule : le site (5 Ko de sauvegardes) le dépasse déjà.
-        $summary = $this->maintenance(quota: 4000)->daily();
+        mkdir($this->dir . '/var/log');
+        file_put_contents($this->dir . '/var/log/contact_spam.log', str_repeat('y', 3000));
+        file_put_contents($this->dir . '/var/vieux.tmp', str_repeat('z', 500));
 
-        self::assertStringContainsString('NON faite', $summary);
-        self::assertSame(Maintenance::KEEP_WHEN_SHORT, $this->backups(), 'Les plus anciennes ont été libérées.');
+        // Quota minuscule : même vide de tout, le site le dépasse.
+        $summary = $this->maintenance(quota: 2000)->daily();
+
+        self::assertStringContainsString('Sauvegarde giulia-', $summary, 'La sauvegarde du jour est toujours faite.');
+        self::assertStringContainsString('ménage', $summary);
+        self::assertSame(1, $this->backups(), 'Seule la plus récente reste.');
+        self::assertSame(0, filesize($this->dir . '/var/log/contact_spam.log'));
+        self::assertFileDoesNotExist($this->dir . '/var/vieux.tmp');
+    }
+
+    public function test_room_is_made_step_by_step_and_stops_when_enough(): void
+    {
+        foreach (range(1, 6) as $day) {
+            file_put_contents(sprintf('%s/var/sauvegardes/giulia-2026-11-%02d-030000.db.gz', $this->dir, $day), str_repeat('x', 10000));
+        }
+        mkdir($this->dir . '/var/log');
+        file_put_contents($this->dir . '/var/log/contact_spam.log', str_repeat('y', 1000));
+
+        // 60 Ko : seuil de ménage à 51 Ko ; 3 sauvegardes (30 Ko) suffisent.
+        $done = $this->maintenance(quota: 60000)->makeRoom();
+
+        self::assertSame(['sauvegardes réduites à 3'], $done);
+        self::assertSame(3, $this->backups());
+        self::assertSame(1000, filesize($this->dir . '/var/log/contact_spam.log'), 'Les journaux ne sont pas touchés sans nécessité.');
     }
 
     public function test_with_enough_space_the_backup_is_made(): void

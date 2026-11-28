@@ -18,7 +18,7 @@ final readonly class Maintenance
 {
     public const CLOSURE_RETENTION_DAYS = 30;
     /** Sauvegardes gardées quand la place manque. */
-    public const KEEP_WHEN_SHORT = 2;
+    public const KEEP_WHEN_SHORT = 3;
 
     public function __construct(
         private SqliteBackup $backup,
@@ -71,30 +71,68 @@ final readonly class Maintenance
     }
 
     /**
-     * Sauvegarde si la place le permet : sinon on libère d'abord les plus
-     * anciennes, et en dernier recours on s'abstient (sans rien casser).
+     * Fait de la place si le site dépasse le seuil de ménage, sans jamais
+     * rien refuser, par étapes et en s'arrêtant dès que c'est suffisant :
+     * sauvegardes réduites (3, puis la plus récente), journaux vidés, cache
+     * expiré, fichiers temporaires. Le cache de l'application n'est PAS
+     * vidé : le reconstruire demanderait justement de la place.
+     *
+     * @return list<string> ce qui a été fait
+     */
+    public function makeRoom(): array
+    {
+        $done = [];
+        if (!$this->disk->needsRoom()) {
+            return $done;
+        }
+        $steps = [
+            'sauvegardes réduites à 3' => fn () => $this->backup->rotate(self::KEEP_WHEN_SHORT),
+            'sauvegardes réduites à la plus récente' => fn () => $this->backup->rotate(1),
+            'journaux vidés' => fn () => $this->emptyLogs(),
+            'cache expiré supprimé' => fn () => $this->pruneCache(),
+            'fichiers temporaires supprimés' => fn () => $this->removeTemporaryFiles(),
+        ];
+        foreach ($steps as $label => $step) {
+            $step();
+            $done[] = $label;
+            $this->disk->measure();
+            if (!$this->disk->needsRoom()) {
+                break;
+            }
+        }
+        $this->logger->warning('Ménage automatique : place presque épuisée sur l\'hébergement.', ['fait' => $done]);
+
+        return $done;
+    }
+
+    /**
+     * La sauvegarde du jour est toujours faite ; s'il faut de la place
+     * ensuite, le ménage la fait (les anciennes sauvegardes partent d'abord).
      */
     private function backupWithinBudget(): string
     {
-        $needed = (int) (($this->connection->getParams()['path'] ?? null) && is_file($this->connection->getParams()['path'])
-            ? filesize($this->connection->getParams()['path'])
-            : 0);
-        $freed = 0;
-        if (!$this->disk->allows($needed)) {
-            $before = $this->backup->size();
-            $freed = $this->backup->rotate(self::KEEP_WHEN_SHORT);
-            $this->disk->account($this->backup->size() - $before);
-        }
-        if (!$this->disk->allows($needed)) {
-            $this->logger->warning('Sauvegarde non faite : place insuffisante sur l\'hébergement.');
-
-            return 'Sauvegarde NON faite (place insuffisante)';
-        }
-
         $file = $this->backup->backup($this->clock->now());
-        $rotated = $freed + $this->backup->rotate();
+        $rotated = $this->backup->rotate();
         $this->disk->account((int) filesize($file));
+        $room = $this->makeRoom();
 
-        return sprintf('Sauvegarde %s (%d ancienne(s) supprimée(s))', basename($file), $rotated);
+        return sprintf('Sauvegarde %s (%d ancienne(s) supprimée(s))', basename($file), $rotated)
+            . ($room === [] ? '' : ', ménage : ' . implode(', ', $room));
+    }
+
+    private function emptyLogs(): void
+    {
+        foreach (glob($this->varDir . '/log/*') ?: [] as $file) {
+            if (is_file($file)) {
+                @file_put_contents($file, '');
+            }
+        }
+    }
+
+    private function removeTemporaryFiles(): void
+    {
+        foreach ([...(glob($this->varDir . '/*.tmp') ?: []), ...(glob($this->varDir . '/sauvegardes/*.tmp') ?: []), ...(glob($this->varDir . '/sauvegardes/*.part') ?: [])] as $file) {
+            @unlink($file);
+        }
     }
 }
