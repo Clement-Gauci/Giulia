@@ -281,3 +281,9 @@ Purement **référence** : aucun de ces deux fichiers n'est requis par les pages
 
 `.sync/manifest.json` — inventaire horodaté (chemin, taille, sha1, type) +
 liste des fichiers non rapatriés. Sert de base de comparaison à la prochaine synchro.
+
+### Site public — pages techniques (`site/`)
+- `site/maintenance.html` — page « Un instant… » servie en 503 par Apache pendant les mises en ligne (tant que
+  `www/maintenance.html` existe). Autonome : CSS inline, polices système, mot-signe en PNG inline (data:), aucune
+  ressource externe ni fichier d'assets ; < 7 Ko ; rechargement toutes les 15 s ; bouton d'appel ; `noindex`.
+  À recopier telle quelle dans `deploy/www/` (giulia-dashboard).
