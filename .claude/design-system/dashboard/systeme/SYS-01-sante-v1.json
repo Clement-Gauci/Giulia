@@ -2,8 +2,8 @@
   "title": "SYS-01 Santé du site",
   "code": "SYS-01",
   "version": "v1",
-  "status": "À valider",
-  "intro": "Écran /admin/systeme, à valider (choix 1 : accès).",
+  "status": "Validé v1 · 28/11/2026",
+  "intro": "Validé par Clément le 28/11 (« validé, parfait »), choix 1A : entrée « Santé du site » dans Réglages. Specs : SYS-01-sante-v1.specs.md.",
   "component": "src/Systeme.dc.html",
   "tokens_css": "../tokens.css",
   "components_css": "../components.css",
@@ -33,6 +33,9 @@
       "vals": {
         "xClass": "",
         "heroCls": "is-ok",
+        "navDot": false,
+        "navDotCls": "",
+        "navDotLabel": "Un point à vérifier",
         "hero_ok": true,
         "hero_warn": false,
         "hero_error": false,
@@ -78,7 +81,7 @@
         "w_logs": 2,
         "m_logs": "2 Mo"
       },
-      "spec": ""
+      "spec": "Résumé vert « Tout va bien · 10 contrôles au vert », groupes repliés, jauge, sauvegarde à télécharger."
     },
     {
       "id": "B",
@@ -86,6 +89,9 @@
       "vals": {
         "xClass": "",
         "heroCls": "is-warn",
+        "navDot": true,
+        "navDotCls": "",
+        "navDotLabel": "Un point à vérifier",
         "hero_ok": false,
         "hero_warn": true,
         "hero_error": false,
@@ -131,7 +137,7 @@
         "w_logs": 2,
         "m_logs": "2 Mo"
       },
-      "spec": ""
+      "spec": "Sauvegarde de plus de 36 h : résumé orange, groupe Données ouvert d’office, contrôle en orange avec l’explication ; pastille orange sur l’entrée du menu."
     },
     {
       "id": "C",
@@ -139,6 +145,9 @@
       "vals": {
         "xClass": "",
         "heroCls": "is-error",
+        "navDot": true,
+        "navDotCls": "is-error",
+        "navDotLabel": "Un problème",
         "hero_ok": false,
         "hero_warn": false,
         "hero_error": true,
@@ -184,7 +193,7 @@
         "w_logs": 2,
         "m_logs": "2 Mo"
       },
-      "spec": ""
+      "spec": "Base inaccessible ou en lecture seule : résumé rouge qui dit quoi faire (prévenir la personne qui gère l’hébergement), groupe Configuration ouvert ; pastille rouge."
     },
     {
       "id": "D",
@@ -192,6 +201,9 @@
       "vals": {
         "xClass": "",
         "heroCls": "is-warn",
+        "navDot": true,
+        "navDotCls": "",
+        "navDotLabel": "Un point à vérifier",
         "hero_ok": false,
         "hero_warn": true,
         "hero_error": false,
@@ -237,8 +249,8 @@
         "w_logs": 3.5,
         "m_logs": "3,5 Mo"
       },
-      "spec": ""
+      "spec": "Au-delà de 75 Mo : résumé orange, alerte « Rien à faire : à 85 Mo, le site fait le ménage tout seul » ; aucun envoi n’est jamais refusé."
     }
   ],
-  "out": "SYS-01-sante.html"
+  "out": "SYS-01-sante-v1.html"
 }

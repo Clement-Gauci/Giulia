@@ -1,7 +1,7 @@
 {
   "code": "SYS-01",
   "title": "Santé du site",
-  "screen": "../../dashboard/contenus/SYS-01-sante.json",
+  "screen": "../../dashboard/systeme/SYS-01-sante-v1.json",
   "base_url": "http://giulia-pizza-gorges.local",
   "prerequis": [
     "Connecté (--cookie) pour le mode parcours."
