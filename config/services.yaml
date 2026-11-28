@@ -50,7 +50,7 @@ services:
     App\Shared\Domain\EstablishmentRepositoryInterface: '@App\Shared\Infrastructure\EstablishmentRepository'
     App\Contact\Domain\ContactMailerInterface: '@App\Contact\Infrastructure\SymfonyContactMailer'
     App\Menu\Domain\SpecialRepositoryInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineSpecialRepository'
-    App\Legal\Domain\LegalRepositoryInterface: '@App\Legal\Infrastructure\YamlLegalRepository'
+    App\Legal\Domain\LegalRepositoryInterface: '@App\Legal\Infrastructure\LegalRepository'
     App\Access\Domain\AllowedEmailRepositoryInterface: '@App\Access\Infrastructure\Doctrine\DoctrineAllowedEmailRepository'
     App\Access\Domain\LoginCodeStoreInterface: '@App\Access\Infrastructure\CacheLoginCodeStore'
     App\Access\Domain\CodeGenerator: '@App\Access\Infrastructure\RandomCodeGenerator'
@@ -61,7 +61,7 @@ services:
     # contenus est en base : voir migrations/reprise/ pour leur reprise.
     App\Shared\Infrastructure\EstablishmentRepository:
         arguments: { $file: '%giulia.data_dir%/establishment.yaml' }
-    App\Legal\Infrastructure\YamlLegalRepository:
+    App\Legal\Infrastructure\LegalRepository:
         arguments: { $file: '%giulia.data_dir%/legal.yaml' }
     App\Contact\Infrastructure\SymfonyContactMailer:
         arguments: { $fromEmail: '%contact.from_email%', $toEmail: '%contact.to_email%' }

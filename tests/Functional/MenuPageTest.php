@@ -61,10 +61,10 @@ final class MenuPageTest extends PublicSiteTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
-    public function test_menu_cta_points_to_order_url(): void
+    public function test_menu_cta_points_to_the_order_route(): void
     {
         $client = static::createClient();
         $client->request('GET', '/nos-pizzas');
-        self::assertSelectorExists('a#commander[href="https://giuliapizzas.foxorders.com/carte-giulia-pizzas-gorges-44190.html"]');
+        self::assertSelectorExists('a#commander[href="/commander"]');
     }
 }

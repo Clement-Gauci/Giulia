@@ -388,7 +388,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
 </a>
 
-        <a href="https://www.google.com/maps/place/Giulia+Pizza/@47.1002227,-1.3092444,17z/data=!3m1!4b1!4m5!3m4!1s0x4805df923be8ea77:0xf414c4590f3252a1!8m2!3d47.1002191!4d-1.3070557?hl=fr" target="_blank" rel="noopener" data-ga-event="directions" class="link-card">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=47.1002191,-1.3070557&amp;destination_place_id=ChIJd-roO5LfBUgRoVIyD1nEFPQ" target="_blank" rel="noopener" data-ga-event="directions" class="link-card">
     <span class="link-card__icon ic-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
     <span class="link-card__text">
         <span class="link-card__title">Itinéraire</span>
@@ -406,7 +406,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
 </a>
 
-        <a href="https://g.page/r/CaFSMg9ZxBT0EB0/review" target="_blank" rel="noopener" data-ga-event="google_review" class="link-card">
+        <a href="https://search.google.com/local/writereview?placeid=ChIJd-roO5LfBUgRoVIyD1nEFPQ" target="_blank" rel="noopener" data-ga-event="google_review" class="link-card">
     <span class="link-card__icon ic-warm"><svg width="20" height="20" viewBox="0 0 24 24" fill="#d3a273" stroke="#d3a273" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.5 5.82 21 7 14.14l-5-4.87 7.1-1.01z"></path></svg></span>
     <span class="link-card__text">
         <span class="link-card__title">Laisser un avis Google</span>
