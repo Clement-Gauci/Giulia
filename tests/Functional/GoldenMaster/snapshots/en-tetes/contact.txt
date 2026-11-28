@@ -1,5 +1,5 @@
 HTTP 200
 Content-Type: text/html; charset=UTF-8
 Cache-Control: max-age=0, must-revalidate, private
-Link: </assets/styles/app-EMPREINTE.css>; rel="preload"; as="style",</assets/vendor/leaflet/dist/leaflet.min-EMPREINTE.css>; rel="preload"; as="style"
+Link: </assets/styles/app-EMPREINTE.css>; rel="preload"; as="style"
 Vary: (absent)
