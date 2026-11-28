@@ -68,7 +68,7 @@ final class SymfonyLoginCodeMailerTest extends KernelTestCase
         };
 
         $this->expectException(LoginCodeMailerException::class);
-        (new SymfonyLoginCodeMailer($failing, 'no-reply@giulia.fr', \dirname(__DIR__, 3).'/assets/images/email'))
+        (new SymfonyLoginCodeMailer($failing, 'no-reply@giulia.fr', \dirname(__DIR__, 3).'/templates/access/emails/images'))
             ->send(EmailAddress::fromString('hello@giulia-pizza-gorges.fr'), '204815', new \DateTimeImmutable());
     }
 }
