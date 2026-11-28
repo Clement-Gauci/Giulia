@@ -28,15 +28,14 @@
         <span class="ui-feature-label"><span class="ui-x-dot{% if today.state != 'open' %} is-off{% endif %}" aria-hidden="true"></span>{{ today.label }}</span>
         <h2 class="ui-feature-title">{{ today.title }}</h2>
         <p class="ui-feature-text">{{ today.text }}</p>
-        {% if today.slots is not empty %}
-            <div class="ui-feature-timeline">
+        {# Frise toujours présente (vide si fermé ou en congés) : même hauteur, même repère. #}
+        <div class="ui-feature-timeline">
                 <div class="ui-dayline" role="img" aria-label="{{ today.aria }}">
                     {% for slot in today.slots %}<span style="left: {{ slot.left }}%; width: {{ slot.width }}%;"></span>{% endfor %}
                     {% if today.now is not null %}<i style="left: {{ today.now }}%;"></i>{% endif %}
                 </div>
                 <div class="ui-dayline-legend"><span>8:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span></div>
-            </div>
-        {% endif %}
+        </div>
     </a>
     {% if special %}
         <a class="ui-feature ui-feature--special{% if special.kind == 'signature' %} is-signature{% endif %}" href="{{ path('admin_home') }}"
@@ -44,7 +43,7 @@
             <span class="ui-feature-label">{{ special.label }}</span>
             <h2 class="ui-feature-title">{{ special.name }}</h2>
             <p class="ui-feature-text">{{ special.text }}</p>
-            <div class="ui-feature-foot"><span class="ui-price-big">{{ special.price }}</span><span class="ui-btn ui-btn--glass">{% if special.kind == 'special' %}<span class="ui-x-dot" aria-hidden="true"></span>En ligne{% else %}Signature{% endif %}</span></div>
+            <div class="ui-feature-foot"><span class="ui-price-big">{{ special.price }}</span><span class="ui-btn ui-btn--glass"><span class="ui-x-dot" aria-hidden="true"></span>{{ special.kind == 'special' ? 'En ligne' : 'Signature' }}</span></div>
         </a>
     {% endif %}
 </div>
