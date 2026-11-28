@@ -3,6 +3,8 @@
    Partagés par toutes les pizzas ; à préciser au moment de la commande.
 --------------------------------------------------------------------------- #}
 {% set supplements = supplements() %}
+{# Aucun supplément en base : pas de section vide. #}
+{% if supplements is not empty %}
 <section class="supp" aria-labelledby="supp-title">
     <div class="supp__head">
         <div class="eyebrow"><span class="eyebrow__dot"></span><span class="eyebrow__label">À la carte</span></div>
@@ -22,3 +24,4 @@
         {% endfor %}
     </ul>
 </section>
+{% endif %}

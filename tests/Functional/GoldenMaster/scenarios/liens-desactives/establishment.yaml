@@ -19,6 +19,7 @@ whatsapp_active: false
 phone_active: false
 email_active: false
 menu_pdf_active: false
+hours_note: "Nous proposons les **grandes pizzas à la demande**, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture."
 social_links:
   - { label: "Instagram", url: "https://www.instagram.com/giulia_pizza_gorges/", icon: "instagram", active: false }
   - { label: "Facebook", url: "https://www.facebook.com/GiuliaPizzaGorges/", icon: "facebook", active: false }

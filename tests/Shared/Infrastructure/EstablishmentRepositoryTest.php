@@ -101,6 +101,27 @@ final class EstablishmentRepositoryTest extends DatabaseTestCase
         );
     }
 
+    public function test_the_hours_note_is_imported_verbatim(): void
+    {
+        self::assertSame(
+            'Nous proposons les **grandes pizzas à la demande**, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.',
+            $this->repository()->get()->hoursNote(),
+        );
+    }
+
+    public function test_a_disabled_or_blank_hours_note_is_hidden(): void
+    {
+        $s = $this->em->find(SiteSettingsEntity::class, SiteSettingsEntity::ID);
+        $s->hoursNoteActive = false;
+        $this->em->flush();
+        self::assertNull($this->repository()->get()->hoursNote());
+
+        $s->hoursNoteActive = true;
+        $s->hoursNote = '   ';
+        $this->em->flush();
+        self::assertNull($this->repository()->get()->hoursNote());
+    }
+
     public function test_an_active_announcement_is_bounded_by_its_dates(): void
     {
         $a = $this->em->find(AnnouncementEntity::class, AnnouncementEntity::ID);

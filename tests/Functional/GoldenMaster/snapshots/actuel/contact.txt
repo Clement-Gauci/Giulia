@@ -48,6 +48,7 @@ Content-Type: text/html; charset=UTF-8
         "/assets/controllers/pizza_slider_controller.js": "/assets/controllers/pizza_slider_controller-EMPREINTE.js",
         "@hotwired/turbo": "/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js",
         "leaflet": "/assets/vendor/leaflet/leaflet.index-EMPREINTE.js",
+        "contact": "/assets/contact-EMPREINTE.js",
         "leaflet/dist/leaflet.min.css": "data:application/javascript,",
         "/assets/controllers/csrf_protection_controller.js": "/assets/controllers/csrf_protection_controller-EMPREINTE.js",
         "admin": "/assets/admin-EMPREINTE.js",
@@ -82,7 +83,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/controllers/pizza_slider_controller-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/vendor/leaflet/leaflet.index-EMPREINTE.js">
-<script type="module" data-turbo-track="reload">import 'app';</script></head>
+<link rel="modulepreload" href="/assets/contact-EMPREINTE.js">
+<script type="module" data-turbo-track="reload">import 'app';import 'contact';</script></head>
 <body>
     <div class="page" data-controller="cookie-consent">
         <div class="container">

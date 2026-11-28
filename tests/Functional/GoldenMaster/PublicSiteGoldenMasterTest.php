@@ -46,6 +46,8 @@ final class PublicSiteGoldenMasterTest extends WebTestCase
         'ouvre-plus-tard' => ['2026-11-25 15:30', ['/', '/contact', '/api/status']],
         // Aucun supplément en base : la fiche pizza seule les affiche.
         'sans-supplement' => ['2026-11-25 12:00', ['/nos-pizzas/margherita']],
+        // Phrase sous les horaires désactivée : le bloc disparaît sans laisser de trou.
+        'note-desactivee' => ['2026-11-25 12:00', ['/', '/contact']],
     ];
 
     /** @return iterable<string, array{string, string}> */

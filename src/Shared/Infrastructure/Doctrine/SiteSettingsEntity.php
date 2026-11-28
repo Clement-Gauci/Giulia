@@ -52,5 +52,10 @@ class SiteSettingsEntity
         /** Lien vers la carte PDF ; son adresse (/menu.pdf, en YAML) ne change jamais. */
         #[ORM\Column(options: ['default' => true])]
         public bool $menuPdfActive = true,
+        /** Phrase sous les horaires ; seul balisage : **gras** (filtre Twig « gras »). */
+        #[ORM\Column(length: 300, options: ['default' => ''])]
+        public string $hoursNote = '',
+        #[ORM\Column(options: ['default' => true])]
+        public bool $hoursNoteActive = true,
     ) {}
 }
