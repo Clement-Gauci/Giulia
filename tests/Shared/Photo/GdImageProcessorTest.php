@@ -88,8 +88,7 @@ final class GdImageProcessorTest extends TestCase
     {
         yield 'pas une image' => ['text', 'Ce fichier n’est pas une photo reconnue : envoyez une photo JPEG, PNG ou WebP.'];
         yield 'GIF' => ['gif', 'Format non pris en charge : envoyez une photo JPEG, PNG ou WebP.'];
-        yield 'trop petite' => ['small', 'Photo trop petite : 760 × 760 px au minimum.'];
-        yield 'démesurée' => ['huge', 'Photo trop grande pour être traitée : réduisez-la à 4000 px de côté au plus.'];
+        yield 'en-tête piégé' => ['huge', 'Photo trop grande pour être ouverte sur l’hébergement : enregistrez-la en plus petit (4000 px de côté suffisent).'];
     }
 
     #[DataProvider('refusals')]
@@ -98,7 +97,6 @@ final class GdImageProcessorTest extends TestCase
         $path = match ($case) {
             'text' => $this->images->text('script'),
             'gif' => $this->images->gif('anime'),
-            'small' => $this->images->jpeg('mini', 700, 1000),
             'huge' => $this->images->hugePngHeader('bombe', 60000, 60000),
         };
 
@@ -107,10 +105,25 @@ final class GdImageProcessorTest extends TestCase
         $this->processor->process($path, PhotoKind::Pizza);
     }
 
-    public function test_a_portrait_photo_is_refused_for_the_landscape_special(): void
+    public function test_a_small_photo_is_accepted_without_upscaling_and_flagged(): void
     {
-        $this->expectException(PhotoRejected::class);
-        $this->expectExceptionMessage('Photo trop petite : 1000 × 750 px au minimum, en paysage.');
-        $this->processor->process($this->images->jpeg('portrait', 900, 1600), PhotoKind::Special);
+        $photo = $this->processor->process($this->images->jpeg('mini', 500, 700), PhotoKind::Pizza);
+
+        self::assertSame([500, 500, \IMAGETYPE_WEBP], self::info($photo->main));
+        self::assertSame([380, 380, \IMAGETYPE_WEBP], self::info($photo->small));
+        self::assertTrue($photo->lowResolution);
+    }
+
+    public function test_a_narrow_portrait_keeps_the_four_by_three_frame_of_the_special(): void
+    {
+        $photo = $this->processor->process($this->images->jpeg('portrait', 900, 1600), PhotoKind::Special);
+
+        self::assertSame([900, 675, \IMAGETYPE_WEBP], self::info($photo->main));
+        self::assertTrue($photo->lowResolution);
+    }
+
+    public function test_a_large_enough_photo_is_not_flagged(): void
+    {
+        self::assertFalse($this->processor->process($this->images->jpeg('nette', 1600, 1200), PhotoKind::Pizza)->lowResolution);
     }
 }

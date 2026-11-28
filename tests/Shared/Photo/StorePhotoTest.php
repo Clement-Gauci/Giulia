@@ -32,16 +32,25 @@ final class StorePhotoTest extends TestCase
 
     public function test_it_returns_a_fresh_key_named_after_the_pizza(): void
     {
-        $key = ($this->store)($this->images->jpeg('envoi', 1200, 1200), PhotoKind::Pizza, 'Quattro Formaggi');
+        $stored = ($this->store)($this->images->jpeg('envoi', 1200, 1200), PhotoKind::Pizza, 'Quattro Formaggi');
 
-        self::assertMatchesRegularExpression('/^quattro-formaggi-[0-9a-f]{8}$/', $key);
-        self::assertTrue($this->storage->exists(PhotoKind::Pizza, $key));
+        self::assertMatchesRegularExpression('/^quattro-formaggi-[0-9a-f]{8}$/', $stored->key);
+        self::assertNull($stored->warning);
+        self::assertTrue($this->storage->exists(PhotoKind::Pizza, $stored->key));
+    }
+
+    public function test_a_low_resolution_photo_is_kept_with_a_warning(): void
+    {
+        $stored = ($this->store)($this->images->jpeg('petite', 600, 600), PhotoKind::Pizza, 'Regina');
+
+        self::assertSame('Photo de faible résolution, elle pourrait paraître floue.', $stored->warning);
+        self::assertTrue($this->storage->exists(PhotoKind::Pizza, $stored->key));
     }
 
     public function test_the_previous_photo_is_removed_only_after_the_new_one_is_written(): void
     {
-        $old = ($this->store)($this->images->jpeg('ancienne', 1200, 1200), PhotoKind::Pizza, 'Regina');
-        $new = ($this->store)($this->images->jpeg('nouvelle', 1200, 1200), PhotoKind::Pizza, 'Regina', $old);
+        $old = ($this->store)($this->images->jpeg('ancienne', 1200, 1200), PhotoKind::Pizza, 'Regina')->key;
+        $new = ($this->store)($this->images->jpeg('nouvelle', 1200, 1200), PhotoKind::Pizza, 'Regina', $old)->key;
 
         self::assertNotSame($old, $new);
         self::assertFalse($this->storage->exists(PhotoKind::Pizza, $old));
@@ -50,7 +59,7 @@ final class StorePhotoTest extends TestCase
 
     public function test_a_refused_photo_keeps_the_previous_one(): void
     {
-        $old = ($this->store)($this->images->jpeg('ancienne', 1200, 1200), PhotoKind::Pizza, 'Regina');
+        $old = ($this->store)($this->images->jpeg('ancienne', 1200, 1200), PhotoKind::Pizza, 'Regina')->key;
 
         try {
             ($this->store)($this->images->text('script'), PhotoKind::Pizza, 'Regina', $old);

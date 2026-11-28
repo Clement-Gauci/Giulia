@@ -9,7 +9,8 @@ use Symfony\Component\String\Slugger\AsciiSlugger;
 
 /**
  * Traite et range une photo envoyée depuis le dashboard ; renvoie sa clé, à
- * enregistrer sur la pizza (ou la pizza du moment). L'ancienne photo, si on
+ * enregistrer sur la pizza (ou la pizza du moment), et un avertissement non
+ * bloquant si la photo est de faible résolution. L'ancienne photo, si on
  * la donne, est supprimée seulement une fois la nouvelle écrite : un échec ne
  * laisse jamais la pizza sans photo.
  *
@@ -24,7 +25,7 @@ final readonly class StorePhoto
     ) {}
 
     /** @throws PhotoRejected */
-    public function __invoke(string $uploadedPath, PhotoKind $kind, string $name, ?string $previousKey = null): string
+    public function __invoke(string $uploadedPath, PhotoKind $kind, string $name, ?string $previousKey = null): StoredPhoto
     {
         $photo = $this->processor->process($uploadedPath, $kind);
 
@@ -41,6 +42,6 @@ final readonly class StorePhoto
             $this->storage->delete($kind, $previousKey);
         }
 
-        return $key;
+        return new StoredPhoto($key, $photo->lowResolution ? StoredPhoto::LOW_RESOLUTION : null);
     }
 }
