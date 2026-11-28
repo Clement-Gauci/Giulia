@@ -24,7 +24,12 @@ final readonly class SymfonyLoginCodeMailer implements LoginCodeMailerInterface
     ) {}
 
     /** Images embarquées par le mail (nom de fichier => identifiant CID). */
-    public const IMAGES = ['giulia-wordmark.png' => 'giulia-wordmark', 'giulia-wordmark-light.png' => 'giulia-wordmark-light'];
+    /**
+     * Une seule image : le mot-signe sur une pastille blanche opaque, intégrée
+     * à l'image. Les modes sombres des messageries (qui assombrissent les
+     * fonds sans toucher aux images) ne peuvent donc plus le rendre illisible.
+     */
+    public const IMAGES = ['giulia-logo-mail.png' => 'giulia-logo'];
 
     public function imagesDir(): string
     {
@@ -43,7 +48,7 @@ final readonly class SymfonyLoginCodeMailer implements LoginCodeMailerInterface
 
         // Mot-signe embarqué (CID) plutôt que lié : rien à charger depuis le
         // site, et l'image s'affiche même quand le client bloque les images
-        // distantes. Variante claire pour le mode sombre. Une image absente ne
+        // distantes. Une image absente ne
         // doit JAMAIS empêcher le code de partir : le mail part sans elle.
         foreach (self::IMAGES as $file => $cid) {
             $path = $this->imagesDir.'/'.$file;

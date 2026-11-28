@@ -44,7 +44,7 @@ final class LoginMailerResilienceTest extends TestCase
             ->send(EmailAddress::fromString('hello@giulia-pizza-gorges.fr'), '204815', new \DateTimeImmutable());
 
         self::assertNotNull($spy->sent, 'Le mail part.');
-        self::assertCount(2, $logger->errors, 'Chaque image absente est journalisée en erreur.');
+        self::assertCount(1, $logger->errors, 'L\'image absente est journalisée en erreur.');
     }
 
     public function test_any_failure_on_terminate_is_logged_as_an_error(): void
@@ -71,6 +71,6 @@ final class LoginMailerResilienceTest extends TestCase
         foreach (array_keys(SymfonyLoginCodeMailer::IMAGES) as $file) {
             self::assertFileExists(\dirname(__DIR__, 3) . '/templates/access/emails/images/' . $file);
         }
-        self::assertStringContainsString('templates/access/emails/images/giulia-wordmark.png', $build, 'Contrôlé dans chaque build.');
+        self::assertStringContainsString('templates/access/emails/images/giulia-logo-mail.png', $build, 'Contrôlé dans chaque build.');
     }
 }

@@ -44,7 +44,7 @@
                 {% for section, rows in sections %}
                     {% set alert = rows|filter(r => r.level != 'ok')|length > 0 %}
                     <details class="gd-section"{% if alert %} open{% endif %}>
-                        <summary class="gd-section-title">{{ section }}{% if alert %} — à vérifier{% endif %}</summary>
+                        <summary class="gd-section-title" style="cursor: pointer;">{{ section }}{% if alert %} — à vérifier{% endif %}</summary>
                         <div class="gd-list">
                             {% for row in rows %}
                                 <div class="gd-row" data-level="{{ row.level }}">
