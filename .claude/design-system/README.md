@@ -83,7 +83,7 @@ ce dossier n'en est que l'export, **généré par `tools/export.py`, jamais édi
 | **Index design Giulia** — https://claude.ai/artifact/Jd7G1UWGHVYASp39ZoHMVz | Point d'entrée : tous les écrans (codes ACC-xx, CNT-xx), leur statut, leurs liens, le process et le **journal des décisions**. |
 | **Design system « Giulia »** — https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf | Fondations, composants, patterns. Dashboard v2 : tokens et classes `ui-*`, **shadcn/ui comme référence visuelle** (modèle, pas dépendance), validé le 2026-11-27. v1 « Clair premium » (`admin-*`, `gd-*`) gardée tant qu'elle est en production. Registre du site public (`site-*`, `gs-*`). |
 | **Canevas « Dashboard · Contenus »** — https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5 | CNT-01 Pizzas (Validé v1, 28/11), lot 1 (CNT-02, 04, 05) et lot 2 (CNT-03, 07, 08, 06, ACC-04) à valider. |
-| **Canevas « Dashboard · Accès »** — https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2 | Une page par écran et par version, statut dans le nom de la page : ACC-01 Connexion v2 et ACC-02 Accueil v2 (Validé v2, 28/11), ACC-03 E-mail v1 (Développé), archives (v1, variantes et itérations, directions du 18/11). |
+| **Canevas « Dashboard · Accès »** — https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2 | Une page par écran et par version, statut dans le nom de la page : ACC-01 Connexion v2 et ACC-02 Accueil v2 (Validé v2, 28/11), ACC-03 E-mail v2 (Validé v2, 28/11 : logo unique sur pastille, gabarit et aperçus dans `dashboard/acces/`), archives (v1, variantes et itérations, directions du 18/11). |
 
 Organisation : **un canevas par module** (Accès, puis Contenus), **un code stable par écran**
 (ACC-01 Connexion, ACC-02 Accueil, ACC-03 E-mail, ACC-04 Accès ; CNT-01 Pizzas … CNT-08 Liens et
@@ -108,9 +108,11 @@ dashboard/
     ├── src/Acces.dc.html             composant du canevas « Dashboard · Contenus » (lot 2)
     ├── ACC-01-connexion-v1.html      v1 en production jusqu'au portage de la v2 (archives)
     ├── ACC-02-accueil-v1.html        /admin v1, en production jusqu'au portage de la v2 (archives)
-    ├── ACC-03-email-v1.html          gabarit e-mail du code (tableaux, mode sombre, CID, aucun lien)
-    ├── ACC-03-email-v1.txt           partie text/plain du même e-mail
-    └── ACC-03-email-v1-apercus.html  le gabarit en client mail, téléphone et mode sombre
+    ├── ACC-03-email-v2.html          gabarit e-mail du code, logo unique cid:giulia-logo (Validé v2, 28/11)
+    ├── ACC-03-email-v2.txt           partie text/plain du même e-mail
+    ├── ACC-03-email-v2-apercus.html  le gabarit en client mail, téléphone et mode sombre + logo sur fonds clair/sombre
+    ├── ACC-03-email-v2.specs.md      specs et checklist
+    └── ACC-03-email-v1*.{html,txt}   v1 (bascule encre / clair), archivée
 ├── contenus/          module Contenus (canevas « Dashboard · Contenus »)
     ├── CNT-01-pizzas-v1.html         /admin/pizzas : liste, tiroir, photo, suppression… (validé v1)
     ├── CNT-01-pizzas-v1.specs.md     données, comportements, patterns communs réutilisables, checklist
@@ -191,7 +193,7 @@ console). Les cinq fichiers suivants, arrivés à la synchro du 2026-09-19, sont
   (slot `pizza-photo-regina`, dépôt accidentel sans rapport avec Giulia) servait
   l'ancien dashboard.
 - `Email - Code de connexion.html` (version Claude Design) — remplacée par la maquette conçue
-  localement, aujourd'hui `dashboard/acces/ACC-03-email-v1.html` : **ne pas la ramener** à la synchro.
+  localement, aujourd'hui `dashboard/acces/ACC-03-email-v2.html` : **ne pas la ramener** à la synchro.
 
 Les trois incohérences qu'ils portaient sont tranchées : URL de connexion
 `/admin/connexion` ; adresse longue « 1 rue de la Cité des Sports, Route de
@@ -212,9 +214,10 @@ aucune mention de « commandes ».
 
 ### Ressources
 - `assets/` — logos/icônes **utilisés** par les pages, les planches du dashboard et l'e-mail : `giulia-icon.png`
-  (500×500), `giulia-wordmark.png` (1000×315), `giulia-logo.png` (1000×315) ; et
-  `giulia-wordmark-light.png` (1000×315, mot-signe clair `#fafafa`, conçu localement), embarqué
-  en CID dans l'e-mail du code pour le mode sombre.
+  (500×500), `giulia-wordmark.png` (1000×315), `giulia-logo.png` (1000×315) ;
+  `giulia-logo-mail.png` (504×168, mot-signe encre sur pastille blanche arrondie, affiché 168×56, copie de
+  `templates/access/emails/images/`), seule image de l'e-mail du code depuis le 28/11 (v2) ; et
+  `giulia-wordmark-light.png` (1000×315, mot-signe clair), utilisé par l'e-mail v1 seulement (archive).
 - `uploads/` — sources fournies : `logo.png` (1000×425, **le logo complet d'origine**,
   avec la baseline « PIZZERIA | TRATTORIA »), `logo.jpg` (1400×571),
   `icon-giulia-no-bg.png` (= `assets/giulia-icon.png`),

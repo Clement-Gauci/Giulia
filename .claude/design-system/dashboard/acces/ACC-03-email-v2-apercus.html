@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-mail code v2 — aperçus</title>
+<!--
+  Planche de présentation : affiche le gabarit « ACC-03-email-v2.html » dans un client mail
+  d'ordinateur (~700 px), sur téléphone (375 px) et en mode sombre forcé (simulation).
+  Aucun contenu propre : tout vient du gabarit, chargé en iframe. Les images CID ne se résolvent pas
+  dans un navigateur : le mot-signe y apparaît sous forme de texte alternatif « GIULIA ».
+  Référence visuelle : https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2 (page E-mail)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ececee; font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; color: #18181b; }
+  .board { max-width: 1360px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { margin: 0 0 10px; font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.03em; }
+  .board > p { margin: 0 0 32px; max-width: 820px; font-size: 15px; line-height: 24px; color: #52525b; }
+  .board code { font-family: ui-monospace, Menlo, monospace; font-size: .85em; background: #fff; border: 1px solid #e4e4e7; border-radius: 6px; padding: 1px 5px; }
+  .frames { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .label { margin-bottom: 10px; font-size: 13px; font-weight: 600; color: #52525b; }
+  .label b { color: #18181b; margin-right: 6px; }
+  .client { width: 720px; max-width: 100%; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(24,24,27,.08), 0 24px 48px -24px rgba(24,24,27,.3); }
+  .client-bar { display: flex; gap: 7px; padding: 12px 14px; background: #f4f4f5; border-bottom: 1px solid #e4e4e7; }
+  .client-bar i { width: 11px; height: 11px; border-radius: 50%; background: #d4d4d8; }
+  .client-head { padding: 16px 22px; border-bottom: 1px solid #ececee; font-size: 13px; line-height: 20px; color: #52525b; }
+  .client-head strong { display: block; margin-bottom: 4px; font-size: 17px; color: #18181b; }
+  .client iframe, .phone iframe { display: block; width: 100%; height: 640px; border: 0; }
+  .phone { width: 375px; max-width: 100%; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(24,24,27,.08), 0 24px 48px -24px rgba(24,24,27,.3); }
+  .phone .client-head { padding: 14px 16px; }
+  .phone--dark { background: #111113; }
+  .phone--dark .client-head { background: #18181b; border-color: #2e2e33; color: #a1a1aa; }
+  .phone--dark .client-head strong { color: #fafafa; }
+  .phone--dark iframe { color-scheme: dark; }
+</style>
+</head>
+<body>
+<div class="board">
+  <h1>E-mail « Code de connexion »</h1>
+  <p>Le gabarit <code>ACC-03-email-v2.html</code> (tableaux, styles en ligne) vu dans un client mail d'ordinateur, sur téléphone et en mode sombre. Au-delà de 600 px, la carte reste à 480 px, centrée ; en dessous, elle prend toute la largeur et le code passe de 32 à 28 px. En mode sombre, les fonds passent en gris très foncé ; le logo garde sa pastille blanche intégrée et reste lisible sans bascule (v2). La troisième vue utilise le mode sombre du navigateur : selon le système, elle peut s'afficher en clair.</p>
+  <div class="frames">
+    <div>
+      <div class="label"><b>E1</b>Client mail · ordinateur</div>
+      <div class="client">
+        <div class="client-bar"><i></i><i></i><i></i></div>
+        <div class="client-head">
+          <strong>Votre code de connexion : 204815</strong>
+          De : Giulia &lt;hello@giulia-pizza-gorges.fr&gt; · À : marco@exemple.fr · 18:42
+        </div>
+        <iframe src="ACC-03-email-v2.html" title="E-mail, largeur ordinateur"></iframe>
+      </div>
+    </div>
+    <div>
+      <div class="label"><b>E2</b>Téléphone · 375 px</div>
+      <div class="phone">
+        <div class="client-head"><strong>Votre code de connexion : 204815</strong>Giulia · 18:42</div>
+        <iframe src="ACC-03-email-v2.html" title="E-mail, largeur téléphone"></iframe>
+      </div>
+    </div>
+    <div>
+      <div class="label"><b>E3</b>Téléphone · mode sombre</div>
+      <div class="phone phone--dark">
+        <div class="client-head"><strong>Votre code de connexion : 204815</strong>Giulia · 18:42</div>
+        <iframe src="ACC-03-email-v2.html" title="E-mail, mode sombre"></iframe>
+      </div>
+    </div>
+  </div>
+  <h2 style="margin: 48px 0 12px; font-size: 20px;">Logo seul, fond clair et fond sombre (v2)</h2>
+  <p style="margin: 0 0 16px; max-width: 820px; font-size: 15px; line-height: 24px; color: #52525b;">Une seule image, <code>giulia-logo-mail.png</code> (504 × 168, affichée en 168 × 56) : mot-signe encre sur pastille blanche arrondie intégrée. Même rendu sur tous les clients, mode sombre compris.</p>
+  <div class="frames">
+    <div style="padding: 32px 48px; background: #ffffff; border-radius: 14px; box-shadow: 0 0 0 1px rgba(24,24,27,.08);"><img src="../../assets/giulia-logo-mail.png" width="168" height="56" alt="GIULIA" style="display: block;"></div>
+    <div style="padding: 32px 48px; background: #111113; border-radius: 14px;"><img src="../../assets/giulia-logo-mail.png" width="168" height="56" alt="GIULIA" style="display: block;"></div>
+    <div style="padding: 32px 48px; background: #1c1c1f; border-radius: 14px;"><img src="../../assets/giulia-logo-mail.png" width="168" height="56" alt="GIULIA" style="display: block;"></div>
+  </div>
+</div>
+</body>
+</html>
