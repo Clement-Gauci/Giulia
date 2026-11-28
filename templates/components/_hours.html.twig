@@ -7,10 +7,12 @@
             <span class="hours__val">{{ row.hours }}</span>
         </div>
     {% endfor %}
+    {%~ if e.hoursNote %}
     <div class="note note--tight">
         <svg class="ico--t1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
-        <p>Nous proposons les <strong>grandes pizzas à la demande</strong>, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.</p>
+        <p>{{ e.hoursNote|gras }}</p>
     </div>
+    {%~ endif %}
     <div class="hours__coords">
         <div class="coord coord--top"><svg class="ico--t2" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>{{ e.address }}</span></div>
         {%~ if e.phoneHref %}

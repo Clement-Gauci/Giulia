@@ -201,6 +201,7 @@ final class YamlContentImporter
             $active($e, 'order_active'), $active($e, 'directions_active'),
             $active($e, 'google_reviews_active'), $active($e, 'whatsapp_active'),
             $active($e, 'phone_active'), $active($e, 'email_active'), $active($e, 'menu_pdf_active'),
+            (string) ($e['hours_note'] ?? ''), $active($e, 'hours_note_active'),
         ));
         foreach (array_values($e['social_links'] ?? []) as $i => $l) {
             $this->em->persist(new SocialLinkEntity($l['label'], $l['url'], $l['icon'], $i, $active($l, 'active')));

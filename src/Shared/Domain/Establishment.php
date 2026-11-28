@@ -28,6 +28,7 @@ final readonly class Establishment
         private Announcement $announcement,
         private string $legalPhone,
         private string $legalEmail,
+        private ?string $hoursNote = null,
     ) {}
 
     public function name(): string { return $this->name; }
@@ -50,6 +51,9 @@ final readonly class Establishment
     public function legalPhone(): string { return $this->legalPhone; }
     /** Toujours renseigné, même masqué ailleurs : réservé aux mentions légales. */
     public function legalEmail(): string { return $this->legalEmail; }
+
+    /** Phrase sous les horaires (balisage **gras** seulement) ; null si masquée ou vide. */
+    public function hoursNote(): ?string { return $this->hoursNote; }
 
     /** Itinéraire calculé depuis les coordonnées, quand aucun lien n'est fourni. */
     public static function directionsFromCoordinates(float $latitude, float $longitude): string
