@@ -111,7 +111,7 @@ dashboard/
     ├── ACC-03-email-v1.html          gabarit e-mail du code (tableaux, mode sombre, CID, aucun lien)
     ├── ACC-03-email-v1.txt           partie text/plain du même e-mail
     └── ACC-03-email-v1-apercus.html  le gabarit en client mail, téléphone et mode sombre
-└── contenus/          module Contenus (canevas « Dashboard · Contenus »)
+├── contenus/          module Contenus (canevas « Dashboard · Contenus »)
     ├── CNT-01-pizzas-v1.html         /admin/pizzas : liste, tiroir, photo, suppression… (validé v1)
     ├── CNT-01-pizzas-v1.specs.md     données, comportements, patterns communs réutilisables, checklist
     ├── CNT-01-pizzas-v1.json         configuration de la planche
@@ -123,6 +123,9 @@ dashboard/
     ├── CNT-03-horaires-v2.*          frise 0–24 h, « Appliquer à… », note sous les horaires (validé v2)
     ├── CNT-07-supplements-v1.*       liste éditable : nom, prix, détail (validé v1)
     └── src/                          composants du canevas (sources des planches, y compris écrans en validation)
+└── systeme/           module Système
+    ├── SYS-01-sante-v1.*             /admin/systeme : santé du site, place, sauvegarde (validé v1)
+    └── src/Systeme.dc.html
 ```
 
 **Pour giulia-dashboard :** à chaque livraison, recopier `dashboard/tokens.css` et

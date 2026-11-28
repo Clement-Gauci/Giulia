@@ -64,6 +64,7 @@ final class EstablishmentRepository implements EstablishmentRepositoryInterface,
             $this->announcement(),
             $s->phone,
             $s->email,
+            $s->hoursNoteActive && trim($s->hoursNote) !== '' ? $s->hoursNote : null,
         );
     }
 

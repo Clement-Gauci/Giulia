@@ -841,3 +841,5 @@ a.ui-feature:hover { transform: translateY(-2px); }
 @media (min-width: 1024px) { .sys-grid { grid-template-columns: minmax(0, 1fr) 340px; } }
 @media (max-width: 639px) { .sys-hero { flex-wrap: wrap; } .sys-hero .ui-btn { margin-left: 0; width: 100%; } }
 .sys-limit.is-75::after { top: auto; bottom: -18px; } .sys-bar { margin-bottom: 14px; }
+.ui-nav-dot { width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: var(--ui-warning); box-shadow: 0 0 0 2px var(--ui-warning-subtle); }
+.ui-nav-dot.is-error { background: var(--ui-destructive); box-shadow: 0 0 0 2px var(--ui-destructive-subtle); }

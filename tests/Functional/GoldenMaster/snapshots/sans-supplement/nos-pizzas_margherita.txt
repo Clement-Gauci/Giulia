@@ -26,7 +26,6 @@ Content-Type: text/html; charset=UTF-8
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Giulia","url":"http://localhost","telephone":"+33285528742","servesCuisine":"Pizza napolitaine","priceRange":"€€","acceptsReservations":false,"image":"http://localhost/assets/images/giulia-EMPREINTE.png","hasMenu":"http://localhost/nos-pizzas","address":{"@type":"PostalAddress","addressCountry":"FR","streetAddress":"1 rue de la Cité des Sports, Route de Saint-Fiacre","postalCode":"44190","addressLocality":"Gorges"},"geo":{"@type":"GeoCoordinates","latitude":47.1002191,"longitude":-1.3070557},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"18:00","closes":"21:30"}],"sameAs":["https://www.instagram.com/giulia_pizza_gorges/","https://www.facebook.com/GiuliaPizzaGorges/"]}</script>
         
 <link rel="stylesheet" href="/assets/styles/app-EMPREINTE.css">
-<link rel="stylesheet" href="/assets/vendor/leaflet/dist/leaflet.min-EMPREINTE.css">
 <script type="importmap" data-turbo-track="reload">
 {
     "imports": {
@@ -48,10 +47,11 @@ Content-Type: text/html; charset=UTF-8
         "/assets/controllers/pizza_slider_controller.js": "/assets/controllers/pizza_slider_controller-EMPREINTE.js",
         "@hotwired/turbo": "/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js",
         "leaflet": "/assets/vendor/leaflet/leaflet.index-EMPREINTE.js",
-        "leaflet/dist/leaflet.min.css": "data:application/javascript,",
         "/assets/controllers/csrf_protection_controller.js": "/assets/controllers/csrf_protection_controller-EMPREINTE.js",
         "admin": "/assets/admin-EMPREINTE.js",
-        "/assets/styles/admin.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'/assets/styles/admin-EMPREINTE.css'}))"
+        "/assets/styles/admin.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'/assets/styles/admin-EMPREINTE.css'}))",
+        "contact": "/assets/contact-EMPREINTE.js",
+        "leaflet/dist/leaflet.min.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'/assets/vendor/leaflet/dist/leaflet.min-EMPREINTE.css'}))"
     }
 }
 </script><script data-turbo-track="reload">
@@ -143,16 +143,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <div class="meta-chip"><div class="meta-chip__v">1–2</div><div class="meta-chip__l">Personnes</div></div>
     </div>
 
-        <section class="supp" aria-labelledby="supp-title">
-    <div class="supp__head">
-        <div class="eyebrow"><span class="eyebrow__dot"></span><span class="eyebrow__label">À la carte</span></div>
-        <h2 class="supp__title" id="supp-title">Suppléments</h2>
-        <p class="supp__intro">Composez votre pizza — à préciser au moment de la commande.</p>
-    </div>
-    <ul class="supp__list">
-            </ul>
-</section>
-
+        
 
         <div class="note u-mt14">
         <svg class="ico--t2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
