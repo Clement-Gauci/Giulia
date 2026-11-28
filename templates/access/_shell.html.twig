@@ -1,0 +1,76 @@
+{#
+    Coquille commune des pages du dashboard : en-tête, menu, zone principale.
+    Variables : current ('home' | 'system'), block content.
+#}
+{% extends 'access/_layout.html.twig' %}
+
+{% set rubrics = [
+    {title: 'Pizzas', nav: 'Pizzas', hint: 'La carte, les prix et les ingrédients',
+     icon: '<path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path>'},
+    {title: 'Pizza du moment', nav: 'Pizza du moment', hint: "La pizza mise en avant sur l'accueil du site",
+     icon: '<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"></path>'},
+    {title: 'Horaires', nav: 'Horaires', hint: "Les horaires d'ouverture de la semaine",
+     icon: '<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>'},
+    {title: 'Fermetures exceptionnelles', nav: 'Fermetures', hint: 'Congés, jours fériés, imprévus',
+     icon: '<rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M8 3v4M16 3v4"></path><path d="m10 13 4 4M14 13l-4 4"></path>'},
+] %}
+
+{% macro svg(paths) %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ paths|raw }}</svg>{% endmacro %}
+
+{% block body %}
+{% from _self import svg %}
+{% set email = app.user.userIdentifier %}
+<div class="gd gd-app">
+    <header class="gd-header">
+        <a class="gd-brand" href="{{ path('admin_home') }}">
+            <img src="{{ asset('images/giulia-wordmark.png') }}" alt="Giulia">
+            <span class="gd-brand-sep"></span>
+            <span class="gd-brand-label">Admin</span>
+        </a>
+        <span class="gd-header-spacer"></span>
+        <span class="gd-account">
+            <span class="gd-avatar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>
+            <span class="gd-account-email" data-user>{{ email }}</span>
+        </span>
+        <form method="post" action="{{ path('admin_logout') }}" style="margin: 0;">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+            <button class="gd-btn gd-btn--ghost gd-btn--sm" type="submit">
+                {{ svg('<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path><path d="m9 16-4-4 4-4"></path><path d="M5 12h11"></path>') }}
+                Se déconnecter
+            </button>
+        </form>
+    </header>
+
+    <div class="gd-app-body">
+        <aside class="gd-sidebar">
+            <nav class="gd-nav" aria-label="Rubriques">
+                <div class="gd-nav-title">Dashboard</div>
+                <a class="gd-nav-item" href="{{ path('admin_home') }}"{% if current == 'home' %} aria-current="page"{% endif %}>
+                    {{ svg('<path d="M4 11 12 4l8 7"></path><path d="M6 10v10h12V10"></path>') }}
+                    Accueil
+                </a>
+                {% for rubric in rubrics %}
+                    <span class="gd-nav-item" aria-disabled="true">
+                        {{ svg(rubric.icon) }}
+                        {{ rubric.nav }}<span class="gd-nav-meta">Bientôt</span>
+                    </span>
+                {% endfor %}
+            </nav>
+            <a class="gd-nav-item" href="{{ path('admin_system') }}"{% if current == 'system' %} aria-current="page"{% endif %}>
+                {{ svg('<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path><circle cx="12" cy="12" r="3.5"></circle>') }}
+                Système
+            </a>
+            <a class="gd-nav-item" href="{{ path('home') }}">
+                {{ svg('<path d="M14 4h6v6"></path><path d="M20 4 11 13"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path>') }}
+                Voir le site
+            </a>
+        </aside>
+
+        <main class="gd-app-main">
+            <div class="gd-app-content">
+{% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}

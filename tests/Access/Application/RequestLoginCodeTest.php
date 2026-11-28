@@ -49,14 +49,22 @@ final class RequestLoginCodeTest extends TestCase
         self::assertTrue($this->codes->find(self::email('hello@giulia-pizza-gorges.fr'))?->matches('204815'));
     }
 
-    public function test_an_unknown_address_gets_a_decoy_and_no_mail(): void
+    public function test_an_unknown_address_gets_no_mail_and_nothing_is_stored(): void
     {
         ($this->request)(self::email('inconnu@exemple.fr'), '1.2.3.4');
 
         self::assertSame([], $this->mailer->sent);
-        $decoy = $this->codes->find(self::email('inconnu@exemple.fr'));
-        self::assertNotNull($decoy, 'Un leurre est rangé pour que la suite du parcours soit identique.');
-        self::assertFalse($decoy->matches('204815'));
+        self::assertNull($this->codes->find(self::email('inconnu@exemple.fr')), 'Aucune écriture ne dépend d\'une adresse inconnue.');
+    }
+
+    public function test_beyond_the_site_wide_ceiling_requests_are_refused_from_any_ip(): void
+    {
+        foreach (range(1, 60) as $i) {
+            ($this->request)(self::email("inconnu$i@exemple.fr"), "10.0.0.$i");
+        }
+
+        $this->expectException(TooManyCodeRequests::class);
+        ($this->request)(self::email('hello@giulia-pizza-gorges.fr'), '10.0.1.1');
     }
 
     public function test_a_new_code_replaces_the_previous_one(): void

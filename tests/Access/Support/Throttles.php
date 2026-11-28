@@ -15,6 +15,6 @@ final class Throttles
             new InMemoryStorage(),
         );
 
-        return new RateLimiterLoginThrottle($factory('login_request', 5), $factory('login_send', 3), $factory('login_check', 5));
+        return new RateLimiterLoginThrottle($factory('login_global', 60), $factory('login_request', 5), $factory('login_send', 3), $factory('login_check', 5));
     }
 }

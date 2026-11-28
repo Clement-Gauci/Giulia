@@ -9,6 +9,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
 /**
  * Limiteurs Symfony (stockage : cache), déclarés dans `rate_limiter.yaml` :
+ * - login_global  : toutes les tentatives du site, une seule clé ;
  * - login_request : demandes de code par IP ;
  * - login_send    : envois de mail par adresse ;
  * - login_check   : codes erronés par couple adresse + IP. La clé combinée
@@ -17,6 +18,8 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 final readonly class RateLimiterLoginThrottle implements LoginThrottle
 {
     public function __construct(
+        #[Target('loginGlobalLimiter')]
+        private RateLimiterFactoryInterface $loginGlobalLimiter,
         #[Target('loginRequestLimiter')]
         private RateLimiterFactoryInterface $loginRequestLimiter,
         #[Target('loginSendLimiter')]
@@ -24,6 +27,13 @@ final readonly class RateLimiterLoginThrottle implements LoginThrottle
         #[Target('loginCheckLimiter')]
         private RateLimiterFactoryInterface $loginCheckLimiter,
     ) {}
+
+    public function consumeGlobalAttempt(): ?\DateTimeImmutable
+    {
+        $limit = $this->loginGlobalLimiter->create('site')->consume();
+
+        return $limit->isAccepted() ? null : $limit->getRetryAfter();
+    }
 
     public function consumeCodeRequest(string $ip): ?\DateTimeImmutable
     {

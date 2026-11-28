@@ -1,79 +1,68 @@
 # Makefile — Giulia (site de la pizzeria et son dashboard)
 #
-# Sur le serveur : make env, puis make verifier, puis make deploy (voir README).
-# Sur un poste de développement : make install.
+# Tout se lance depuis le poste de développement : l'hébergement (OVH Start
+# 100M) n'offre ni console ni tâche planifiée. On y envoie un build par SFTP ;
+# la base se met à niveau et l'entretien se fait tout seuls (voir README).
 #
-# Base SQLite (un fichier sous var/) ; e-mails envoyés en synchrone, sans
-# aucun service à faire tourner en plus de PHP.
+# Base SQLite (un fichier sous var/) ; e-mails envoyés en synchrone.
 
-APP_ENV  ?= prod
+APP_ENV     ?= dev
 export APP_ENV
 
-PHP      ?= php
-COMPOSER ?= composer
-CONSOLE   = $(PHP) bin/console
+PHP         ?= php
+COMPOSER    ?= composer
+CONSOLE      = $(PHP) bin/console
+DEPLOY_HOST ?= ovh-giulia
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install env verifier deploy vendor cache db assets acces sauvegarde entretien diagnostic
+.PHONY: help install env verifier db build deploy acces sauvegarde entretien diagnostic
 
 help: ## Affiche cette aide
 	@echo "Commandes disponibles (make <commande>) :"
 	@grep -E '^[a-z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-11s\033[0m %s\n", $$1, $$2}'
 
-# --- Installation et configuration -------------------------------------------
+# --- Poste de développement ----------------------------------------------------
 
-install: APP_ENV = dev
-install: ## Poste de développement : dépendances, base, contenus, assets
+install: ## Installe le poste : dépendances, .env.local, base et contenus, assets
 	$(COMPOSER) install --no-interaction
+	@# Un cache construit avec les anciennes dépendances fausserait la suite.
+	$(CONSOLE) cache:clear --env=dev --quiet
+	$(CONSOLE) cache:clear --env=test --quiet
 	$(PHP) bin/env-sync.php
-	$(MAKE) --no-print-directory db APP_ENV=dev
+	$(MAKE) --no-print-directory db
 	$(CONSOLE) importmap:install
 
 env: ## Crée ou complète .env.local depuis .env.local.dist (NETTOYER=1 : commente les clés obsolètes)
 	@$(PHP) bin/env-sync.php $(if $(NETTOYER),--nettoyer)
 
-verifier: ## Vérifie la configuration, PHP, les fichiers, la base et le serveur
+verifier: ## Vérifie la configuration, PHP, les fichiers et la base de ce poste
 	@$(CONSOLE) app:verifier
-
-# --- Déploiement ---------------------------------------------------------------
-
-deploy: ## Mise en production : dépendances, vérifications, cache, base, assets
-	@test -f .env.local || { echo "✖ .env.local absent : lancer « make env » puis le renseigner."; exit 1; }
-	$(MAKE) --no-print-directory vendor
-	@# Les vérifications ont besoin des dépendances ; seules les bloquantes arrêtent ici.
-	@$(CONSOLE) app:verifier --avant-deploiement
-	$(MAKE) --no-print-directory cache db assets
-	@echo "✔ Déploiement terminé. Contrôle complet : make verifier"
-
-vendor: ## Installe les dépendances PHP (production)
-	$(COMPOSER) install --no-dev --optimize-autoloader --no-interaction
-
-cache: ## Vide et préchauffe le cache Symfony
-	$(CONSOLE) cache:clear
-	$(CONSOLE) cache:warmup
 
 db: ## Applique les migrations, puis reprend les contenus si la base est vide
 	$(CONSOLE) doctrine:migrations:migrate --no-interaction --allow-no-migration
 	$(CONSOLE) app:contenus:importer --si-vide
 
-assets: ## Compile les assets, puis supprime leurs anciennes versions
-	$(CONSOLE) importmap:install
-	$(CONSOLE) asset-map:compile
-	$(CONSOLE) app:assets:nettoyer
+# --- Mise en production ----------------------------------------------------------
 
-# --- Exploitation --------------------------------------------------------------
+build: ## Construit le site prêt à envoyer (var/build/<commit>, depuis le dernier commit)
+	@$(PHP) -d phar.readonly=0 tools/build.php
 
-acces: ## Autorise une adresse au dashboard : make acces EMAIL=prenom@exemple.fr
+deploy: build ## Envoie le build par SFTP : simulation, ou CONFIRMER=1 pour de vrai
+	@$(PHP) tools/deploy.php $(if $(CONFIRMER),--confirmer) --hote=$(DEPLOY_HOST)
+
+diagnostic: ## Prépare tools/diagnostic.php sous un nom aléatoire dans var/, à envoyer par SFTP
+	@$(PHP) -r '$$f = "var/diagnostic-" . bin2hex(random_bytes(6)) . ".php"; @mkdir("var"); copy("tools/diagnostic.php", $$f); echo "✔ $$f : à envoyer, ouvrir, puis supprimer.\n";'
+
+# --- Exploitation (base locale ; en production, tout passe par le dashboard) -----
+
+acces: ## Autorise une adresse au dashboard local : make acces EMAIL=prenom@exemple.fr
 	@test -n "$(EMAIL)" || { echo "Indiquez l'adresse : make acces EMAIL=prenom@exemple.fr"; exit 1; }
 	$(CONSOLE) app:acces:ajouter "$(EMAIL)"
 
-sauvegarde: ## Sauvegarde la base maintenant (7 copies au plus, dans var/sauvegardes)
+sauvegarde: ## Sauvegarde la base locale maintenant (7 copies au plus, var/sauvegardes)
 	$(CONSOLE) app:entretien --sauvegarde
 
-entretien: ## Entretien quotidien (sauvegarde, purge, cache) : à planifier, voir README
+entretien: ## Lance l'entretien sur la base locale (automatique en production)
 	$(CONSOLE) app:entretien
-
-diagnostic: ## Prépare tools/diagnostic.php sous un nom aléatoire dans var/, à envoyer par FTP
-	@$(PHP) -r '$$f = "var/diagnostic-" . bin2hex(random_bytes(6)) . ".php"; @mkdir("var"); copy("tools/diagnostic.php", $$f); echo "✔ $$f : à envoyer par FTP, ouvrir, puis supprimer.\n";'

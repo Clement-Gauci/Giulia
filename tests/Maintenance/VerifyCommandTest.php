@@ -3,6 +3,10 @@
 namespace App\Tests\Maintenance;
 
 use App\Access\Domain\AllowedEmailRepositoryInterface;
+use App\Maintenance\Infrastructure\DiskBudget;
+use App\Maintenance\Infrastructure\HealthCheck;
+use App\Maintenance\Infrastructure\Maintenance;
+use App\Maintenance\Infrastructure\SchemaUpgrader;
 use App\Maintenance\Infrastructure\SqliteBackup;
 use App\Maintenance\UI\VerifyCommand;
 use Doctrine\ORM\EntityManagerInterface;
@@ -46,6 +50,22 @@ final class VerifyCommandTest extends KernelTestCase
         parent::tearDown();
     }
 
+    private function command(): VerifyCommand
+    {
+        $c = self::getContainer();
+
+        return new VerifyCommand(new HealthCheck(
+            $this->dir, 'prod',
+            $c->get(EntityManagerInterface::class),
+            $c->get(AllowedEmailRepositoryInterface::class),
+            $c->get(SqliteBackup::class),
+            $c->get('doctrine.migrations.dependency_factory'),
+            $c->get(DiskBudget::class),
+            $c->get(Maintenance::class),
+            $c->get(SchemaUpgrader::class),
+        ));
+    }
+
     /** @return array{int, string} */
     private function verify(array $env, ?string $localFile = null): array
     {
@@ -55,14 +75,7 @@ final class VerifyCommandTest extends KernelTestCase
             $_SERVER[$key] = $value;
         }
 
-        $c = self::getContainer();
-        $command = new VerifyCommand(
-            $this->dir, 'prod',
-            $c->get(EntityManagerInterface::class),
-            $c->get(AllowedEmailRepositoryInterface::class),
-            $c->get(SqliteBackup::class),
-            $c->get('doctrine.migrations.dependency_factory'),
-        );
+        $command = $this->command();
         $output = new BufferedOutput();
         $code = $command($output, beforeDeploy: true);
 
@@ -106,18 +119,21 @@ final class VerifyCommandTest extends KernelTestCase
         self::assertStringContainsString('⚠ Clés obsolètes dans .env.local : MESSENGER_TRANSPORT_DSN', $out);
     }
 
+    public function test_a_non_sqlite_database_is_blocking(): void
+    {
+        [$code, $out] = $this->verify(['DATABASE_URL' => 'postgresql://app:secret@127.0.0.1:5432/giulia'] + self::PROD);
+
+        self::assertSame(1, $code);
+        self::assertStringContainsString('✖ DATABASE_URL n\'est pas une base SQLite', $out);
+        self::assertStringNotContainsString('secret', $out, 'Aucune valeur affichée.');
+    }
+
     public function test_a_missing_local_file_is_blocking(): void
     {
-        $command = new VerifyCommand(
-            $this->dir, 'prod',
-            self::getContainer()->get(EntityManagerInterface::class),
-            self::getContainer()->get(AllowedEmailRepositoryInterface::class),
-            self::getContainer()->get(SqliteBackup::class),
-            self::getContainer()->get('doctrine.migrations.dependency_factory'),
-        );
+        $command = $this->command();
         $output = new BufferedOutput();
 
         self::assertSame(1, $command($output, beforeDeploy: true));
-        self::assertStringContainsString('✖ .env.local absent : lancer « make env »', $output->fetch());
+        self::assertStringContainsString('✖ .env.local absent : le créer avec « make env »', $output->fetch());
     }
 }

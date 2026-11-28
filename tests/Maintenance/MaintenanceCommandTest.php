@@ -36,9 +36,10 @@ final class MaintenanceCommandTest extends DatabaseTestCase
         $tester = $this->console();
 
         $tester->assertCommandIsSuccessful();
-        $files = glob($this->dir . '/giulia-*.db');
+        $files = glob($this->dir . '/giulia-*.db.gz');
         self::assertCount(1, $files);
-        $copy = new \PDO('sqlite:' . $files[0]);
+        file_put_contents($this->dir . '/lecture.db', gzdecode((string) file_get_contents($files[0])));
+        $copy = new \PDO('sqlite:' . $this->dir . '/lecture.db');
         self::assertSame(15, (int) $copy->query('SELECT COUNT(*) FROM pizza')->fetchColumn());
         self::assertStringContainsString('Sauvegarde giulia-', $tester->getDisplay());
         self::assertSame(1, substr_count(trim($tester->getDisplay()), "\n") + 1, 'Une seule ligne de sortie.');
@@ -56,15 +57,15 @@ final class MaintenanceCommandTest extends DatabaseTestCase
     {
         mkdir($this->dir, 0770, true);
         foreach (range(1, 9) as $day) {
-            touch(sprintf('%s/giulia-2026-11-%02d-030000.db', $this->dir, $day));
+            touch(sprintf('%s/giulia-2026-11-%02d-030000.db.gz', $this->dir, $day));
         }
 
         $this->console(['--sauvegarde' => true])->assertCommandIsSuccessful();
 
-        $files = array_map('basename', glob($this->dir . '/giulia-*.db'));
+        $files = array_map('basename', glob($this->dir . '/giulia-*.db.gz'));
         self::assertCount(SqliteBackup::KEEP, $files);
-        self::assertNotContains('giulia-2026-11-03-030000.db', $files, 'Les plus anciennes partent en premier.');
-        self::assertContains('giulia-2026-11-09-030000.db', $files);
+        self::assertNotContains('giulia-2026-11-03-030000.db.gz', $files, 'Les plus anciennes partent en premier.');
+        self::assertContains('giulia-2026-11-09-030000.db.gz', $files);
     }
 
     public function test_closures_ended_more_than_thirty_days_ago_are_purged(): void

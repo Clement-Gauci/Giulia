@@ -39,6 +39,11 @@
         </deprecationTrigger>
     </source>
 
+    <!-- Rapport de la dernière passe : garde la trace d'un échec intermittent. -->
+    <logging>
+        <junit outputFile="var/phpunit-derniere-passe.xml"/>
+    </logging>
+
     <extensions>
     </extensions>
 </phpunit>

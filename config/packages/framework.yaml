@@ -5,6 +5,10 @@ framework:
     # Note that the session will be started ONLY if you read or write from it.
     session: true
 
+    # Site en français uniquement : le cache ne compile que les traductions
+    # françaises (environ 3,5 Mo de moins sur l'hébergement).
+    enabled_locales: ['fr']
+
     #esi: true
     #fragments: true
 

@@ -4,6 +4,7 @@ namespace App\Access\UI;
 use App\Access\Domain\EmailAddress;
 use App\Access\Domain\Verification;
 use App\Access\Domain\VerificationOutcome;
+use App\Shared\Domain\Clock;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 
@@ -15,14 +16,16 @@ use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 final readonly class LoginSession
 {
     private const string PENDING = 'access.pending_email';
+    private const string REQUESTED_AT = 'access.requested_at';
     private const string PREFILL = 'access.prefill_email';
     private const string NOTICE = 'access';
 
-    public function __construct(private RequestStack $requests) {}
+    public function __construct(private RequestStack $requests, private Clock $clock) {}
 
     public function start(EmailAddress $email): void
     {
         $this->session()->set(self::PENDING, $email->value);
+        $this->session()->set(self::REQUESTED_AT, $this->clock->now()->getTimestamp());
         $this->session()->remove(self::PREFILL);
     }
 
@@ -31,6 +34,14 @@ final readonly class LoginSession
         $value = $this->session()->get(self::PENDING);
 
         return \is_string($value) ? EmailAddress::fromString($value) : null;
+    }
+
+    /** Heure de la dernière demande de code (voir VerifyLoginCode). */
+    public function requestedAt(): ?\DateTimeImmutable
+    {
+        $value = $this->session()->get(self::REQUESTED_AT);
+
+        return \is_int($value) ? (new \DateTimeImmutable('@' . $value))->setTimezone($this->clock->now()->getTimezone()) : null;
     }
 
     /** Abandonne la demande en cours ; l'adresse reste proposée à l'étape 1. */
@@ -54,6 +65,7 @@ final readonly class LoginSession
     public function clear(): void
     {
         $this->session()->remove(self::PENDING);
+        $this->session()->remove(self::REQUESTED_AT);
         $this->session()->remove(self::PREFILL);
     }
 

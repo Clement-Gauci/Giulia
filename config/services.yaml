@@ -10,6 +10,15 @@ parameters:
     giulia.data_dir: '%kernel.project_dir%/config/giulia'
     # Sauvegardes quotidiennes de la base (app:entretien), 7 au plus.
     giulia.backup_dir: '%kernel.project_dir%/var/sauvegardes'
+    # Sans console sur l'hébergement : la base se met à niveau et l'entretien
+    # se déclenche tout seuls, en production seulement.
+    giulia.auto_upgrade: false
+    giulia.auto_maintenance: false
+    # Quota disque de l'hébergement en octets (0 : aucun suivi).
+    giulia.disk_quota: 0
+    # Seule limite d'envoi restante : la carte PDF (une photo est toujours
+    # réencodée, jamais refusée pour son poids).
+    giulia.pdf_max_bytes: 10485760
     contact.from_email: '%env(CONTACT_FROM_EMAIL)%'
     contact.to_email: '%env(CONTACT_TO_EMAIL)%'
     giulia.ga_measurement_id: '%env(default::GA_MEASUREMENT_ID)%'
@@ -61,6 +70,9 @@ services:
     App\Contact\AntiSpam\FormSignature:
         arguments: { $secret: '%kernel.secret%' }
 
+    App\Shared\Infrastructure\Logging\SizeCappedFileHandler:
+        arguments: { $path: '%kernel.logs_dir%/contact_spam.log', $maxBytes: 524288, $level: 'info' }
+
     App\Menu\UI\MenuPdfExtension:
         arguments: { $publicDir: '%kernel.project_dir%/public' }
 
@@ -68,6 +80,12 @@ services:
 # remplaçable par un double qui échoue, afin de vérifier la gestion gracieuse
 # des erreurs d'envoi côté contrôleur. On répète les arguments car une seconde
 # définition du même service la remplace (elle ne la fusionne pas).
+when@prod:
+    parameters:
+        giulia.auto_upgrade: true
+        giulia.auto_maintenance: true
+        giulia.disk_quota: 104857600 # offre Start 100M
+
 when@test:
     parameters:
         giulia.backup_dir: '%kernel.cache_dir%/sauvegardes'

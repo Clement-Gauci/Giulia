@@ -29,11 +29,18 @@ final class VerifyLoginCodeTest extends TestCase
         $this->throttle = Throttles::real();
     }
 
-    private function verify(string $candidate, string $at = '+1 minute', string $ip = self::IP): VerificationOutcome
+    private function verify(string $candidate, string $at = '+1 minute', string $ip = self::IP, ?EmailAddress $email = null): VerificationOutcome
     {
-        $verify = new VerifyLoginCode($this->codes, $this->throttle, new FrozenClock($this->requestedAt->modify($at)));
+        return $this->verification($candidate, $at, $ip, $email)->outcome;
+    }
 
-        return $verify($this->email, $candidate, $ip)->outcome;
+    private function verification(string $candidate, string $at = '+1 minute', string $ip = self::IP, ?EmailAddress $email = null): \App\Access\Domain\Verification
+    {
+        $allowed = new \App\Tests\Access\Support\InMemoryAllowedEmailRepository();
+        $allowed->add($this->email);
+        $verify = new VerifyLoginCode($this->codes, $allowed, $this->throttle, new FrozenClock($this->requestedAt->modify($at)));
+
+        return $verify($email ?? $this->email, $candidate, $ip, $this->requestedAt);
     }
 
     public function test_the_right_code_is_accepted_once(): void
@@ -49,7 +56,7 @@ final class VerifyLoginCodeTest extends TestCase
 
     public function test_a_wrong_code_tells_how_many_attempts_are_left(): void
     {
-        $verify = new VerifyLoginCode($this->codes, $this->throttle, new FrozenClock($this->requestedAt));
+        $verify = new VerifyLoginCode($this->codes, new \App\Tests\Access\Support\InMemoryAllowedEmailRepository($this->email->value), $this->throttle, new FrozenClock($this->requestedAt));
 
         self::assertSame(4, $verify($this->email, '000000', self::IP)->attemptsLeft);
         self::assertSame(3, $verify($this->email, '000000', self::IP)->attemptsLeft);
@@ -61,7 +68,7 @@ final class VerifyLoginCodeTest extends TestCase
             self::assertSame(VerificationOutcome::Wrong, $this->verify('000000'));
         }
 
-        $verify = new VerifyLoginCode($this->codes, $this->throttle, new FrozenClock($this->requestedAt));
+        $verify = new VerifyLoginCode($this->codes, new \App\Tests\Access\Support\InMemoryAllowedEmailRepository($this->email->value), $this->throttle, new FrozenClock($this->requestedAt));
         $verification = $verify($this->email, '000000', self::IP);
 
         self::assertSame(VerificationOutcome::Blocked, $verification->outcome);
@@ -112,5 +119,37 @@ final class VerifyLoginCodeTest extends TestCase
         $this->codes->remove($this->email);
 
         self::assertSame(VerificationOutcome::Expired, $this->verify('204815'));
+    }
+
+    public function test_an_unknown_address_answers_exactly_like_a_wrong_code(): void
+    {
+        $unknown = EmailAddress::fromString('inconnu@exemple.fr');
+
+        $known = array_map(fn () => $this->verification('000000'), range(1, 5));
+        $other = array_map(fn () => $this->verification('000000', email: $unknown), range(1, 5));
+
+        self::assertEquals(
+            array_map(static fn ($v) => [$v->outcome, $v->attemptsLeft], $known),
+            array_map(static fn ($v) => [$v->outcome, $v->attemptsLeft], $other),
+        );
+        self::assertSame(VerificationOutcome::Blocked, $other[4]->outcome);
+        self::assertNull($this->codes->find($unknown), 'Rien n\'est rangé pour une adresse inconnue.');
+    }
+
+    public function test_an_unknown_address_expires_like_a_real_code(): void
+    {
+        $unknown = EmailAddress::fromString('inconnu@exemple.fr');
+
+        self::assertSame(VerificationOutcome::Expired, $this->verify('000000', '+10 minutes', email: $unknown));
+        self::assertSame(VerificationOutcome::Expired, $this->verify('000000', '+10 minutes'));
+    }
+
+    public function test_beyond_the_site_wide_ceiling_every_attempt_is_refused(): void
+    {
+        foreach (range(1, 60) as $i) {
+            $this->verify('000000', ip: "10.0.0.$i", email: EmailAddress::fromString("x$i@exemple.fr"));
+        }
+
+        self::assertSame(VerificationOutcome::Blocked, $this->verify('204815', ip: '10.9.9.9'));
     }
 }
