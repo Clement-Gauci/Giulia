@@ -43,15 +43,11 @@ Content-Type: text/html; charset=UTF-8
         "/assets/controllers/contact_form_controller.js": "/assets/controllers/contact_form_controller-EMPREINTE.js",
         "/assets/controllers/cookie_consent_controller.js": "/assets/controllers/cookie_consent_controller-EMPREINTE.js",
         "/assets/controllers/live_status_controller.js": "/assets/controllers/live_status_controller-EMPREINTE.js",
-        "/assets/controllers/map_controller.js": "/assets/controllers/map_controller-EMPREINTE.js",
         "/assets/controllers/pizza_slider_controller.js": "/assets/controllers/pizza_slider_controller-EMPREINTE.js",
         "@hotwired/turbo": "/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js",
-        "leaflet": "/assets/vendor/leaflet/leaflet.index-EMPREINTE.js",
         "/assets/controllers/csrf_protection_controller.js": "/assets/controllers/csrf_protection_controller-EMPREINTE.js",
         "admin": "/assets/admin-EMPREINTE.js",
-        "/assets/styles/admin.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'/assets/styles/admin-EMPREINTE.css'}))",
-        "contact": "/assets/contact-EMPREINTE.js",
-        "leaflet/dist/leaflet.min.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'/assets/vendor/leaflet/dist/leaflet.min-EMPREINTE.css'}))"
+        "/assets/styles/admin.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'/assets/styles/admin-EMPREINTE.css'}))"
     }
 }
 </script><script data-turbo-track="reload">
@@ -78,10 +74,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/controllers/contact_form_controller-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/controllers/cookie_consent_controller-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/controllers/live_status_controller-EMPREINTE.js">
-<link rel="modulepreload" href="/assets/controllers/map_controller-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/controllers/pizza_slider_controller-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js">
-<link rel="modulepreload" href="/assets/vendor/leaflet/leaflet.index-EMPREINTE.js">
 <script type="module" data-turbo-track="reload">import 'app';</script></head>
 <body>
     <div class="page" data-controller="cookie-consent">
