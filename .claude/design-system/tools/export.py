@@ -6,12 +6,14 @@ on récupère d'abord les fichiers de l'artefact (Artifact « read » avec `path
 local, puis on lance l'une des commandes ci-dessous. Tout ce qu'il écrit est GÉNÉRÉ : ne pas
 éditer les fichiers de sortie à la main, corriger la source et relancer.
 
-  python3 tools/export.py tokens     <tokens.json> <sortie.css>
+  python3 tools/export.py tokens     <tokens.json> <sortie.css> [--maquette]
       tokens.json (format liste du type Design System) -> variables CSS + classes de styles de texte.
+      Par défaut (export du dashboard) : sans les polices du site public. --maquette : tout, pour un canevas.
 
   python3 tools/export.py components <bundle.css> <sortie.css> [--keep-site]
-      bundle.css du design system -> CSS prêt pour le code : section site public (gs-*) retirée,
-      @container (min-width: N) réécrit en @media (min-width: N), aides de maquette retirées.
+      bundle.css du design system -> CSS prêt pour le code : @import retirés, section site public (gs-*)
+      retirée, @container (min-width: N) réécrit en @media (min-width: N), aides de maquette retirées.
+      tokens et components échouent si la sortie contient « http » ou « @import ».
 
   python3 tools/export.py screen     <config.json>
       Planche statique d'un écran (tous ses états, mobile et ordinateur) à partir d'un composant
@@ -30,7 +32,10 @@ HEADER = "/* {title} — généré par .claude/design-system/tools/export.py dep
 
 # ───────────────────────────── tokens ─────────────────────────────
 
-def tokens_css(tokens: dict, src: str) -> str:
+SITE_FAMILIES = ("display", "body")  # polices du site public (Bricolage, DM Sans) : jamais dans l'export du dashboard
+
+
+def tokens_css(tokens: dict, src: str, dashboard: bool = False) -> str:
     out = [HEADER.format(title=tokens.get("name", "Design system"), src=src)]
     color = tokens.get("color", {})
     themes = color.get("themes") or [{"id": "light"}]
@@ -56,12 +61,16 @@ def tokens_css(tokens: dict, src: str) -> str:
             out.append(f"  --{tok['name']}: {tok['value']};\n")
     families = tokens.get("type", {}).get("families", {})
     for name, stack in families.items():
+        if dashboard and name in SITE_FAMILIES:
+            continue
         out.append(f"  --font-{name}: {stack};\n")
     out.append("}\n")
 
     for group in tokens.get("type", {}).get("groups", []):
         for st in group.get("styles", []):
             fam = st.get("family", group.get("family"))
+            if dashboard and fam in SITE_FAMILIES:
+                continue
             decl = [f"font-family: var(--font-{fam})"] if fam else []
             for key, prop in (("fontSize", "font-size"), ("lineHeight", "line-height"),
                               ("fontWeight", "font-weight"), ("letterSpacing", "letter-spacing")):
@@ -77,7 +86,7 @@ SITE_MARK = "/* ─────────────────────�
 
 
 def components_css(bundle: str, src: str, keep_site: bool = False) -> str:
-    css = bundle
+    css = re.sub(r"^@import [^\n]*\n", "", bundle, flags=re.M)  # polices auto-hébergées en prod : aucun @import
     if not keep_site and SITE_MARK in css:
         start = css.index(SITE_MARK)
         nxt = css.find("/* ─────────────────────────", start + len(SITE_MARK))
@@ -89,6 +98,17 @@ def components_css(bundle: str, src: str, keep_site: bool = False) -> str:
     css = re.sub(r"^\.ui \.is-focus \{[^}]*\}\n", "", css, flags=re.M)
     css = css.replace(", .ui-input.is-focus", "")
     return HEADER.format(title="Composants du dashboard", src=src) + css.lstrip()
+
+
+def assert_self_contained(css: str, name: str) -> None:
+    """L'export livré au dev ne doit charger aucune ressource externe (polices auto-hébergées uniquement)."""
+    def scan(line):  # les images en ligne (url("data:…") avec xmlns http://www.w3.org) ne chargent rien
+        return re.sub(r"""url\((["']?)data:[^)]*\1\)""", "", line)
+    bad = [(i + 1, line.strip()) for i, line in enumerate(css.splitlines())
+           if "@import" in scan(line) or re.search(r"https?:", scan(line))]
+    if bad:
+        detail = "\n".join(f"  ligne {n} : {txt[:120]}" for n, txt in bad[:10])
+        raise SystemExit(f"ÉCHEC {name} : « http » ou « @import » trouvé (le dashboard ne charge aucune ressource externe) :\n{detail}")
 
 
 # ───────────────────────────── screen ─────────────────────────────
@@ -220,12 +240,17 @@ def main(argv):
         print(__doc__)
         return 0
     cmd = argv[1]
-    if cmd == "tokens" and len(argv) == 4:
+    if cmd == "tokens" and len(argv) >= 4:
         src = Path(argv[2])
-        Path(argv[3]).write_text(tokens_css(json.loads(src.read_text(encoding="utf-8")), src.name), encoding="utf-8")
+        css = tokens_css(json.loads(src.read_text(encoding="utf-8")), src.name, dashboard="--maquette" not in argv)
+        if "--maquette" not in argv:
+            assert_self_contained(css, argv[3])
+        Path(argv[3]).write_text(css, encoding="utf-8")
     elif cmd == "components" and len(argv) >= 4:
         src = Path(argv[2])
-        Path(argv[3]).write_text(components_css(src.read_text(encoding="utf-8"), src.name, "--keep-site" in argv), encoding="utf-8")
+        css = components_css(src.read_text(encoding="utf-8"), src.name, "--keep-site" in argv)
+        assert_self_contained(css, argv[3])
+        Path(argv[3]).write_text(css, encoding="utf-8")
     elif cmd == "screen" and len(argv) == 3:
         screen(argv[2])
     else:

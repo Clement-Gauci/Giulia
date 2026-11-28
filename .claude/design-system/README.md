@@ -168,6 +168,11 @@ Les plans `tools/recette/<CODE>.json` listent, état par état, comment l'attein
 
 Le pourcentage est un indicateur, pas un verdict : on lit toujours les trois images.
 
+**Aucune ressource externe dans l'export** : `tokens.css` et `components.css` ne contiennent ni `@import` ni URL
+`http(s)` (le dashboard n'utilise que des polices auto-hébergées : Instrument Sans 400/500/600, Geist Mono 500) ; les
+polices du site public (Bricolage Grotesque, DM Sans) ne figurent pas dans l'export du dashboard. `export.py` échoue
+si l'un des deux fichiers en contient. Les planches de présentation, elles, chargent Google Fonts pour l'aperçu.
+
 Les planches v1 (`*-v1.*`) ont été produites le 2026-11-18 par l'ancien script, puis déplacées
 telles quelles le 2026-11-27 ; les écrans suivants passent par `export.py screen`.
 
