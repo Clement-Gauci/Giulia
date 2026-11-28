@@ -43,8 +43,8 @@ final class SymfonyLoginCodeMailerTest extends KernelTestCase
         self::assertEmailHtmlBodyNotContains($email, '<a ');
         self::assertEmailHtmlBodyNotContains($email, 'href=');
 
-        // Mots-signes embarqués, référencés par CID.
-        self::assertEmailAttachmentCount($email, 2);
+        // Mot-signe embarqué, référencé par CID.
+        self::assertEmailAttachmentCount($email, 1);
         // Le gabarit vise `cid:<nom>` ; Symfony le réécrit à la génération du
         // message avec le Content-ID réel de la pièce embarquée.
         $raw = $email->toString();
@@ -57,7 +57,7 @@ final class SymfonyLoginCodeMailerTest extends KernelTestCase
             $parts[] = $part->getName();
         }
         sort($parts);
-        self::assertSame(['giulia-wordmark', 'giulia-wordmark-light'], $parts);
+        self::assertSame(['giulia-logo'], $parts);
         self::assertSame('Giulia', $email->getFrom()[0]->getName());
     }
 

@@ -23,7 +23,7 @@ const REQUIRED_RUNTIME_FILES = [
     'public/index.php', 'public/.htaccess', 'public/menu.pdf', 'public/assets/manifest.json',
     'config/giulia/establishment.yaml', 'config/giulia/legal.yaml',
     'migrations/Version*.php', 'migrations/reprise/*.yaml',
-    'templates/access/emails/images/giulia-wordmark.png', 'templates/access/emails/images/giulia-wordmark-light.png',
+    'templates/access/emails/images/giulia-logo-mail.png',
     '.htaccess', '.ovhconfig', '.env', '.env.local.dist', 'composer.json',
 ];
 
