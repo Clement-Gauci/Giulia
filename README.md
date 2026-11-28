@@ -27,8 +27,10 @@ complète du site en ligne avant l'envoi : c'est le retour arrière (la renvoyer
 telle quelle). Il ne touche jamais à `var/` (base, sauvegardes), à
 `public/menu.pdf`, à `public/media/` ; le `.env.local` du serveur n'est
 modifié que pour passer `DATABASE_URL` en SQLite et y ajouter les clés
-nouvelles, sans afficher aucune valeur. Les builds s'accumulent dans
-`var/build/` : ils peuvent être effacés à la main.
+nouvelles, sans afficher aucune valeur. Builds et copies s'accumulent dans
+`var/build/` et `var/deploiements/` (ces copies contiennent le `.env.local` du
+serveur) : une semaine après un déploiement réussi, `make
+nettoyer-deploiements` ne garde que le dernier build et la dernière copie.
 
 Pour vérifier l'hébergement lui-même (version de PHP, extensions, écriture),
 `make diagnostic` prépare une page autonome à envoyer, ouvrir puis supprimer.

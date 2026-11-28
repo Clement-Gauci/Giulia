@@ -16,7 +16,7 @@ DEPLOY_HOST ?= ovh-giulia
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install env verifier db build deploy acces sauvegarde entretien diagnostic
+.PHONY: help install env verifier db build deploy nettoyer-deploiements acces sauvegarde entretien diagnostic
 
 help: ## Affiche cette aide
 	@echo "Commandes disponibles (make <commande>) :"
@@ -51,6 +51,9 @@ build: ## Construit le site prêt à envoyer (var/build/<commit>, depuis le dern
 
 deploy: build ## Envoie le build par SFTP : simulation, ou CONFIRMER=1 pour de vrai
 	@$(PHP) tools/deploy.php $(if $(CONFIRMER),--confirmer) --hote=$(DEPLOY_HOST)
+
+nettoyer-deploiements: ## Ne garde que le dernier build et la dernière copie de retour arrière (var/)
+	@$(PHP) tools/nettoyer-deploiements.php
 
 diagnostic: ## Prépare tools/diagnostic.php sous un nom aléatoire dans var/, à envoyer par SFTP
 	@$(PHP) -r '$$f = "var/diagnostic-" . bin2hex(random_bytes(6)) . ".php"; @mkdir("var"); copy("tools/diagnostic.php", $$f); echo "✔ $$f : à envoyer, ouvrir, puis supprimer.\n";'
