@@ -63,10 +63,10 @@ deploy: tests build ## Met en ligne le dernier commit de main, seulement si la s
 simulation: build ## Simule make deploy : rien n'est écrit sur le serveur, liste des changements
 	@$(PHP) tools/deploy.php --simulation --hote=$(DEPLOY_HOST)
 
-nettoyer-deploiements: ## Ne garde que le dernier build et la dernière copie de retour arrière (var/)
+nettoyer-deploiements: ## Ne garde que le dernier build et la dernière copie (fait tout seul après chaque make deploy réussi)
 	@$(PHP) tools/nettoyer-deploiements.php
 
-nettoyer-deploiements: ## Ne garde que le dernier build et la dernière copie de retour arrière (var/)
+nettoyer-deploiements: ## Ne garde que le dernier build et la dernière copie (fait tout seul après chaque make deploy réussi)
 	@$(PHP) tools/nettoyer-deploiements.php
 
 diagnostic: ## Prépare tools/diagnostic.php sous un nom aléatoire dans var/, à envoyer par SFTP

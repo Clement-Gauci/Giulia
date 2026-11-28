@@ -20,7 +20,9 @@
  *      moitié écrit), suppression de var/cache/prod, puis de ce qui ne sert
  *      plus ;
  *   5. fin de maintenance : la première visite reconstruit le cache et met
- *      la base à niveau ; contrôle des pages principales.
+ *      la base à niveau ; contrôle des pages principales ;
+ *   6. si tout répond : nettoyage automatique (seuls restent la copie de
+ *      retour arrière de ce déploiement et le build courant).
  *   En cas d'erreur après l'étape 3, le site RESTE en maintenance (page
  *   propre) et le retour arrière est indiqué.
  *
@@ -248,7 +250,15 @@ foreach (['/', '/nos-pizzas', '/contact', '/admin/connexion', '/api/status'] as 
     printf("%s %s %d\n", $code === 200 ? '✔' : '✖', $path, $code);
     $ok = $ok && $code === 200;
 }
-echo $ok
-    ? "\n✔ Déploiement terminé. Vérifier la version de PHP et l'état sur /admin/systeme.\n"
-    : "\n✖ Une page ne répond pas : retour arrière possible depuis $work/www.\n";
-exit($ok ? 0 : 1);
+if (!$ok) {
+    // Échec : rien n'est nettoyé, toutes les copies de retour arrière restent.
+    echo "\n✖ Une page ne répond pas : retour arrière possible depuis $work/www.\n";
+    exit(1);
+}
+
+// Succès : on ne garde que la copie de retour arrière de CE déploiement et le
+// build courant ; copies, simulations et builds plus anciens sont effacés.
+step('7. Nettoyage');
+passthru(sprintf('%s %s --garder=%s', escapeshellarg(PHP_BINARY), escapeshellarg(__DIR__ . '/nettoyer-deploiements.php'), escapeshellarg($stamp)));
+echo "\n✔ Déploiement terminé. Vérifier la version de PHP et l'état sur /admin/systeme.\n";
+exit(0);
