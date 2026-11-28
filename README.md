@@ -15,7 +15,7 @@ base se met à niveau toute seule à la première visite, et l'entretien
 ```sh
 git switch main && git pull --ff-only   # 1. le code à mettre en ligne, commité
 make simulation                         # 2. facultatif : liste des changements, rien n'est écrit
-make deploy                             # 3. sauvegarde de www/, envoi, nouveau code servi, ménage, contrôle
+make deploy                             # 3. suite complète (refus si rouge), sauvegarde de www/, envoi, contrôle
 ```
 
 Puis, sur le site : 4. se connecter au dashboard (`/admin`) avec l'adresse
