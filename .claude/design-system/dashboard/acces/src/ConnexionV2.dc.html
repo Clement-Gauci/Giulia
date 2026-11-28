@@ -182,7 +182,7 @@ body{margin:0}
             <label class="ui-field" for="code-b3">
               <span class="ui-label">Code de vérification</span>
               <input class="ui-input ui-input--code" id="code-b3" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="204851" aria-invalid="true" aria-describedby="code-b3-err">
-              <span class="ui-error" id="code-b3-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>Code incorrect. 4 essais restants.</span>
+              <span class="ui-error" id="code-b3-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>{{errB3}}</span>
             </label>
             <label class="ui-check" for="remember-b3">
               <input id="remember-b3" type="checkbox">
@@ -227,7 +227,7 @@ body{margin:0}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"etat":{"editor":"enum","options":["a1", "a1c", "a2", "a3", "a4", "b1", "b1c", "b2", "b3", "b4", "c1"],"default":"a1"},"fond":{"editor":"enum","options":["maille","points","uni"],"default":"maille"},"logo":{"editor":"enum","options":["dessus","dedans"],"default":"dessus"},"carteMobile":{"editor":"enum","options":["non","oui"],"default":"non"},"etape":{"editor":"enum","options":["non","oui"],"default":"non"},"hauteur":{"editor":"int","default":844,"min":400,"max":2000},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"etat":{"editor":"enum","options":["a1", "a1c", "a2", "a3", "a4", "b1", "b1c", "b2", "b3", "b3d", "b4", "c1"],"default":"a1"},"fond":{"editor":"enum","options":["maille","points","uni"],"default":"maille"},"logo":{"editor":"enum","options":["dessus","dedans"],"default":"dessus"},"carteMobile":{"editor":"enum","options":["non","oui"],"default":"non"},"etape":{"editor":"enum","options":["non","oui"],"default":"non"},"hauteur":{"editor":"int","default":844,"min":400,"max":2000},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   renderVals() {
     const etat = (this.state && this.state.etat) || this.props.etat || 'a1';
@@ -240,6 +240,7 @@ class Component extends DCLogic {
       b1c: 'Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.',
       b2: 'Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.',
       b3: 'Après 5 essais, la connexion est suspendue 15 minutes.',
+      b3d: 'Après 5 essais, la connexion est suspendue 15 minutes.',
       b4: 'Un nouveau code annule le précédent.',
       c1: 'Besoin d’aide ? Appelez la pizzeria au 02 85 52 87 42.'
     };
@@ -251,6 +252,8 @@ class Component extends DCLogic {
       goA1: go('a1'), goA1c: go('a1c'), goB1: go('b1'), goB1c: go('b1c'), goB2: go('b2')
     };
     ["a1", "a1c", "a2", "a3", "a4", "b1", "b1c", "b2", "b3", "b4", "c1"].forEach((e) => { v['is' + e.charAt(0).toUpperCase() + e.slice(1)] = e === etat; });
+    v.isB3 = etat === 'b3' || etat === 'b3d';
+    v.errB3 = etat === 'b3d' ? 'Code incorrect. Dernier essai avant une suspension de 15 minutes.' : 'Code incorrect. 4 essais restants.';
     return v;
   }
 }

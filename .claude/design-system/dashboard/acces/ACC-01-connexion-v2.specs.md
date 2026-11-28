@@ -40,7 +40,7 @@ Au-dessus : carte sur `ui-canvas`, dégradé maillé atténué, champs 40px et t
 
 Titre / description de la carte :
 - A* : « Connexion » / « Saisissez votre adresse e-mail pour recevoir un code de connexion. »
-- B1, B1c, B2, B3 : « Vérifiez vos e-mails » / « Si **{adresse}** est autorisée, un code à 6 chiffres vient d’y être envoyé. »
+- B1, B1c, B2, B3, B3d : « Vérifiez vos e-mails » / « Si **{adresse}** est autorisée, un code à 6 chiffres vient d’y être envoyé. »
 - B4 : « Code expiré » / « Pour **{adresse}**. »
 - C1 : « Connexion suspendue » / « Trop de tentatives incorrectes pour cette adresse ou cet appareil. »
 
@@ -54,7 +54,8 @@ Titre / description de la carte :
 | B1 Code envoyé | champ « Code de vérification » ; case « Rester connecté 90 jours » / « Sur cet appareil uniquement. » (décochée) ; liens « Renvoyer le code » · « Changer d’adresse » | « Se connecter » | Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables. |
 | B1c Vérification | champ et case en lecture seule | occupé : « Vérification… » | idem B1 |
 | B2 Code renvoyé | alerte neutre « **Nouveau code envoyé.** Le précédent ne fonctionne plus. » ; « Renvoyer dans 0:45 » (compte à rebours 60 s, chiffres tabulaires) | « Se connecter » | idem B1 |
-| B3 Code incorrect | champ `aria-invalid`, erreur « Code incorrect. N essais restants. » (N = 4 à 1, `role="alert"`) | « Se connecter » | Après 5 essais, la connexion est suspendue 15 minutes. |
+| B3 Code incorrect | champ `aria-invalid`, erreur « Code incorrect. N essais restants. » (N = 4 à 2) ; au dernier essai (N = 1) : « Code incorrect. Dernier essai avant une suspension de 15 minutes. » (`role="alert"`) | « Se connecter » | Après 5 essais, la connexion est suspendue 15 minutes. |
+| B3d Dernier essai | comme B3, erreur « Code incorrect. Dernier essai avant une suspension de 15 minutes. » | « Se connecter » | Après 5 essais, la connexion est suspendue 15 minutes. |
 | B4 Code expiré | alerte avertissement « **Ce code n’est plus valable.** Un code expire 10 minutes après son envoi. » ; lien « Changer d’adresse » | « Recevoir un nouveau code » (→ B2) | Un nouveau code annule le précédent. |
 | C1 Suspendue | alerte erreur « **Réessayez à HH:MM.** Par sécurité, aucun code ne peut être demandé pendant 15 minutes. » | contour « Retour au site » (→ /) | Besoin d’aide ? Appelez la pizzeria au 02 85 52 87 42. |
 
@@ -82,7 +83,7 @@ défaut ; renvoi possible après 60 s ; pas de mot de passe, pas d'inscription, 
 
 Captures du vrai écran à **375px** et **1280px**, comparées à la planche ; écarts classés bloquant ou mineur.
 
-- [ ] Les 11 états sont atteignables et conformes (textes exacts ci-dessus, aucune variante).
+- [ ] Les 12 états (dont B3d, dernier essai) sont atteignables et conformes (textes exacts ci-dessus, aucune variante).
 - [ ] Mobile : formulaire nu sur fond blanc, pas de carte ; ordinateur : carte sur fond gris clair et dégradé atténué.
 - [ ] Mot-signe et pastille « Admin » au-dessus de la carte, aucune pastille d'étape.
 - [ ] Bouton principal en aplat noir, touche « ↵ » visible seulement à partir de 640px.

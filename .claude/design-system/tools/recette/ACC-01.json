@@ -207,6 +207,53 @@
       ]
     },
     {
+      "id": "B3d",
+      "label": "Code incorrect, dernier essai",
+      "how": "Saisir 000000 quatre fois.",
+      "demo": "/admin/_recette/connexion/b3d",
+      "path": "/admin/connexion",
+      "steps": [
+        {
+          "fill": "form[data-step=email] input[type=email]",
+          "value": "{email}"
+        },
+        {
+          "submit": "form[data-step=email]"
+        },
+        {
+          "waitFor": "form[data-step=code]"
+        },
+        {
+          "fill": "form[data-step=code] input[name=code]",
+          "value": "000000"
+        },
+        {
+          "submit": "form[data-step=code]"
+        },
+        {
+          "fill": "form[data-step=code] input[name=code]",
+          "value": "000000"
+        },
+        {
+          "submit": "form[data-step=code]"
+        },
+        {
+          "fill": "form[data-step=code] input[name=code]",
+          "value": "000000"
+        },
+        {
+          "submit": "form[data-step=code]"
+        },
+        {
+          "fill": "form[data-step=code] input[name=code]",
+          "value": "000000"
+        },
+        {
+          "submit": "form[data-step=code]"
+        }
+      ]
+    },
+    {
       "id": "B4",
       "label": "Code expiré",
       "how": "Attendre 10 minutes après l’envoi (ou le mode démonstration).",

@@ -3,7 +3,7 @@
   "code": "ACC-01",
   "version": "v2",
   "status": "Validé v2 · 28/11/2026",
-  "intro": "Page /admin/connexion, 11 états en mobile (390px) et sur ordinateur (1280px). Choix retenus : 1A dégradé maillé atténué sur ordinateur, 2B formulaire nu sur mobile, 3A mot-signe au-dessus de la carte, 6A sans pastille d'étape. Specs et checklist d'acceptation : ACC-01-connexion-v2.specs.md.",
+  "intro": "Page /admin/connexion, 12 états en mobile (390px) et sur ordinateur (1280px). Choix retenus : 1A dégradé maillé atténué sur ordinateur, 2B formulaire nu sur mobile, 3A mot-signe au-dessus de la carte, 6A sans pastille d'étape. Specs et checklist d'acceptation : ACC-01-connexion-v2.specs.md.",
   "component": "src/ConnexionV2.dc.html",
   "tokens_css": "../tokens.css",
   "components_css": "../components.css",
@@ -131,9 +131,23 @@
         "logoDessus": true,
         "authClass": "ui-auth--fond-maille",
         "note": "Après 5 essais, la connexion est suspendue 15 minutes.",
-        "showBack": true
+        "showBack": true,
+        "errB3": "Code incorrect. 4 essais restants."
       },
-      "spec": "Message « Code incorrect. N essais restants. » (N = 4 à 1), role=alert. Au 5e échec : C1."
+      "spec": "Message « Code incorrect. N essais restants. » (N = 4 à 2) ; au dernier essai (N = 1) : « Code incorrect. Dernier essai avant une suspension de 15 minutes. » role=alert. Au 5e échec : C1."
+    },
+    {
+      "id": "B3d",
+      "label": "Code incorrect, dernier essai",
+      "vals": {
+        "isB3": true,
+        "logoDessus": true,
+        "authClass": "ui-auth--fond-maille",
+        "note": "Après 5 essais, la connexion est suspendue 15 minutes.",
+        "showBack": true,
+        "errB3": "Code incorrect. Dernier essai avant une suspension de 15 minutes."
+      },
+      "spec": "4e échec (N = 1) : « Code incorrect. Dernier essai avant une suspension de 15 minutes. » role=alert. Au 5e échec : C1."
     },
     {
       "id": "B4",
