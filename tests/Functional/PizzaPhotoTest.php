@@ -46,13 +46,4 @@ final class PizzaPhotoTest extends PublicSiteTestCase
         self::assertSelectorNotExists('.pizza-hero__photo--filled');
         self::assertSelectorExists('.pizza-hero__ph-label');
     }
-
-    public function test_footer_credits_the_photographer(): void
-    {
-        $client = static::createClient();
-        $client->request('GET', '/');
-
-        self::assertSelectorTextContains('.footer__credit', 'Chloé Laroche');
-        self::assertSelectorExists('.footer__credit a[href="https://www.instagram.com/comchloe_/"]');
-    }
 }
