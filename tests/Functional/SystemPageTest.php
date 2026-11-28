@@ -46,7 +46,7 @@ final class SystemPageTest extends PublicSiteTestCase
         self::assertSelectorExists('.gd-row[data-level="ok"]');
         self::assertSelectorTextContains('main', 'PHP ' . PHP_VERSION);
         self::assertSelectorTextContains('main', 'Aucune sauvegarde pour l\'instant');
-        self::assertSelectorExists('.gd-sidebar a[href="/admin/systeme"][aria-current="page"]');
+        self::assertSelectorExists('.ui-sidebar a[href="/admin/systeme"][aria-current="page"]');
     }
 
     public function test_the_latest_backup_can_be_downloaded(): void

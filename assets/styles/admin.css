@@ -1,3 +1,11 @@
+/* Feuille du dashboard : design system (copie de .claude/design-system,
+   make design), puis mise en page de l'application. Écrans pas encore portés
+   en composants ui-* : règles gd-* plus bas, à retirer au fur et à mesure. */
+@import './admin/fonts.css';
+@import './admin/tokens.css';
+@import './admin/components.css';
+@import './admin/base.css';
+
 /* =========================================================================
    Giulia — dashboard (/admin) : connexion, accueil.
    Direction B « Clair premium », portée depuis les planches de

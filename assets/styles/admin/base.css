@@ -5,3 +5,5 @@ html, body { margin: 0; }
 .ui-auth, .ui-app { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; }
 /* « ← Retour au site » sous la carte de connexion (style en ligne des planches). */
 .ui-auth-back { align-self: center; color: var(--ui-muted-foreground); }
+/* Frise de la journée du bloc « Aujourd'hui » (style en ligne de la planche ACC-02). */
+.ui-feature-timeline { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }

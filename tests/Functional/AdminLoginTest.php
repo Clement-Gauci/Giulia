@@ -115,7 +115,7 @@ final class AdminLoginTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('[data-user]', self::ALLOWED);
         self::assertSelectorTextContains('h1', 'Bonjour hello@giulia-pizza-gorges.fr');
-        self::assertSelectorCount(4, '.gd-row[aria-disabled="true"]');
+        self::assertSelectorCount(9, '.ui-tile[aria-disabled="true"]');
         self::assertSelectorExists('form[action="/admin/deconnexion"][method="post"] input[name="_csrf_token"]');
     }
 
@@ -332,7 +332,7 @@ final class AdminLoginTest extends WebTestCase
         self::assertResponseStatusCodeSame(Response::HTTP_METHOD_NOT_ALLOWED);
 
         $this->client->request('GET', '/admin');
-        $this->client->submitForm('Se déconnecter');
+        $this->client->submit($this->client->getCrawler()->filter('form[action="/admin/deconnexion"] button[aria-label="Se déconnecter"]')->form());
         self::assertResponseRedirects('/admin/connexion');
         self::assertBrowserNotHasCookie('REMEMBERME', '/admin');
 

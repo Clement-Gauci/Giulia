@@ -2,11 +2,9 @@
 // back-office ne charge ni le CSS du site public, ni les mesures d'audience —
 // on ne suit pas l'activité de l'équipe. Pas de Stimulus non plus : quelques
 // comportements en JS natif suffisent, et tout fonctionne sans eux.
-import './styles/admin/fonts.css';
-import './styles/admin/tokens.css';
-import './styles/admin/components.css';
-import './styles/admin/base.css';
-// Écrans pas encore portés en composants ui-* (accueil, Système) : gd-*.
+// Une seule feuille importée : elle charge le design system par @import. Les
+// imports de cette entrée apparaissent dans l'importmap de TOUTES les pages,
+// site public compris : en ajouter changerait son HTML.
 import './styles/admin.css';
 
 const formatDelay = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -70,5 +68,25 @@ for (const form of document.querySelectorAll('form[data-busy-label]')) {
         }
         for (const input of form.querySelectorAll('input:not([type=hidden]):not([type=checkbox])')) input.readOnly = true;
         for (const box of form.querySelectorAll('input[type=checkbox]')) box.addEventListener('click', (e) => e.preventDefault());
+    });
+}
+
+// Menu mobile (pattern Application) : tiroir ouvert par le bouton de la barre
+// du haut, fermé par le voile, le bouton de fermeture ou Échap ; le focus
+// entre dans le tiroir et revient au bouton.
+const app = document.querySelector('[data-app]');
+if (app) {
+    const opener = app.querySelector('[data-menu-open]');
+    const sidebar = app.querySelector('.ui-sidebar');
+    const setOpen = (open) => {
+        app.classList.toggle('is-menu-open', open);
+        opener?.setAttribute('aria-expanded', String(open));
+        if (open) sidebar?.querySelector('a, button')?.focus();
+        else opener?.focus();
+    };
+    opener?.addEventListener('click', () => setOpen(true));
+    for (const closer of app.querySelectorAll('[data-menu-close]')) closer.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && app.classList.contains('is-menu-open')) setOpen(false);
     });
 }
