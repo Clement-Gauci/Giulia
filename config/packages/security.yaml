@@ -40,4 +40,7 @@ security:
     access_control:
         # L'écran de connexion vit sous /admin : il doit rester ouvert.
         - { path: ^/admin/connexion, roles: PUBLIC_ACCESS }
+        # Démonstration des écrans (recette visuelle) : route définie en dev
+        # seulement (config/routes/dev), introuvable ailleurs.
+        - { path: ^/admin/_recette/, roles: PUBLIC_ACCESS }
         - { path: ^/admin, roles: ROLE_ADMIN }

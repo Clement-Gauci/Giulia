@@ -1,0 +1,6 @@
+# Démonstration des écrans du dashboard pour la recette visuelle du designer
+# (tools/recette). Chargé en dev SEULEMENT : la route n'existe pas en prod.
+admin_recette:
+    path: /admin/_recette/{ecran}/{etat}
+    controller: App\Recette\RecetteController
+    methods: [GET]

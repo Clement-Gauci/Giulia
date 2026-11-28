@@ -48,8 +48,8 @@
 
 {% block body %}
 {% from _self import svg %}
-{% set email = app.user.userIdentifier %}
-{% set health = admin_health() %}
+{% set email = demo_email ?? app.user.userIdentifier %}
+{% set health = demo_health ?? admin_health() %}
 <div class="ui ui-app{% if home|default(false) %} ui-home{% endif %}" data-app>
     <header class="ui-topbar">
         <button class="ui-icon-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="ui-sidebar" data-menu-open>{{ svg(icons.menu) }}</button>

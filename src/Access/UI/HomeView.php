@@ -47,7 +47,7 @@ final readonly class HomeView
 
         $closure = $calendar->activeOn($now);
         if ($closure !== null) {
-            $reopening = $this->reopening($calendar, $schedule, $now);
+            $reopening = $this->reopening($calendar, $schedule, $now, fullDate: true);
 
             return [
                 'state' => 'conges',
@@ -79,7 +79,7 @@ final readonly class HomeView
         $next = self::nextClosureText($calendar->nextAfter($now));
         $timeline = array_map(fn (TimeRange $r) => [
             'left' => self::percent($r->openMinute()),
-            'width' => self::percent($r->closeMinute()) - self::percent($r->openMinute()),
+            'width' => round(self::percent($r->closeMinute()) - self::percent($r->openMinute()), 2),
         ], $ranges);
         $aria = sprintf('Ouvert %s, il est %s', implode(' et ', array_map(static fn (TimeRange $r) => 'de ' . self::hm($r->openMinute()) . ' à ' . self::hm($r->closeMinute()), $ranges)), self::hm($minute));
 
@@ -137,7 +137,7 @@ final readonly class HomeView
     }
 
     /** « samedi à 10:00 », « mardi 29 décembre à 10:00 » au-delà d'une semaine. */
-    private function reopening(ClosureCalendar $calendar, WeeklySchedule $schedule, \DateTimeImmutable $now): ?string
+    private function reopening(ClosureCalendar $calendar, WeeklySchedule $schedule, \DateTimeImmutable $now, bool $fullDate = false): ?string
     {
         $day = $calendar->nextOpeningDay($schedule, $now);
         if ($day === null) {
@@ -146,6 +146,7 @@ final readonly class HomeView
         $first = $schedule->rangesFor(Weekday::fromDate($day))[0];
         $days = (int) $now->setTime(0, 0)->diff($day)->days;
         $when = match (true) {
+            $fullDate => self::longDate($day),
             $days === 1 => 'demain',
             $days < 7 => mb_strtolower(Weekday::fromDate($day)->label()),
             default => self::longDate($day),

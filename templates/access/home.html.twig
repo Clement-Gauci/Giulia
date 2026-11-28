@@ -12,7 +12,7 @@
 
 {% block content %}
 {% from 'admin/_app.html.twig' import svg %}
-{% set email = app.user.userIdentifier %}
+{% set email = demo_email ?? app.user.userIdentifier %}
 <div class="ui-page-head">
     <div>
         {# Aucun prénom n'est stocké : on salue l'adresse connectée. #}

@@ -5,12 +5,15 @@
     États : email (A1-A4), code (B1-B3), expired (B4), blocked (C1). Les états
     « en cours » (A1c, B1c) sont posés par admin.js à l'envoi du formulaire.
     Les attributs data-step, data-notice et data-error servent aux tests.
+    busy (recette seulement) : rend directement l'état « en cours ».
 #}
 
 {% block title step == 'blocked' ? 'Connexion suspendue' : 'Connexion' %}
 
 {% block body %}
 {% set type = notice.type ?? null %}
+{% set busy = busy|default(false) %}
+{% set spinner %}{{ include('admin/ui/_icon.html.twig', {name: 'spinner', class: 'ui-spinner'}) }}{% endset %}
 {% set titles = {
     email: ['Connexion', 'Saisissez votre adresse e-mail pour recevoir un code de connexion.'],
     code: ['Vérifiez vos e-mails', null],
@@ -54,7 +57,7 @@
                 <form class="ui-form" method="post" action="{{ path('admin_login_request') }}" data-step="email" data-busy-label="Envoi du code…" novalidate>
                     <label class="ui-field" for="email">
                         <span class="ui-label">Adresse e-mail</span>
-                        <input class="ui-input" id="email" name="email" type="email" value="{{ email }}" required autofocus
+                        <input class="ui-input" id="email" name="email" type="email" value="{{ email }}" required autofocus{% if busy %} readonly{% endif %}
                                autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr"
                                {%- if invalid %} aria-invalid="true" aria-describedby="email-error"{% endif %}>
                         {% if invalid %}
@@ -65,6 +68,8 @@
                     {% if type == 'too_many_requests' %}
                         <button class="ui-btn ui-btn--primary ui-btn--block" type="submit" disabled
                                 data-retry-at="{{ notice.retry_at|date('U') }}" data-retry-label="Recevoir un code">Réessayer à {{ notice.retry_at|date('H:i', 'Europe/Paris') }}</button>
+                    {% elseif busy %}
+                        <button class="ui-btn ui-btn--primary ui-btn--block is-loading" type="submit" aria-busy="true">{{ spinner }}Envoi du code…</button>
                     {% else %}
                         <button class="ui-btn ui-btn--primary ui-btn--block" type="submit">Recevoir un code<kbd class="ui-kbd" aria-hidden="true">↵</kbd></button>
                     {% endif %}
@@ -77,18 +82,22 @@
                         {# maxlength 9 : un code collé « 204 815 » ou « 204-815 » doit tenir
                            en entier ; admin.js n'en garde que les chiffres. #}
                         <input class="ui-input ui-input--code" id="code" name="code" type="text" required autofocus
-                               inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="9" placeholder="000000"
+                               inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="9" placeholder="000000"{% if busy %} value="{{ code|default('') }}" readonly{% endif %}
                                {%- if type == 'wrong' %} value="{{ notice.entered ?? '' }}" aria-invalid="true" aria-describedby="code-error"{% endif %}>
                         {% if type == 'wrong' %}
                             <span class="ui-error" id="code-error" role="alert" data-error="code">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{% if notice.attempts_left > 1 %}Code incorrect. {{ notice.attempts_left }} essais restants.{% else %}Code incorrect. Dernier essai avant une suspension de 15 minutes.{% endif %}</span>
                         {% endif %}
                     </label>
                     <label class="ui-check" for="remember">
-                        <input id="remember" name="_remember_me" type="checkbox" value="on">
+                        <input id="remember" name="_remember_me" type="checkbox" value="on"{% if busy %} disabled{% endif %}>
                         <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
                     </label>
                     <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-                    <button class="ui-btn ui-btn--primary ui-btn--block" type="submit">Se connecter<kbd class="ui-kbd" aria-hidden="true">↵</kbd></button>
+                    {% if busy %}
+                        <button class="ui-btn ui-btn--primary ui-btn--block is-loading" type="submit" aria-busy="true">{{ spinner }}Vérification…</button>
+                    {% else %}
+                        <button class="ui-btn ui-btn--primary ui-btn--block" type="submit">Se connecter<kbd class="ui-kbd" aria-hidden="true">↵</kbd></button>
+                    {% endif %}
                     <div class="ui-form-row">
                         {# Même formulaire, autre destination : le jeton CSRF suit. #}
                         <button class="ui-btn ui-btn--link" type="submit" formaction="{{ path('admin_login_resend') }}" formnovalidate
@@ -111,8 +120,8 @@
         </main>
 
         {% if step == 'blocked' %}
-            {% set e = establishment() %}
-            <p class="ui-auth-note">Besoin d’aide ? Appelez la pizzeria au <a href="tel:{{ e.legalPhoneHref ?? e.phoneHref }}">{{ e.legalPhone ?? e.phone }}</a>.</p>
+            {% set phone = demo_phone ?? establishment().legalPhone %}
+            <p class="ui-auth-note">Besoin d’aide ? Appelez la pizzeria au <a href="tel:{{ phone|replace({' ': ''}) }}">{{ phone }}</a>.</p>
         {% else %}
             <p class="ui-auth-note">{{ note }}</p>
             <a class="ui-btn ui-btn--link ui-auth-back" href="{{ path('home') }}">← Retour au site</a>
