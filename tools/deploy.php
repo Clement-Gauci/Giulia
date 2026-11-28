@@ -163,7 +163,7 @@ $mirror = static function (bool $delete) use ($build, $dry): string {
     $commands = [];
     foreach (SYNCED_DIRS as $dir) {
         $excludes = $dir === 'public' ? " -x '^menu\\.pdf$' -x '^media/'" : '';
-        $commands[] = sprintf('mirror -R --no-perms --parallel=4%s%s%s %s %s/%s', $dry, $delete ? ' --delete' : '', $excludes, escapeshellarg("$build/$dir"), REMOTE, $dir);
+        $commands[] = sprintf('mirror -R --verbose=1 --no-perms --parallel=4%s%s%s %s %s/%s', $dry, $delete ? ' --delete' : '', $excludes, escapeshellarg("$build/$dir"), REMOTE, $dir);
     }
 
     return implode("\n", $commands);
@@ -195,8 +195,9 @@ if ($confirm) {
     $commands .= sprintf("\nrm -r -f %s/var/cache/prod", REMOTE);
 }
 $out = lftp($host, $commands);
-// En simulation, lftp écrit « get -O … » ; en réel, « Transferring file ».
-$sent = $confirm ? substr_count($out, 'Transferring file') : preg_match_all('/^get /m', $out);
+// --verbose=1 : lftp annonce chaque envoi (« Transferring file ») et chaque
+// suppression (« Removing old … »), en simulation comme en réel.
+$sent = substr_count($out, 'Transferring file');
 printf("· %d fichier(s) envoyé(s)%s\n", $sent, $confirm ? '' : ' (simulation)');
 echo '· fichiers de la racine : ' . implode(', ', ROOT_FILES) . ", .env.local\n";
 echo $confirm ? "✔ var/cache/prod supprimé\n" : "· var/cache/prod serait supprimé\n";
@@ -212,7 +213,7 @@ if ($confirm) {
     }
 }
 $out = lftp($host, $commands);
-printf("· %d fichier(s) supprimé(s) dans les dossiers synchronisés%s\n", preg_match_all('/^rm /m', $out), $confirm ? '' : ' (simulation)');
+printf("· %d élément(s) supprimé(s) dans les dossiers synchronisés%s\n", preg_match_all('/^Removing old (file|directory)/m', $out), $confirm ? '' : ' (simulation)');
 echo '· restes supprimés : ' . implode(', ', [...OBSOLETE_DIRS, ...OBSOLETE_FILES]) . "\n";
 file_put_contents("$work/journal.txt", $out);
 
