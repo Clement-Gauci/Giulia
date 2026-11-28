@@ -10,6 +10,13 @@ final class DoctrineAnnouncementStore implements AnnouncementStoreInterface
 {
     public function __construct(private EntityManagerInterface $em) {}
 
+    public function current(): ?AnnouncementSettings
+    {
+        $e = $this->em->find(AnnouncementEntity::class, AnnouncementEntity::ID);
+
+        return $e === null ? null : new AnnouncementSettings($e->active, $e->title, $e->text, $e->startsOn, $e->endsOn);
+    }
+
     public function save(AnnouncementSettings $announcement, \DateTimeImmutable $at, string $by): void
     {
         $entity = $this->em->find(AnnouncementEntity::class, AnnouncementEntity::ID);

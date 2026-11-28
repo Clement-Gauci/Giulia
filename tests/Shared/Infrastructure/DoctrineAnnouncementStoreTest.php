@@ -24,6 +24,15 @@ final class DoctrineAnnouncementStoreTest extends DatabaseTestCase
         self::assertInstanceOf(SaveAnnouncement::class, self::getContainer()->get(SaveAnnouncement::class));
     }
 
+    public function test_the_current_announcement_is_readable_for_the_screen(): void
+    {
+        $current = (new DoctrineAnnouncementStore($this->em))->current();
+
+        self::assertFalse($current->active);
+        self::assertSame('Fermeture estivale ☀️', $current->title);
+        self::assertNull($current->from);
+    }
+
     public function test_a_saved_announcement_is_traced_and_shown_within_its_period(): void
     {
         $clock = new FrozenClock(new \DateTimeImmutable('2026-12-24 12:00', new \DateTimeZone('Europe/Paris')));
