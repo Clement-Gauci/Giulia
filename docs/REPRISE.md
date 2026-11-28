@@ -6,6 +6,10 @@ production, budget disque, accès au dashboard) : ce document dit comment le
 système tient, où il peut casser, et quoi faire. Écrit le 28 novembre 2026
 (commit `0f08d84`).
 
+> ⚠ **Avant toute autre chose** : Symfony 8.1 n'a plus de correctifs de
+> sécurité depuis janvier 2027. Première action : montée en 8.4 LTS
+> (section 7).
+
 ## 1. Vue d'ensemble
 
 Site vitrine de **Giulia, pizzeria napolitaine à Gorges** (accueil, carte, une
@@ -190,13 +194,17 @@ Avec consentement, seul Google Analytics est chargé.
 
 ## 7. Ce qui vieillira
 
-- **Symfony 8.1 : fin de vie en janvier 2027** (`php bin/console about`).
-  Plus aucun correctif de sécurité au-delà. Monter en **8.2** (`extra.symfony.require` et
-  contraintes `8.1.*` → `8.2.*` dans `composer.json`, puis `composer update`),
-  puis en **8.4 LTS** dès sa sortie
-  (novembre 2027, correctifs de sécurité jusqu'en novembre 2031 selon le
-  calendrier Symfony) pour être tranquille plusieurs années. La suite de tests
-  et le golden master (section 8) disent si le rendu a bougé.
+- **Symfony 8.1 : FIN DE VIE EN JANVIER 2027** (`php bin/console about`).
+  Après cette date, plus aucun correctif de sécurité. Maintenir la 8.1 est un
+  choix assumé à la cession : dans un projet sans maintenance, personne
+  n'appliquerait les correctifs d'une version intermédiaire (la 8.2 n'est
+  elle-même suivie que jusqu'en juillet 2027).
+  **Première action de quiconque reprend le site : monter en Symfony 8.4 LTS**
+  (sortie prévue en novembre 2027, correctifs de sécurité jusqu'en novembre
+  2031 selon le calendrier Symfony). Remplacer `8.1.*` par `8.4.*` dans
+  `composer.json` (dépendances et `extra.symfony.require`), puis
+  `composer update`, corriger les dépréciations, et laisser la suite de tests
+  et le golden master (section 8) dire si le rendu a bougé.
 - **PHP 8.5** : support actif jusqu'à fin 2027, sécurité jusqu'à fin 2029
   (php.net/supported-versions). OVH finira par imposer une version plus
   récente : changer `deploy/www/.ovhconfig`, lancer les tests avec cette
