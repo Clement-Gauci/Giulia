@@ -9,14 +9,20 @@
  *
  * Séquence réelle :
  *   1. sauvegarde locale complète de www/ (var/deploiements/<date>/), notre
- *      retour arrière ;
+ *      retour arrière ; contrôle de la place : le pic pendant l'envoi doit
+ *      tenir sous le quota ;
  *   2. .env.local du serveur : DATABASE_URL passé en SQLite si besoin, clés
  *      manquantes ajoutées ; seuls les noms de clés sont affichés ;
- *   3. envoi sans suppression : l'ancien code reste servi jusque-là ;
- *   4. suppression de var/cache/prod : le nouveau code est servi, la base se
- *      met à niveau à la première visite ;
- *   5. seconde passe avec suppression de ce qui ne sert plus ;
- *   6. contrôle : les pages principales répondent.
+ *   3. maintenance : www/maintenance.html puis le nouveau www/.htaccess ;
+ *      toutes les pages répondent 503 avec une page statique, sans PHP :
+ *      l'ancien code n'est plus exécuté pendant qu'on le remplace ;
+ *   4. envoi, chaque fichier écrit à part puis renommé (jamais de fichier à
+ *      moitié écrit), suppression de var/cache/prod, puis de ce qui ne sert
+ *      plus ;
+ *   5. fin de maintenance : la première visite reconstruit le cache et met
+ *      la base à niveau ; contrôle des pages principales.
+ *   En cas d'erreur après l'étape 3, le site RESTE en maintenance (page
+ *   propre) et le retour arrière est indiqué.
  *
  * Jamais touchés : var/ (hors var/cache/prod), public/menu.pdf, public/media/.
  */
@@ -37,6 +43,9 @@ const OBSOLETE_DIRS = ['assets', 'bin', 'photos', 'translations'];
 const OBSOLETE_FILES = ['importmap.php', 'symfony.lock', 'composer.lock'];
 const SQLITE_URL = 'DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db"';
 const SITE = 'https://giulia-pizza-gorges.fr';
+const QUOTA = 100 * 1048576;
+/** Marge gardée sous le quota pendant l'envoi. */
+const MARGIN = 5 * 1048576;
 
 $root = dirname(__DIR__);
 $confirm = in_array('--confirmer', $argv, true);
@@ -52,9 +61,15 @@ function step(string $title): void
     echo "\n── $title\n";
 }
 
+$maintenance = false;
+
 function fail(string $message): never
 {
+    global $maintenance, $work;
     fwrite(STDERR, "✖ $message\n");
+    if ($maintenance) {
+        fwrite(STDERR, "  Le site reste en maintenance (page « Un instant… »). Retour arrière : renvoyer $work/www tel quel,\n  puis supprimer www/maintenance.html. Ou corriger, puis relancer make deploy CONFIRMER=1.\n");
+    }
     exit(1);
 }
 
@@ -62,7 +77,9 @@ function fail(string $message): never
 function lftp(string $host, string $commands): string
 {
     $script = tempnam(sys_get_temp_dir(), 'giulia-lftp-');
-    file_put_contents($script, "set cmd:fail-exit yes\nset net:max-retries 2\nset net:timeout 30\nset sftp:auto-confirm no\nopen sftp://$host\n$commands\n");
+    // xfer:use-temp-file : chaque fichier est écrit sous un nom temporaire
+    // (.in.*) puis renommé ; le site ne lit jamais un fichier à moitié écrit.
+    file_put_contents($script, "set cmd:fail-exit yes\nset net:max-retries 2\nset net:timeout 30\nset sftp:auto-confirm no\nset xfer:use-temp-file yes\nset xfer:temp-file-name .in.*\nopen sftp://$host\n$commands\n");
     exec(sprintf('lftp -f %s 2>&1', escapeshellarg($script)), $output, $code);
     unlink($script);
     if ($code !== 0) {
@@ -80,6 +97,10 @@ if ($hasLftp !== 0) {
 // 0. Le build du dernier commit.
 exec('git -C ' . escapeshellarg($root) . ' rev-parse --short HEAD', $head);
 $commit = $head[0] ?? '';
+exec('git -C ' . escapeshellarg($root) . ' rev-parse --abbrev-ref HEAD', $branch);
+if ($confirm && ($branch[0] ?? '') !== 'main') {
+    fail('Un vrai déploiement part de main (branche actuelle : ' . ($branch[0] ?? '?') . ').');
+}
 $build = "$root/var/build/$commit";
 if (!is_dir($build)) {
     fail("Pas de build pour le commit $commit : lancer « make build ».");
@@ -97,6 +118,16 @@ if ($confirm) {
     echo "✔ Copie complète dans $work/www (retour arrière : la renvoyer telle quelle).\n";
 } else {
     echo "· serait copié dans $work/www\n";
+}
+
+// Place : pendant l'envoi, le nouveau phar (temporaire) coexiste un instant
+// avec l'ancien, et les nouveaux fichiers avec les anciens.
+$used = (int) trim(explode("\t", trim(lftp($host, 'du -s -b .')))[0]);
+$added = (int) filesize("$build/vendor/vendor.phar") + 5 * 1048576;
+$peak = $used + $added;
+printf("· place du compte : %.1f Mo ; pic estimé pendant l'envoi : %.1f Mo sur %d Mo\n", $used / 1048576, $peak / 1048576, QUOTA / 1048576);
+if ($peak > QUOTA - MARGIN) {
+    fail(sprintf('Pas assez de marge sur le quota pour envoyer sans risque (%.1f Mo estimés).', $peak / 1048576));
 }
 
 // 2. .env.local du serveur.
@@ -126,7 +157,7 @@ if (!str_starts_with($after->entries['DATABASE_URL']['value'] ?? '', 'sqlite:'))
     fail('DATABASE_URL n\'est toujours pas SQLite : arrêt.');
 }
 
-// 3 à 5. Envoi en deux passes.
+// 3 à 5. Maintenance, envoi en deux passes, fin de maintenance.
 $dry = $confirm ? '' : ' --dry-run';
 $mirror = static function (bool $delete) use ($build, $dry): string {
     $commands = [];
@@ -138,30 +169,39 @@ $mirror = static function (bool $delete) use ($build, $dry): string {
     return implode("\n", $commands);
 };
 
-step('3. Envoi (sans suppression)');
+step('3. Maintenance');
+if ($confirm) {
+    // La page d'abord, puis la règle qui l'active (nouveau .htaccess).
+    lftp($host, sprintf("put %s -o %s/maintenance.html\nput %s -o %s/.htaccess", escapeshellarg(dirname(__DIR__) . '/deploy/maintenance.html'), REMOTE, escapeshellarg("$build/.htaccess"), REMOTE));
+    $maintenance = true;
+    exec(sprintf('curl -s -o /dev/null -w %%{http_code} %s', escapeshellarg(SITE . '/')), $res);
+    if ((int) end($res) !== 503) {
+        fail('La page de maintenance ne répond pas (code ' . end($res) . ') : arrêt avant tout envoi.');
+    }
+    echo "✔ Site en maintenance (503, page statique).\n";
+} else {
+    echo "· www/maintenance.html puis le nouveau www/.htaccess seraient posés : 503 partout\n";
+}
+
+step('4. Envoi');
 $commands = $mirror(false);
 if ($confirm) {
     foreach (ROOT_FILES as $file) {
-        $commands .= sprintf("\nput %s -o %s/%s", escapeshellarg("$build/$file"), REMOTE, $file);
+        if ($file !== '.htaccess') {
+            $commands .= sprintf("\nput %s -o %s/%s", escapeshellarg("$build/$file"), REMOTE, $file);
+        }
     }
     $commands .= sprintf("\nput %s -o %s/.env.local", escapeshellarg($envLocal), REMOTE);
+    $commands .= sprintf("\nrm -r -f %s/var/cache/prod", REMOTE);
 }
 $out = lftp($host, $commands);
 // En simulation, lftp écrit « get -O … » ; en réel, « Transferring file ».
 $sent = $confirm ? substr_count($out, 'Transferring file') : preg_match_all('/^get /m', $out);
 printf("· %d fichier(s) envoyé(s)%s\n", $sent, $confirm ? '' : ' (simulation)');
-file_put_contents("$work/journal-envoi.txt", $out);
 echo '· fichiers de la racine : ' . implode(', ', ROOT_FILES) . ", .env.local\n";
+echo $confirm ? "✔ var/cache/prod supprimé\n" : "· var/cache/prod serait supprimé\n";
+file_put_contents("$work/journal-envoi.txt", $out);
 
-step('4. Nouveau code servi');
-if ($confirm) {
-    lftp($host, sprintf('rm -r -f %s/var/cache/prod', REMOTE));
-    echo "✔ var/cache/prod supprimé : la première visite le reconstruit et met la base à niveau.\n";
-} else {
-    echo "· var/cache/prod serait supprimé\n";
-}
-
-step('5. Suppression de ce qui ne sert plus');
 $commands = $mirror(true);
 if ($confirm) {
     foreach (OBSOLETE_DIRS as $dir) {
@@ -175,6 +215,15 @@ $out = lftp($host, $commands);
 printf("· %d fichier(s) supprimé(s) dans les dossiers synchronisés%s\n", preg_match_all('/^rm /m', $out), $confirm ? '' : ' (simulation)');
 echo '· restes supprimés : ' . implode(', ', [...OBSOLETE_DIRS, ...OBSOLETE_FILES]) . "\n";
 file_put_contents("$work/journal.txt", $out);
+
+step('5. Fin de maintenance');
+if ($confirm) {
+    lftp($host, sprintf('rm %s/maintenance.html', REMOTE));
+    $maintenance = false;
+    echo "✔ Maintenance levée : la première visite reconstruit le cache et met la base à niveau.\n";
+} else {
+    echo "· www/maintenance.html serait supprimé\n";
+}
 
 // 6. Contrôle.
 step('6. Contrôle');

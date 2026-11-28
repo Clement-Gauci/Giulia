@@ -4,7 +4,19 @@
     # Forcer HTTPS (méthode recommandée par OVH sur l'hébergement mutualisé)
     RewriteCond %{SERVER_PORT} 80
     RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+    # Maintenance pendant un déploiement (make deploy) : tant que
+    # www/maintenance.html existe, toutes les pages répondent 503 avec cette
+    # page statique, sans passer par PHP.
+    RewriteRule ^maintenance\.html$ - [L]
+    RewriteCond %{DOCUMENT_ROOT}/maintenance.html -f
+    RewriteRule ^ - [R=503,L]
+
     RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+ErrorDocument 503 /maintenance.html
+<IfModule mod_headers.c>
+    Header always set Retry-After "120" "expr=%{REQUEST_STATUS} == 503"
 </IfModule>
 # Ne jamais servir les fichiers sensibles s'ils étaient demandés directement
 <FilesMatch "^\.(env|ovhconfig)">
