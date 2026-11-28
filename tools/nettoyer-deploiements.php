@@ -5,13 +5,20 @@
  * (var/build/<commit> et son atelier) et la dernière copie de retour arrière
  * (var/deploiements/<date>). Tout le reste de ces deux dossiers est effacé.
  *
- *   php tools/nettoyer-deploiements.php [--racine=<dossier du projet>]
+ *   php tools/nettoyer-deploiements.php [--garder=<copie>] [--racine=<dossier du projet>]
+ *
+ * --garder : nom de la copie à garder (make deploy passe celle qu'il vient de
+ * faire) ; sans lui, la plus récente.
  */
 
 declare(strict_types=1);
 
 $root = dirname(__DIR__);
+$keep = null;
 foreach (array_slice($argv, 1) as $arg) {
+    if (str_starts_with($arg, '--garder=')) {
+        $keep = basename(substr($arg, strlen('--garder=')));
+    }
     if (str_starts_with($arg, '--racine=')) {
         $root = substr($arg, strlen('--racine=')); // pour les tests
     }
@@ -64,10 +71,13 @@ foreach (dirsByAge("$root/var/build") as $dir) {
     }
 }
 
-// Copies de retour arrière : la plus récente.
+// Copies de retour arrière : celle demandée, sinon la plus récente.
 $copies = dirsByAge("$root/var/deploiements");
-array_pop($copies);
+$keep ??= $copies === [] ? null : basename(end($copies));
 foreach ($copies as $dir) {
+    if (basename($dir) === $keep) {
+        continue;
+    }
     $freed += remove($root, $dir);
     $removed[] = 'var/deploiements/' . basename($dir);
 }

@@ -2,6 +2,7 @@
 // back-office ne charge ni le CSS du site public, ni les mesures d'audience —
 // on ne suit pas l'activité de l'équipe. Pas de Stimulus non plus : quelques
 // comportements en JS natif suffisent, et tout fonctionne sans eux.
+// Une seule feuille importée (voir admin.css).
 import './styles/admin.css';
 
 const formatDelay = (seconds) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
@@ -44,4 +45,46 @@ for (const button of document.querySelectorAll('[data-retry-at]')) {
         button.disabled = false;
         button.textContent = button.dataset.retryLabel;
     }, Math.max(0, wait));
+}
+
+// Envoi en cours (états A1c et B1c) : bouton occupé, saisie figée, pas de
+// double envoi. Le serveur reste seul juge ; sans JS, le formulaire marche.
+const spinner = '<svg class="ui-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.22-8.56"></path></svg>';
+for (const form of document.querySelectorAll('form[data-busy-label]')) {
+    form.addEventListener('submit', (event) => {
+        if (form.dataset.busy) {
+            event.preventDefault();
+            return;
+        }
+        form.dataset.busy = '1';
+        const submitter = event.submitter ?? form.querySelector('.ui-btn--primary');
+        const button = submitter?.classList.contains('ui-btn--primary') ? submitter : form.querySelector('.ui-btn--primary');
+        if (button) {
+            button.classList.add('is-loading');
+            button.setAttribute('aria-busy', 'true');
+            button.innerHTML = spinner + form.dataset.busyLabel;
+        }
+        for (const input of form.querySelectorAll('input:not([type=hidden]):not([type=checkbox])')) input.readOnly = true;
+        for (const box of form.querySelectorAll('input[type=checkbox]')) box.addEventListener('click', (e) => e.preventDefault());
+    });
+}
+
+// Menu mobile (pattern Application) : tiroir ouvert par le bouton de la barre
+// du haut, fermé par le voile, le bouton de fermeture ou Échap ; le focus
+// entre dans le tiroir et revient au bouton.
+const app = document.querySelector('[data-app]');
+if (app) {
+    const opener = app.querySelector('[data-menu-open]');
+    const sidebar = app.querySelector('.ui-sidebar');
+    const setOpen = (open) => {
+        app.classList.toggle('is-menu-open', open);
+        opener?.setAttribute('aria-expanded', String(open));
+        if (open) sidebar?.querySelector('a, button')?.focus();
+        else opener?.focus();
+    };
+    opener?.addEventListener('click', () => setOpen(true));
+    for (const closer of app.querySelectorAll('[data-menu-close]')) closer.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && app.classList.contains('is-menu-open')) setOpen(false);
+    });
 }

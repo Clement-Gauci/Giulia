@@ -17,19 +17,22 @@ use App\Maintenance\Infrastructure\EnvSynchronizer;
 
 $root = dirname(__DIR__);
 $clean = false;
+$local = false;
 foreach (array_slice($argv, 1) as $arg) {
     if ($arg === '--nettoyer') {
         $clean = true;
+    } elseif ($arg === '--local') {
+        $local = true;
     } elseif (str_starts_with($arg, '--dossier=')) {
         $root = substr($arg, strlen('--dossier=')); // pour les tests
     } else {
-        fwrite(STDERR, "Usage : php bin/env-sync.php [--nettoyer]\n");
+        fwrite(STDERR, "Usage : php bin/env-sync.php [--local] [--nettoyer]\n");
         exit(2);
     }
 }
 
 try {
-    $lines = (new EnvSynchronizer())->sync("$root/.env.local.dist", "$root/.env.local", "$root/.env", $clean);
+    $lines = (new EnvSynchronizer())->sync("$root/.env.local.dist", "$root/.env.local", "$root/.env", $clean, $local);
 } catch (\Throwable $e) {
     fwrite(STDERR, '✖ ' . $e->getMessage() . PHP_EOL);
     exit(1);

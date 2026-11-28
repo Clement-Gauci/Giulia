@@ -34,7 +34,7 @@ final class SystemPageTest extends PublicSiteTestCase
         self::assertResponseRedirects('/admin/connexion');
     }
 
-    public function test_it_shows_the_same_checks_as_the_console(): void
+    public function test_it_shows_the_site_health_in_plain_words(): void
     {
         $client = static::createClient();
         $this->logIn($client);
@@ -42,11 +42,11 @@ final class SystemPageTest extends PublicSiteTestCase
         $client->request('GET', '/admin/systeme');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('h1', 'Système');
-        self::assertSelectorExists('.gd-row[data-level="ok"]');
-        self::assertSelectorTextContains('main', 'PHP ' . PHP_VERSION);
-        self::assertSelectorTextContains('main', 'Aucune sauvegarde pour l\'instant');
-        self::assertSelectorExists('.gd-sidebar a[href="/admin/systeme"][aria-current="page"]');
+        self::assertSelectorTextContains('h1', 'Santé du site');
+        self::assertSelectorExists('.sys-check[data-level="ok"]');
+        self::assertSelectorTextContains('main', PHP_VERSION);
+        self::assertSelectorTextContains('.sys-backup', 'Aucune sauvegarde pour l’instant');
+        self::assertSelectorExists('.ui-sidebar a[href="/admin/systeme"][aria-current="page"]');
     }
 
     public function test_the_latest_backup_can_be_downloaded(): void

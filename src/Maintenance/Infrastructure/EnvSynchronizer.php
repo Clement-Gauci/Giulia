@@ -19,17 +19,33 @@ namespace App\Maintenance\Infrastructure;
  */
 final class EnvSynchronizer
 {
-    /** @return list<string> lignes de compte rendu */
-    public function sync(string $distPath, string $localPath, string $defaultsPath, bool $clean = false): array
+    /** Valeurs d'un .env.local créé sur un poste de développement (le .dist reste le modèle de production). */
+    private const LOCAL_VALUES = ['APP_ENV' => 'dev', 'MAILER_DSN' => 'null://null'];
+
+    /**
+     * @param bool $local poste de développement : un .env.local créé reçoit
+     *                    APP_ENV=dev, MAILER_DSN=null://null et une APP_SECRET aléatoire
+     *
+     * @return list<string> lignes de compte rendu
+     */
+    public function sync(string $distPath, string $localPath, string $defaultsPath, bool $clean = false, bool $local = false): array
     {
         if (!is_file($distPath)) {
             throw new \RuntimeException(sprintf('Modèle introuvable : %s', $distPath));
         }
 
         if (!is_file($localPath)) {
-            copy($distPath, $localPath);
+            $content = (string) file_get_contents($distPath);
+            if ($local) {
+                foreach (self::LOCAL_VALUES + ['APP_SECRET' => bin2hex(random_bytes(32))] as $key => $value) {
+                    $content = (string) preg_replace('/^' . $key . '=.*$/m', $key . '=' . $value, $content, 1);
+                }
+            }
+            file_put_contents($localPath, $content);
 
-            return [sprintf('✔ %s créé à partir de %s : renseignez ses valeurs.', basename($localPath), basename($distPath))];
+            return [$local
+                ? sprintf('✔ %s créé pour le développement (APP_ENV=dev, e-mails non envoyés, clé secrète générée).', basename($localPath))
+                : sprintf('✔ %s créé à partir de %s : renseignez ses valeurs.', basename($localPath), basename($distPath))];
         }
 
         $dist = EnvFile::fromFile($distPath);

@@ -29,8 +29,9 @@ telle quelle). Il ne touche jamais à `var/` (base, sauvegardes), à
 modifié que pour passer `DATABASE_URL` en SQLite et y ajouter les clés
 nouvelles, sans afficher aucune valeur. Builds et copies s'accumulent dans
 `var/build/` et `var/deploiements/` (ces copies contiennent le `.env.local` du
-serveur) : une semaine après un déploiement réussi, `make
-nettoyer-deploiements` ne garde que le dernier build et la dernière copie.
+serveur) : après chaque déploiement réussi, seuls restent la copie de ce
+déploiement et le build courant (nettoyage automatique ; en cas d'échec,
+rien n'est effacé).
 
 Pour vérifier l'hébergement lui-même (version de PHP, extensions, écriture),
 `make diagnostic` prépare une page autonome à envoyer, ouvrir puis supprimer.

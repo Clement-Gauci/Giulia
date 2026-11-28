@@ -16,7 +16,7 @@ DEPLOY_HOST ?= ovh-giulia
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install env verifier db tests build deploy simulation nettoyer-deploiements acces sauvegarde entretien diagnostic
+.PHONY: help install env verifier db design tests build deploy simulation nettoyer-deploiements acces sauvegarde entretien diagnostic
 
 help: ## Affiche cette aide
 	@echo "Commandes disponibles (make <commande>) :"
@@ -30,12 +30,12 @@ install: ## Installe le poste : dépendances, .env.local, base et contenus, asse
 	@# Un cache construit avec les anciennes dépendances fausserait la suite.
 	$(CONSOLE) cache:clear --env=dev --quiet
 	$(CONSOLE) cache:clear --env=test --quiet
-	$(PHP) bin/env-sync.php
+	$(PHP) bin/env-sync.php --local
 	$(MAKE) --no-print-directory db
 	$(CONSOLE) importmap:install
 
 env: ## Crée ou complète .env.local depuis .env.local.dist (NETTOYER=1 : commente les clés obsolètes)
-	@$(PHP) bin/env-sync.php $(if $(NETTOYER),--nettoyer)
+	@$(PHP) bin/env-sync.php --local $(if $(NETTOYER),--nettoyer)
 
 verifier: ## Vérifie la configuration, PHP, les fichiers et la base de ce poste
 	@$(CONSOLE) app:verifier
@@ -43,6 +43,9 @@ verifier: ## Vérifie la configuration, PHP, les fichiers et la base de ce poste
 db: ## Applique les migrations, puis reprend les contenus si la base est vide
 	$(CONSOLE) doctrine:migrations:migrate --no-interaction --allow-no-migration
 	$(CONSOLE) app:contenus:importer --si-vide
+
+design: ## Recopie le CSS du design system du dashboard dans assets/styles/admin
+	@$(PHP) tools/design-sync.php
 
 # --- Mise en production ----------------------------------------------------------
 
@@ -60,7 +63,7 @@ deploy: tests build ## Met en ligne le dernier commit de main, seulement si la s
 simulation: build ## Simule make deploy : rien n'est écrit sur le serveur, liste des changements
 	@$(PHP) tools/deploy.php --simulation --hote=$(DEPLOY_HOST)
 
-nettoyer-deploiements: ## Ne garde que le dernier build et la dernière copie de retour arrière (var/)
+nettoyer-deploiements: ## Ne garde que le dernier build et la dernière copie (fait tout seul après chaque make deploy réussi)
 	@$(PHP) tools/nettoyer-deploiements.php
 
 diagnostic: ## Prépare tools/diagnostic.php sous un nom aléatoire dans var/, à envoyer par SFTP

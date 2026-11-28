@@ -1,27 +1,66 @@
-{% extends 'access/_shell.html.twig' %}
+{#
+    ACC-02 Accueil v2 (.claude/design-system/dashboard/acces/ACC-02-accueil-v2.*) :
+    bloc « Aujourd'hui » (3/5), bloc « Pizza du moment » (2/5), puis les
+    rubriques groupées comme la navigation.
+#}
+{% extends 'admin/_app.html.twig' %}
 
 {% block title 'Accueil' %}
 
 {% set current = 'home' %}
+{% set home = true %}
 
 {% block content %}
-{% from 'access/_shell.html.twig' import svg %}
-                <div class="gd-page-head">
-                    {# Aucun prénom n'est stocké : on salue l'adresse connectée. #}
-                    <h1>Bonjour <span class="gd-page-head-email">{{ email }}</span></h1>
-                    <p>Mettez à jour ce qu'affiche le site giulia-pizza-gorges.fr.</p>
-                </div>
+{% from 'admin/_app.html.twig' import svg %}
+{% set email = demo_email ?? app.user.userIdentifier %}
+<div class="ui-page-head">
+    <div>
+        {# Aucun prénom n'est stocké : on salue l'adresse connectée. #}
+        <h1>Bonjour <span>{{ email }}</span></h1>
+        <p>Mettez à jour ce qu’affiche giulia-pizza-gorges.fr.</p>
+    </div>
+    <a class="ui-btn ui-btn--outline ui-btn--sm" href="{{ path('home') }}">{{ svg(icons.site) }}Voir le site</a>
+</div>
 
-                <section class="gd-section">
-                    <h2 class="gd-section-title">Rubriques</h2>
-                    <div class="gd-list">
-                        {% for rubric in rubrics %}
-                            <div class="gd-row" aria-disabled="true">
-                                <span class="gd-row-icon">{{ svg(rubric.icon) }}</span>
-                                <span class="gd-row-text"><span class="gd-row-title">{{ rubric.title }}</span><span class="gd-row-desc">{{ rubric.hint }}</span></span>
-                                <span class="gd-badge">Bientôt</span>
-                            </div>
-                        {% endfor %}
-                    </div>
-                </section>
+<div class="ui-bento">
+    <a class="ui-feature ui-feature--today{% if today.state == 'conges' %} is-conges{% endif %}" href="{{ path('admin_home') }}"
+       aria-label="{{ today.state == 'conges' ? today.label : 'Aujourd’hui' }} : {{ today.title }}. Gérer les horaires" data-today="{{ today.state }}">
+        <span class="ui-feature-label"><span class="ui-x-dot{% if today.state != 'open' %} is-off{% endif %}" aria-hidden="true"></span>{{ today.label }}</span>
+        <h2 class="ui-feature-title">{{ today.title }}</h2>
+        <p class="ui-feature-text">{{ today.text }}</p>
+        {% if today.slots is not empty %}
+            <div class="ui-feature-timeline">
+                <div class="ui-dayline" role="img" aria-label="{{ today.aria }}">
+                    {% for slot in today.slots %}<span style="left: {{ slot.left }}%; width: {{ slot.width }}%;"></span>{% endfor %}
+                    {% if today.now is not null %}<i style="left: {{ today.now }}%;"></i>{% endif %}
+                </div>
+                <div class="ui-dayline-legend"><span>8:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>24:00</span></div>
+            </div>
+        {% endif %}
+    </a>
+    {% if special %}
+        <a class="ui-feature ui-feature--special{% if special.kind == 'signature' %} is-signature{% endif %}" href="{{ path('admin_home') }}"
+           aria-label="{{ special.label }} : {{ special.name }}" data-special="{{ special.kind }}">
+            <span class="ui-feature-label">{{ special.label }}</span>
+            <h2 class="ui-feature-title">{{ special.name }}</h2>
+            <p class="ui-feature-text">{{ special.text }}</p>
+            <div class="ui-feature-foot"><span class="ui-price-big">{{ special.price }}</span><span class="ui-btn ui-btn--glass">{% if special.kind == 'special' %}<span class="ui-x-dot" aria-hidden="true"></span>En ligne{% else %}Signature{% endif %}</span></div>
+        </a>
+    {% endif %}
+</div>
+
+{% for group in groups %}
+    <section class="ui-section">
+        <h2 class="ui-section-title">{{ group.label }}</h2>
+        <div class="ui-tiles">
+            {% for item in group.items %}
+                {% if item.route %}
+                    <a class="ui-tile" href="{{ path(item.route) }}" data-hue="{{ item.hue }}"><span class="ui-tile-icon">{{ svg(icons[item.key]) }}</span><span class="ui-tile-title">{{ item.title }}</span><span class="ui-tile-desc">{{ item.desc }}</span></a>
+                {% else %}
+                    <div class="ui-tile" aria-disabled="true" data-hue="{{ item.hue }}"><span class="ui-tile-icon">{{ svg(icons[item.key]) }}</span><span class="ui-tile-title">{{ item.title }}</span><span class="ui-badge">Bientôt</span><span class="ui-tile-desc">{{ item.desc }}</span></div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+{% endfor %}
 {% endblock %}

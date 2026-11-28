@@ -1,153 +1,132 @@
 {% extends 'access/_layout.html.twig' %}
 
+{#
+    ACC-01 Connexion v2 (.claude/design-system/dashboard/acces/ACC-01-connexion-v2.*).
+    États : email (A1-A4), code (B1-B3), expired (B4), blocked (C1). Les états
+    « en cours » (A1c, B1c) sont posés par admin.js à l'envoi du formulaire.
+    Les attributs data-step, data-notice et data-error servent aux tests.
+    busy (recette seulement) : rend directement l'état « en cours ».
+#}
+
 {% block title step == 'blocked' ? 'Connexion suspendue' : 'Connexion' %}
 
-{% macro icon(name) %}{{ include('access/_icon.html.twig', {name: name}) }}{% endmacro %}
-
 {% block body %}
-{% from _self import icon %}
 {% set type = notice.type ?? null %}
-{% set foot = {
-    email: ['shield', 'Un code à 6 chiffres, valable 10 minutes.'],
-    code: ['shield', type == 'wrong' ? 'Après 5 essais, la connexion est suspendue 15 minutes.' : 'Le code expire 10 minutes après son envoi.'],
-    expired: ['shield', 'Un code à 6 chiffres, valable 10 minutes.'],
-    blocked: ['shield', null],
+{% set busy = busy|default(false) %}
+{% set spinner %}{{ include('admin/ui/_icon.html.twig', {name: 'spinner', class: 'ui-spinner'}) }}{% endset %}
+{% set titles = {
+    email: ['Connexion', 'Saisissez votre adresse e-mail pour recevoir un code de connexion.'],
+    code: ['Vérifiez vos e-mails', null],
+    expired: ['Code expiré', null],
+    blocked: ['Connexion suspendue', 'Trop de tentatives incorrectes pour cette adresse ou cet appareil.'],
+} %}
+{% set note = {
+    email: 'Connexion sans mot de passe : un code à 6 chiffres, valable 10 minutes, vous est envoyé par e-mail.',
+    code: type == 'wrong' ? 'Après 5 essais, la connexion est suspendue 15 minutes.' : 'Le code expire 10 minutes après son envoi. Pensez à regarder dans les courriers indésirables.',
+    expired: 'Un nouveau code annule le précédent.',
+    blocked: null,
 }[step] %}
-<main class="gd gd-auth">
-    <div class="gd-auth-stack">
-        <div class="gd-card">
-            <div class="gd-card-body">
-                <div class="gd-auth-head">
-                    <img src="{{ asset('images/giulia-wordmark.png') }}" alt="Giulia">
-                    {% if step in ['email'] %}
-                        <span class="gd-step">Étape 1 sur 2</span>
-                        <div><h1>Connexion</h1><p>Accédez à l'espace d'administration de Giulia.</p></div>
-                    {% elseif step == 'code' %}
-                        <span class="gd-step">Étape 2 sur 2</span>
-                        <div><h1>Vérifiez vos e-mails</h1><p>Si <strong>{{ email }}</strong> est autorisée, un code à 6 chiffres vient d'y être envoyé.</p></div>
-                    {% elseif step == 'expired' %}
-                        <span class="gd-step">Étape 2 sur 2</span>
-                        <div><h1>Code expiré</h1><p>Pour <strong>{{ email }}</strong>.</p></div>
-                    {% else %}
-                        <div><h1>Connexion suspendue</h1><p>Trop de tentatives incorrectes pour cette adresse ou cet appareil.</p></div>
-                    {% endif %}
-                </div>
+<div class="ui ui-auth ui-auth--fond-maille">
+    <div class="ui-auth-bg" aria-hidden="true"></div>
+    <div class="ui-auth-stack">
+        <a class="ui-auth-brand" href="{{ path('home') }}"><img src="{{ asset('images/giulia-wordmark.png') }}" alt="Giulia"><span>Admin</span></a>
 
-                {% if type == 'logged_out' %}
-                    <div class="gd-alert gd-alert--success" role="status" data-notice="logged_out">
-                        {{ icon('check') }}
-                        <div><b>Vous êtes déconnecté.</b><p>Votre session est fermée sur cet appareil.</p></div>
-                    </div>
-                {% elseif type == 'too_many_requests' %}
-                    <div class="gd-alert gd-alert--warning" role="alert" data-notice="too_many_requests">
-                        {{ icon('clock') }}
-                        <div><b>Trop de demandes depuis cet appareil.</b><p>Patientez quelques minutes avant de demander un nouveau code.</p></div>
-                    </div>
-                {% elseif type == 'resent' %}
-                    <div class="gd-alert" role="status" data-notice="resent">
-                        {{ icon('resend') }}
-                        <div><b>Nouveau code envoyé.</b><p>Le précédent ne fonctionne plus.</p></div>
-                    </div>
-                {% elseif type == 'expired' %}
-                    <div class="gd-alert gd-alert--warning" role="alert" data-notice="expired">
-                        {{ icon('clock') }}
-                        <div><b>Ce code n'est plus valable.</b><p>Un code expire 10 minutes après son envoi.</p></div>
-                    </div>
-                {% endif %}
-
-                {% if step == 'email' %}
-                    <form class="gd-form" method="post" action="{{ path('admin_login_request') }}" data-step="email" novalidate>
-                        <label class="gd-field" for="email">
-                            <span class="gd-label">Adresse e-mail</span>
-                            <span class="gd-input-wrap">
-                                {{ icon('mail') }}
-                                <input class="gd-input gd-input--icon" id="email" name="email" type="email" value="{{ email }}" required autofocus
-                                       autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr"
-                                       {%- if invalid %} aria-invalid="true" aria-describedby="email-error"{% endif %}>
-                            </span>
-                            {% if invalid %}
-                                <span class="gd-error" id="email-error" data-error="email">
-                                    {{ icon('alert') }}
-                                    Adresse incomplète, par exemple prenom@exemple.fr.
-                                </span>
-                            {% endif %}
-                        </label>
-                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-                        {% if type == 'too_many_requests' %}
-                            <button class="gd-btn gd-btn--primary gd-btn--block" type="submit" disabled
-                                    data-retry-at="{{ notice.retry_at|date('U') }}" data-retry-label="Recevoir un code">Réessayer à {{ notice.retry_at|date('H:i') }}</button>
-                        {% else %}
-                            <button class="gd-btn gd-btn--primary gd-btn--block" type="submit">Recevoir un code<kbd class="gd-kbd" aria-hidden="true">↵</kbd></button>
-                        {% endif %}
-                    </form>
-                    {% if type != 'too_many_requests' and type != 'logged_out' %}
-                        <div class="gd-sep">Connexion sans mot de passe</div>
-                    {% endif %}
-
-                {% elseif step == 'code' %}
-                    <form class="gd-form" method="post" action="{{ path('admin_login_code') }}" data-step="code">
-                        <label class="gd-field" for="code">
-                            <span class="gd-label">Code de vérification</span>
-                            {# maxlength 9 : un code collé « 204 815 » ou « 204-815 » doit tenir
-                               en entier ; admin.js n'en garde que les chiffres. #}
-                            <input class="gd-input gd-input--code" id="code" name="code" type="text" required autofocus
-                                   inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="9" placeholder="000000"
-                                   {%- if type == 'wrong' %} value="{{ notice.entered ?? '' }}" aria-invalid="true" aria-describedby="code-error"{% endif %}>
-                            {% if type == 'wrong' %}
-                                <span class="gd-error" id="code-error" role="alert" data-error="code">
-                                    {{ icon('alert') }}
-                                    {% if notice.attempts_left > 1 %}
-                                        Code incorrect. {{ notice.attempts_left }} essais restants.
-                                    {% else %}
-                                        Code incorrect. Dernier essai avant une suspension de 15 minutes.
-                                    {% endif %}
-                                </span>
-                            {% endif %}
-                        </label>
-                        <label class="gd-check" for="remember">
-                            <input id="remember" name="_remember_me" type="checkbox" value="on">
-                            <span class="gd-check-text"><span class="gd-check-title">Rester connecté 90 jours</span><span class="gd-check-hint">Sur cet appareil uniquement.</span></span>
-                        </label>
-                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-                        <button class="gd-btn gd-btn--primary gd-btn--block" type="submit">Se connecter<kbd class="gd-kbd" aria-hidden="true">↵</kbd></button>
-                        <div class="gd-actions">
-                            {# Même formulaire, autre destination : le jeton CSRF suit. #}
-                            <button class="gd-link" type="submit" formaction="{{ path('admin_login_resend') }}" formnovalidate
-                                    {%- if type == 'resent' %} data-cooldown="45"{% endif %}>Renvoyer le code</button>
-                            <a class="gd-link" href="{{ path('admin_login_change') }}">Changer d'adresse</a>
-                        </div>
-                    </form>
-
+        <main class="ui-card">
+            <div class="ui-card-header">
+                <h1 class="ui-card-title">{{ titles[step][0] }}</h1>
+                {% if step == 'code' %}
+                    <p class="ui-card-desc">Si <strong>{{ email }}</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
                 {% elseif step == 'expired' %}
-                    <form class="gd-form" method="post" action="{{ path('admin_login_resend') }}" data-step="expired">
-                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
-                        <button class="gd-btn gd-btn--primary gd-btn--block" type="submit">Recevoir un nouveau code<kbd class="gd-kbd" aria-hidden="true">↵</kbd></button>
-                        <div class="gd-actions">
-                            <span></span>
-                            <a class="gd-link" href="{{ path('admin_login_change') }}">Changer d'adresse</a>
-                        </div>
-                    </form>
+                    <p class="ui-card-desc">Pour <strong>{{ email }}</strong>.</p>
+                {% else %}
+                    <p class="ui-card-desc">{{ titles[step][1] }}</p>
+                {% endif %}
+            </div>
 
-                {% else %}
-                    <div class="gd-alert gd-alert--danger" role="alert" data-step="blocked">
-                        {{ icon('lock') }}
-                        <div><b>Réessayez à {{ retry_at|date('H:i') }}.</b><p>Par sécurité, aucun code ne peut être demandé pendant 15 minutes.</p></div>
+            {% if type == 'logged_out' %}
+                <div class="ui-alert ui-alert--success" role="status" data-notice="logged_out">{{ include('admin/ui/_icon.html.twig', {name: 'check'}) }}<div class="ui-alert-title">Vous êtes déconnecté.</div><div class="ui-alert-desc">Votre session est fermée sur cet appareil.</div></div>
+            {% elseif type == 'too_many_requests' %}
+                <div class="ui-alert ui-alert--warning" role="alert" data-notice="too_many_requests">{{ include('admin/ui/_icon.html.twig', {name: 'clock'}) }}<div class="ui-alert-title">Trop de demandes depuis cet appareil.</div><div class="ui-alert-desc">Patientez quelques minutes avant de demander un nouveau code.</div></div>
+            {% elseif type == 'resent' %}
+                <div class="ui-alert" role="status" data-notice="resent">{{ include('admin/ui/_icon.html.twig', {name: 'resend'}) }}<div class="ui-alert-title">Nouveau code envoyé.</div><div class="ui-alert-desc">Le précédent ne fonctionne plus.</div></div>
+            {% elseif type == 'expired' %}
+                <div class="ui-alert ui-alert--warning" role="alert" data-notice="expired">{{ include('admin/ui/_icon.html.twig', {name: 'clock'}) }}<div class="ui-alert-title">Ce code n’est plus valable.</div><div class="ui-alert-desc">Un code expire 10 minutes après son envoi.</div></div>
+            {% endif %}
+
+            {% if step == 'email' %}
+                <form class="ui-form" method="post" action="{{ path('admin_login_request') }}" data-step="email" data-busy-label="Envoi du code…" novalidate>
+                    <label class="ui-field" for="email">
+                        <span class="ui-label">Adresse e-mail</span>
+                        <input class="ui-input" id="email" name="email" type="email" value="{{ email }}" required autofocus{% if busy %} readonly{% endif %}
+                               autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr"
+                               {%- if invalid %} aria-invalid="true" aria-describedby="email-error"{% endif %}>
+                        {% if invalid %}
+                            <span class="ui-error" id="email-error" data-error="email">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}Adresse incomplète, par exemple prenom@exemple.fr.</span>
+                        {% endif %}
+                    </label>
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                    {% if type == 'too_many_requests' %}
+                        <button class="ui-btn ui-btn--primary ui-btn--block" type="submit" disabled
+                                data-retry-at="{{ notice.retry_at|date('U') }}" data-retry-label="Recevoir un code">Réessayer à {{ notice.retry_at|date('H:i', 'Europe/Paris') }}</button>
+                    {% elseif busy %}
+                        <button class="ui-btn ui-btn--primary ui-btn--block is-loading" type="submit" aria-busy="true">{{ spinner }}Envoi du code…</button>
+                    {% else %}
+                        <button class="ui-btn ui-btn--primary ui-btn--block" type="submit">Recevoir un code<kbd class="ui-kbd" aria-hidden="true">↵</kbd></button>
+                    {% endif %}
+                </form>
+
+            {% elseif step == 'code' %}
+                <form class="ui-form" method="post" action="{{ path('admin_login_code') }}" data-step="code" data-busy-label="Vérification…">
+                    <label class="ui-field" for="code">
+                        <span class="ui-label">Code de vérification</span>
+                        {# maxlength 9 : un code collé « 204 815 » ou « 204-815 » doit tenir
+                           en entier ; admin.js n'en garde que les chiffres. #}
+                        <input class="ui-input ui-input--code" id="code" name="code" type="text" required autofocus
+                               inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="9" placeholder="000000"{% if busy %} value="{{ code|default('') }}" readonly{% endif %}
+                               {%- if type == 'wrong' %} value="{{ notice.entered ?? '' }}" aria-invalid="true" aria-describedby="code-error"{% endif %}>
+                        {% if type == 'wrong' %}
+                            <span class="ui-error" id="code-error" role="alert" data-error="code">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{% if notice.attempts_left > 1 %}Code incorrect. {{ notice.attempts_left }} essais restants.{% else %}Code incorrect. Dernier essai avant une suspension de 15 minutes.{% endif %}</span>
+                        {% endif %}
+                    </label>
+                    <label class="ui-check" for="remember">
+                        <input id="remember" name="_remember_me" type="checkbox" value="on"{% if busy %} disabled{% endif %}>
+                        <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+                    </label>
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                    {% if busy %}
+                        <button class="ui-btn ui-btn--primary ui-btn--block is-loading" type="submit" aria-busy="true">{{ spinner }}Vérification…</button>
+                    {% else %}
+                        <button class="ui-btn ui-btn--primary ui-btn--block" type="submit">Se connecter<kbd class="ui-kbd" aria-hidden="true">↵</kbd></button>
+                    {% endif %}
+                    <div class="ui-form-row">
+                        {# Même formulaire, autre destination : le jeton CSRF suit. #}
+                        <button class="ui-btn ui-btn--link" type="submit" formaction="{{ path('admin_login_resend') }}" formnovalidate
+                                {%- if type == 'resent' %} data-cooldown="60"{% endif %}>Renvoyer le code</button>
+                        <a class="ui-btn ui-btn--link" href="{{ path('admin_login_change') }}">Changer d’adresse</a>
                     </div>
-                    <a class="gd-btn gd-btn--secondary gd-btn--block" href="{{ path('home') }}">Retour au site</a>
-                {% endif %}
-            </div>
-            <div class="gd-card-foot">
-                {{ icon(foot[0]) }}
-                {% if step == 'blocked' %}
-                    {% set e = establishment() %}
-                    <span>Besoin d’aide ? Appelez la pizzeria au <a href="tel:{{ e.phoneHref }}">{{ e.phone }}</a>.</span>
-                {% else %}
-                    {{ foot[1] }}
-                {% endif %}
-            </div>
-        </div>
-        <a class="gd-back" href="{{ path('home') }}">← Retour au site</a>
+                </form>
+
+            {% elseif step == 'expired' %}
+                <form class="ui-form" method="post" action="{{ path('admin_login_resend') }}" data-step="expired" data-busy-label="Envoi du code…">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                    <button class="ui-btn ui-btn--primary ui-btn--block" type="submit">Recevoir un nouveau code<kbd class="ui-kbd" aria-hidden="true">↵</kbd></button>
+                    <div class="ui-form-row"><span></span><a class="ui-btn ui-btn--link" href="{{ path('admin_login_change') }}">Changer d’adresse</a></div>
+                </form>
+
+            {% else %}
+                <div class="ui-alert ui-alert--destructive" role="alert" data-step="blocked">{{ include('admin/ui/_icon.html.twig', {name: 'lock'}) }}<div class="ui-alert-title">Réessayez à {{ retry_at|date('H:i', 'Europe/Paris') }}.</div><div class="ui-alert-desc">Par sécurité, aucun code ne peut être demandé pendant 15 minutes.</div></div>
+                <a class="ui-btn ui-btn--outline ui-btn--block" href="{{ path('home') }}">Retour au site</a>
+            {% endif %}
+        </main>
+
+        {% if step == 'blocked' %}
+            {% set phone = demo_phone ?? establishment().legalPhone %}
+            <p class="ui-auth-note">Besoin d’aide ? Appelez la pizzeria au <a href="tel:{{ phone|replace({' ': ''}) }}">{{ phone }}</a>.</p>
+        {% else %}
+            <p class="ui-auth-note">{{ note }}</p>
+            <a class="ui-btn ui-btn--link ui-auth-back" href="{{ path('home') }}">← Retour au site</a>
+        {% endif %}
     </div>
-    <p class="gd-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
-</main>
+    <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
 {% endblock %}

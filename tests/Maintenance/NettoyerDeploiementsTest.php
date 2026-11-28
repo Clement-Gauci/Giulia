@@ -42,6 +42,14 @@ final class NettoyerDeploiementsTest extends TestCase
         self::assertStringContainsString('3 dossier(s) effacé(s)', $out[0]);
     }
 
+    public function test_the_copy_of_the_current_deployment_is_kept_whatever_its_date(): void
+    {
+        exec(sprintf('%s %s --racine=%s --garder=2026-11-28-001311', escapeshellarg(PHP_BINARY), escapeshellarg(dirname(__DIR__, 2) . '/tools/nettoyer-deploiements.php'), escapeshellarg($this->root)));
+
+        self::assertDirectoryExists("$this->root/var/deploiements/2026-11-28-001311");
+        self::assertDirectoryDoesNotExist("$this->root/var/deploiements/2026-12-02-090000");
+    }
+
     public function test_a_second_run_has_nothing_to_do(): void
     {
         $script = escapeshellarg(dirname(__DIR__, 2) . '/tools/nettoyer-deploiements.php');

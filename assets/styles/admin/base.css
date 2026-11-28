@@ -1,0 +1,16 @@
+/* Mise en page propre à l'application, hors design system (aucune couleur ni
+   valeur hors tokens.css). Les planches posent ces règles sur leurs cadres
+   d'aperçu (.ui-viewport) ; ici, c'est la fenêtre entière. */
+html, body { margin: 0; }
+.ui-auth, .ui-app { box-sizing: border-box; min-height: 100vh; min-height: 100dvh; }
+/* « ← Retour au site » sous la carte de connexion (style en ligne des planches). */
+.ui-auth-back { align-self: center; color: var(--ui-muted-foreground); }
+/* Frise de la journée du bloc « Aujourd'hui » (style en ligne de la planche ACC-02). */
+.ui-feature-timeline { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+/* SYS-01 : styles en ligne de la planche (largeur, colonne des groupes, pied de l'encart). */
+.ui-content-narrow-sys { max-width: 1080px; display: flex; flex-direction: column; gap: inherit; }
+.sys-groups { display: flex; flex-direction: column; gap: 12px; }
+.sys-note { margin: 0; }
+.sys-backup { display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid var(--ui-border); }
+.sys-backup > b { font-weight: 600; }
+.sys-group > summary { cursor: pointer; }
