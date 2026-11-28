@@ -30,12 +30,12 @@ install: ## Installe le poste : dépendances, .env.local, base et contenus, asse
 	@# Un cache construit avec les anciennes dépendances fausserait la suite.
 	$(CONSOLE) cache:clear --env=dev --quiet
 	$(CONSOLE) cache:clear --env=test --quiet
-	$(PHP) bin/env-sync.php
+	$(PHP) bin/env-sync.php --local
 	$(MAKE) --no-print-directory db
 	$(CONSOLE) importmap:install
 
 env: ## Crée ou complète .env.local depuis .env.local.dist (NETTOYER=1 : commente les clés obsolètes)
-	@$(PHP) bin/env-sync.php $(if $(NETTOYER),--nettoyer)
+	@$(PHP) bin/env-sync.php --local $(if $(NETTOYER),--nettoyer)
 
 verifier: ## Vérifie la configuration, PHP, les fichiers et la base de ce poste
 	@$(CONSOLE) app:verifier

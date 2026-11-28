@@ -59,6 +59,29 @@ final class EnvSynchronizerTest extends TestCase
         self::assertStringContainsString('créé', $report[0]);
     }
 
+    public function test_on_a_dev_machine_the_created_file_is_ready_for_development(): void
+    {
+        $report = (new EnvSynchronizer())->sync($this->dir . '/.env.local.dist', $this->dir . '/.env.local', $this->dir . '/.env', local: true);
+
+        $local = EnvFile::parse($this->local());
+        self::assertSame('dev', $local->entries['APP_ENV']['value']);
+        self::assertMatchesRegularExpression('/^[0-9a-f]{64}$/', $local->entries['APP_SECRET']['value']);
+        self::assertStringContainsString('développement', $report[0]);
+        self::assertStringContainsString('# obligatoire — environnement.', $this->local(), 'Les commentaires du modèle restent.');
+    }
+
+    public function test_with_the_real_template_a_fresh_install_sends_no_email_and_targets_the_dev_database(): void
+    {
+        copy(dirname(__DIR__, 2) . '/.env.local.dist', $this->dir . '/.env.local.dist');
+
+        (new EnvSynchronizer())->sync($this->dir . '/.env.local.dist', $this->dir . '/.env.local', $this->dir . '/.env', local: true);
+
+        $local = EnvFile::parse($this->local());
+        self::assertSame('dev', $local->entries['APP_ENV']['value']);
+        self::assertSame('null://null', $local->entries['MAILER_DSN']['value']);
+        self::assertSame('sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db', $local->entries['DATABASE_URL']['value'], 'Base var/data_dev.db.');
+    }
+
     public function test_it_adds_missing_keys_with_their_comment_and_example(): void
     {
         file_put_contents($this->dir . '/.env.local', "APP_ENV=prod\nAPP_SECRET=secret-de-prod\n");
