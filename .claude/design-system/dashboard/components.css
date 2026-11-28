@@ -772,3 +772,72 @@ a.ui-feature:hover { transform: translateY(-2px); }
 .ui-site-preview .sp-price { margin-top: 6px; font: 700 15px/1 var(--font-display); }
 .ui-photo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 @media (min-width: 1024px) { .ui-photo-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.hx-block.is-error { background: linear-gradient(180deg, #c8463a, var(--ui-destructive)); box-shadow: 0 2px 6px -2px rgba(180, 35, 24, .5); outline: 2px solid var(--ui-destructive); outline-offset: 2px; }
+.hx-row .ui-error { grid-column: 2 / 4; padding-bottom: 12px; }
+@media (max-width: 639px) { .hx-track { height: 44px; } .hx-block { top: 4px; bottom: 4px; } }
+.hx-edit .ui-input { width: 120px; }
+@media (max-width: 639px) {
+  .hx-block { font-size: 0; }
+  .hx-row .ui-error, .hx-row .hx-edit { grid-column: 1 / -1; grid-row: auto; }
+  .hx-row { grid-template-areas: "day menu" "track track" "extra extra"; }
+  .hx-row .ui-error { grid-area: extra; padding-bottom: 0; }
+  .hx-row .hx-edit { grid-area: extra; padding-bottom: 0; }
+}
+@media (max-width: 1023px) { .hx-layout .hx-recap { order: -1; } }
+/* CNT-03 : note affichée sous les horaires (ajout du 28/11) */
+.ui-note-tools { display: flex; align-items: center; gap: 8px; }
+.ui-note-tools .ui-btn { font-weight: 700; min-width: 32px; }
+.ui-site-note { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--site-card); border: 1px solid var(--site-border); color: var(--site-text); font: 400 14px/1.5 var(--font-body); }
+.ui-site-note svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--site-link); }
+.ui-site-note strong { color: var(--site-ink); font-weight: 700; }
+.ui-site-note.is-hidden { background: var(--ui-muted); border-color: transparent; color: var(--ui-muted-foreground); font-family: var(--font-ui); justify-content: center; }
+.ui-counter.is-over { color: var(--ui-destructive); font-weight: 500; }
+
+/* ───── SYS-01 Santé du site (à valider) ───── */
+.sys-hero { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: var(--ui-radius-xl); border: 1px solid var(--ui-border); background: var(--ui-background); box-shadow: var(--ui-shadow-sm); }
+.sys-hero-icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; }
+.sys-hero-icon svg { width: 24px; height: 24px; }
+.sys-hero.is-ok { background: radial-gradient(120% 140% at 0% 0%, var(--ui-success-subtle), var(--ui-background) 60%); }
+.sys-hero.is-ok .sys-hero-icon { background: var(--ui-success); color: #fff; }
+.sys-hero.is-warn { background: radial-gradient(120% 140% at 0% 0%, var(--ui-warning-subtle), var(--ui-background) 60%); }
+.sys-hero.is-warn .sys-hero-icon { background: var(--ui-warning); color: #fff; }
+.sys-hero.is-error { background: radial-gradient(120% 140% at 0% 0%, var(--ui-destructive-subtle), var(--ui-background) 60%); }
+.sys-hero.is-error .sys-hero-icon { background: var(--ui-destructive); color: #fff; }
+.sys-hero h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+.sys-hero p { margin: 2px 0 0; color: var(--ui-muted-foreground); }
+.sys-hero .ui-btn { margin-left: auto; }
+.sys-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.sys-group { border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); background: var(--ui-background); box-shadow: var(--ui-shadow-xs); overflow: hidden; }
+.sys-group > summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 14px 16px; cursor: pointer; font-weight: 600; }
+.sys-group > summary::-webkit-details-marker { display: none; }
+.sys-group > summary .sys-count { margin-left: auto; font-weight: 400; font-size: 13px; color: var(--ui-muted-foreground); }
+.sys-group > summary .sys-chev { width: 16px; height: 16px; color: var(--ui-muted-foreground); transition: transform var(--ui-fast) var(--ui-ease); }
+.sys-group[open] > summary .sys-chev { transform: rotate(90deg); }
+.sys-check { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; padding: 12px 16px; border-top: 1px solid var(--ui-border); }
+.sys-st { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; margin-top: 1px; }
+.sys-st svg { width: 14px; height: 14px; }
+.sys-st.ok { background: var(--ui-success-subtle); color: var(--ui-success); }
+.sys-st.warn { background: var(--ui-warning-subtle); color: var(--ui-warning); }
+.sys-st.error { background: var(--ui-destructive-subtle); color: var(--ui-destructive); }
+.sys-check b { font-weight: 500; }
+.sys-check .sys-val { font: 500 13px/20px var(--font-ui-mono); color: var(--ui-muted-foreground); text-align: right; white-space: nowrap; }
+.sys-check .sys-help { grid-column: 2 / 4; font-size: 13px; line-height: 18px; color: var(--ui-muted-foreground); }
+.sys-check .sys-help.is-warn { color: #7a3a07; } .sys-check .sys-help.is-error { color: var(--ui-destructive); }
+.sys-disk { display: flex; flex-direction: column; gap: 12px; padding: 20px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); background: var(--ui-background); box-shadow: var(--ui-shadow-xs); }
+.sys-disk h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.sys-disk-big { font: 600 28px/32px var(--font-ui); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.sys-disk-big small { font-size: 14px; font-weight: 400; color: var(--ui-muted-foreground); }
+.sys-bar { position: relative; display: flex; height: 14px; margin-top: 18px; border-radius: var(--ui-radius-full); background: var(--ui-muted); overflow: visible; }
+.sys-bar > span { height: 100%; }
+.sys-bar > span:first-child { border-radius: 999px 0 0 999px; }
+.sys-limit { position: absolute; top: -6px; bottom: -6px; width: 2px; background: var(--ui-foreground); }
+.sys-limit.is-75 { background: var(--ui-warning); }
+.sys-limit::after { content: "ménage 85"; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font: 500 11px/14px var(--font-ui-mono); color: var(--ui-foreground); white-space: nowrap; }
+.sys-limit.is-75::after { content: "75"; color: var(--ui-warning); }
+.sys-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.sys-legend li { display: flex; align-items: center; gap: 8px; }
+.sys-legend i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.sys-legend span { margin-left: auto; font: 500 12px/16px var(--font-ui-mono); color: var(--ui-muted-foreground); }
+@media (min-width: 1024px) { .sys-grid { grid-template-columns: minmax(0, 1fr) 340px; } }
+@media (max-width: 639px) { .sys-hero { flex-wrap: wrap; } .sys-hero .ui-btn { margin-left: 0; width: 100%; } }
+.sys-limit.is-75::after { top: auto; bottom: -18px; } .sys-bar { margin-bottom: 14px; }

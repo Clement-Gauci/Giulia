@@ -1,0 +1,576 @@
+HTTP 200
+Content-Type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giulia — Pizzeria napolitaine & pizzas à emporter à Gorges (Clisson, Nantes)</title>
+    <meta name="description" content="Giulia, pizzeria napolitaine à Gorges : vraies pizzas napolitaines à emporter en click & collect, tout près de Clisson et Nantes. Menu, horaires, avis et commande en ligne.">
+    <link rel="icon" href="/assets/images/giulia-EMPREINTE.png">
+    <meta name="ga-measurement-id" content="G-TEST00000">
+
+            <link rel="canonical" href="http://localhost/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Giulia">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Giulia — Pizzeria napolitaine & pizzas à emporter à Gorges (Clisson, Nantes)">
+    <meta property="og:description" content="Giulia, pizzeria napolitaine à Gorges : vraies pizzas napolitaines à emporter en click & collect, tout près de Clisson et Nantes. Menu, horaires, avis et commande en ligne.">
+    <meta property="og:url" content="http://localhost/">
+    <meta property="og:image" content="http://localhost/assets/images/giulia-EMPREINTE.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Giulia — Pizzeria napolitaine & pizzas à emporter à Gorges (Clisson, Nantes)">
+    <meta name="twitter:description" content="Giulia, pizzeria napolitaine à Gorges : vraies pizzas napolitaines à emporter en click & collect, tout près de Clisson et Nantes. Menu, horaires, avis et commande en ligne.">
+    <meta name="twitter:image" content="http://localhost/assets/images/giulia-EMPREINTE.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Giulia","url":"http://localhost","telephone":"+33285528742","servesCuisine":"Pizza napolitaine","priceRange":"€€","acceptsReservations":false,"image":"http://localhost/assets/images/giulia-EMPREINTE.png","hasMenu":"http://localhost/nos-pizzas","address":{"@type":"PostalAddress","addressCountry":"FR","streetAddress":"1 rue de la Cité des Sports, Route de Saint-Fiacre","postalCode":"44190","addressLocality":"Gorges"},"geo":{"@type":"GeoCoordinates","latitude":47.1002191,"longitude":-1.3070557},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"18:00","closes":"21:30"}],"sameAs":["https://www.instagram.com/giulia_pizza_gorges/","https://www.facebook.com/GiuliaPizzaGorges/"]}</script>
+        
+<link rel="stylesheet" href="/assets/styles/app-EMPREINTE.css">
+<link rel="stylesheet" href="/assets/vendor/leaflet/dist/leaflet.min-EMPREINTE.css">
+<script type="importmap" data-turbo-track="reload">
+{
+    "imports": {
+        "app": "/assets/app-EMPREINTE.js",
+        "/assets/stimulus_bootstrap.js": "/assets/stimulus_bootstrap-EMPREINTE.js",
+        "/assets/styles/app.css": "data:application/javascript,",
+        "/assets/analytics/analytics.js": "/assets/analytics/analytics-EMPREINTE.js",
+        "@symfony/stimulus-bundle": "/assets/@symfony/stimulus-bundle/loader-EMPREINTE.js",
+        "/assets/consent/consent.js": "/assets/consent/consent-EMPREINTE.js",
+        "@hotwired/stimulus": "/assets/vendor/@hotwired/stimulus/stimulus.index-EMPREINTE.js",
+        "/assets/@symfony/stimulus-bundle/controllers.js": "/assets/@symfony/stimulus-bundle/controllers-EMPREINTE.js",
+        "/assets/@symfony/ux-turbo/turbo_controller.js": "/assets/@symfony/ux-turbo/turbo_controller-EMPREINTE.js",
+        "/assets/@symfony/ux-turbo/mercure_stream_source_element.js": "/assets/@symfony/ux-turbo/mercure_stream_source_element-EMPREINTE.js",
+        "/assets/controllers/char_counter_controller.js": "/assets/controllers/char_counter_controller-EMPREINTE.js",
+        "/assets/controllers/contact_form_controller.js": "/assets/controllers/contact_form_controller-EMPREINTE.js",
+        "/assets/controllers/cookie_consent_controller.js": "/assets/controllers/cookie_consent_controller-EMPREINTE.js",
+        "/assets/controllers/live_status_controller.js": "/assets/controllers/live_status_controller-EMPREINTE.js",
+        "/assets/controllers/map_controller.js": "/assets/controllers/map_controller-EMPREINTE.js",
+        "/assets/controllers/pizza_slider_controller.js": "/assets/controllers/pizza_slider_controller-EMPREINTE.js",
+        "@hotwired/turbo": "/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js",
+        "leaflet": "/assets/vendor/leaflet/leaflet.index-EMPREINTE.js",
+        "leaflet/dist/leaflet.min.css": "data:application/javascript,",
+        "/assets/controllers/csrf_protection_controller.js": "/assets/controllers/csrf_protection_controller-EMPREINTE.js",
+        "admin": "/assets/admin-EMPREINTE.js",
+        "/assets/styles/admin.css": "data:application/javascript,document.head.appendChild(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'/assets/styles/admin-EMPREINTE.css'}))"
+    }
+}
+</script><script data-turbo-track="reload">
+if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (function () {
+    const script = document.createElement('script');
+    script.src = 'https://ga.jspm.io/npm:es-module-shims@1.10.0/dist/es-module-shims.js';
+    if (document.currentScript?.nonce) script.nonce = document.currentScript.nonce;
+    script.setAttribute('crossorigin', 'anonymous');
+    script.setAttribute('integrity', 'sha384-ie1x72Xck445i0j4SlNJ5W5iGeL3Dpa0zD48MZopgWsjNB/lt60SuG1iduZGNnJn');
+    script.setAttribute('data-turbo-track', 'reload');
+    document.head.appendChild(script);
+})();
+</script>
+<link rel="modulepreload" href="/assets/app-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/stimulus_bootstrap-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/analytics/analytics-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/loader-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/consent/consent-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/vendor/@hotwired/stimulus/stimulus.index-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/@symfony/stimulus-bundle/controllers-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/@symfony/ux-turbo/turbo_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/@symfony/ux-turbo/mercure_stream_source_element-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/char_counter_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/contact_form_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/cookie_consent_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/live_status_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/map_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/controllers/pizza_slider_controller-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js">
+<link rel="modulepreload" href="/assets/vendor/leaflet/leaflet.index-EMPREINTE.js">
+<script type="module" data-turbo-track="reload">import 'app';</script></head>
+<body>
+    <div class="page" data-controller="cookie-consent">
+        <div class="container">
+            <div class="topbar">
+    <a href="/" class="brand">
+        <img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia" class="brand__logo">
+        <span class="brand__kicker">Pizzeria napolitaine · Gorges</span>
+    </a>
+    <div class="badge badge--open"
+     data-controller="live-status" data-live-status-url-value="/api/status">
+    <span class="badge__dot"></span>
+    <span data-live-status-target="label">Ouvert</span>
+</div>
+
+</div>
+<nav class="nav">
+    <a href="/" aria-current="page">Accueil</a>
+    <a href="/nos-pizzas">Carte</a>
+    <a href="/contact">Contact</a>
+</nav>
+                        
+        <div class="hero">
+        <img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia — Pizzeria napolitaine à Gorges (Clisson, Nantes)" class="hero__logo">
+        <h1 class="hero__title">Giulia, pizzeria napolitaine &amp; pizzas à emporter à Gorges</h1>
+        <p class="hero__lede">Vraies pizzas napolitaines, à emporter en <strong>click &amp; collect</strong> à Gorges, tout près de <strong>Clisson</strong> et <strong>Nantes</strong>.</p>
+        <div class="hero__status" data-controller="live-status" data-live-status-url-value="/api/status"><span data-live-status-target="detail">Ouvert jusqu’à 14h30</span></div>
+    </div>
+
+                <div class="motd">
+            <span class="motd__icon">📣</span>
+            <div>
+                <div class="motd__title">Nouvelle carte d’hiver ❄️</div>
+                <div class="motd__text">Trois nouvelles pizzas rejoignent la carte cette semaine. Venez les goûter !</div>
+            </div>
+        </div>
+    
+                            <div class="featured">
+            <div class="featured__glow"></div>
+                            <div class="featured__wm">L</div>
+                        <div class="featured__body">
+                <div class="featured__kicker">
+                    <span class="featured__dot"></span>
+                    <span class="featured__label">Pizza du moment</span>
+                                            <span class="featured__period">Alerte au banger</span>
+                                    </div>
+                <div class="featured__head">
+                    <h2 class="featured__name">L’Anatra</h2>
+                    <span class="featured__price">16,90 €</span>
+                </div>
+                                    <p class="featured__pitch">Anatra, c’est « canard » en italien : magret fumé, caciotta de chèvre (un fromage italien à pâte tendre, doux et fondant), éclats de groseille acidulée et croquant des noix. Notre création du moment, en édition limitée.</p>
+                                <div class="ing-grid">
+                                            <div class="ing"><span class="ing__b">◆</span>Crème onctueuse</div>
+                                            <div class="ing"><span class="ing__b">◆</span>Mozzarella fior di latte</div>
+                                            <div class="ing"><span class="ing__b">◆</span>Magret de canard fumé</div>
+                                            <div class="ing"><span class="ing__b">◆</span>Caciotta de chèvre, fromage italien à pâte tendre</div>
+                                            <div class="ing"><span class="ing__b">◆</span>Groseilles rouges</div>
+                                            <div class="ing"><span class="ing__b">◆</span>Cerneaux de noix</div>
+                                            <div class="ing"><span class="ing__b">◆</span>Basilic frais</div>
+                                    </div>
+                                    <a href="https://giuliapizzas.foxorders.com/carte-giulia-pizzas-gorges-44190.html" class="featured__cta" data-ga-event="click_and_collect" data-ga-location="featured">Commander en Click &amp; Collect<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                            </div>
+        </div>
+    
+                        <div class="slider" data-controller="pizza-slider">
+        <div class="slider__head">
+            <div>
+                <div class="eyebrow"><span class="eyebrow__dot"></span><span class="eyebrow__label">La carte</span></div>
+                <h2 class="slider__title">Nos pizzas napolitaines</h2>
+                <p class="slider__sub">33 cm de diamètre · pour 1 à 2 personnes · sauf Camembert Rôti (20 cm)</p>
+            </div>
+            <div class="slider__nav">
+                <button type="button" data-action="pizza-slider#prev" aria-label="Précédent" class="slider__btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5f584d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+                <button type="button" data-action="pizza-slider#next" aria-label="Suivant" class="slider__btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5f584d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+            </div>
+        </div>
+        <div class="slider__track" data-pizza-slider-target="scroller">
+                            <a href="/nos-pizzas/margherita" class="pizza-card pizza-card--photo" data-ga-event="pizza_view" data-ga-slug="margherita">
+                                            <div class="pizza-photo pizza-photo--card">
+    <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/margherita-EMPREINTE.jpg')"></div>
+    <div class="pizza-photo__shade"></div>
+    <img src="/assets/images/pizzas/margherita-EMPREINTE.webp"
+         width="380" height="380"
+         loading="eager"
+         decoding="async"
+         alt="Pizza Margherita — San Marzano, mozzarella fior di latte, basilic">
+</div>
+
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Margherita</div>
+                        <div class="pizza-card__desc">San Marzano · mozzarella fior di latte · basilic</div>
+                        <div class="pizza-card__price">10,00 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/regina" class="pizza-card pizza-card--empty" data-ga-event="pizza_view" data-ga-slug="regina">
+                                            <div class="pizza-card__photo tone--dark"><span class="ph-label">Photo à venir</span></div>
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Regina</div>
+                        <div class="pizza-card__desc">San Marzano · mozzarella fior di latte · champignons cuisinés · prosciutto cotto (jambon cuit) · olives taggiasche · basilic</div>
+                        <div class="pizza-card__price">14,50 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/giulia" class="pizza-card pizza-card--photo" data-ga-event="pizza_view" data-ga-slug="giulia">
+                                            <div class="pizza-photo pizza-photo--card">
+    <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/giulia-EMPREINTE.jpg')"></div>
+    <div class="pizza-photo__shade"></div>
+    <img src="/assets/images/pizzas/giulia-EMPREINTE.webp"
+         width="380" height="380"
+         loading="lazy"
+         decoding="async"
+         alt="Pizza Giulia — San Marzano, mozzarella fior di latte, jambon de Parme, confiture de figues, éclats de noisettes, basilic, parmesan">
+</div>
+
+                                        <span class="ph-badge">Signature</span>                                        <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Giulia</div>
+                        <div class="pizza-card__desc">San Marzano · mozzarella fior di latte · jambon de Parme · confiture de figues · éclats de noisettes · basilic · parmesan</div>
+                        <div class="pizza-card__price">15,90 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/parma" class="pizza-card pizza-card--photo" data-ga-event="pizza_view" data-ga-slug="parma">
+                                            <div class="pizza-photo pizza-photo--card">
+    <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/parma-EMPREINTE.jpg')"></div>
+    <div class="pizza-photo__shade"></div>
+    <img src="/assets/images/pizzas/parma-EMPREINTE.webp"
+         width="380" height="380"
+         loading="lazy"
+         decoding="async"
+         alt="Pizza Parma — San Marzano, mozzarella fior di latte, jambon de Parme, tomates cerises confites, parmesan, roquette, crème de vinaigre balsamique">
+</div>
+
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Parma</div>
+                        <div class="pizza-card__desc">San Marzano · mozzarella fior di latte · jambon de Parme · tomates cerises confites · parmesan · roquette · crème de vinaigre balsamique</div>
+                        <div class="pizza-card__price">15,90 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/diavola" class="pizza-card pizza-card--photo" data-ga-event="pizza_view" data-ga-slug="diavola">
+                                            <div class="pizza-photo pizza-photo--card">
+    <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/diavola-EMPREINTE.jpg')"></div>
+    <div class="pizza-photo__shade"></div>
+    <img src="/assets/images/pizzas/diavola-EMPREINTE.webp"
+         width="380" height="380"
+         loading="lazy"
+         decoding="async"
+         alt="Pizza Diavola — San Marzano, mozzarella fior di latte, spianata piquante, olives taggiasche, basilic">
+</div>
+
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Diavola</div>
+                        <div class="pizza-card__desc">San Marzano · mozzarella fior di latte · spianata piquante · olives taggiasche · basilic</div>
+                        <div class="pizza-card__price">13,90 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/quattro-stagioni" class="pizza-card pizza-card--photo" data-ga-event="pizza_view" data-ga-slug="quattro-stagioni">
+                                            <div class="pizza-photo pizza-photo--card">
+    <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/quattro-EMPREINTE.jpg')"></div>
+    <div class="pizza-photo__shade"></div>
+    <img src="/assets/images/pizzas/quattro-EMPREINTE.webp"
+         width="380" height="380"
+         loading="lazy"
+         decoding="async"
+         alt="Pizza Quattro Stagioni — San Marzano, mozzarella fior di latte, aubergines, poivrons, artichauts, tomates séchées, stracciatella">
+</div>
+
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Quattro Stagioni</div>
+                        <div class="pizza-card__desc">San Marzano · mozzarella fior di latte · aubergines · poivrons · artichauts · tomates séchées · stracciatella</div>
+                        <div class="pizza-card__price">14,90 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/calabrese" class="pizza-card pizza-card--empty" data-ga-event="pizza_view" data-ga-slug="calabrese">
+                                            <div class="pizza-card__photo tone--dark"><span class="ph-label">Photo à venir</span></div>
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Calabrese</div>
+                        <div class="pizza-card__desc">mozzarella fior di latte · spianata piquante · boulettes de bœuf cuisinées · scamorza fumée · oignons rouges confits · basilic</div>
+                        <div class="pizza-card__price">16,90 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/quattro-formaggi" class="pizza-card pizza-card--photo" data-ga-event="pizza_view" data-ga-slug="quattro-formaggi">
+                                            <div class="pizza-photo pizza-photo--card">
+    <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/quattro-EMPREINTE.jpg')"></div>
+    <div class="pizza-photo__shade"></div>
+    <img src="/assets/images/pizzas/quattro-EMPREINTE.webp"
+         width="380" height="380"
+         loading="lazy"
+         decoding="async"
+         alt="Pizza Quattro Formaggi — mozzarella fior di latte, ricotta, gorgonzola, taleggio">
+</div>
+
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Quattro Formaggi</div>
+                        <div class="pizza-card__desc">mozzarella fior di latte · ricotta · gorgonzola · taleggio</div>
+                        <div class="pizza-card__price">14,90 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/miele" class="pizza-card pizza-card--empty" data-ga-event="pizza_view" data-ga-slug="miele">
+                                            <div class="pizza-card__photo tone--dark"><span class="ph-label">Photo à venir</span></div>
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Miele</div>
+                        <div class="pizza-card__desc">mozzarella fior di latte · chèvre cendré · miel</div>
+                        <div class="pizza-card__price">12,50 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/salmone" class="pizza-card pizza-card--photo" data-ga-event="pizza_view" data-ga-slug="salmone">
+                                            <div class="pizza-photo pizza-photo--card">
+    <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/salmone-EMPREINTE.jpg')"></div>
+    <div class="pizza-photo__shade"></div>
+    <img src="/assets/images/pizzas/salmone-EMPREINTE.webp"
+         width="380" height="380"
+         loading="lazy"
+         decoding="async"
+         alt="Pizza Salmone — mozzarella fior di latte, saumon fumé, stracciatella, huile d&#039;olive citronnée">
+</div>
+
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Salmone</div>
+                        <div class="pizza-card__desc">mozzarella fior di latte · saumon fumé · stracciatella · huile d&#039;olive citronnée</div>
+                        <div class="pizza-card__price">16,90 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/montagna-originale" class="pizza-card pizza-card--empty" data-ga-event="pizza_view" data-ga-slug="montagna-originale">
+                                            <div class="pizza-card__photo tone--dark"><span class="ph-label">Photo à venir</span></div>
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Montagna Originale</div>
+                        <div class="pizza-card__desc">mozzarella fior di latte · pommes de terre cuisinées · oignons rouges confits · guanciale · taleggio</div>
+                        <div class="pizza-card__price">15,90 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/pollo-rosso" class="pizza-card pizza-card--photo" data-ga-event="pizza_view" data-ga-slug="pollo-rosso">
+                                            <div class="pizza-photo pizza-photo--card">
+    <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/pollo-EMPREINTE.jpg')"></div>
+    <div class="pizza-photo__shade"></div>
+    <img src="/assets/images/pizzas/pollo-EMPREINTE.webp"
+         width="380" height="380"
+         loading="lazy"
+         decoding="async"
+         alt="Pizza Pollo Rosso — pesto rosso, mozzarella fior di latte, poulet cuisiné, oignons rouges confits, scamorza fumée">
+</div>
+
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Pollo Rosso</div>
+                        <div class="pizza-card__desc">pesto rosso · mozzarella fior di latte · poulet cuisiné · oignons rouges confits · scamorza fumée</div>
+                        <div class="pizza-card__price">15,90 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/tartufo" class="pizza-card pizza-card--empty" data-ga-event="pizza_view" data-ga-slug="tartufo">
+                                            <div class="pizza-card__photo tone--dark"><span class="ph-label">Photo à venir</span></div>
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Tartufo</div>
+                        <div class="pizza-card__desc">crème de truffe · mozzarella fior di latte · prosciutto cotto (jambon cuit) · parmesan · copeaux de truffes</div>
+                        <div class="pizza-card__price">16,90 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/camembert-roti" class="pizza-card pizza-card--photo" data-ga-event="pizza_view" data-ga-slug="camembert-roti">
+                                            <div class="pizza-photo pizza-photo--card">
+    <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/camembert-EMPREINTE.jpg')"></div>
+    <div class="pizza-photo__shade"></div>
+    <img src="/assets/images/pizzas/camembert-EMPREINTE.webp"
+         width="380" height="380"
+         loading="lazy"
+         decoding="async"
+         alt="Pizza Camembert Rôti — camembert entier rôti, roquette, jambon de Parme, miel, crème de vinaigre balsamique">
+</div>
+
+                                                            <span class="ph-badge ph-badge--size">20 cm</span>                    <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Camembert Rôti</div>
+                        <div class="pizza-card__desc">camembert entier rôti · roquette · jambon de Parme · miel · crème de vinaigre balsamique</div>
+                        <div class="pizza-card__price">15,50 €</div>
+                    </div>
+                </a>
+                            <a href="/nos-pizzas/pistacchio" class="pizza-card pizza-card--photo" data-ga-event="pizza_view" data-ga-slug="pistacchio">
+                                            <div class="pizza-photo pizza-photo--card">
+    <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/pistacchio-EMPREINTE.jpg')"></div>
+    <div class="pizza-photo__shade"></div>
+    <img src="/assets/images/pizzas/pistacchio-EMPREINTE.webp"
+         width="380" height="380"
+         loading="lazy"
+         decoding="async"
+         alt="Pizza Pistacchio — crème de pistaches, mozzarella fior di latte, mortadelle, stracciatella, pesto de pistaches, éclats de pistaches, basilic">
+</div>
+
+                                                                                <div class="pizza-card__body glass-panel">
+                        <div class="pizza-card__name">Pistacchio</div>
+                        <div class="pizza-card__desc">crème de pistaches · mozzarella fior di latte · mortadelle · stracciatella · pesto de pistaches · éclats de pistaches · basilic</div>
+                        <div class="pizza-card__price">16,20 €</div>
+                    </div>
+                </a>
+                    </div>
+        <a href="/nos-pizzas" class="slider__more" data-ga-event="menu_index">Voir toute la carte des pizzas<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <p class="photo-credit">Nos pizzas sont photographiées à la sortie du four par
+            <a href="https://www.instagram.com/comchloe_/" target="_blank" rel="noopener" data-ga-event="photographer">Chloé&nbsp;Laroche</a>,
+            qui tient aussi nos réseaux. Ce que vous voyez ici, c’est ce que vous trouverez dans la boîte.</p>
+    </div>
+
+        <a id="commander" href="https://giuliapizzas.foxorders.com/carte-giulia-pizzas-gorges-44190.html" class="cta cta--home" data-ga-event="click_and_collect" data-ga-location="home">
+        <div class="cta__row">
+            <div class="cta__left">
+                <div class="cta__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a3138" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
+                <div>
+                    <div class="cta__title">Click &amp; Collect</div>
+                    <div class="cta__sub">Commandez en ligne, retirez sur place</div>
+                </div>
+            </div>
+            <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </div>
+    </a>
+    <p class="cta-note">Un créneau n’apparaît plus disponible, ou vous commandez <strong>plus de 5 pizzas</strong> ? Appelez-nous directement au <a href="tel:+33285528742" data-ga-event="phone">02 85 52 87 42</a>, on trouve toujours une solution.</p>
+
+        <div class="divider"><span class="divider__label">Tout Giulia, en un clic</span><span class="divider__line"></span></div>
+    <div class="link-list">
+        <a href="/menu.pdf?v=MTIME" data-ga-event="menu_pdf" class="link-card">
+    <span class="link-card__icon ic-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h4"></path></svg></span>
+    <span class="link-card__text">
+        <span class="link-card__title">Notre menu</span>
+        <span class="link-card__sub">Toute la carte en PDF</span>
+    </span>
+    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+
+        <a href="https://www.google.com/maps/place/Giulia+Pizza/@47.1002227,-1.3092444,17z/data=!3m1!4b1!4m5!3m4!1s0x4805df923be8ea77:0xf414c4590f3252a1!8m2!3d47.1002191!4d-1.3070557?hl=fr" target="_blank" rel="noopener" data-ga-event="directions" class="link-card">
+    <span class="link-card__icon ic-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+    <span class="link-card__text">
+        <span class="link-card__title">Itinéraire</span>
+        <span class="link-card__sub">1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges</span>
+    </span>
+    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+
+        <a href="tel:+33285528742" data-ga-event="phone" class="link-card">
+    <span class="link-card__icon ic-warm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+    <span class="link-card__text">
+        <span class="link-card__title">Appeler le restaurant</span>
+        <span class="link-card__sub">02 85 52 87 42</span>
+    </span>
+    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+
+        <a href="https://g.page/r/CaFSMg9ZxBT0EB0/review" target="_blank" rel="noopener" data-ga-event="google_review" class="link-card">
+    <span class="link-card__icon ic-warm"><svg width="20" height="20" viewBox="0 0 24 24" fill="#d3a273" stroke="#d3a273" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.5 5.82 21 7 14.14l-5-4.87 7.1-1.01z"></path></svg></span>
+    <span class="link-card__text">
+        <span class="link-card__title">Laisser un avis Google</span>
+        <span class="link-card__sub">Votre avis nous aide beaucoup</span>
+    </span>
+    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+
+        <a href="mailto:hello@giulia-pizza-gorges.fr" data-ga-event="email" class="link-card">
+    <span class="link-card__icon ic-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg></span>
+    <span class="link-card__text">
+        <span class="link-card__title">Nous écrire</span>
+        <span class="link-card__sub">hello@giulia-pizza-gorges.fr</span>
+    </span>
+    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+
+        <a href="https://chat.whatsapp.com/FzecMAws5b81lwGz9Ce7Fa" target="_blank" rel="noopener" data-ga-event="whatsapp_antigaspi" class="link-card link-card--accent">
+    <span class="link-card__icon ic-wa"><svg width="20" height="20" viewBox="0 0 24 24" fill="#5c8a49"><path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.09-1.33A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.08-1.12l-.29-.17-3.02.79.81-2.94-.19-.3A8 8 0 1 1 12 20z"></path></svg></span>
+    <span class="link-card__text">
+        <span class="link-card__title">Groupe WhatsApp anti-gaspi</span>
+        <span class="link-card__sub">Nos invendus à prix mini, en direct</span>
+    </span>
+    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+
+                    <div class="social-grid">
+                                    <a href="https://www.instagram.com/giulia_pizza_gorges/" target="_blank" rel="noopener" class="social" data-ga-event="social" data-ga-label="Instagram">
+                        <span class="social__icon ic-warm">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="#b3743f" stroke="none"></circle></svg>                        </span>
+                        <span class="social__label">Instagram</span>
+                    </a>
+                                    <a href="https://www.facebook.com/GiuliaPizzaGorges/" target="_blank" rel="noopener" class="social" data-ga-event="social" data-ga-label="Facebook">
+                        <span class="social__icon ic-blue">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="#5786a0"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg>                        </span>
+                        <span class="social__label">Facebook</span>
+                    </a>
+                            </div>
+            </div>
+
+    <div id="contact" class="hours">
+    <h2 class="hours__title">Horaires d’ouverture · Giulia · Gorges</h2>
+            <div class="hours__row">
+            <span class="hours__day">Lundi</span>
+            <span class="hours__val">Fermé</span>
+        </div>
+            <div class="hours__row">
+            <span class="hours__day">Mardi</span>
+            <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
+        </div>
+            <div class="hours__row">
+            <span class="hours__day">Mercredi (aujourd’hui)</span>
+            <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
+        </div>
+            <div class="hours__row">
+            <span class="hours__day">Jeudi</span>
+            <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
+        </div>
+            <div class="hours__row">
+            <span class="hours__day">Vendredi</span>
+            <span class="hours__val">10h – 14h30 · 17h – 22h</span>
+        </div>
+            <div class="hours__row">
+            <span class="hours__day">Samedi</span>
+            <span class="hours__val">10h – 14h30 · 17h – 22h</span>
+        </div>
+            <div class="hours__row">
+            <span class="hours__day">Dimanche</span>
+            <span class="hours__val">18h – 21h30</span>
+        </div>
+        <div class="note note--tight">
+        <svg class="ico--t1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+        <p>Nous proposons les <strong>grandes pizzas à la demande</strong>, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.</p>
+    </div>
+    <div class="hours__coords">
+        <div class="coord coord--top"><svg class="ico--t2" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges</span></div>
+        <div class="coord"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a href="tel:+33285528742">02 85 52 87 42</a></div>
+        <div class="coord"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg><a href="mailto:hello@giulia-pizza-gorges.fr">hello@giulia-pizza-gorges.fr</a></div>
+    </div>
+</div>
+
+            <div class="footer">
+    <div class="footer__links">
+        <a href="/nos-pizzas">Nos pizzas</a>
+        <span class="footer__sep">·</span>
+        <a href="/menu.pdf?v=MTIME">Carte</a>
+        <span class="footer__sep">·</span>
+        <a href="/contact">Contact</a>
+        <span class="footer__sep">·</span>
+        <a href="/mentions-legales">Mentions légales</a>
+        <span class="footer__sep">·</span>
+        <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
+    </div>
+    <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges</div>
+    <div class="footer__credit">Photos et community management assurés avec <span class="footer__heart" aria-hidden="true">♥</span> par
+        <a href="https://www.instagram.com/comchloe_/" target="_blank" rel="noopener me">Chloé Laroche</a></div>
+</div>
+        </div>
+        <div class="cookie-zone">
+        <div class="cookie-banner" data-cookie-consent-target="banner" hidden>
+        <div class="cookie-banner__ghost" aria-hidden="true">🍪</div>
+        <div class="cookie-banner__head">
+            <div class="cookie-banner__badge" aria-hidden="true">🍪</div>
+            <div class="cookie-banner__head-body">
+                <div class="cookie-banner__eyebrow">Chez Giulia, on aime les cookies</div>
+                <h2 class="cookie-banner__title">Un p'tit cookie avec ça&nbsp;?</h2>
+                <p class="cookie-banner__text">Comme à la maison, on utilise quelques cookies pour que le site tourne bien et pour savoir quelles pizzas vous font de l'œil. Rien de piquant, promis&nbsp;— c'est vous qui choisissez la garniture. <a href="/mentions-legales">En savoir plus</a></p>
+            </div>
+        </div>
+
+        <div class="cookie-prefs" data-cookie-consent-target="prefs" hidden>
+            <div class="cookie-pref cookie-pref--locked">
+                <span class="cookie-pref__emoji" aria-hidden="true">🧀</span>
+                <span class="cookie-pref__body">
+                    <span class="cookie-pref__name">La pâte de base</span>
+                    <span class="cookie-pref__desc">Indispensables au bon fonctionnement du site.</span>
+                </span>
+                <span class="cookie-pref__tag">Toujours actif</span>
+            </div>
+            <button type="button" class="cookie-pref" data-action="cookie-consent#toggleAnalytics">
+                <span class="cookie-pref__emoji" aria-hidden="true">📊</span>
+                <span class="cookie-pref__body">
+                    <span class="cookie-pref__name">La garniture (mesure d'audience)</span>
+                    <span class="cookie-pref__desc">Pour voir quelles pages vous régalent le plus.</span>
+                </span>
+                <span class="ck-switch" role="switch" aria-checked="false" data-cookie-consent-target="analyticsToggle"></span>
+            </button>
+            <button type="button" class="cookie-pref" data-action="cookie-consent#toggleMarketing">
+                <span class="cookie-pref__emoji" aria-hidden="true">🌶️</span>
+                <span class="cookie-pref__body">
+                    <span class="cookie-pref__name">Le supplément piquant (marketing)</span>
+                    <span class="cookie-pref__desc">Des offres et nouveautés qui vous ressemblent.</span>
+                </span>
+                <span class="ck-switch" role="switch" aria-checked="false" data-cookie-consent-target="marketingToggle"></span>
+            </button>
+        </div>
+
+        <div class="cookie-actions">
+            <button type="button" class="cookie-btn cookie-btn--accept" data-action="cookie-consent#acceptAll">Tout accepter, régalez-moi&nbsp;!</button>
+            <button type="button" class="cookie-btn cookie-btn--refuse" data-action="cookie-consent#refuseAll">Le strict nécessaire</button>
+        </div>
+        <button type="button" class="cookie-link" data-cookie-consent-target="prefsButton" data-action="cookie-consent#openPrefs">Composer ma recette</button>
+        <button type="button" class="cookie-link" data-cookie-consent-target="saveButton" data-action="cookie-consent#saveChoices" hidden>Enregistrer mes choix</button>
+    </div>
+
+        <button type="button" class="cookie-chip" data-cookie-consent-target="chip" data-action="cookie-consent#reopen" hidden>
+        <span class="cookie-chip__emoji" aria-hidden="true">🍪</span>
+        Gérer les cookies
+    </button>
+</div>
+
+    </div>
+</body>
+</html>

@@ -120,7 +120,8 @@ dashboard/
     ├── CNT-05-annonce-v1.*           message unique, programmation facultative, aperçu (validé v1, lot 1)
     ├── CNT-06-carte-pdf-v1.*         remplacement du PDF à la même adresse (validé v1, lot 2)
     ├── CNT-08-liens-v1.*             liens et coordonnées, un interrupteur par lien (validé v1, lot 2)
-    ├── CNT-03-horaires.json, CNT-07-supplements.json   en cours de validation
+    ├── CNT-03-horaires-v2.*          frise 0–24 h, « Appliquer à… », note sous les horaires (validé v2)
+    ├── CNT-07-supplements-v1.*       liste éditable : nom, prix, détail (validé v1)
     └── src/                          composants du canevas (sources des planches, y compris écrans en validation)
 ```
 

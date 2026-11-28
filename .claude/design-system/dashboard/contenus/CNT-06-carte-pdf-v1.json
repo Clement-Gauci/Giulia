@@ -36,7 +36,8 @@
         "fileMeta": "1,5 Mo · en ligne depuis le 22/07/2026",
         "showDrop": true,
         "uploading": false,
-        "hasErr": false,
+        "errFormat": false,
+        "errSize": false,
         "showToast": false
       },
       "spec": "Fichier en ligne : nom, poids, date de mise en ligne, « Voir » ; zone d’envoi (PDF, 20 Mo au plus)."
@@ -50,7 +51,8 @@
         "fileMeta": "1,5 Mo · en ligne depuis le 22/07/2026",
         "showDrop": false,
         "uploading": true,
-        "hasErr": false,
+        "errFormat": false,
+        "errSize": false,
         "showToast": false
       },
       "spec": "Envoi avec barre de progression et « Annuler »."
@@ -64,10 +66,26 @@
         "fileMeta": "1,5 Mo · en ligne depuis le 22/07/2026",
         "showDrop": true,
         "uploading": false,
-        "hasErr": true,
+        "errFormat": true,
+        "errSize": false,
         "showToast": false
       },
       "spec": "Mauvais format : alerte, rien n’est remplacé."
+    },
+    {
+      "id": "E",
+      "label": "PDF de plus de 10 Mo",
+      "vals": {
+        "xClass": "ui-x-b",
+        "fileName": "menu.pdf",
+        "fileMeta": "1,5 Mo · en ligne depuis le 22/07/2026",
+        "showDrop": true,
+        "uploading": false,
+        "errFormat": false,
+        "errSize": true,
+        "showToast": false
+      },
+      "spec": "Seul refus d’envoi possible : « Le PDF dépasse 10 Mo. Réduisez-le (export « taille réduite ») puis renvoyez-le. » ; rien n’est remplacé."
     },
     {
       "id": "D",
@@ -78,7 +96,8 @@
         "fileMeta": "2,1 Mo · en ligne depuis aujourd’hui, 18:42",
         "showDrop": true,
         "uploading": false,
-        "hasErr": false,
+        "errFormat": false,
+        "errSize": false,
         "showToast": true
       },
       "spec": "Carte remplacée à la même adresse (liens partagés toujours valables) ; toast."

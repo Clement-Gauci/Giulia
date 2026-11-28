@@ -1,0 +1,5 @@
+HTTP 200
+Content-Type: application/json
+Cache-Control: no-cache, private
+Link: (absent)
+Vary: (absent)

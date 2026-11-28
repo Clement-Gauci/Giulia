@@ -13,6 +13,9 @@ use Symfony\Component\Yaml\Yaml;
  * Les instantanés ont été pris AVANT la bascule des sources de contenu (YAML
  * vers SQLite) : ce test garantit que la bascule ne change aucun rendu.
  *
+ * Pages d'erreur réelles, envoi du formulaire et en-têtes HTTP :
+ * voir PublicSiteExtrasGoldenMasterTest.
+ *
  * Régénérer (seulement pour un changement de rendu VOULU et validé) :
  *   GOLDEN_MASTER_UPDATE=1 php bin/phpunit tests/Functional/GoldenMaster
  */
@@ -32,6 +35,19 @@ final class PublicSiteGoldenMasterTest extends WebTestCase
         'un-seul-lien' => '2026-11-25 12:00',
     ];
 
+    /**
+     * Scénarios ciblés : seules les pages où leur cas se voit.
+     * Scénario => [instant figé (Europe/Paris), pages].
+     */
+    private const PARTIAL_SCENARIOS = [
+        // Annonce active hors de toute fermeture (le site est ouvert).
+        'annonce' => ['2026-11-25 12:00', ['/', '/api/status']],
+        // Mercredi 15h30, entre les deux services : « Ouvre aujourd’hui à 17h ».
+        'ouvre-plus-tard' => ['2026-11-25 15:30', ['/', '/contact', '/api/status']],
+        // Aucun supplément en base : la fiche pizza seule les affiche.
+        'sans-supplement' => ['2026-11-25 12:00', ['/nos-pizzas/margherita']],
+    ];
+
     /** @return iterable<string, array{string, string}> */
     public static function pages(): iterable
     {
@@ -49,6 +65,19 @@ final class PublicSiteGoldenMasterTest extends WebTestCase
                 yield $scenario . ' ' . $path => [$scenario, $path];
             }
         }
+        foreach (self::PARTIAL_SCENARIOS as $scenario => [, $paths]) {
+            foreach ($paths as $path) {
+                yield $scenario . ' ' . $path => [$scenario, $path];
+            }
+        }
+    }
+
+    private static function instant(string $scenario): \DateTimeImmutable
+    {
+        return new \DateTimeImmutable(
+            self::SCENARIOS[$scenario] ?? self::PARTIAL_SCENARIOS[$scenario][0],
+            new \DateTimeZone('Europe/Paris'),
+        );
     }
 
     #[DataProvider('pages')]
@@ -59,7 +88,7 @@ final class PublicSiteGoldenMasterTest extends WebTestCase
         ContentScenario::install(
             static::getContainer(),
             self::scenarioDir($scenario),
-            new \DateTimeImmutable(self::SCENARIOS[$scenario], new \DateTimeZone('Europe/Paris')),
+            self::instant($scenario),
         );
 
         $client->request('GET', $path);
@@ -69,37 +98,11 @@ final class PublicSiteGoldenMasterTest extends WebTestCase
             $response->getStatusCode(),
             $response->headers->get('Content-Type'),
             // En test, une erreur s'affiche en trace de débogage : seul le code compte.
-            $response->getStatusCode() >= 400 ? '' : self::normalize((string) $response->getContent()),
+            $response->getStatusCode() >= 400 ? '' : Snapshot::normalize((string) $response->getContent()),
         );
 
         $file = sprintf('%s/snapshots/%s/%s.txt', __DIR__, $scenario, self::fileName($path));
-        if (getenv('GOLDEN_MASTER_UPDATE') === '1') {
-            @mkdir(dirname($file), 0777, true);
-            file_put_contents($file, $actual);
-            self::markTestSkipped('Instantané régénéré : ' . $file);
-        }
-
-        self::assertFileExists($file, 'Instantané manquant : lancer avec GOLDEN_MASTER_UPDATE=1.');
-        self::assertSame(file_get_contents($file), $actual, sprintf('Le rendu de %s (%s) a changé.', $path, $scenario));
-    }
-
-    /**
-     * Neutralise ce qui varie sans que le contenu change : empreintes des
-     * assets, date de modification du PDF, jeton anti-spam horodaté, année
-     * courante du pied de page, profiler.
-     */
-    private static function normalize(string $html): string
-    {
-        $html = preg_replace('#(/assets/[^"\'\s]+?)-[A-Za-z0-9_-]{7,}(\.[a-z0-9]+)#', '$1-EMPREINTE$2', $html);
-        $html = preg_replace('#(menu\.pdf)\?v=\d+#', '$1?v=MTIME', $html);
-        $html = preg_replace('#(name="contact\[ts\]"[^>]*value=")[^"]*"#', '$1JETON"', $html);
-        $html = preg_replace('#(value=")[^"]*("[^>]*name="contact\[ts\]")#', '$1JETON$2', $html);
-        // Le nom du champ leurre de l'anti-spam change chaque jour.
-        $html = preg_replace('#contact(_|\[)site_[0-9a-f]{8}#', 'contact$1site_LEURRE', $html);
-        $html = str_replace('© ' . date('Y') . ' ', '© ANNEE ', $html);
-        $html = preg_replace('#<div id="sfwdt.*$#s', '', $html);
-
-        return $html;
+        Snapshot::assertMatches($file, $actual, sprintf('Le rendu de %s (%s) a changé.', $path, $scenario));
     }
 
     private static function scenarioDir(string $scenario): string
