@@ -2,6 +2,7 @@
 
 namespace App\Maintenance\Infrastructure;
 
+use App\Access\Infrastructure\SymfonyLoginCodeMailer;
 use App\Access\Domain\AllowedEmailRepositoryInterface;
 use App\Shared\Infrastructure\Doctrine\SiteSettingsEntity;
 use Doctrine\Migrations\DependencyFactory;
@@ -38,6 +39,7 @@ final class HealthCheck
         private DiskBudget $disk,
         private Maintenance $maintenance,
         private SchemaUpgrader $upgrader,
+        private SymfonyLoginCodeMailer $loginMailer,
     ) {}
 
     /**
@@ -141,6 +143,14 @@ final class HealthCheck
     {
         $var = $this->projectDir . '/var';
         is_dir($var) && is_writable($var) ? $this->ok('var/ inscriptible.') : $this->error('var/ doit être inscriptible par PHP (base, cache, journaux).');
+
+        $missing = array_filter(
+            array_keys(SymfonyLoginCodeMailer::IMAGES),
+            fn (string $file) => !is_file($this->loginMailer->imagesDir() . '/' . $file),
+        );
+        $missing === []
+            ? $this->ok('Images de l\'e-mail de connexion présentes.')
+            : $this->warning('Images de l\'e-mail de connexion absentes (' . implode(', ', $missing) . ') : le code part quand même, sans le logo.');
 
         $pdf = $this->projectDir . '/public/menu.pdf';
         if (!is_file($pdf)) {

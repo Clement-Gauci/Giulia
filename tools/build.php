@@ -18,6 +18,15 @@
 
 declare(strict_types=1);
 
+/** Fichiers lus à l'exécution, vérifiés dans chaque build (motifs glob). */
+const REQUIRED_RUNTIME_FILES = [
+    'public/index.php', 'public/.htaccess', 'public/menu.pdf', 'public/assets/manifest.json',
+    'config/giulia/establishment.yaml', 'config/giulia/legal.yaml',
+    'migrations/Version*.php', 'migrations/reprise/*.yaml',
+    'templates/access/emails/images/giulia-wordmark.png', 'templates/access/emails/images/giulia-wordmark-light.png',
+    '.htaccess', '.ovhconfig', '.env', '.env.local.dist', 'composer.json',
+];
+
 const RUNTIME_FILES = ['.env', '.env.local.dist', 'composer.json', 'config', 'migrations', 'public', 'src', 'templates'];
 
 $root = dirname(__DIR__);
@@ -95,6 +104,15 @@ file_put_contents("$out/vendor/autoload.php", <<<'PHP'
 return require 'phar://' . __DIR__ . '/vendor.phar/autoload.php';
 
 PHP);
+
+// Le build doit contenir tout ce que le site lit sur le disque à l'exécution
+// (un fichier hors liste blanche manquerait en production sans bruit).
+foreach (REQUIRED_RUNTIME_FILES as $required) {
+    if (glob("$out/$required") === []) {
+        fwrite(STDERR, "✖ Build incomplet : $required manque.\n");
+        exit(1);
+    }
+}
 
 // Même date tant que composer.lock ne change pas : lftp ne renvoie pas les
 // 35 Mo du phar à chaque déploiement.

@@ -63,6 +63,7 @@ final class VerifyCommandTest extends KernelTestCase
             $c->get(DiskBudget::class),
             $c->get(Maintenance::class),
             $c->get(SchemaUpgrader::class),
+            $c->get(\App\Access\Infrastructure\SymfonyLoginCodeMailer::class),
         ));
     }
 

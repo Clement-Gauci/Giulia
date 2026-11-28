@@ -2,7 +2,6 @@
 namespace App\Access\Infrastructure;
 
 use App\Access\Domain\EmailAddress;
-use App\Access\Domain\LoginCodeMailerException;
 use App\Access\Domain\LoginCodeMailerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -50,8 +49,10 @@ final class DeferredLoginCodeMailer implements LoginCodeMailerInterface, EventSu
         foreach ($queue as [$to, $code, $requestedAt]) {
             try {
                 $this->mailer->send($to, $code, $requestedAt);
-            } catch (LoginCodeMailerException $e) {
-                $this->logger->error('Échec de l\'envoi du code de connexion.', ['exception' => $e]);
+            } catch (\Throwable $e) {
+                // Jamais silencieux : en production, ce journal part sur stderr
+                // (journaux de l'hébergeur).
+                $this->logger->error('Échec de l\'envoi du code de connexion.', ['exception' => $e, 'destinataire' => $to->value]);
             }
         }
     }
