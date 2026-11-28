@@ -44,5 +44,10 @@ class MonthlySpecialEntity
         public array $tags = [],
         #[ORM\Column(length: 80, nullable: true)]
         public ?string $photo = null,
+        /** Dernière modification depuis le dashboard (null : reprise initiale). */
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+        public ?\DateTimeImmutable $updatedAt = null,
+        #[ORM\Column(length: 254, nullable: true)]
+        public ?string $updatedBy = null,
     ) {}
 }
