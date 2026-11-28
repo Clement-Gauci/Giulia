@@ -1,6 +1,6 @@
 import { Controller } from '@hotwired/stimulus';
 import L from 'leaflet';
-import 'leaflet/dist/leaflet.min.css';
+// Sa feuille de style est chargée par le point d'entrée « contact » (assets/contact.js).
 
 // Carte interactive du bloc « Nous trouver » (page contact).
 // Tuiles CartoDB Voyager (clair) — pas de clé ni de cookie. Marqueur = pin SVG maison
