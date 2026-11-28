@@ -55,7 +55,7 @@ Même attribut sur l'entrée de navigation (icône colorée) et sur la carte (ic
 | État | Étiquette | Titre | Texte | Frise |
 |---|---|---|---|---|
 | Ouvert ou ouvre plus tard aujourd'hui | « Aujourd’hui · {jour date} », point vert qui pulse | « Ouvert jusqu’à {fin du créneau en cours ou du dernier} » | « Midi 10:00 – 14:30 · soir 17:00 – 22:00. » + « Aucune fermeture exceptionnelle prévue. » ou la prochaine | créneaux du jour + repère de l'heure |
-| Fermé aujourd'hui (aucun créneau) | point gris | « Fermé aujourd’hui » | « Fermé le {jour}, comme chaque semaine. Réouverture {jour} à {heure}. » | vide |
+| Fermé aujourd'hui (aucun créneau) | point gris | « Fermé aujourd’hui » | « Fermé le {jour}, comme chaque semaine. Réouverture {jour} à {heure}. » ({jour} = « demain » si c'est le lendemain, accepté en recette le 28/11) | vide |
 | En congés (fermeture exceptionnelle en cours) | « En congés · du … au … », classe `is-conges` (fond prune) | « En congés jusqu’au {date} » | « Le site affiche « En congés » et la réouverture le {date} à {heure}. » | vide |
 
 Après la fermeture du dernier créneau, garder « Fermé · réouverture {jour} à {heure} » (même rendu que « Fermé aujourd’hui »).

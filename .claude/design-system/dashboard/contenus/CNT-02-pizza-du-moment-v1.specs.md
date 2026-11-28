@@ -19,15 +19,23 @@
 | Présentation | facultative, 400 caractères, compteur |
 | Ingrédients | **liste éditable** (composant de CNT-01) |
 | Végétarienne, Piquante | cases |
-| Photo | facultative, composant d’envoi de CNT-01 (JPEG, PNG, WebP) |
+| Photo | facultative, composant d’envoi de CNT-01 (JPEG, PNG, WebP), mais au **format 4:3** (voir plus bas) |
 
 Pas de dates, pas d’historique : une seule pizza du moment à la fois.
 
 **Ajout du 28/11 (sans retour en validation)** : la section Photo est **en tête du formulaire**, juste après l’interrupteur
-(cohérent avec le tiroir de CNT-01). Photo en place : vignette 160px, Remplacer, Recadrer, Supprimer, et à côté (ordinateur)
+(cohérent avec le tiroir de CNT-01). Photo en place : vignette 160 × 120 px, Remplacer, Recadrer, Supprimer, et à côté (ordinateur)
 ou dessous (mobile) l’**aperçu du bloc « pizza du moment » de l’accueil du site** (registre `site-*` : carte crème,
 surtitre « Pizza du moment · {accroche} », nom, présentation, prix), mis à jour en direct. Aide : « Facultative, mais
 conseillée : c’est l’image du bloc pizza du moment de l’accueil du site. »
+
+**Format 4:3 (28/11, sans retour en validation)** : la photo de la pizza du moment est en **4:3, 1000 × 750 px**
+(format du bloc vedette de l'accueil du site), et non carrée comme les pizzas de la carte (CNT-01 reste en carré).
+- Traitement serveur : recadrage 4:3 (centré par défaut), 1000 × 750 px, aide « Format 4:3, 1000 × 750 px, optimisée
+  automatiquement. ».
+- **Recadrer** : même fenêtre que CNT-01 (`.ui-crop`), mais cadre **4:3** au lieu du carré ; déplacement, zoom 100 à
+  300 %, clavier identiques.
+- Vignette 160 × 120 px ; aperçu du site : image 128 × 96 px (`.ui-site-preview img`, `object-fit: cover`).
 
 ## Comportements
 
@@ -38,6 +46,8 @@ conseillée : c’est l’image du bloc pizza du moment de l’accueil du site. 
 - Toast « Pizza du moment enregistrée. » avec le lien « Voir sur le site ».
 
 ## Checklist d'acceptation (recette visuelle)
+
+- [ ] Photo en 4:3 (1000 × 750) : recadrage, vignette et aperçu en 4:3 ; les pizzas de la carte restent carrées.
 
 Captures à **375px** et **1280px** comparées à la planche (`tools/recette.py`), écarts classés bloquant ou mineur.
 
