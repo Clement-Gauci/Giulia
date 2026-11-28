@@ -147,7 +147,10 @@ if ($confirm) {
     $commands .= sprintf("\nput %s -o %s/.env.local", escapeshellarg($envLocal), REMOTE);
 }
 $out = lftp($host, $commands);
-printf("· %d fichier(s) envoyé(s)%s\n", substr_count($out, 'Transferring file'), $confirm ? '' : ' (simulation)');
+// En simulation, lftp écrit « get -O … » ; en réel, « Transferring file ».
+$sent = $confirm ? substr_count($out, 'Transferring file') : preg_match_all('/^get /m', $out);
+printf("· %d fichier(s) envoyé(s)%s\n", $sent, $confirm ? '' : ' (simulation)');
+file_put_contents("$work/journal-envoi.txt", $out);
 echo '· fichiers de la racine : ' . implode(', ', ROOT_FILES) . ", .env.local\n";
 
 step('4. Nouveau code servi');
