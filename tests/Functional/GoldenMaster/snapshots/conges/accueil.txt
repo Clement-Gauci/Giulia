@@ -363,9 +363,6 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                 </a>
                     </div>
         <a href="/nos-pizzas" class="slider__more" data-ga-event="menu_index">Voir toute la carte des pizzas<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <p class="photo-credit">Nos pizzas sont photographiées à la sortie du four par
-            <a href="https://www.instagram.com/comchloe_/" target="_blank" rel="noopener" data-ga-event="photographer">Chloé&nbsp;Laroche</a>,
-            qui tient aussi nos réseaux. Ce que vous voyez ici, c’est ce que vous trouverez dans la boîte.</p>
     </div>
 
         <a id="commander" href="/commander" class="cta cta--home" data-ga-event="click_and_collect" data-ga-location="home">
@@ -506,8 +503,6 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
     </div>
     <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges<span class="footer__team-sep"> · </span><a href="/admin" rel="nofollow" class="footer__team">Espace équipe</a></div>
-    <div class="footer__credit">Photos et community management assurés avec <span class="footer__heart" aria-hidden="true">♥</span> par
-        <a href="https://www.instagram.com/comchloe_/" target="_blank" rel="noopener me">Chloé Laroche</a></div>
 </div>
         </div>
         <div class="cookie-zone">

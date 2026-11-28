@@ -1009,7 +1009,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
 <div class="board">
 <div class="board-head">
 <h1>ACC-01 Connexion v2<span class="status">Validé v2 · 28/11/2026</span></h1>
-<p>Page /admin/connexion, 11 états en mobile (390px) et sur ordinateur (1280px). Choix retenus : 1A dégradé maillé atténué sur ordinateur, 2B formulaire nu sur mobile, 3A mot-signe au-dessus de la carte, 6A sans pastille d&#x27;étape. Specs et checklist d&#x27;acceptation : ACC-01-connexion-v2.specs.md. Référence visuelle : <a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#page-acc01v2">canevas</a> · <a href="https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf">design system</a>.</p>
+<p>Page /admin/connexion, 12 états en mobile (390px) et sur ordinateur (1280px). Choix retenus : 1A dégradé maillé atténué sur ordinateur, 2B formulaire nu sur mobile, 3A mot-signe au-dessus de la carte, 6A sans pastille d&#x27;étape. Specs et checklist d&#x27;acceptation : ACC-01-connexion-v2.specs.md. Référence visuelle : <a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#page-acc01v2">canevas</a> · <a href="https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf">design system</a>.</p>
 </div>
 <h2>Mobile</h2>
 <div class="row">
@@ -1549,7 +1549,70 @@ a.ui-feature:hover { transform: translateY(-2px); }
   <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
 </div>
 </div></div>
-<p class="spec">Message « Code incorrect. N essais restants. » (N = 4 à 1), role=alert. Au 5e échec : C1.</p>
+<p class="spec">Message « Code incorrect. N essais restants. » (N = 4 à 2) ; au dernier essai (N = 1) : « Code incorrect. Dernier essai avant une suspension de 15 minutes. » role=alert. Au 5e échec : C1.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>B3d</b> Code incorrect, dernier essai · 390×844</figcaption>
+<div class="frame-box" style="width:390px;height:844px"><div class="ui-viewport" style="width: 100%; height: 844px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b3">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code" id="code-b3" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="204851" aria-invalid="true" aria-describedby="code-b3-err">
+              <span class="ui-error" id="code-b3-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>Code incorrect. Dernier essai avant une suspension de 15 minutes.</span>
+            </label>
+            <label class="ui-check" for="remember-b3">
+              <input id="remember-b3" type="checkbox">
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Se connecter<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><button class="ui-btn ui-btn--link" type="button">Renvoyer le code</button><button class="ui-btn ui-btn--link" type="button">Changer d’adresse</button></div>
+          </form>
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Après 5 essais, la connexion est suspendue 15 minutes.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">4e échec (N = 1) : « Code incorrect. Dernier essai avant une suspension de 15 minutes. » role=alert. Au 5e échec : C1.</p>
 </figure>
 <figure class="frame">
 <figcaption><b>B4</b> Code expiré · 390×844</figcaption>
@@ -2195,7 +2258,70 @@ a.ui-feature:hover { transform: translateY(-2px); }
   <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
 </div>
 </div></div>
-<p class="spec">Message « Code incorrect. N essais restants. » (N = 4 à 1), role=alert. Au 5e échec : C1.</p>
+<p class="spec">Message « Code incorrect. N essais restants. » (N = 4 à 2) ; au dernier essai (N = 1) : « Code incorrect. Dernier essai avant une suspension de 15 minutes. » role=alert. Au 5e échec : C1.</p>
+</figure>
+<figure class="frame">
+<figcaption><b>B3d</b> Code incorrect, dernier essai · 1280×800</figcaption>
+<div class="frame-box" style="width:1280px;height:800px"><div class="ui-viewport" style="width: 100%; height: 800px; font-family: var(--font-ui); color: var(--ui-foreground);">
+<div class="ui ui-auth ui-auth--fond-maille" style="height: 100%; box-sizing: border-box;">
+  <div class="ui-auth-bg"></div>
+  <div class="ui-auth-stack">
+    
+      <a class="ui-auth-brand" href="#"><img src="../../assets/giulia-wordmark.png" alt="Giulia"><span>Admin</span></a>
+    
+    <div class="ui-card">
+        <!-- A1 · saisie de l’adresse -->
+        
+        <!-- A1 · envoi en cours -->
+        
+        <!-- A2 · adresse invalide -->
+        
+        <!-- A3 · trop de demandes -->
+        
+        <!-- A4 · après déconnexion -->
+        
+        <!-- B1 · code envoyé -->
+        
+        <!-- B1 · vérification en cours -->
+        
+        <!-- B2 · code renvoyé -->
+        
+        <!-- B3 · code incorrect -->
+        
+          <div class="ui-card-header">
+            
+            
+            <h1 class="ui-card-title">Vérifiez vos e-mails</h1>
+            <p class="ui-card-desc">Si <strong>marco@exemple.fr</strong> est autorisée, un code à 6 chiffres vient d’y être envoyé.</p>
+          </div>
+          <form class="ui-form">
+            <label class="ui-field" for="code-b3">
+              <span class="ui-label">Code de vérification</span>
+              <input class="ui-input ui-input--code" id="code-b3" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" value="204851" aria-invalid="true" aria-describedby="code-b3-err">
+              <span class="ui-error" id="code-b3-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>Code incorrect. Dernier essai avant une suspension de 15 minutes.</span>
+            </label>
+            <label class="ui-check" for="remember-b3">
+              <input id="remember-b3" type="checkbox">
+              <span class="ui-check-text"><span class="ui-check-title">Rester connecté 90 jours</span><span class="ui-check-hint">Sur cet appareil uniquement.</span></span>
+            </label>
+            <button class="ui-btn ui-btn--primary ui-btn--block" type="button">Se connecter<kbd class="ui-kbd">↵</kbd></button>
+            <div class="ui-form-row"><button class="ui-btn ui-btn--link" type="button">Renvoyer le code</button><button class="ui-btn ui-btn--link" type="button">Changer d’adresse</button></div>
+          </form>
+        
+        <!-- B4 · code expiré -->
+        
+        <!-- C1 · connexion suspendue -->
+        
+    </div>
+    <p class="ui-auth-note">Après 5 essais, la connexion est suspendue 15 minutes.</p>
+    
+      <a class="ui-btn ui-btn--link" href="#" style="align-self: center; color: var(--ui-muted-foreground);">← Retour au site</a>
+    
+  </div>
+  <p class="ui-auth-foot">Giulia · Pizzeria napolitaine · Gorges</p>
+</div>
+</div></div>
+<p class="spec">4e échec (N = 1) : « Code incorrect. Dernier essai avant une suspension de 15 minutes. » role=alert. Au 5e échec : C1.</p>
 </figure>
 <figure class="frame">
 <figcaption><b>B4</b> Code expiré · 1280×800</figcaption>

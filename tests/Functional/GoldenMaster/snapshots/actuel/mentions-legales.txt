@@ -181,7 +181,6 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                 <h2 class="panel__title">Propriété intellectuelle</h2>
             </div>
             <p class="legal-text">L’ensemble des éléments de ce site — textes, photographies, logo, identité visuelle, mise en page — est la propriété exclusive de la pizzeria Giulia, sauf mention contraire. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation écrite préalable est interdite et constituerait une contrefaçon au sens des articles L.335-2 et suivants du Code de la propriété intellectuelle.</p>
-            <p class="legal-text">Les photographies des pizzas sont signées <strong>Chloé Laroche</strong>, qui assure également le community management de la pizzeria. Elle photographie nos pizzas telles qu’elles sortent du four : ce que vous voyez sur la carte est ce que vous trouverez dans la boîte. Son travail est visible sur <a href="https://www.instagram.com/comchloe_/" target="_blank" rel="noopener">Instagram</a>. Ces photographies restent sa propriété ; leur réutilisation nécessite son accord.</p>
         </section>
 
                 <section class="legal-section">
@@ -232,8 +231,6 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
     </div>
     <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges<span class="footer__team-sep"> · </span><a href="/admin" rel="nofollow" class="footer__team">Espace équipe</a></div>
-    <div class="footer__credit">Photos et community management assurés avec <span class="footer__heart" aria-hidden="true">♥</span> par
-        <a href="https://www.instagram.com/comchloe_/" target="_blank" rel="noopener me">Chloé Laroche</a></div>
 </div>
         </div>
         <div class="cookie-zone">
