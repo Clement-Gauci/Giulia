@@ -14,3 +14,11 @@ html, body { margin: 0; }
 .sys-backup { display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid var(--ui-border); }
 .sys-backup > b { font-weight: 600; }
 .sys-group > summary { cursor: pointer; }
+/* Menu mobile ouvert : le tiroir tient dans l'écran (le bloc compte reste
+   visible en bas), seule la liste défile. Recette ACC-02, écart M1. */
+@media (max-width: 1023px) {
+  .ui-app.is-menu-open .ui-scrim { position: fixed; }
+  .ui-app.is-menu-open .ui-sidebar { position: fixed; height: 100vh; height: 100dvh; }
+  .ui-app.is-menu-open .ui-sidebar-body { min-height: 0; }
+  .ui-app.is-menu-open .ui-sidebar-foot { margin-top: auto; }
+}
