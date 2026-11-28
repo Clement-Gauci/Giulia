@@ -16,7 +16,7 @@ DEPLOY_HOST ?= ovh-giulia
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install env verifier db build deploy simulation nettoyer-deploiements acces sauvegarde entretien diagnostic
+.PHONY: help install env verifier db tests build deploy simulation nettoyer-deploiements acces sauvegarde entretien diagnostic
 
 help: ## Affiche cette aide
 	@echo "Commandes disponibles (make <commande>) :"
@@ -49,7 +49,12 @@ db: ## Applique les migrations, puis reprend les contenus si la base est vide
 build: ## Construit le site prêt à envoyer (var/build/<commit>, depuis le dernier commit)
 	@$(PHP) -d phar.readonly=0 tools/build.php
 
-deploy: build ## Met en ligne le dernier commit de main (sauvegarde de www/, envoi par SFTP, contrôle)
+tests: ## Suite complète (golden master compris) sur un cache de test neuf
+	@test -z "$$(git status --porcelain --untracked-files=no)" || { echo "✖ Modifications non commitées : les tests doivent porter sur le commit à déployer."; exit 1; }
+	$(CONSOLE) cache:clear --env=test --quiet
+	$(PHP) bin/phpunit
+
+deploy: tests build ## Met en ligne le dernier commit de main, seulement si la suite est verte
 	@$(PHP) tools/deploy.php --hote=$(DEPLOY_HOST)
 
 simulation: build ## Simule make deploy : rien n'est écrit sur le serveur, liste des changements
