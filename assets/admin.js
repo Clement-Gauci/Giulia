@@ -88,3 +88,46 @@ if (app) {
         if (event.key === 'Escape' && app.classList.contains('is-menu-open')) setOpen(false);
     });
 }
+
+// Fenêtres (ajout, modification, confirmation) : Échap revient à la liste,
+// comme « Annuler » ; le focus reste dans la fenêtre.
+const dialog = document.querySelector('[data-dialog]');
+if (dialog) {
+    const close = dialog.querySelector('[data-dialog-close]');
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && close) window.location.assign(close.href);
+        if (event.key !== 'Tab') return;
+        const focusables = [...dialog.querySelectorAll('a[href], button, input, select, textarea')].filter((el) => !el.disabled);
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+}
+
+// Fermetures : aperçu « En congés · réouverture le … » recalculé par le serveur
+// (horaires et autres fermetures) à chaque changement de la date de fin.
+const closureForm = document.querySelector('[data-closure-form]');
+if (closureForm) {
+    const preview = closureForm.querySelector('[data-preview]');
+    const until = closureForm.querySelector('input[name=until]');
+    const from = closureForm.querySelector('input[name=from]');
+    const refresh = async () => {
+        if (!until.value) return;
+        try {
+            const response = await fetch(`${closureForm.dataset.previewUrl}?au=${encodeURIComponent(until.value)}`, { headers: { Accept: 'application/json' } });
+            const { label } = await response.json();
+            preview.innerHTML = label.replace('En congés', '<b>En congés</b>');
+        } catch { /* l'aperçu n'est qu'une aide */ }
+    };
+    until.addEventListener('change', refresh);
+    // Une fermeture d'un jour : « au » suit « du » tant qu'il est vide ou avant.
+    from.addEventListener('change', () => {
+        if (!until.value || until.value < from.value) { until.value = from.value; refresh(); }
+    });
+}
+
+// Toasts : ils disparaissent seuls.
+for (const toast of document.querySelectorAll('[data-toast]')) {
+    setTimeout(() => toast.remove(), 6000);
+}
