@@ -7,11 +7,15 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Bridge\Twig\ErrorRenderer\TwigErrorRenderer;
+use Symfony\Component\ErrorHandler\ErrorRenderer\HtmlErrorRenderer;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Compléments du golden master, hors du simple GET d'une page :
- *  - pages d'erreur réelles, rendues sans mode débogage comme en production
+ *  - pages d'erreur, rendues par le moteur d'erreur de Twig sans débogage
  *    (le gabarit lit le téléphone en base : actif et désactivé) ;
  *  - envoi du formulaire de contact (succès avec message, et refus 422) ;
  *  - en-têtes HTTP de mise en cache et de préchargement des pages principales.
@@ -21,22 +25,14 @@ use Symfony\Component\HttpFoundation\Response;
  */
 final class PublicSiteExtrasGoldenMasterTest extends WebTestCase
 {
-    protected function tearDown(): void
-    {
-        unset($_SERVER['APP_RUNTIME_MODE'], $_ENV['APP_RUNTIME_MODE']);
-        parent::tearDown();
-    }
 
     private const INSTANT = '2026-11-25 12:00';
 
     private const HEADERS = ['Cache-Control', 'Link', 'Vary'];
 
-    private function client(string $scenario, bool $debug = true): KernelBrowser
+    private function client(string $scenario): KernelBrowser
     {
-        // Sans débogage et en mode « web », comme en production : sinon Symfony
-        // rend les erreurs pour la console (dump de l'exception) en CLI.
-        $_SERVER['APP_RUNTIME_MODE'] = $_ENV['APP_RUNTIME_MODE'] = $debug ? 'web=0' : 'web=1';
-        $client = static::createClient(['debug' => $debug]);
+        $client = static::createClient();
         $client->disableReboot();
         ContentScenario::install(
             static::getContainer(),
@@ -69,15 +65,25 @@ final class PublicSiteExtrasGoldenMasterTest extends WebTestCase
         }
     }
 
+    /**
+     * La page d'erreur telle que la production la rend : le moteur de rendu
+     * d'erreur de Twig, sans débogage, appelé directement. Un noyau de test
+     * sans débogage ne recompile jamais ses gabarits ni son conteneur : son
+     * cache périmé fausserait l'instantané sans que rien ne le signale.
+     */
     #[DataProvider('errorPages')]
     public function test_error_page_matches_its_snapshot(string $scenario, string $path): void
     {
-        $client = $this->client($scenario, debug: false);
-        $client->request('GET', $path);
+        $this->client($scenario);
+        $container = static::getContainer();
+        $container->get('request_stack')->push(Request::create($path));
+        $renderer = new TwigErrorRenderer($container->get('twig'), new HtmlErrorRenderer(false), false);
+        $error = $renderer->render(new NotFoundHttpException());
 
+        $actual = sprintf("HTTP %d\nContent-Type: text/html; charset=UTF-8\n\n%s", $error->getStatusCode(), Snapshot::normalize($error->getAsString()));
         Snapshot::assertMatches(
             sprintf('%s/snapshots/erreurs/%s_%s.txt', __DIR__, $scenario, trim(str_replace('/', '_', $path), '_')),
-            self::render($client->getResponse()),
+            $actual,
             sprintf('La page d’erreur de %s (%s) a changé.', $path, $scenario),
         );
     }
