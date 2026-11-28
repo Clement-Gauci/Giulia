@@ -2,10 +2,10 @@
 
 /*
  * make deploy : envoie le build (var/build/<commit>) sur l'hébergement par
- * SFTP, avec lftp. Sans CONFIRMER=1, rien n'est écrit sur le serveur : tout
- * se fait en --dry-run et la liste de ce qui changerait est affichée.
+ * SFTP, avec lftp. make simulation fait tout en --dry-run : rien n'est écrit
+ * sur le serveur, la liste de ce qui changerait est affichée.
  *
- *   php tools/deploy.php [--confirmer] [--hote=ovh-giulia]
+ *   php tools/deploy.php [--simulation] [--hote=ovh-giulia]
  *
  * Séquence réelle :
  *   1. sauvegarde locale complète de www/ (var/deploiements/<date>/), notre
@@ -48,7 +48,7 @@ const QUOTA = 100 * 1048576;
 const MARGIN = 5 * 1048576;
 
 $root = dirname(__DIR__);
-$confirm = in_array('--confirmer', $argv, true);
+$confirm = !in_array('--simulation', $argv, true);
 $host = 'ovh-giulia';
 foreach ($argv as $arg) {
     if (str_starts_with($arg, '--hote=')) {
@@ -68,7 +68,7 @@ function fail(string $message): never
     global $maintenance, $work;
     fwrite(STDERR, "✖ $message\n");
     if ($maintenance) {
-        fwrite(STDERR, "  Le site reste en maintenance (page « Un instant… »). Retour arrière : renvoyer $work/www tel quel,\n  puis supprimer www/maintenance.html. Ou corriger, puis relancer make deploy CONFIRMER=1.\n");
+        fwrite(STDERR, "  Le site reste en maintenance (page « Un instant… »). Retour arrière : renvoyer $work/www tel quel,\n  puis supprimer www/maintenance.html. Ou corriger, puis relancer make deploy.\n");
     }
     exit(1);
 }
@@ -105,7 +105,7 @@ $build = "$root/var/build/$commit";
 if (!is_dir($build)) {
     fail("Pas de build pour le commit $commit : lancer « make build ».");
 }
-echo ($confirm ? 'DÉPLOIEMENT RÉEL' : 'Simulation (aucune écriture sur le serveur ; CONFIRMER=1 pour déployer)') . " du build $commit vers $host:" . REMOTE . "\n";
+echo ($confirm ? 'DÉPLOIEMENT RÉEL' : 'Simulation (aucune écriture sur le serveur)') . " du build $commit vers $host:" . REMOTE . "\n";
 
 $stamp = date('Y-m-d-His');
 $work = "$root/var/deploiements/$stamp";
@@ -163,7 +163,7 @@ $mirror = static function (bool $delete) use ($build, $dry): string {
     $commands = [];
     foreach (SYNCED_DIRS as $dir) {
         $excludes = $dir === 'public' ? " -x '^menu\\.pdf$' -x '^media/'" : '';
-        $commands[] = sprintf('mirror -R --no-perms --parallel=4%s%s%s %s %s/%s', $dry, $delete ? ' --delete' : '', $excludes, escapeshellarg("$build/$dir"), REMOTE, $dir);
+        $commands[] = sprintf('mirror -R --verbose=1 --no-perms --parallel=4%s%s%s %s %s/%s', $dry, $delete ? ' --delete' : '', $excludes, escapeshellarg("$build/$dir"), REMOTE, $dir);
     }
 
     return implode("\n", $commands);
@@ -195,8 +195,9 @@ if ($confirm) {
     $commands .= sprintf("\nrm -r -f %s/var/cache/prod", REMOTE);
 }
 $out = lftp($host, $commands);
-// En simulation, lftp écrit « get -O … » ; en réel, « Transferring file ».
-$sent = $confirm ? substr_count($out, 'Transferring file') : preg_match_all('/^get /m', $out);
+// --verbose=1 : lftp annonce chaque envoi (« Transferring file ») et chaque
+// suppression (« Removing old … »), en simulation comme en réel.
+$sent = substr_count($out, 'Transferring file');
 printf("· %d fichier(s) envoyé(s)%s\n", $sent, $confirm ? '' : ' (simulation)');
 echo '· fichiers de la racine : ' . implode(', ', ROOT_FILES) . ", .env.local\n";
 echo $confirm ? "✔ var/cache/prod supprimé\n" : "· var/cache/prod serait supprimé\n";
@@ -212,7 +213,7 @@ if ($confirm) {
     }
 }
 $out = lftp($host, $commands);
-printf("· %d fichier(s) supprimé(s) dans les dossiers synchronisés%s\n", preg_match_all('/^rm /m', $out), $confirm ? '' : ' (simulation)');
+printf("· %d élément(s) supprimé(s) dans les dossiers synchronisés%s\n", preg_match_all('/^Removing old (file|directory)/m', $out), $confirm ? '' : ' (simulation)');
 echo '· restes supprimés : ' . implode(', ', [...OBSOLETE_DIRS, ...OBSOLETE_FILES]) . "\n";
 file_put_contents("$work/journal.txt", $out);
 

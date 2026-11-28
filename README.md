@@ -14,21 +14,23 @@ base se met à niveau toute seule à la première visite, et l'entretien
 
 ```sh
 git switch main && git pull --ff-only   # 1. le code à mettre en ligne, commité
-make deploy                             # 2. build + SIMULATION : rien n'est écrit, liste des changements
-make deploy CONFIRMER=1                 # 3. sauvegarde de www/, envoi, nouveau code servi, ménage, contrôle
+make simulation                         # 2. facultatif : liste des changements, rien n'est écrit
+make deploy                             # 3. sauvegarde de www/, envoi, nouveau code servi, ménage, contrôle
 ```
 
 Puis, sur le site : 4. se connecter au dashboard (`/admin`) avec l'adresse
 `ADMIN_BOOTSTRAP_EMAIL` du `.env.local` du serveur la toute première fois ;
 5. ouvrir « Système » pour vérifier la version de PHP et l'état du site.
 
-`make deploy CONFIRMER=1` garde dans `var/deploiements/<date>/www` une copie
+`make deploy` garde dans `var/deploiements/<date>/www` une copie
 complète du site en ligne avant l'envoi : c'est le retour arrière (la renvoyer
 telle quelle). Il ne touche jamais à `var/` (base, sauvegardes), à
 `public/menu.pdf`, à `public/media/` ; le `.env.local` du serveur n'est
 modifié que pour passer `DATABASE_URL` en SQLite et y ajouter les clés
-nouvelles, sans afficher aucune valeur. Les builds s'accumulent dans
-`var/build/` : ils peuvent être effacés à la main.
+nouvelles, sans afficher aucune valeur. Builds et copies s'accumulent dans
+`var/build/` et `var/deploiements/` (ces copies contiennent le `.env.local` du
+serveur) : une semaine après un déploiement réussi, `make
+nettoyer-deploiements` ne garde que le dernier build et la dernière copie.
 
 Pour vérifier l'hébergement lui-même (version de PHP, extensions, écriture),
 `make diagnostic` prépare une page autonome à envoyer, ouvrir puis supprimer.
