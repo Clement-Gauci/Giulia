@@ -10,6 +10,11 @@ final class InMemoryAnnouncementStore implements AnnouncementStoreInterface
     public ?\DateTimeImmutable $at = null;
     public ?string $by = null;
 
+    public function current(): ?AnnouncementSettings
+    {
+        return $this->saved;
+    }
+
     public function save(AnnouncementSettings $announcement, \DateTimeImmutable $at, string $by): void
     {
         $this->saved = $announcement;
