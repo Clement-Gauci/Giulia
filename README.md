@@ -14,15 +14,15 @@ base se met à niveau toute seule à la première visite, et l'entretien
 
 ```sh
 git switch main && git pull --ff-only   # 1. le code à mettre en ligne, commité
-make deploy                             # 2. build + SIMULATION : rien n'est écrit, liste des changements
-make deploy CONFIRMER=1                 # 3. sauvegarde de www/, envoi, nouveau code servi, ménage, contrôle
+make simulation                         # 2. facultatif : liste des changements, rien n'est écrit
+make deploy                             # 3. suite complète (refus si rouge), sauvegarde de www/, envoi, contrôle
 ```
 
 Puis, sur le site : 4. se connecter au dashboard (`/admin`) avec l'adresse
 `ADMIN_BOOTSTRAP_EMAIL` du `.env.local` du serveur la toute première fois ;
 5. ouvrir « Système » pour vérifier la version de PHP et l'état du site.
 
-`make deploy CONFIRMER=1` garde dans `var/deploiements/<date>/www` une copie
+`make deploy` garde dans `var/deploiements/<date>/www` une copie
 complète du site en ligne avant l'envoi : c'est le retour arrière (la renvoyer
 telle quelle). Il ne touche jamais à `var/` (base, sauvegardes), à
 `public/menu.pdf`, à `public/media/` ; le `.env.local` du serveur n'est

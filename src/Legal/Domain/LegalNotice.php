@@ -14,7 +14,12 @@ final readonly class LegalNotice
         private string $ape,
         private string $publicationDirector,
         private Host $host,
-    ) {}
+    ) {
+        // Mention obligatoire (LCEN) : jamais vide.
+        if (trim($this->publicationDirector) === '') {
+            throw new \InvalidArgumentException('Le directeur de la publication est obligatoire.');
+        }
+    }
 
     public function legalName(): string { return $this->legalName; }
     public function legalForm(): string { return $this->legalForm; }

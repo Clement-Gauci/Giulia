@@ -188,7 +188,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <p><strong>Allergènes :</strong> gluten, lait. Une intolérance ? Signalez-le à la commande, on adapte quand c’est possible.</p>
     </div>
 
-            <a href="https://giuliapizzas.foxorders.com/carte-giulia-pizzas-gorges-44190.html" class="cta" data-ga-event="click_and_collect" data-ga-location="pizza">
+            <a href="/commander" class="cta" data-ga-event="click_and_collect" data-ga-location="pizza">
         <div class="cta__row">
             <div class="cta__left">
                 <div class="cta__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a3138" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
@@ -259,7 +259,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <span class="footer__sep">·</span>
         <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
     </div>
-    <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges</div>
+    <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges<span class="footer__team-sep"> · </span><a href="/admin" rel="nofollow" class="footer__team">Espace équipe</a></div>
     <div class="footer__credit">Photos et community management assurés avec <span class="footer__heart" aria-hidden="true">♥</span> par
         <a href="https://www.instagram.com/comchloe_/" target="_blank" rel="noopener me">Chloé Laroche</a></div>
 </div>

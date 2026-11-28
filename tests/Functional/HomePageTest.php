@@ -20,11 +20,11 @@ final class HomePageTest extends PublicSiteTestCase
         self::assertSelectorTextContains('body', 'Click & Collect');
     }
 
-    public function test_click_and_collect_cta_points_to_order_url(): void
+    public function test_click_and_collect_cta_points_to_the_order_route(): void
     {
         $client = static::createClient();
         $client->request('GET', '/');
-        self::assertSelectorExists('a#commander[href="https://giuliapizzas.foxorders.com/carte-giulia-pizzas-gorges-44190.html"]');
+        self::assertSelectorExists('a#commander[href="/commander"]');
     }
 
     public function test_pizza_du_moment_block_shows_special(): void
@@ -37,7 +37,7 @@ final class HomePageTest extends PublicSiteTestCase
         self::assertSelectorTextContains('.featured__label', 'Pizza du moment');
         self::assertSelectorTextContains('.featured__name', 'La Diavola');
         self::assertSelectorTextContains('.featured', 'Nduja de Calabre');
-        self::assertSelectorExists('.featured a.featured__cta[href="https://giuliapizzas.foxorders.com/carte-giulia-pizzas-gorges-44190.html"]');
+        self::assertSelectorExists('.featured a.featured__cta[href="/commander"]');
     }
 
     public function test_pizza_du_moment_shows_period_and_pitch(): void

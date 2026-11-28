@@ -1,6 +1,4 @@
 /* Composants du dashboard — généré par .claude/design-system/tools/export.py depuis bundle.css. Ne pas éditer à la main. */
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap");
-
 /* ───────────────────────── Dashboard (gd-*) — direction « Clair premium » ─────────────────────────
    Fond blanc, cartes flottantes à ombres en couches, Instrument Sans, encre en relief, terracotta pour le focus.
    Le dégradé maillé est réservé aux écrans de connexion ; l'application connectée reste sur un fond calme.
@@ -627,7 +625,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
 .ui-linkrow.is-off .ui-input { background: var(--ui-canvas); color: var(--ui-muted-foreground); }
 .ui-test { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ui-foreground); text-underline-offset: 4px; text-decoration-color: var(--ui-border); white-space: nowrap; }
 .ui-filecard { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); background: var(--ui-background); box-shadow: var(--ui-shadow-xs); flex-wrap: wrap; }
-.ui-fileicon { display: grid; place-items: center; width: 44px; height: 52px; border-radius: var(--ui-radius-md); background: var(--hue-t-bg, #fbeee3); color: var(--hue-t, #c2773f); font: 600 11px/1 var(--font-ui-mono); }
+.ui-fileicon { display: grid; place-items: center; width: 44px; height: 52px; border-radius: var(--ui-radius-md); background: var(--hue-t-bg, #fbeee3); color: var(--hue-t, #c2773f); font: 500 11px/1 var(--font-ui-mono); }
 .ui-filecard-main { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 2px; }
 .ui-filecard-main b { font-weight: 500; }
 .ui-filecard-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -764,12 +762,12 @@ a.ui-feature:hover { transform: translateY(-2px); }
 .ui-list-foot { padding: 8px 12px 12px 40px; border-top: 1px solid var(--ui-border); }
 @media (max-width: 639px) { .ui-supp { grid-template-columns: 24px minmax(0, 1fr) 40px; } .ui-supp .ui-affix { grid-column: 2; } .ui-supp .ui-supp-detail { grid-column: 2 / 3; } }
 /* Aperçu du bloc « pizza du moment » du site public (registre site-*), dans CNT-02 */
-.ui-site-preview { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: var(--site-card); border: 1px solid var(--site-border); color: var(--site-ink); font-family: var(--font-body); box-shadow: var(--site-shadow-card); }
+.ui-site-preview { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: var(--site-card); border: 1px solid var(--site-border); color: var(--site-ink); font-family: var(--font-body, var(--font-ui)); box-shadow: var(--site-shadow-card); }
 .ui-site-preview img { width: 112px; height: 112px; border-radius: 14px; object-fit: cover; display: block; }
-.ui-site-preview .sp-eyebrow { font: 700 11px/16px var(--font-display); letter-spacing: 2px; text-transform: uppercase; color: var(--site-taupe); }
-.ui-site-preview .sp-name { margin: 2px 0 4px; font: 800 22px/1.1 var(--font-display); letter-spacing: -.5px; }
+.ui-site-preview .sp-eyebrow { font: 600 11px/16px var(--font-display, var(--font-ui)); letter-spacing: 2px; text-transform: uppercase; color: var(--site-taupe); }
+.ui-site-preview .sp-name { margin: 2px 0 4px; font: 600 22px/1.1 var(--font-display, var(--font-ui)); letter-spacing: -.5px; }
 .ui-site-preview .sp-text { margin: 0; font-size: 13px; line-height: 1.45; color: var(--site-text); }
-.ui-site-preview .sp-price { margin-top: 6px; font: 700 15px/1 var(--font-display); }
+.ui-site-preview .sp-price { margin-top: 6px; font: 600 15px/1 var(--font-display, var(--font-ui)); }
 .ui-photo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 @media (min-width: 1024px) { .ui-photo-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
 .hx-block.is-error { background: linear-gradient(180deg, #c8463a, var(--ui-destructive)); box-shadow: 0 2px 6px -2px rgba(180, 35, 24, .5); outline: 2px solid var(--ui-destructive); outline-offset: 2px; }
@@ -786,10 +784,10 @@ a.ui-feature:hover { transform: translateY(-2px); }
 @media (max-width: 1023px) { .hx-layout .hx-recap { order: -1; } }
 /* CNT-03 : note affichée sous les horaires (ajout du 28/11) */
 .ui-note-tools { display: flex; align-items: center; gap: 8px; }
-.ui-note-tools .ui-btn { font-weight: 700; min-width: 32px; }
-.ui-site-note { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--site-card); border: 1px solid var(--site-border); color: var(--site-text); font: 400 14px/1.5 var(--font-body); }
+.ui-note-tools .ui-btn { font-weight: 600; min-width: 32px; }
+.ui-site-note { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--site-card); border: 1px solid var(--site-border); color: var(--site-text); font: 400 14px/1.5 var(--font-body, var(--font-ui)); }
 .ui-site-note svg { width: 18px; height: 18px; flex: none; margin-top: 1px; color: var(--site-link); }
-.ui-site-note strong { color: var(--site-ink); font-weight: 700; }
+.ui-site-note strong { color: var(--site-ink); font-weight: 600; }
 .ui-site-note.is-hidden { background: var(--ui-muted); border-color: transparent; color: var(--ui-muted-foreground); font-family: var(--font-ui); justify-content: center; }
 .ui-counter.is-over { color: var(--ui-destructive); font-weight: 500; }
 

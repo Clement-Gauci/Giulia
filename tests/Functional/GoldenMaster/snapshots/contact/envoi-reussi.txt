@@ -187,14 +187,14 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
             <h2 class="panel__title">Nous trouver</h2>
         </div>
         <div class="map">
-                        <a href="https://www.google.com/maps/place/Giulia+Pizza/@47.1002227,-1.3092444,17z/data=!3m1!4b1!4m5!3m4!1s0x4805df923be8ea77:0xf414c4590f3252a1!8m2!3d47.1002191!4d-1.3070557?hl=fr" target="_blank" rel="noopener" class="map__link" data-ga-event="directions" data-ga-location="contact">
+                        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=47.1002191,-1.3070557&amp;destination_place_id=ChIJd-roO5LfBUgRoVIyD1nEFPQ" target="_blank" rel="noopener" class="map__link" data-ga-event="directions" data-ga-location="contact">
                 <img src="/assets/images/carte/giulia-EMPREINTE.webp"
                      srcset="/assets/images/carte/giulia-EMPREINTE.webp 1x, /assets/images/carte/giulia-EMPREINTE.webp 2x"
                      width="560" height="210" loading="lazy" decoding="async" class="map__img"
                      alt="Plan du quartier : Giulia, 1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges — ouvrir l’itinéraire">
             </a>
             <span class="map__pin"><svg width="30" height="30" viewBox="0 0 24 24" fill="#b3743f" stroke="#fffdf8" stroke-width="1.4" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3" fill="#fffdf8" stroke="none"></circle></svg></span>
-            <a href="https://www.google.com/maps/place/Giulia+Pizza/@47.1002227,-1.3092444,17z/data=!3m1!4b1!4m5!3m4!1s0x4805df923be8ea77:0xf414c4590f3252a1!8m2!3d47.1002191!4d-1.3070557?hl=fr" target="_blank" rel="noopener" class="map__open">Ouvrir dans Maps <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg></a>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=47.1002191,-1.3070557&amp;destination_place_id=ChIJd-roO5LfBUgRoVIyD1nEFPQ" target="_blank" rel="noopener" class="map__open">Ouvrir dans Maps <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"></path></svg></a>
             <span class="map__credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">les contributeurs d’OpenStreetMap</a></span>
         </div>
         <div class="access">
@@ -256,7 +256,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <span class="footer__sep">·</span>
         <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
     </div>
-    <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges</div>
+    <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges<span class="footer__team-sep"> · </span><a href="/admin" rel="nofollow" class="footer__team">Espace équipe</a></div>
     <div class="footer__credit">Photos et community management assurés avec <span class="footer__heart" aria-hidden="true">♥</span> par
         <a href="https://www.instagram.com/comchloe_/" target="_blank" rel="noopener me">Chloé Laroche</a></div>
 </div>

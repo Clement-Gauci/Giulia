@@ -61,5 +61,8 @@ class SiteSettingsEntity
         public string $hoursNote = '',
         #[ORM\Column(options: ['default' => true])]
         public bool $hoursNoteActive = true,
+        /** Directeur de la publication (mentions légales, obligatoire) : le représentant légal. */
+        #[ORM\Column(length: 120, options: ['default' => ''])]
+        public string $publicationDirector = '',
     ) {}
 }

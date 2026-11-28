@@ -202,12 +202,24 @@ final class YamlContentImporter
             $active($e, 'google_reviews_active'), $active($e, 'whatsapp_active'),
             $active($e, 'phone_active'), $active($e, 'email_active'), $active($e, 'menu_pdf_active'),
             (string) ($e['hours_note'] ?? ''), $active($e, 'hours_note_active'),
+            self::required($e, 'publication_director'),
         ));
         foreach (array_values($e['social_links'] ?? []) as $i => $l) {
             $this->em->persist(new SocialLinkEntity($l['label'], $l['url'], $l['icon'], $i, $active($l, 'active')));
         }
 
         return count($e['social_links'] ?? []);
+    }
+
+    /** Valeur texte obligatoire de la reprise (mention légale, par exemple). */
+    private static function required(array $data, string $key): string
+    {
+        $value = trim((string) ($data[$key] ?? ''));
+        if ($value === '') {
+            throw new \RuntimeException(sprintf('Reprise : « %s » est obligatoire et ne peut pas être vide.', $key));
+        }
+
+        return $value;
     }
 
     /** @return list<string> */

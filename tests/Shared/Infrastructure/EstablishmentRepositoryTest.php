@@ -65,8 +65,8 @@ final class EstablishmentRepositoryTest extends DatabaseTestCase
         self::assertSame('hello@giulia-pizza-gorges.fr', $e->email());
         self::assertSame('/menu.pdf', $e->menuPdfUrl());
         self::assertStringStartsWith('https://giuliapizzas.foxorders.com/', $e->orderUrl());
-        self::assertStringStartsWith('https://www.google.com/maps/place/Giulia+Pizza/', $e->directionsUrl());
-        self::assertSame('https://g.page/r/CaFSMg9ZxBT0EB0/review', $e->googleReviewsUrl());
+        self::assertSame('https://www.google.com/maps/dir/?api=1&destination=47.1002191,-1.3070557&destination_place_id=ChIJd-roO5LfBUgRoVIyD1nEFPQ', $e->directionsUrl());
+        self::assertSame('https://search.google.com/local/writereview?placeid=ChIJd-roO5LfBUgRoVIyD1nEFPQ', $e->googleReviewsUrl());
         self::assertSame('https://chat.whatsapp.com/FzecMAws5b81lwGz9Ce7Fa', $e->whatsappUrl());
     }
 

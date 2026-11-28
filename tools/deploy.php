@@ -2,10 +2,10 @@
 
 /*
  * make deploy : envoie le build (var/build/<commit>) sur l'hébergement par
- * SFTP, avec lftp. Sans CONFIRMER=1, rien n'est écrit sur le serveur : tout
- * se fait en --dry-run et la liste de ce qui changerait est affichée.
+ * SFTP, avec lftp. make simulation fait tout en --dry-run : rien n'est écrit
+ * sur le serveur, la liste de ce qui changerait est affichée.
  *
- *   php tools/deploy.php [--confirmer] [--hote=ovh-giulia]
+ *   php tools/deploy.php [--simulation] [--hote=ovh-giulia]
  *
  * Séquence réelle :
  *   1. sauvegarde locale complète de www/ (var/deploiements/<date>/), notre
@@ -48,7 +48,7 @@ const QUOTA = 100 * 1048576;
 const MARGIN = 5 * 1048576;
 
 $root = dirname(__DIR__);
-$confirm = in_array('--confirmer', $argv, true);
+$confirm = !in_array('--simulation', $argv, true);
 $host = 'ovh-giulia';
 foreach ($argv as $arg) {
     if (str_starts_with($arg, '--hote=')) {
@@ -68,7 +68,7 @@ function fail(string $message): never
     global $maintenance, $work;
     fwrite(STDERR, "✖ $message\n");
     if ($maintenance) {
-        fwrite(STDERR, "  Le site reste en maintenance (page « Un instant… »). Retour arrière : renvoyer $work/www tel quel,\n  puis supprimer www/maintenance.html. Ou corriger, puis relancer make deploy CONFIRMER=1.\n");
+        fwrite(STDERR, "  Le site reste en maintenance (page « Un instant… »). Retour arrière : renvoyer $work/www tel quel,\n  puis supprimer www/maintenance.html. Ou corriger, puis relancer make deploy.\n");
     }
     exit(1);
 }
@@ -105,7 +105,7 @@ $build = "$root/var/build/$commit";
 if (!is_dir($build)) {
     fail("Pas de build pour le commit $commit : lancer « make build ».");
 }
-echo ($confirm ? 'DÉPLOIEMENT RÉEL' : 'Simulation (aucune écriture sur le serveur ; CONFIRMER=1 pour déployer)') . " du build $commit vers $host:" . REMOTE . "\n";
+echo ($confirm ? 'DÉPLOIEMENT RÉEL' : 'Simulation (aucune écriture sur le serveur)') . " du build $commit vers $host:" . REMOTE . "\n";
 
 $stamp = date('Y-m-d-His');
 $work = "$root/var/deploiements/$stamp";
