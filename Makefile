@@ -16,7 +16,7 @@ DEPLOY_HOST ?= ovh-giulia
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install env verifier db build deploy nettoyer-deploiements acces sauvegarde entretien diagnostic
+.PHONY: help install env verifier db design build deploy nettoyer-deploiements acces sauvegarde entretien diagnostic
 
 help: ## Affiche cette aide
 	@echo "Commandes disponibles (make <commande>) :"
@@ -43,6 +43,9 @@ verifier: ## Vérifie la configuration, PHP, les fichiers et la base de ce poste
 db: ## Applique les migrations, puis reprend les contenus si la base est vide
 	$(CONSOLE) doctrine:migrations:migrate --no-interaction --allow-no-migration
 	$(CONSOLE) app:contenus:importer --si-vide
+
+design: ## Recopie le CSS du design system du dashboard dans assets/styles/admin
+	@$(PHP) tools/design-sync.php
 
 # --- Mise en production ----------------------------------------------------------
 

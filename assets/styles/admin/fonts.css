@@ -1,0 +1,6 @@
+/* Polices du dashboard, auto-hébergées (licences OFL dans assets/fonts/).
+   Aucune police n'est chargée depuis un service externe. */
+@font-face { font-family: 'Instrument Sans'; font-weight: 400; font-display: swap; src: url('../../fonts/instrument-sans-400.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Sans'; font-weight: 500; font-display: swap; src: url('../../fonts/instrument-sans-500.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Sans'; font-weight: 600; font-display: swap; src: url('../../fonts/instrument-sans-600.woff2') format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-weight: 500; font-display: swap; src: url('../../fonts/geist-mono-500.woff2') format('woff2'); }

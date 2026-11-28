@@ -59,7 +59,24 @@ if (is_dir($workshop)) {
 mkdir($workshop, 0777, true);
 run(sprintf('git archive HEAD | tar -x -C %s', escapeshellarg($workshop)));
 run(sprintf('cd %s && composer install --no-dev --optimize-autoloader --classmap-authoritative --no-scripts --no-interaction --quiet', escapeshellarg($workshop)));
-run(sprintf('cp -r assets/vendor %s/assets/', escapeshellarg($workshop)));
+// Paquets JS de l'importmap : seulement ceux que importmap.php du commit
+// déclare (un reste local, paquet retiré, ne repart pas en production).
+$importmap = require "$workshop/importmap.php";
+foreach ($importmap as $name => $entry) {
+    if (!isset($entry['version'])) {
+        continue; // fichier du projet
+    }
+    $package = str_starts_with($name, '@') ? implode('/', array_slice(explode('/', $name), 0, 2)) : explode('/', $name)[0];
+    if (!is_dir("$root/assets/vendor/$package")) {
+        fwrite(STDERR, "✖ Paquet $package absent de assets/vendor : lancer « php bin/console importmap:install ».\n");
+        exit(1);
+    }
+    @mkdir(dirname("$workshop/assets/vendor/$package"), 0777, true);
+    if (!is_dir("$workshop/assets/vendor/$package")) {
+        run(sprintf('cp -r %s %s', escapeshellarg("$root/assets/vendor/$package"), escapeshellarg("$workshop/assets/vendor/$package")));
+    }
+}
+copy("$root/assets/vendor/installed.php", "$workshop/assets/vendor/installed.php");
 $console = sprintf('cd %s && APP_ENV=prod APP_DEBUG=0 APP_SECRET=build php bin/console', escapeshellarg($workshop));
 run("$console asset-map:compile --quiet");
 
