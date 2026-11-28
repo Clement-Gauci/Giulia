@@ -48,6 +48,8 @@ services:
     App\Opening\Domain\ClosureStoreInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineClosureRepository'
     App\Shared\Domain\AnnouncementStoreInterface: '@App\Shared\Infrastructure\Doctrine\DoctrineAnnouncementStore'
     App\Menu\Domain\SpecialStoreInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineSpecialRepository'
+    App\Shared\Domain\Photo\ImageProcessorInterface: '@App\Shared\Infrastructure\Photo\GdImageProcessor'
+    App\Shared\Domain\Photo\PhotoStorageInterface: '@App\Shared\Infrastructure\Photo\FilesystemPhotoStorage'
     App\Menu\Domain\MenuRepositoryInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineMenuRepository'
     App\Menu\Domain\SupplementRepositoryInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineSupplementRepository'
     App\Shared\Domain\EstablishmentRepositoryInterface: '@App\Shared\Infrastructure\EstablishmentRepository'
@@ -100,6 +102,7 @@ when@test:
         App\Opening\Application\DeleteClosure: { public: true, autowire: true }
         App\Shared\Application\SaveAnnouncement: { public: true, autowire: true }
         App\Menu\Application\SaveMonthlySpecial: { public: true, autowire: true }
+        App\Shared\Application\StorePhoto: { public: true, autowire: true }
 
         # Les tests fonctionnels antidatent le jeton du formulaire pour simuler
         # un visiteur qui prend le temps de le remplir.

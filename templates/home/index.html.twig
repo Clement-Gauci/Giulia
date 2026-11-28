@@ -35,7 +35,7 @@
             <div class="featured__glow"></div>
             {% if special and special.hasPhoto %}
                 <div class="featured__photo">
-                    <img src="{{ asset('images/specials/' ~ special.photo ~ '.webp') }}"
+                    <img src="{{ photo_url('specials', special.photo) }}"
                          width="1000" height="750"
                          loading="eager" decoding="async"
                          alt="Pizza {{ special.name }} — {{ special.ingredients|join(', ') }}">
