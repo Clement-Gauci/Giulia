@@ -94,6 +94,8 @@ final class PublicSiteGoldenMasterTest extends WebTestCase
         $html = preg_replace('#(menu\.pdf)\?v=\d+#', '$1?v=MTIME', $html);
         $html = preg_replace('#(name="contact\[ts\]"[^>]*value=")[^"]*"#', '$1JETON"', $html);
         $html = preg_replace('#(value=")[^"]*("[^>]*name="contact\[ts\]")#', '$1JETON$2', $html);
+        // Le nom du champ leurre de l'anti-spam change chaque jour.
+        $html = preg_replace('#contact(_|\[)site_[0-9a-f]{8}#', 'contact$1site_LEURRE', $html);
         $html = str_replace('© ' . date('Y') . ' ', '© ANNEE ', $html);
         $html = preg_replace('#<div id="sfwdt.*$#s', '', $html);
 
