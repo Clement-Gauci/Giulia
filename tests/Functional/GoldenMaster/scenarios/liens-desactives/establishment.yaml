@@ -9,8 +9,8 @@ phone_href: "+33285528742"
 email: "hello@giulia-pizza-gorges.fr"
 menu_pdf_url: "/menu.pdf"
 order_url: "https://giuliapizzas.foxorders.com/carte-giulia-pizzas-gorges-44190.html"
-directions_url: "https://www.google.com/maps/place/Giulia+Pizza/@47.1002227,-1.3092444,17z/data=!3m1!4b1!4m5!3m4!1s0x4805df923be8ea77:0xf414c4590f3252a1!8m2!3d47.1002191!4d-1.3070557?hl=fr"
-google_reviews_url: "https://g.page/r/CaFSMg9ZxBT0EB0/review"
+directions_url: "https://www.google.com/maps/dir/?api=1&destination=47.1002191,-1.3070557&destination_place_id=ChIJd-roO5LfBUgRoVIyD1nEFPQ"
+google_reviews_url: "https://search.google.com/local/writereview?placeid=ChIJd-roO5LfBUgRoVIyD1nEFPQ"
 whatsapp_url: "https://chat.whatsapp.com/FzecMAws5b81lwGz9Ce7Fa"
 order_active: false
 directions_active: false
@@ -20,6 +20,8 @@ phone_active: false
 email_active: false
 menu_pdf_active: false
 hours_note: "Nous proposons les **grandes pizzas à la demande**, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture."
+# Mentions légales : le représentant légal (obligatoire).
+publication_director: "Clément GAUCI"
 social_links:
   - { label: "Instagram", url: "https://www.instagram.com/giulia_pizza_gorges/", icon: "instagram", active: false }
   - { label: "Facebook", url: "https://www.facebook.com/GiuliaPizzaGorges/", icon: "facebook", active: false }

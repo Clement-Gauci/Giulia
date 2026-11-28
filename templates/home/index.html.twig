@@ -64,7 +64,7 @@
                     {% endfor %}
                 </div>
                 {% if special and e.orderUrl %}
-                    <a href="{{ e.orderUrl }}" class="featured__cta" data-ga-event="click_and_collect" data-ga-location="featured">Commander en Click &amp; Collect<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                    <a href="{{ path('order') }}" class="featured__cta" data-ga-event="click_and_collect" data-ga-location="featured">Commander en Click &amp; Collect<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
                 {% elseif special and e.phoneHref %}
                     <a href="tel:{{ e.phoneHref }}" class="featured__cta" data-ga-event="phone" data-ga-location="featured">Commander au {{ e.phone }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
                 {% elseif not special %}
@@ -117,7 +117,7 @@
 
     {# Click & Collect #}
     {%~ if e.orderUrl %}
-    <a id="commander" href="{{ e.orderUrl }}" class="cta cta--home" data-ga-event="click_and_collect" data-ga-location="home">
+    <a id="commander" href="{{ path('order') }}" class="cta cta--home" data-ga-event="click_and_collect" data-ga-location="home">
         <div class="cta__row">
             <div class="cta__left">
                 <div class="cta__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a3138" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
