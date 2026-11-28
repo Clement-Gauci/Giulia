@@ -13,7 +13,7 @@ base se met à niveau toute seule à la première visite, et l'entretien
 (sauvegarde, ménage) passe tout seul une fois par jour.
 
 ```sh
-git switch main && git pull --ff-only   # 1. le code à mettre en ligne, commité
+git worktree add --detach ../verif main # 1. un arbre à part sur le commit de main (jamais les tests dans main)
 make simulation                         # 2. facultatif : liste des changements, rien n'est écrit
 make deploy                             # 3. suite complète (refus si rouge), sauvegarde de www/, envoi, contrôle
 ```
