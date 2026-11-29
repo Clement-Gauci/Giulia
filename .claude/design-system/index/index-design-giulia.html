@@ -1,0 +1,202 @@
+<title>Index design Giulia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Geist+Mono:wght@500&display=swap">
+<style>
+/* Layout : une colonne de 960px, sommaire des liens, puis modules (tableaux d'écrans), process, journal. Tokens = ui-* du design system Giulia. */
+:root {
+  --bg: #fafafa; --surface: #ffffff; --fg: #09090b; --muted: #5f5f68; --border: #e4e4e7; --subtle: #f4f4f5;
+  --ring: #c2773f; --link: #a35f2c;
+  --ok: #3f6a32; --ok-bg: #f0fdf4; --warn: #b54708; --warn-bg: #fffaeb; --todo: #52525b; --todo-bg: #f4f4f5; --info: #a35f2c; --info-bg: #fdf3ea;
+  --font: "Instrument Sans", "Helvetica Neue", Arial, sans-serif; --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b0b0d; --surface: #141417; --fg: #f4f4f5; --muted: #a1a1aa; --border: #2a2a30; --subtle: #1c1c20;
+  --ring: #d69662; --link: #e0a374;
+  --ok: #86c773; --ok-bg: #13210f; --warn: #f0a35e; --warn-bg: #2a1a0a; --todo: #a1a1aa; --todo-bg: #1c1c20; --info: #e0a374; --info-bg: #2a1c12; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0b0b0d; --surface: #141417; --fg: #f4f4f5; --muted: #a1a1aa; --border: #2a2a30; --subtle: #1c1c20;
+  --ring: #d69662; --link: #e0a374;
+  --ok: #86c773; --ok-bg: #13210f; --warn: #f0a35e; --warn-bg: #2a1a0a; --todo: #a1a1aa; --todo-bg: #1c1c20; --info: #e0a374; --info-bg: #2a1c12; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 14px/20px var(--font); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 960px; margin: 0 auto; padding-block: 48px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 48px; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+h1 { margin: 0; font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.02em; }
+h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.head { display: flex; flex-direction: column; gap: 12px; }
+.head p { max-width: 68ch; }
+.refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.ref { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--fg); min-width: 0; }
+.ref:hover { border-color: var(--muted); }
+.ref b { font-weight: 600; }
+.ref span { color: var(--muted); }
+section { display: flex; flex-direction: column; gap: 16px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.table { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.row { display: grid; grid-template-columns: 76px minmax(0, 1fr) 132px; gap: 4px 16px; padding: 14px 16px; border-top: 1px solid var(--border); align-items: start; }
+.row:first-child { border-top: 0; }
+.code { font: 500 13px/20px var(--mono); font-variant-numeric: tabular-nums; }
+.name { font-weight: 500; }
+.name small { font-size: 14px; font-weight: 400; color: var(--muted); }
+.desc { grid-column: 2 / 4; color: var(--muted); }
+.links { grid-column: 2 / 4; display: flex; gap: 16px; flex-wrap: wrap; }
+.badge { justify-self: end; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.s-dev { color: var(--ok); background: var(--ok-bg); }
+.s-val { color: var(--warn); background: var(--warn-bg); }
+.s-todo { color: var(--todo); background: var(--todo-bg); }
+.s-next { color: var(--info); background: var(--info-bg); }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; }
+.steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; counter-reset: s; }
+.steps li { counter-increment: s; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; gap: 4px; }
+.steps li::before { content: counter(s); font: 500 12px/16px var(--mono); color: var(--muted); }
+.steps b { font-weight: 600; }
+.journal { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.j { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 16px; padding: 12px 16px; border-top: 1px solid var(--border); }
+.j:first-child { border-top: 0; }
+.j time { font: 500 13px/20px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.j .who { color: var(--muted); }
+@media (max-width: 560px) {
+  .row { grid-template-columns: 64px minmax(0, 1fr); }
+  .badge { grid-column: 2; justify-self: start; }
+  .desc, .links { grid-column: 1 / 3; }
+  .j { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <p class="muted">Giulia · design du dashboard · mis à jour le 29/11/2026</p>
+    <h1>Index design Giulia</h1>
+    <p class="muted">Tous les écrans du dashboard, leur statut et leur maquette, avec le journal des décisions. Un module = un canevas ; une page du canevas par écran et par version, avec tous ses états en mobile et sur ordinateur. Le statut affiché ici est le même que dans le nom de la page du canevas.</p>
+  </header>
+
+  <div class="refs">
+    <a class="ref" href="https://claude.ai/artifact/Vd3m4A7Zki7CgZhhYhetxf"><b>Design system Giulia</b><span>Fondations, composants et patterns du dashboard (référence shadcn/ui), registre du site public.</span></a>
+    <a class="ref" href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2"><b>Canevas « Dashboard · Accès »</b><span>Connexion, accueil, e-mail du code ; archives des directions.</span></a>
+    <a class="ref" href="https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5"><b>Canevas « Dashboard · Contenus »</b><span>Pizzas, pizza du moment, horaires, fermetures, annonce, carte PDF, suppléments, liens.</span></a>
+    <div class="ref"><b>Export pour le dev</b><span><code>.claude/design-system/dashboard/</code> : tokens.css, components.css et planches des écrans validés.</span></div>
+  </div>
+
+  <section aria-labelledby="statuts">
+    <div class="sec-head"><h2 id="statuts">Statuts</h2></div>
+    <div class="legend">
+      <span class="badge s-todo">À dessiner</span>
+      <span class="badge s-next">Brouillon</span>
+      <span class="badge s-val">À valider</span>
+      <span class="badge s-dev">Validé</span>
+      <span class="badge s-dev">Développé</span>
+    </div>
+    <p class="muted">« Validé vN » est figé : toute modification ouvre une version N+1 et une entrée au journal. « Développé » vient après la recette visuelle (capture du vrai écran comparée à la maquette).</p>
+  </section>
+
+  <section aria-labelledby="acces">
+    <div class="sec-head"><h2 id="acces">Accès · ACC</h2><a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2">Ouvrir le canevas</a></div>
+    <div class="table">
+      <div class="row"><span class="code">ACC-01</span><span class="name">Connexion <small>v2</small></span><span class="badge s-dev">Validé v2</span>
+        <p class="desc">/admin/connexion, premier écran pilote du design system v2 (shadcn/ui). Même fonctionnement que la v1 : e-mail, code à 6 chiffres dans un seul champ, « Rester connecté 90 jours » décoché, 11 états dont 2 de chargement. Exporté pour le dev (planche et specs dans dashboard/acces/), intégration à planifier chez giulia-dashboard.</p>
+        <span class="links"><a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#page-acc01v2">Maquette v2</a><a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#artboard-ACC01v2-Decisions">Décisions et checklist</a></span></div>
+      <div class="row"><span class="code">ACC-01</span><span class="name">Connexion <small>v1</small></span><span class="badge s-dev">Développé</span>
+        <p class="desc">En production depuis la fusion a307b90 (18/11), en archives depuis la validation de la v2 ; remplacée au portage de la v2.</p>
+        <span class="links"><a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#page-connexion">Archives v1 et variantes</a></span></div>
+      <div class="row"><span class="code">ACC-02</span><span class="name">Accueil <small>v2</small></span><span class="badge s-dev">Validé v2</span>
+        <p class="desc">/admin, choix C « Audacieux » : accroche 36px, blocs vedettes « Aujourd'hui » (ouvert, fermé, en congés) et « Pizza du moment » (signature à défaut), rubriques en couleurs. Exporté pour le dev (planche et specs dans dashboard/acces/).</p>
+        <span class="links"><a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#page-acc02i2">Maquette v2</a><a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#page-acc02v2">Archives (itérations 1 et 2)</a></span></div>
+      <div class="row"><span class="code">ACC-02</span><span class="name">Accueil <small>v1</small></span><span class="badge s-dev">Développé</span>
+        <p class="desc">/admin : en-tête, « Bonjour » suivi de l'adresse, rubriques du dashboard. v2 à dessiner en déclinaison du design system (choix 4A retenu le 28/11).</p>
+        <span class="links"><a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#page-accueil">Maquette v1</a></span></div>
+      <div class="row"><span class="code">ACC-03</span><span class="name">E-mail du code <small>v2</small></span><span class="badge s-dev">Validé v2</span>
+        <p class="desc">Tableaux et styles en ligne, mode sombre, aucun lien, version texte. v2 (28/11) : un seul logo, mot-signe encre sur pastille blanche intégrée, lisible sur fond clair comme sombre, sans bascule. Déjà en production. Planche : dashboard/acces/ACC-03-email-v2-apercus.html.</p>
+        <span class="links"><a href="https://claude.ai/artifact/MY4nhKcUfrw5bqLfW3eyB2#page-email">Maquette v1</a></span></div>
+      <div class="row"><span class="code">ACC-04</span><span class="name">Accès <small>v1</small></span><span class="badge s-dev">Validé v1</span>
+        <p class="desc">Liste des adresses autorisées, ajouter et retirer. On ne peut pas se retirer soi-même ni retirer la dernière adresse.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="contenus">
+    <div class="sec-head"><h2 id="contenus">Contenus · CNT</h2><a href="https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5">Ouvrir le canevas</a></div>
+    <div class="table">
+      <div class="row"><span class="code">CNT-01</span><span class="name">Pizzas <small>v1</small></span><span class="badge s-dev">Validé v1</span>
+        <span class="links"><a href="https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-cnt01">Maquette</a><a href="https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#artboard-CNT01-Decisions">Décisions</a></span>
+        <p class="desc">Pilote du pattern P1 liste + détail, niveau B : tiroir latéral, lignes par catégorie, ingrédients en liste éditable, diamètre facultatif (vide = 33 cm). Exporté pour le dev (dashboard/contenus/). Liste par catégorie ; créer, modifier, réordonner, activer ou désactiver, supprimer avec confirmation. Champs : nom, catégorie, prix, ingrédients, tags végé et piquant, 14 allergènes INCO en cases à cocher, diamètre, signature (une seule), photo.</p></div>
+      <div class="row"><span class="code">CNT-02</span><span class="name">Pizza du moment <small>v1</small></span><span class="badge s-dev">Validé v1</span>
+        <p class="desc">Un seul formulaire (P2) : interrupteur actif ou inactif, nom, accroche, pitch, prix, ingrédients, tags, photo. Pas de dates ni d'historique.</p></div>
+      <div class="row"><span class="code">CNT-03</span><span class="name">Horaires <small>v2</small></span><span class="badge s-dev">Validé v2</span>
+        <p class="desc">Pattern P3 paramètres : grille de 7 jours, 0 à 2 créneaux par jour.</p></div>
+      <div class="row"><span class="code">CNT-04</span><span class="name">Fermetures exceptionnelles <small>v1</small></span><span class="badge s-dev">Validé v1</span>
+        <p class="desc">Pattern P4 liste datée : du … au …, motif interne, listes à venir et passées.</p></div>
+      <div class="row"><span class="code">CNT-05</span><span class="name">Annonce <small>v1</small></span><span class="badge s-dev">Validé v1</span>
+        <p class="desc">Titre, texte, actif ou inactif, programmation facultative du … au ….</p></div>
+      <div class="row"><span class="code">CNT-06</span><span class="name">Carte PDF <small>v1</small></span><span class="badge s-dev">Validé v1</span>
+        <p class="desc">Remplacer le PDF de la carte : envoi de fichier, nom et date du fichier actuel, lien pour le voir.</p></div>
+      <div class="row"><span class="code">CNT-07</span><span class="name">Suppléments <small>v1</small></span><span class="badge s-dev">Validé v1</span>
+        <p class="desc">Nom, prix, détail facultatif ; créer, modifier (prix compris), réordonner, supprimer avec confirmation. P1 allégé, édition en ligne recommandée (trois champs courts, pas besoin de tiroir).</p></div>
+      <div class="row"><span class="code">CNT-08</span><span class="name">Liens et coordonnées <small>v1</small></span><span class="badge s-dev">Validé v1</span>
+        <p class="desc">Pattern P3 paramètres : réseaux sociaux, groupe WhatsApp anti-gaspi, avis Google, lien de commande, itinéraire, téléphone et e-mail de contact. Validation en ligne (https, domaine attendu), lien « Tester » qui ouvre un nouvel onglet ; un champ vide masque le lien sur le site. Chaque lien a son interrupteur actif ou inactif : désactivé, il est masqué sur le site mais garde son URL, et reste visible et modifiable dans le formulaire, à l'état atténué.</p></div>
+    </div>
+    <p class="muted">Composant prévu au lot 1 pour CNT-01 et CNT-02 : envoi de photo avec aperçu, recadrage carré, traitement en cours, remplacement et suppression (photos brutes de téléphone, redimensionnées et optimisées automatiquement).</p>
+  </section>
+
+  <section aria-labelledby="systeme">
+    <div class="sec-head"><h2 id="systeme">Système · SYS</h2><a href="https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#page-sys01">Ouvrir la planche</a></div>
+    <div class="table">
+      <div class="row"><span class="code">SYS-01</span><span class="name">Santé du site <small>v1</small></span><span class="badge s-dev">Validé v1</span>
+        <p class="desc">/admin/systeme : résumé rassurant, contrôles Serveur, Configuration, Données repliables, jauge de place (75 Mo presque plein, 85 Mo ménage automatique, jamais de refus), dernière sauvegarde à télécharger. Entrée « Santé du site » dans Réglages sur tous les écrans, pastille seulement s’il y a un point à voir. Exporté pour le dev (dashboard/systeme/).</p>
+        <span class="links"><a href="https://claude.ai/artifact/Rqx5U7bv9ma8qaBX4Z35G5#artboard-SYS01-Decisions">Choix et checklist</a></span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="process">
+    <div class="sec-head"><h2 id="process">Process</h2><span class="muted">Validé le 27/11/2026</span></div>
+    <ol class="steps">
+      <li><b>Brief</b><span class="muted">giulia-master : besoin, contenus réels, contraintes, hors périmètre.</span></li>
+      <li><b>Exploration</b><span class="muted">2 ou 3 directions seulement si le sujet est visuellement nouveau ; sinon un écran pilote.</span></li>
+      <li><b>Planche à valider</b><span class="muted">Choix numérotés, recommandation, ce qui est figé ou ouvert, checklist cochée. Clément répond par numéro.</span></li>
+      <li><b>Itération</b><span class="muted">Deux tours au plus ; au-delà, retour au brief.</span></li>
+      <li><b>Validé vN</b><span class="muted">Figé, entrée au journal.</span></li>
+      <li><b>Déclinaison</b><span class="muted">Tous les états et toutes les tailles, passe de finition.</span></li>
+      <li><b>Export</b><span class="muted">tokens.css, components.css et planche dans .claude/design-system/dashboard/, recopiés dans assets/ par giulia-dashboard.</span></li>
+      <li><b>Recette visuelle</b><span class="muted">Captures 375 et 1280px du vrai écran, écarts bloquants ou mineurs, puis « Développé ».</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="journal">
+    <div class="sec-head"><h2 id="journal">Journal des décisions</h2><span class="muted">Du plus récent au plus ancien</span></div>
+    <div class="journal">
+      <div class="j"><time datetime="2026-11-29">29/11/2026</time><p>Design system : champs à 44 px en mobile partout (listes éditables, suppléments, édition de la frise), 40 ou 36 px sur ordinateur, texte 16 px en mobile. CNT-08 : section « Mentions légales » (directeur de la publication, obligatoire, 120 caractères), livrée par le dev. Recette : CNT-04 (1 mineur), CNT-05, CNT-02 et SYS-01 conformes. <span class="who">giulia-master</span></p></div>
+      <div class="j"><time datetime="2026-11-29">29/11/2026</time><p>Avant / après d’accessibilité du site public validé (« c’est parfait ») : contrastes foncés à teinte égale, liens des mentions soulignés, anneau de focus terracotta ; implémentation par giulia-public-website. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>CNT-05 corrigée : le texte de l’annonce fait 300 caractères au maximum (et non 200) et il est obligatoire quand l’annonce est active, comme le titre. Recette : ACC-01 et ACC-02 conformes après correction des 3 écarts mineurs ; SYS-01 A et B conformes, C et D à capturer. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>Recette visuelle ACC-01 (conforme) et ACC-02 (3 écarts mineurs : bloc compte du menu mobile, frise vide fermé/congés, point de la pastille Signature). « Réouverture demain » accepté. CNT-02 : photo de la pizza du moment en 4:3 (1000 × 750, format du bloc vedette de l’accueil) pour le recadrage, la vignette et l’aperçu ; CNT-01 reste carré. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>ACC-01 v2 corrigée : le dernier essai prévient du blocage, comme validé en v1. « Code incorrect. N essais restants. » pour N = 4 à 2, puis « Code incorrect. Dernier essai avant une suspension de 15 minutes. ». Nouvel état B3d dans la planche et le plan de recette. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>Fin de la collaboration photo et community management : toute mention de la photographe (nom, lien Instagram, crédit) est retirée du site. Vérifié côté design : les maquettes du site public, le design system et les canevas n’en contenaient aucune ; rien à modifier, photos conservées. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>ACC-03 v2 : le mot-signe s’affichait foncé sur fond foncé dans Mail sur iPhone en mode sombre. La bascule encre / clair est abandonnée pour une seule image, le mot-signe sur pastille blanche intégrée (piste b), corrigée et déployée par giulia-dashboard (be12e36). <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>Polices auto-hébergées uniquement : l’export du dashboard ne contient plus aucun @import ni URL externe (contrôle automatique dans export.py) ; graisses limitées à Instrument Sans 400/500/600 et Geist Mono 500 (700 → 600, mono 600 → 500) ; polices du site public retirées de l’export du dashboard. <span class="who">giulia-dashboard</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>SYS-01 Santé du site validé (« validé, parfait »), accès 1A : entrée dans Réglages sous Accès, pastille seulement s’il y a un point à voir. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>Aucun envoi n’est jamais refusé faute de place : à 85 Mo, le site fait le ménage automatiquement. Seul refus possible : un PDF de carte de plus de 10 Mo. Photos acceptées quel que soit leur poids. Nouvel écran SYS-01 Santé du site, à valider. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>Tous les écrans du dashboard sont validés. CNT-03 Horaires v2 : frise (piste A) avec « Appliquer à… », plus la note affichée sous les horaires ; CNT-07 Suppléments en liste éditable ; icône Annonce = bandeau (1), reportée partout. Le design travaille désormais dans son propre worktree (branche design/dashboard) et fusionne dans main. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>Ajouts sans nouvelle validation : CNT-02 photo en tête du formulaire et état « avec photo » avec l’aperçu du site ; CNT-08 alerte « Plus aucun moyen de commander » quand commande et téléphone sont désactivés. Icône Annonce à remplacer (« on dirait un son ») : 4 propositions. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>Lot 1 validé (1A barre d’enregistrement flottante, 2A ajout de fermeture en fenêtre, 3A fermetures passées gardées 30 jours) ; CNT-08, CNT-06 et ACC-04 validés. CNT-03 Horaires : « il faudrait beaucoup plus moderne », itération 2 en trois pistes. CNT-07 Suppléments : liste éditable comme les ingrédients, édition dans la liste. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>Correction des specs CNT-01 : photos acceptées en JPEG, PNG et WebP ; le serveur ne décode pas le HEIC, converti par le navigateur quand il le peut, sinon message « Format non pris en charge. Exportez la photo en JPEG. » Fermetures passées gardées 30 jours, règle de sobriété déjà en place. <span class="who">giulia-master</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>CNT-01 Pizzas validé v1 : tiroir latéral (1A), lignes par catégorie (2A), ingrédients en liste éditable et diamètre facultatif, vide = 33 cm (commentaires sur le canevas). Les écrans Contenus suivants sont présentés par lots. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>ACC-02 Accueil v2 validé en C « Audacieux » (« là c'est parfait »). Règles du design system assouplies : couleurs de rubrique ui-hue-*, dégradés autorisés dans les blocs vedettes de l'accueil, micro-animations sur l'accueil (coupées si l'utilisateur limite les animations), accroche 36px. Les écrans de gestion prennent le niveau B. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>ACC-02 Accueil v2, itération 1 refusée : « je ne trouve pas ça assez moderne et coloré. C'est plat et basique. » Diagnostic : shadcn appliqué au premier degré. Itération 2 en trois intensités. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>Catégories de pizzas fixes, choisies dans une liste déroulante, sans écran de gestion. Badge « Allergènes à renseigner » sur les pizzas sans allergènes. <span class="who">giulia-master</span></p></div>
+      <div class="j"><time datetime="2026-11-28">28/11/2026</time><p>ACC-01 Connexion v2 validée (« la connexion est géniale, c'est validé ») avec les choix 1A dégradé maillé atténué, 2B formulaire nu sur mobile, 3A mot-signe au-dessus de la carte, 4A accueil refait en v2, 5A e-mail inchangé, 6A sans pastille d'étape. La v1 passe en archives. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-27">27/11/2026</time><p>Écrans ajoutés : CNT-07 Suppléments et CNT-08 Liens et coordonnées. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-27">27/11/2026</time><p>Liste des écrans du dashboard arrêtée : CNT-01 à CNT-06 et ACC-04 Accès. Composant d'envoi de photo prévu au lot 1. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-27">27/11/2026</time><p>La connexion (ACC-01) est refaite en premier, comme écran pilote du design system v2, avant CNT-01 Pizzas. La recette visuelle de la v1 est annulée. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-27">27/11/2026</time><p>Le CSS généré (tokens.css, components.css) est déposé dans .claude/design-system/dashboard/ ; giulia-dashboard le recopie dans assets/ à chaque livraison. <span class="who">giulia-master</span></p></div>
+      <div class="j"><time datetime="2026-11-27">27/11/2026</time><p>shadcn/ui devient la référence visuelle du dashboard, comme modèle et non comme dépendance : HTML et CSS natifs, Twig, AssetMapper. Le site public n'est pas concerné. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-27">27/11/2026</time><p>Nouveau process de design validé (recommandations R1 à R7) : index et journal, un canevas par module, écran pilote avant déclinaison, fondations fermées, recette visuelle avant fusion. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-18">18/11/2026</time><p>Connexion, accueil et e-mail du code développés en v1 (fusion a307b90). <span class="who">giulia-dashboard</span></p></div>
+      <div class="j"><time datetime="2026-11-18">18/11/2026</time><p>Accueil : « Bonjour » suivi de l'adresse e-mail ; aucun prénom n'est stocké. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-18">18/11/2026</time><p>Bordures de champ à #8e8e98 (3,2:1, WCAG 1.4.11), conservées en v2 malgré l'écart avec shadcn/ui. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-18">18/11/2026</time><p>Direction B « Clair premium » (esprit Stripe, Clerk, Resend) choisie parmi trois directions contrastées. <span class="who">Clément</span></p></div>
+      <div class="j"><time datetime="2026-11-18">avant le 18/11</time><p>Deux premières propositions rejetées : v1 « pizzeria », puis v2 sobre jugée « pas belle ni moderne ». Leçon retenue : montrer des directions contrastées sur un seul écran. <span class="who">Clément</span></p></div>
+    </div>
+  </section>
+</div>

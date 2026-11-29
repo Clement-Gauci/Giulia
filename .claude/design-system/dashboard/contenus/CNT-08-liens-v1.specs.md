@@ -28,6 +28,12 @@
   avec Annuler et Enregistrer (`.ui-savebar`, `role="region"`). Quitter la page avec des changements : demander
   confirmation. Après enregistrement : toast.
 
+## Mentions légales (ajout du 29/11, livré par le dev, sans nouvelle validation)
+
+Section « Mentions légales » en dernier : **Directeur de la publication**, texte, **obligatoire**, **120 caractères** au plus,
+sans interrupteur (toujours affiché dans les mentions légales du site). Aide : « Obligatoire : la personne responsable du
+contenu du site, affichée dans les mentions légales. » Vide : erreur sous le champ, comme pour le téléphone et l'e-mail.
+
 ## Checklist d'acceptation (recette visuelle)
 
 Captures à **375px** et **1280px** comparées à la planche (`tools/recette.py`), écarts classés bloquant ou mineur.

@@ -803,7 +803,8 @@ a.ui-feature:hover { transform: translateY(-2px); }
 /* Liste éditable (ingrédients) — demandée par Clément le 28/11 : une ligne par élément, ajout, retrait, ordre */
 .ui-itemlist { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .ui-item { display: grid; grid-template-columns: 24px minmax(0, 1fr) 40px; align-items: center; gap: 4px; }
-.ui-item .ui-input { height: 40px; }
+.ui-item .ui-input { height: 44px; }
+@container (min-width: 640px) { .ui-item .ui-input { height: 40px; } }
 .ui-item .ui-icon-btn { color: var(--ui-muted-foreground); }
 .ui-item .ui-icon-btn:hover { color: var(--ui-destructive); background: var(--ui-destructive-subtle); }
 .ui-item-add { align-self: flex-start; margin-left: 28px; }
@@ -840,7 +841,8 @@ a.ui-feature:hover { transform: translateY(-2px); }
 .hx-ghost { position: absolute; top: 3px; bottom: 3px; border-radius: 6px; border: 1.5px dashed var(--ui-hue-sauge); background: var(--ui-hue-sauge-bg); display: grid; place-items: center; color: var(--ui-hue-sauge); }
 .hx-ghost svg { width: 14px; height: 14px; }
 .hx-edit { grid-column: 2 / 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 0 14px; }
-.hx-edit .ui-input { width: 100px; height: 36px; font-variant-numeric: tabular-nums; }
+.hx-edit .ui-input { width: 100px; height: 44px; font-variant-numeric: tabular-nums; }
+@container (min-width: 640px) { .hx-edit .ui-input { height: 36px; } }
 .hx-pop { position: absolute; z-index: 5; width: 248px; padding: 12px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); background: var(--ui-background); box-shadow: var(--ui-shadow-lg); display: flex; flex-direction: column; gap: 10px; }
 .hx-pop b { font-size: 14px; font-weight: 600; }
 .hx-pop .hx-pop-days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
@@ -894,17 +896,19 @@ a.ui-feature:hover { transform: translateY(-2px); }
 /* Liste éditable à plusieurs champs (CNT-07 Suppléments, itération 2) */
 .ui-supp { display: grid; grid-template-columns: 24px minmax(0, 1fr) 112px 40px; gap: 6px 8px; align-items: center; padding: 12px 12px 12px 8px; border-top: 1px solid var(--ui-border); }
 .ui-list-head + .ui-supp { border-top: 0; }
-.ui-supp .ui-input { height: 40px; }
+.ui-supp .ui-input { height: 44px; }
+@container (min-width: 640px) { .ui-supp .ui-input { height: 40px; } }
 .ui-supp .ui-supp-detail { grid-column: 2 / 4; }
-.ui-supp .ui-supp-detail .ui-input { height: 36px; font-size: 14px; color: var(--ui-muted-foreground); }
+.ui-supp .ui-supp-detail .ui-input { height: 44px; color: var(--ui-muted-foreground); }
+@container (min-width: 640px) { .ui-supp .ui-supp-detail .ui-input { height: 36px; font-size: 14px; } }
 .ui-supp.is-new { background: var(--ui-canvas); box-shadow: inset 2px 0 0 var(--ui-ring); }
 .ui-supp.is-changed .ui-affix .ui-input { border-color: var(--ui-ring); }
 .ui-supp .ui-icon-btn:hover { color: var(--ui-destructive); background: var(--ui-destructive-subtle); }
 .ui-list-foot { padding: 8px 12px 12px 40px; border-top: 1px solid var(--ui-border); }
 @container (max-width: 639px) { .ui-supp { grid-template-columns: 24px minmax(0, 1fr) 40px; } .ui-supp .ui-affix { grid-column: 2; } .ui-supp .ui-supp-detail { grid-column: 2 / 3; } }
 /* Aperçu du bloc « pizza du moment » du site public (registre site-*), dans CNT-02 */
-.ui-site-preview { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: var(--site-card); border: 1px solid var(--site-border); color: var(--site-ink); font-family: var(--font-body, var(--font-ui)); box-shadow: var(--site-shadow-card); }
-.ui-site-preview img { width: 112px; height: 112px; border-radius: 14px; object-fit: cover; display: block; }
+.ui-site-preview { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px; border-radius: 18px; background: var(--site-card); border: 1px solid var(--site-border); color: var(--site-ink); font-family: var(--font-body, var(--font-ui)); box-shadow: var(--site-shadow-card); }
+.ui-site-preview img { width: 128px; height: 96px; aspect-ratio: 4 / 3; border-radius: 14px; object-fit: cover; display: block; }
 .ui-site-preview .sp-eyebrow { font: 600 11px/16px var(--font-display, var(--font-ui)); letter-spacing: 2px; text-transform: uppercase; color: var(--site-taupe); }
 .ui-site-preview .sp-name { margin: 2px 0 4px; font: 600 22px/1.1 var(--font-display, var(--font-ui)); letter-spacing: -.5px; }
 .ui-site-preview .sp-text { margin: 0; font-size: 13px; line-height: 1.45; color: var(--site-text); }
