@@ -22,6 +22,8 @@
     </div>
 </div>
 
+{# Gabarit de l'alerte pour le refus côté navigateur (PDF de plus de 10 Mo). #}
+<template data-pdf-alert><div class="ui-alert ui-alert--destructive" role="alert">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title"></div><div class="ui-alert-desc"></div></div></template>
 {% if error is defined %}
     <div class="ui-alert ui-alert--destructive" role="alert" data-error="menu-pdf">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">{{ error.title }}</div>{% if error.desc %}<div class="ui-alert-desc">{{ error.desc }}</div>{% endif %}</div>
 {% endif %}
@@ -44,7 +46,7 @@
 
 <section class="ui-form-card" aria-labelledby="h-replace">
     <h2 id="h-replace">Remplacer la carte</h2>
-    <form method="post" action="{{ path('admin_menu_pdf_replace') }}" enctype="multipart/form-data" data-pdf-form data-pdf-max="{{ max }}">
+    <form method="post" action="{{ path('admin_menu_pdf_replace') }}" enctype="multipart/form-data" data-pdf-form data-pdf-max="{{ max }}" data-pdf-too-big="{{ constant('App\\Menu\\Application\\ReplaceMenuPdf::TOO_BIG') }}">
         <input class="ui-file-input" id="pdf" name="pdf" type="file" accept="application/pdf,.pdf" aria-describedby="pdf-help" required>
         <label class="ui-dropzone" for="pdf" data-dropzone{% if uploading ?? false %} hidden{% endif %}>{{ svg(upload) }}<b>Choisir un PDF</b><span id="pdf-help">Ou glissez-le ici. PDF uniquement, 10 Mo au plus.</span></label>
         {# `uploading` : démonstration de la recette ; en vrai, admin.js remplit cette carte. #}

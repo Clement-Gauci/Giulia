@@ -2,6 +2,7 @@
 
 namespace App\Tests\Functional\Admin;
 
+use App\Menu\Application\ReplaceMenuPdf;
 use App\Menu\Domain\MenuPdfStoreInterface;
 use App\Tests\Support\AdminTestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -73,6 +74,22 @@ final class MenuPdfPageTest extends AdminTestCase
         self::assertSelectorTextContains('[data-error="menu-pdf"] .ui-alert-title', 'Ce fichier n’est pas un PDF.');
         self::assertSelectorTextContains('[data-error="menu-pdf"] .ui-alert-desc', 'carte-hiver.docx n’a pas été envoyé.');
         self::assertSame($this->backup, file_get_contents($this->pdf));
+    }
+
+    /**
+     * Le refus côté navigateur (admin.js) lit la limite et le message dans la
+     * page : ce sont ceux du serveur, qui reste le garde-fou.
+     */
+    public function test_the_page_gives_the_browser_the_server_limit_and_message(): void
+    {
+        $client = $this->loggedIn();
+        $client->request('GET', '/admin/carte-pdf');
+
+        $form = $client->getCrawler()->filter('form[data-pdf-form]');
+        self::assertSame((string) ReplaceMenuPdf::MAX_BYTES, $form->attr('data-pdf-max'));
+        self::assertSame(ReplaceMenuPdf::TOO_BIG, $form->attr('data-pdf-too-big'));
+        self::assertSame('Le PDF dépasse 10 Mo. %s fait %s Mo. Réduisez-le (export « taille réduite ») puis renvoyez-le.', $form->attr('data-pdf-too-big'));
+        self::assertSelectorExists('template[data-pdf-alert]');
     }
 
     public function test_a_post_without_token_changes_nothing(): void
