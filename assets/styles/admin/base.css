@@ -118,3 +118,6 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 .ui-crop-layer.is-static .ui-crop img[data-crop-img] { inset: 0; width: 100%; height: 100%; object-fit: cover; transform: none; }
 /* Liens dans un texte (description d'en-tête, aides) : couleur de marque. */
 .ui-page-head p a, .ui-help a:not(.ui-btn):not(.ui-test) { color: var(--ui-brand-text); text-underline-offset: 3px; }
+/* Mode « Réordonner » : chaque flèche est un petit formulaire (marche sans
+   JavaScript) ; le formulaire ne compte pas dans la mise en page. */
+.ui-row-move form { display: contents; }

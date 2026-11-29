@@ -203,6 +203,44 @@ final class PizzasController extends AbstractController
         return new JsonResponse(['message' => 'Ordre enregistré.']);
     }
 
+    /**
+     * Monter ou descendre une pizza dans sa catégorie (mode « Réordonner »,
+     * pensé pour le téléphone) : JSON pour admin.js, sinon retour au mode.
+     */
+    #[Route('/{id<\d+>}/deplacer', name: 'admin_pizza_move', methods: ['POST'])]
+    public function move(Request $request, int $id, ReorderPizzas $reorder): Response
+    {
+        $json = str_contains((string) $request->headers->get('Accept'), 'application/json');
+        $back = fn () => $this->redirectToRoute('admin_pizzas', ['mode' => 'reordonner', '_fragment' => 'pizza-' . $id]);
+        if (!$this->isCsrfTokenValid('submit', $request->request->getString('_token'))) {
+            return $json ? new JsonResponse(['error' => 'Session expirée : rechargez la page.'], Response::HTTP_FORBIDDEN) : $back();
+        }
+        $pizza = $this->store->find($id);
+        if ($pizza === null) {
+            return $json ? new JsonResponse(['error' => 'Cette pizza n’existe plus.'], Response::HTTP_NOT_FOUND) : $back();
+        }
+        $section = $pizza->details->sectionId;
+        $ids = array_values(array_map(static fn ($p) => $p->id, array_filter($this->store->pizzas(), static fn ($p) => $p->details->sectionId === $section)));
+        $at = array_search($id, $ids, true);
+        $to = $at + ($request->request->getString('direction') === 'haut' ? -1 : 1);
+        if ($to >= 0 && $to < count($ids)) {
+            [$ids[$at], $ids[$to]] = [$ids[$to], $ids[$at]];
+            try {
+                $reorder($section, $ids, $this->by());
+            } catch (PizzaRejected $e) {
+                return $json ? new JsonResponse(['error' => $e->getMessage()], Response::HTTP_CONFLICT) : $back();
+            }
+            $at = $to;
+        }
+        $message = sprintf('%s déplacée en position %d sur %d.', $pizza->details->name, $at + 1, count($ids));
+        if ($json) {
+            return new JsonResponse(['message' => $message, 'position' => $at + 1, 'total' => count($ids)]);
+        }
+        $this->addFlash('toast', $message);
+
+        return $back();
+    }
+
     #[Route('/{id<\d+>}/supprimer', name: 'admin_pizza_delete_confirm', methods: ['GET'])]
     public function confirmDelete(Request $request, int $id): Response
     {
@@ -233,8 +271,10 @@ final class PizzasController extends AbstractController
     /** @param array<string, mixed> $context */
     private function page(Request $request, array $context = [], int $status = Response::HTTP_OK): Response
     {
-        $query = trim($request->query->getString('q'));
-        $filter = in_array($request->query->getString('filtre'), PizzasView::FILTERS, true) ? $request->query->getString('filtre') : 'toutes';
+        // Mode « Réordonner » : toute la carte, sans recherche ni filtre.
+        $reordering = $request->query->getString('mode') === 'reordonner' && !isset($context['form']);
+        $query = $reordering ? '' : trim($request->query->getString('q'));
+        $filter = !$reordering && in_array($request->query->getString('filtre'), PizzasView::FILTERS, true) ? $request->query->getString('filtre') : 'toutes';
         $lists = $this->view->lists($query, $filter);
         if (isset($context['form'])) {
             $context['form']['sectionLabel'] = $this->view->sectionLabel((int) $context['form']['section']);
@@ -243,6 +283,7 @@ final class PizzasController extends AbstractController
         return $this->render('admin/pizzas.html.twig', $lists + $context + [
             'query' => $query,
             'filter' => $filter,
+            'reordering' => $reordering,
             'errors' => [],
             'sections_choice' => $this->store->sections(),
             'tags' => Tag::cases(),

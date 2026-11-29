@@ -257,4 +257,63 @@ final class PizzasPageTest extends AdminTestCase
         self::assertTrue($p->active);
         self::assertSame('Diavola', $p->details->name);
     }
+
+    /** @return list<int> les pizzas d'une catégorie, dans l'ordre */
+    private function sectionOrder(int $section): array
+    {
+        return array_values(array_map(static fn ($p) => $p->id, array_filter($this->store()->pizzas(), static fn ($p) => $p->details->sectionId === $section)));
+    }
+
+    public function test_the_reorder_mode_shows_arrows_and_hides_the_toolbar(): void
+    {
+        $client = $this->loggedIn();
+        $client->request('GET', '/admin/pizzas?mode=reordonner&q=roti&filtre=masquees');
+
+        self::assertSelectorExists('a.ui-reorder-btn[href="/admin/pizzas?mode=reordonner"]');
+        self::assertSelectorExists('form[data-pizza-filter][hidden]');
+        self::assertSelectorNotExists('[data-reorder-bar][hidden]');
+        self::assertSelectorTextContains('[data-reorder-bar]', 'Réordonner la carte');
+        self::assertSelectorExists('[data-pizza-lists].is-reordering');
+        // Toute la carte, sans recherche ni filtre.
+        self::assertSelectorCount(0, '[data-row][hidden]');
+        $section = $this->pizza('Margherita')->details->sectionId;
+        $ids = $this->sectionOrder($section);
+        self::assertSelectorExists('#pizza-' . $ids[0] . ' [data-move="haut"][aria-disabled="true"]');
+        self::assertSelectorNotExists('#pizza-' . $ids[0] . ' [data-move="bas"][aria-disabled]');
+        self::assertSelectorExists('#pizza-' . end($ids) . ' [data-move="bas"][aria-disabled="true"]');
+        self::assertSelectorExists('#pizza-' . $ids[1] . ' button[aria-label="Monter ' . $this->store()->find($ids[1])->details->name . '"]');
+    }
+
+    public function test_moving_down_saves_at_once_in_json_and_without_javascript(): void
+    {
+        $client = $this->loggedIn();
+        $section = $this->pizza('Margherita')->details->sectionId;
+        [$a, $b] = $this->sectionOrder($section);
+        $token = $this->token($client);
+
+        $client->request('POST', "/admin/pizzas/$a/deplacer", ['_token' => $token, 'direction' => 'bas'], server: ['HTTP_ACCEPT' => 'application/json']);
+        self::assertResponseIsSuccessful();
+        $json = json_decode((string) $client->getResponse()->getContent(), true);
+        self::assertSame(2, $json['position']);
+        self::assertStringContainsString('déplacée en position 2 sur', $json['message']);
+        self::assertSame([$b, $a], array_slice($this->sectionOrder($section), 0, 2));
+
+        $client->request('POST', "/admin/pizzas/$a/deplacer", ['_token' => $token, 'direction' => 'haut']);
+        self::assertResponseRedirects('/admin/pizzas?mode=reordonner#pizza-' . $a);
+        self::assertSame([$a, $b], array_slice($this->sectionOrder($section), 0, 2));
+    }
+
+    public function test_moving_past_the_edge_or_without_token_changes_nothing(): void
+    {
+        $client = $this->loggedIn();
+        $section = $this->pizza('Margherita')->details->sectionId;
+        $before = $this->sectionOrder($section);
+        $token = $this->token($client);
+
+        $client->request('POST', '/admin/pizzas/' . $before[0] . '/deplacer', ['_token' => $token, 'direction' => 'haut'], server: ['HTTP_ACCEPT' => 'application/json']);
+        self::assertSame(1, json_decode((string) $client->getResponse()->getContent(), true)['position']);
+        $client->request('POST', '/admin/pizzas/' . $before[0] . '/deplacer', ['direction' => 'bas']);
+
+        self::assertSame($before, $this->sectionOrder($section));
+    }
 }

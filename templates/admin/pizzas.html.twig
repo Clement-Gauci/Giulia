@@ -22,6 +22,10 @@
 {% set cropIcon = '<path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path>' %}
 {% set bin = '<path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path>' %}
 {% set close = '<path d="M18 6 6 18M6 6l12 12"></path>' %}
+{% set sort = '<path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"></path>' %}
+{% set up = '<path d="m18 15-6-6-6 6"></path>' %}
+{% set down = '<path d="m6 9 6 6 6-6"></path>' %}
+{% set reordering = reordering ?? false %}
 {% macro error(errors, field) %}{% if errors[field] is defined %}<span class="ui-error" id="{{ field }}-err">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{{ errors[field] }}</span>{% endif %}{% endmacro %}
 {% from _self import error %}
 {% set back = path('admin_pizzas', {q: query ?: null, filtre: filter != 'toutes' ? filter : null}) %}
@@ -35,20 +39,25 @@
 </div>
 
 {% if missingAllergens %}
-    <div class="ui-alert ui-alert--warning" role="status">{{ include('admin/ui/_icon.html.twig', {name: 'alert-triangle'}) }}<div class="ui-alert-title">Allergènes à renseigner pour {{ missingAllergens == total ? (total > 1 ? 'les ' ~ total ~ ' pizzas' : 'la pizza') : missingAllergens ~ (missingAllergens > 1 ? ' pizzas' : ' pizza') }}.</div><div class="ui-alert-desc">Ils sont obligatoires sur la carte (règlement INCO). Ouvrez chaque pizza pour les cocher.</div></div>
+    <div class="ui-alert ui-alert--warning" role="status" data-reorder-hide{% if reordering %} hidden{% endif %}>{{ include('admin/ui/_icon.html.twig', {name: 'alert-triangle'}) }}<div class="ui-alert-title">Allergènes à renseigner pour {{ missingAllergens == total ? (total > 1 ? 'les ' ~ total ~ ' pizzas' : 'la pizza') : missingAllergens ~ (missingAllergens > 1 ? ' pizzas' : ' pizza') }}.</div><div class="ui-alert-desc">Ils sont obligatoires sur la carte (règlement INCO). Ouvrez chaque pizza pour les cocher.</div></div>
 {% endif %}
 
-<form class="ui-toolbar" method="get" action="{{ path('admin_pizzas') }}" role="search" data-pizza-filter>
+<form class="ui-toolbar" method="get" action="{{ path('admin_pizzas') }}" role="search" data-pizza-filter{% if reordering %} hidden{% endif %}>
     <label class="ui-search">{{ svg(search) }}<input class="ui-input" type="search" name="q" value="{{ query }}" aria-label="Rechercher une pizza" placeholder="Rechercher une pizza ou un ingrédient" data-filter-query></label>
     <div class="ui-segmented" role="group" aria-label="Filtrer">
         {% for key, label in {'toutes': 'Toutes', 'en-ligne': 'En ligne', 'masquees': 'Masquées'} %}
             <button type="submit" name="filtre" value="{{ key }}" aria-pressed="{{ filter == key ? 'true' : 'false' }}" data-filter="{{ key }}">{{ label }}<span class="ui-count" data-count="{{ key }}">{{ counts[key] }}</span></button>
         {% endfor %}
     </div>
+    <a class="ui-btn ui-btn--outline ui-btn--sm ui-reorder-btn" href="{{ path('admin_pizzas', {mode: 'reordonner'}) }}" data-reorder-start>{{ svg(sort) }}Réordonner</a>
 </form>
+<div class="ui-reorder-bar" role="region" aria-label="Réordonner la carte" data-reorder-bar{% if not reordering %} hidden{% endif %}>
+    <p><b>Réordonner la carte</b><span>Flèches ou poignée, dans chaque catégorie. Enregistré à chaque déplacement.</span></p>
+    <a class="ui-btn ui-btn--primary ui-btn--sm" href="{{ path('admin_pizzas') }}" data-reorder-end>Terminé</a>
+</div>
 
 {% set visible = sections|reduce((n, s) => n + s.rows|filter(r => not r.hidden)|length, 0) %}
-<div class="ui-lists" data-pizza-lists data-reorder-url="{{ path('admin_pizza_reorder') }}" data-token="{{ csrf_token('submit') }}">
+<div class="ui-lists{% if reordering %} is-reordering{% endif %}" data-pizza-lists data-reorder-url="{{ path('admin_pizza_reorder') }}" data-token="{{ csrf_token('submit') }}">
     {% for section in sections %}
         <section class="ui-list" aria-labelledby="h-section-{{ section.id }}" data-section="{{ section.id }}"{% if section.rows|filter(r => not r.hidden) is empty %} hidden{% endif %}>
             <div class="ui-list-head"><h2 id="h-section-{{ section.id }}">{{ section.label }}</h2><span>{{ section.kicker }} · {{ section.rows|length }} {{ section.rows|length > 1 ? 'pizzas' : 'pizza' }}</span></div>
@@ -68,6 +77,15 @@
                             <input type="hidden" name="active" value="{{ row.active ? '0' : '1' }}">
                             <button class="ui-switch" type="submit" role="switch" aria-checked="{{ row.active ? 'true' : 'false' }}" aria-label="{{ row.name }} en ligne sur le site"></button>
                         </form>
+                        <span class="ui-row-move">
+                            {%- for dir, label in {haut: 'Monter', bas: 'Descendre'} %}
+                                {%- set edge = dir == 'haut' ? loop.parent.loop.first : loop.parent.loop.last %}
+                                <form method="post" action="{{ path('admin_pizza_move', {id: row.id}) }}" data-move-form>
+                                    <input type="hidden" name="_token" value="{{ csrf_token('submit') }}"><input type="hidden" name="direction" value="{{ dir }}">
+                                    <button class="ui-icon-btn" type="submit" aria-label="{{ label }} {{ row.name }}" data-move="{{ dir }}"{% if edge %} aria-disabled="true"{% endif %}>{{ svg(dir == 'haut' ? up : down) }}</button>
+                                </form>
+                            {%- endfor %}
+                        </span>
                     </div>
                 {% endfor %}
             </div>
@@ -165,7 +183,7 @@
 
             <fieldset class="ui-fieldset"><legend>Allergènes</legend>
                 {% if form.allergens is empty %}
-                    <div class="ui-alert ui-alert--warning" role="status">{{ include('admin/ui/_icon.html.twig', {name: 'alert-triangle'}) }}<div class="ui-alert-title">Allergènes à renseigner.</div><div class="ui-alert-desc">Cochez les allergènes présents : ils s’affichent sur la fiche de la pizza (règlement INCO).</div></div>
+                    <div class="ui-alert ui-alert--warning" role="status" data-reorder-hide{% if reordering %} hidden{% endif %}>{{ include('admin/ui/_icon.html.twig', {name: 'alert-triangle'}) }}<div class="ui-alert-title">Allergènes à renseigner.</div><div class="ui-alert-desc">Cochez les allergènes présents : ils s’affichent sur la fiche de la pizza (règlement INCO).</div></div>
                 {% endif %}
                 <div class="ui-checks">
                     {% for value, label in allergens %}

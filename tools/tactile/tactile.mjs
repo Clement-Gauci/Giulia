@@ -92,8 +92,20 @@ check(await evaluate(`!document.querySelector('[data-day="3"] [data-slot="0"]').
 const tight = await evaluate(`[...document.querySelectorAll('.hx-block')].filter((b) => b.getBoundingClientRect().width < 74).map((b) => [getComputedStyle(b.querySelector('.hx-block-label')).display, b.title])`);
 check(tight.length > 0 && tight.every(([display, title]) => display === 'none' && title !== ''), `Horaires : ${tight.length} créneau(x) étroit(s), étiquette masquée, heure en title`);
 
+// 6. Pizzas en mobile : mode « Réordonner » au doigt, flèches de 44 px, ligne inerte.
+await open('/admin/_recette/pizzas/liste');
+const [sx, sy] = await center('[data-reorder-start]');
+await touch('touchStart', sx, sy); await sleep(60); await touch('touchEnd'); await sleep(400);
+check(await evaluate(`document.querySelector('[data-pizza-lists]').classList.contains('is-reordering') && !document.querySelector('[data-reorder-bar]').hidden`), 'Pizzas : « Réordonner » au doigt ouvre le mode');
+const sizes = await evaluate(`[...document.querySelectorAll('[data-row]')].slice(0, 3).map((r) => { const b = r.querySelector('[data-move="bas"]').getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; })`);
+check(sizes.every(([w, h]) => w >= 44 && h >= 44), `Pizzas : flèches visibles et de 44 px en mobile (${JSON.stringify(sizes)})`);
+check(await evaluate(`getComputedStyle(document.querySelector('[data-row] .ui-row-main')).pointerEvents === 'none' && getComputedStyle(document.querySelector('[data-row] .ui-row-switch')).display === 'none'`), 'Pizzas : en mode tri, la fiche ne s’ouvre pas et l’interrupteur est masqué');
+await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+await sleep(200);
+check(await evaluate(`!document.querySelector('[data-pizza-lists]').classList.contains('is-reordering')`), 'Pizzas : Échap quitte le mode');
+
 ws.close();
-chrome.kill();
-rmSync(profile, { recursive: true, force: true });
+await new Promise((r) => { chrome.once('exit', r); chrome.kill(); });
+try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* profil temporaire : le système le videra */ }
 console.log(failures === 0 ? 'Tout est conforme.' : `${failures} échec(s).`);
 process.exit(failures === 0 ? 0 : 1);
