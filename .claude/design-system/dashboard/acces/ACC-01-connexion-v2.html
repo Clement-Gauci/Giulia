@@ -335,10 +335,13 @@ a.gd-row:hover { background: var(--admin-canvas); }
 .ui-btn--outline:hover { background: var(--ui-muted); }
 .ui-btn--ghost { background: transparent; color: var(--ui-foreground); }
 .ui-btn--ghost:hover { background: var(--ui-muted); }
-.ui-btn--link { height: auto; padding: 0; background: none; color: var(--ui-foreground); text-decoration: underline; text-decoration-color: var(--ui-border); text-underline-offset: 4px; }
+.ui-btn--link { height: auto; min-height: 44px; padding: 0; background: none; color: var(--ui-foreground); text-decoration: underline; text-decoration-color: var(--ui-border); text-underline-offset: 4px; }
 .ui-btn--link:hover { text-decoration-color: currentColor; }
+/* Cibles tactiles (29/11) : 40 à 44 px en mobile, tailles compactes rétablies à partir de 640 px. */
+@container (min-width: 640px) { .ui-btn--link, .ui-test { min-height: 0; } .ui-segmented button { height: 30px; } .ui-handle { width: 24px; height: 32px; } }
 .ui-btn--destructive { background: var(--ui-destructive); color: #ffffff; }
-.ui-btn--sm { height: 32px; padding: 0 12px; gap: 6px; }
+.ui-btn--sm { height: 40px; padding: 0 12px; gap: 6px; }
+@container (min-width: 640px) { .ui-btn--sm { height: 32px; } }
 .ui-btn--block { width: 100%; }
 .ui-btn:disabled, .ui-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }
 .ui-btn--link[aria-disabled="true"] { opacity: 1; color: var(--ui-muted-foreground); text-decoration: none; font-variant-numeric: tabular-nums; }
@@ -547,7 +550,7 @@ a.ui-tile:hover { border-color: #a1a1aa; }
 
 /* Filtre segmenté (shadcn Tabs) */
 .ui-segmented { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--ui-radius-md); background: var(--ui-muted); }
-.ui-segmented button { height: 30px; padding: 0 10px; border: 0; border-radius: 6px; background: none; font: 500 14px/20px var(--font-ui); color: var(--ui-muted-foreground); cursor: pointer; white-space: nowrap; }
+.ui-segmented button { height: 38px; padding: 0 10px; border: 0; border-radius: 6px; background: none; font: 500 14px/20px var(--font-ui); color: var(--ui-muted-foreground); cursor: pointer; white-space: nowrap; }
 .ui-segmented button[aria-pressed="true"] { background: var(--ui-background); color: var(--ui-foreground); box-shadow: var(--ui-shadow-xs); }
 .ui-count { margin-left: 4px; font-variant-numeric: tabular-nums; color: var(--ui-muted-foreground); }
 
@@ -566,7 +569,7 @@ a.ui-tile:hover { border-color: #a1a1aa; }
 .ui-row.is-selected { background: #fdf3ea; box-shadow: inset 2px 0 0 var(--ui-ring); }
 .ui-row.is-dragging { position: relative; z-index: 2; background: var(--ui-background); box-shadow: var(--ui-shadow-lg); border-radius: var(--ui-radius-md); }
 .ui-row.is-off .ui-row-title, .ui-row.is-off .ui-row-price, .ui-row.is-off .ui-thumb { opacity: .55; }
-.ui-handle { display: grid; place-items: center; width: 24px; height: 32px; border: 0; border-radius: var(--ui-radius-sm); background: none; color: #a1a1aa; cursor: grab; }
+.ui-handle { display: grid; place-items: center; width: 32px; height: 44px; border: 0; border-radius: var(--ui-radius-sm); background: none; color: #a1a1aa; cursor: grab; }
 .ui-handle:hover { background: var(--ui-muted); color: var(--ui-foreground); }
 .ui-handle svg { width: 16px; height: 16px; }
 .ui-thumb { width: 40px; height: 40px; border-radius: var(--ui-radius-md); object-fit: cover; background: var(--ui-muted); display: grid; place-items: center; color: #a1a1aa; }
@@ -764,7 +767,7 @@ a.ui-feature:hover { transform: translateY(-2px); }
 .ui-linkrow-top b { font-weight: 500; }
 .ui-linkrow.is-off .ui-linkrow-top b, .ui-linkrow.is-off .ui-tile-icon { opacity: .5; }
 .ui-linkrow.is-off .ui-input { background: var(--ui-canvas); color: var(--ui-muted-foreground); }
-.ui-test { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ui-foreground); text-underline-offset: 4px; text-decoration-color: var(--ui-border); white-space: nowrap; }
+.ui-test { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ui-foreground); text-underline-offset: 4px; text-decoration-color: var(--ui-border); white-space: nowrap; }
 .ui-filecard { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); background: var(--ui-background); box-shadow: var(--ui-shadow-xs); flex-wrap: wrap; }
 .ui-fileicon { display: grid; place-items: center; width: 44px; height: 52px; border-radius: var(--ui-radius-md); background: var(--hue-t-bg, #fbeee3); color: var(--hue-t, #c2773f); font: 500 11px/1 var(--font-ui-mono); }
 .ui-filecard-main { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 2px; }
