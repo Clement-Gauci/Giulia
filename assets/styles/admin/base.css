@@ -102,3 +102,7 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 @media (pointer: coarse) { .hx-block .hx-grip { width: 44px; } .hx-block .hx-grip--start { left: -22px; } .hx-block .hx-grip--end { right: -22px; } }
 .hx-day { cursor: pointer; }
 .hx-block.is-active { overflow: visible; }
+/* CNT-07 Suppléments : message sous la ligne, ligne saisie au clavier. */
+.ui-supp-error { grid-column: 2 / 4; }
+.ui-supp.is-grabbed, .ui-supp.is-dragging { position: relative; z-index: 2; background: var(--ui-background); box-shadow: var(--ui-shadow-lg); border-radius: var(--ui-radius-md); }
+.ui-supp[hidden] { display: none; }

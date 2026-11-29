@@ -983,6 +983,125 @@ if (hoursForm) {
     });
 }
 
+// Tri générique ([data-sortable] > [data-sort-item], poignée [data-sort-handle]) :
+// souris ou doigt ; au clavier, Espace pour saisir, flèches, Espace pour
+// poser, Échap pour annuler. Le formulaire reçoit « input » à chaque dépôt.
+for (const list of document.querySelectorAll('[data-sortable]')) {
+    const live = list.closest('form')?.querySelector('[data-sort-live]');
+    const nameOf = (item) => item.dataset.name || item.querySelector('input')?.value || 'La ligne';
+    const say = (text) => { if (live) live.textContent = text; };
+    const position = (item) => { const items = [...list.querySelectorAll(':scope > [data-sort-item]:not([hidden])')]; return `${items.indexOf(item) + 1} sur ${items.length}`; };
+    const dropped = () => list.closest('form')?.dispatchEvent(new Event('input', { bubbles: true }));
+    let grabbed = null; let originNext = null;
+    list.addEventListener('keydown', (event) => {
+        const handle = event.target.closest('[data-sort-handle]');
+        if (!handle) return;
+        const item = handle.closest('[data-sort-item]');
+        if (event.key === ' ' || event.key === 'Enter') {
+            event.preventDefault();
+            if (grabbed === item) { item.classList.remove('is-grabbed'); grabbed = null; say(`${nameOf(item)} posé en position ${position(item)}.`); dropped(); }
+            else { grabbed = item; originNext = item.nextElementSibling; item.classList.add('is-grabbed'); say(`${nameOf(item)} saisi. Flèches pour déplacer, Espace pour poser, Échap pour annuler.`); }
+        } else if (grabbed === item && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+            event.preventDefault();
+            let sibling = event.key === 'ArrowUp' ? item.previousElementSibling : item.nextElementSibling;
+            while (sibling && sibling.hidden) sibling = event.key === 'ArrowUp' ? sibling.previousElementSibling : sibling.nextElementSibling;
+            if (sibling?.matches('[data-sort-item]')) { event.key === 'ArrowUp' ? sibling.before(item) : sibling.after(item); }
+            handle.focus();
+            say(`${nameOf(item)} : position ${position(item)}.`);
+        } else if (grabbed === item && event.key === 'Escape') {
+            event.preventDefault(); event.stopPropagation();
+            list.insertBefore(item, originNext);
+            item.classList.remove('is-grabbed'); grabbed = null;
+            handle.focus();
+            say('Déplacement annulé.');
+        }
+    });
+    let dragged = null; let start = null;
+    list.addEventListener('pointerdown', (event) => {
+        const handle = event.target.closest('[data-sort-handle]');
+        if (!handle) return;
+        dragged = handle.closest('[data-sort-item]');
+        start = dragged.nextElementSibling;
+        dragged.classList.add('is-dragging');
+        handle.setPointerCapture(event.pointerId);
+    });
+    list.addEventListener('pointermove', (event) => {
+        if (!dragged) return;
+        const over = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-sort-item]');
+        if (!over || over === dragged || over.parentElement !== list) return;
+        const r = over.getBoundingClientRect();
+        if (event.clientY < r.top + r.height / 2) over.before(dragged); else over.after(dragged);
+    });
+    const drop = () => {
+        if (!dragged) return;
+        dragged.classList.remove('is-dragging');
+        if (dragged.nextElementSibling !== start) { say(`${nameOf(dragged)} déplacé en position ${position(dragged)}.`); dropped(); }
+        dragged = null;
+    };
+    list.addEventListener('pointerup', drop);
+    list.addEventListener('pointercancel', drop);
+}
+
+// Suppléments : ajouter une ligne (focus sur le nom), retirer sans
+// confirmation mais annulable jusqu'à l'enregistrement.
+const suppForm = document.querySelector('[data-supplements-form]');
+if (suppForm) {
+    const rows = suppForm.querySelector('[data-supp-rows]');
+    const add = suppForm.querySelector('[data-supp-add]');
+    const template = suppForm.querySelector('[data-supp-template]');
+    const notice = document.querySelector('[data-removed]');
+    let next = rows.children.length;
+    let lastRemoved = null;
+    const visible = () => [...rows.children].filter((r) => !r.hidden);
+    const refresh = () => {
+        add.hidden = false;
+        add.disabled = visible().length >= Number(rows.dataset.max);
+        for (const button of suppForm.querySelectorAll('[data-supp-remove]')) button.hidden = false;
+    };
+    // La ligne vide de secours (sans JavaScript) laisse place au bouton.
+    for (const row of rows.querySelectorAll('[data-fallback]')) if (![...row.querySelectorAll('input')].some((i) => i.value.trim())) row.remove();
+    add.addEventListener('click', () => {
+        const row = template.content.firstElementChild.cloneNode(true);
+        for (const input of row.querySelectorAll('[name]')) input.name = input.name.replace('__i__', String(next));
+        next += 1;
+        rows.append(row);
+        refresh();
+        row.querySelector('[data-supp-name]').focus();
+        suppForm.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    rows.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-supp-remove]');
+        if (!button) return;
+        const row = button.closest('[data-sort-item]');
+        row.hidden = true;
+        for (const input of row.querySelectorAll('input')) input.disabled = true;
+        lastRemoved = row;
+        const name = row.querySelector('[data-supp-name]').value.trim() || 'Le nouveau supplément';
+        notice.querySelector('[data-removed-text]').textContent = `${name} sera retiré à l’enregistrement.`;
+        notice.hidden = false;
+        refresh();
+        const neighbour = visible()[0] ? (row.nextElementSibling?.hidden === false ? row.nextElementSibling : visible().at(-1)) : null;
+        (neighbour?.querySelector('[data-supp-name]') ?? add).focus();
+        suppForm.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    notice.querySelector('[data-removed-undo]').addEventListener('click', () => {
+        if (!lastRemoved) return;
+        lastRemoved.hidden = false;
+        for (const input of lastRemoved.querySelectorAll('input')) input.disabled = false;
+        lastRemoved.querySelector('[data-supp-name]').focus();
+        lastRemoved = null;
+        notice.hidden = true;
+        refresh();
+        suppForm.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    // Prix modifié : repère discret sur la ligne.
+    rows.addEventListener('input', (event) => {
+        const price = event.target.closest('[data-supp-price]');
+        if (price) price.closest('[data-sort-item]').classList.toggle('is-changed', price.value !== price.defaultValue);
+    });
+    refresh();
+}
+
 // Toasts : ils disparaissent seuls.
 for (const el of document.querySelectorAll('[data-toast]')) {
     setTimeout(() => el.remove(), 6000);
