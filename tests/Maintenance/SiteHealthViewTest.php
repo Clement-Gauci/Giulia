@@ -17,12 +17,13 @@ final class SiteHealthViewTest extends DatabaseTestCase
         (new Filesystem())->remove(self::getContainer()->getParameter('giulia.backup_dir'));
     }
 
-    public function test_ten_checks_in_three_groups_and_the_disk(): void
+    public function test_eleven_checks_in_three_groups_and_the_disk(): void
     {
         $health = self::getContainer()->get(SiteHealthView::class)->build();
 
         self::assertSame(['Serveur', 'Configuration', 'Données'], array_column($health['groups'], 'label'));
-        self::assertCount(10, array_merge(...array_column($health['groups'], 'checks')));
+        self::assertCount(11, array_merge(...array_column($health['groups'], 'checks')));
+        self::assertContains('Accélération PHP (OPcache)', array_column($health['groups'][0]['checks'], 'label'));
         self::assertSame(104857600, $health['disk']['quota'], 'Quota nominal de 100 Mo affiché même en développement.');
         self::assertSame(['code', 'photos', 'pdf', 'sauvegardes', 'journaux'], array_keys(array_intersect_key($health['disk']['parts'], array_flip(['code', 'photos', 'pdf', 'sauvegardes', 'journaux']))));
     }
