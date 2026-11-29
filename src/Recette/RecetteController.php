@@ -35,7 +35,7 @@ final class RecetteController extends AbstractController
         'accueil' => ['ouvert', 'signature', 'ferme', 'conges'],
         'systeme' => ['ok', 'avertissement', 'erreur', 'plein'],
         'acces' => ['base', 'erreur', 'retrait', 'seul', 'ajoutee'],
-        'pizzas' => ['liste', 'recherche-vide', 'modifier', 'nouvelle-erreurs', 'photo-traitement', 'recadrage', 'suppression', 'masquee', 'reordonner'],
+        'pizzas' => ['liste', 'recherche-vide', 'modifier', 'nouvelle-erreurs', 'photo-traitement', 'recadrage', 'suppression', 'masquee', 'reordonner', 'reordonner-mobile'],
         'pizza-du-moment' => ['affichee', 'masquee', 'modifiee', 'erreur', 'enregistree', 'photo-traitement', 'photo', 'recadrage'],
         'horaires' => ['base', 'selection', 'appliquer', 'erreur', 'enregistres', 'note-masquee', 'note-longue'],
         'fermetures' => ['vide', 'liste', 'en-cours', 'ajout', 'erreur-dates', 'suppression', 'ajoutee'],
@@ -309,6 +309,7 @@ final class RecetteController extends AbstractController
             'suppression' => $edit($withPhoto) + ['delete' => ['id' => $withPhoto->id, 'name' => $withPhoto->details->name]] + $base,
             'masquee' => $this->undo($this->toast($base, sprintf('%s masquée sur le site.', $first->details->name)), $first->id),
             'reordonner' => ['grabbed' => $first->id] + $base,
+            'reordonner-mobile' => ['reordering' => true] + $base,
             default => throw $this->createNotFoundException("État inconnu : $etat"),
         };
     }

@@ -660,6 +660,72 @@ if (pizzaLists && pizzaFilter) {
     pizzaLists.addEventListener('pointerup', drop);
     pizzaLists.addEventListener('pointercancel', drop);
 
+    // Mode « Réordonner » (pensé pour le téléphone, où la poignée est
+    // masquée) : flèches Monter / Descendre de 44 px, enregistrées aussitôt ;
+    // interrupteurs et fiches inactifs ; toute la carte, sans filtre.
+    // Sans JavaScript : ?mode=reordonner et un petit formulaire par flèche.
+    const toolbar = pizzaFilter;
+    const bar = document.querySelector('[data-reorder-bar]');
+    const startLink = toolbar.querySelector('[data-reorder-start]');
+    const edges = (body) => {
+        const rows = [...body.querySelectorAll('[data-row]')];
+        const mark = (button, disabled) => { if (disabled) button?.setAttribute('aria-disabled', 'true'); else button?.removeAttribute('aria-disabled'); };
+        rows.forEach((r, i) => {
+            mark(r.querySelector('[data-move="haut"]'), i === 0);
+            mark(r.querySelector('[data-move="bas"]'), i === rows.length - 1);
+        });
+    };
+    const setMode = (on, focus = true) => {
+        pizzaLists.classList.toggle('is-reordering', on);
+        toolbar.hidden = on;
+        bar.hidden = !on;
+        // En mode tri, rien d'autre que la carte (comme la référence du designer).
+        for (const el of document.querySelectorAll('[data-reorder-hide]')) el.hidden = on;
+        if (on) {
+            query.value = '';
+            filter = 'toutes';
+            for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === 'toutes'));
+            apply();
+        }
+        const url = new URL(window.location.href);
+        if (on) url.searchParams.set('mode', 'reordonner'); else url.searchParams.delete('mode');
+        history.replaceState(null, '', url);
+        if (focus) (on ? bar.querySelector('[data-reorder-end]') : startLink).focus();
+    };
+    startLink.addEventListener('click', (event) => { event.preventDefault(); setMode(true); });
+    bar.querySelector('[data-reorder-end]').addEventListener('click', (event) => { event.preventDefault(); setMode(false); });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && pizzaLists.classList.contains('is-reordering') && !grabbed) setMode(false);
+    });
+    pizzaLists.addEventListener('submit', async (event) => {
+        const form = event.target.closest('[data-move-form]');
+        if (!form) return;
+        event.preventDefault();
+        const button = form.querySelector('[data-move]');
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        const row = form.closest('[data-row]');
+        const dir = button.dataset.move;
+        try {
+            const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+            const result = await response.json();
+            if (!response.ok) { toast(result.error ?? 'Enregistrement impossible : rechargez la page.'); return; }
+            const sibling = dir === 'haut' ? row.previousElementSibling : row.nextElementSibling;
+            if (sibling) { dir === 'haut' ? sibling.before(row) : sibling.after(row); }
+            edges(row.parentElement);
+            row.classList.remove('is-moved');
+            void row.offsetWidth;
+            row.classList.add('is-moved');
+            setTimeout(() => row.classList.remove('is-moved'), 1200);
+            live.textContent = result.message;
+            row.querySelector(`[data-move="${dir}"]`).focus();
+        } catch {
+            toast('Connexion impossible : l’ordre n’est pas enregistré.');
+        }
+    });
+    // Glisser par la poignée, dans le mode comme hors du mode : flèches à jour.
+    pizzaLists.addEventListener('pointerup', () => pizzaLists.querySelectorAll('[data-rows]').forEach(edges));
+    pizzaLists.addEventListener('keyup', (event) => { if (event.key === ' ' || event.key === 'Enter') pizzaLists.querySelectorAll('[data-rows]').forEach(edges); });
+
     // Retour du tiroir (#pizza-12) : le focus revient sur la ligne.
     const back = /^#pizza-\d+$/.test(window.location.hash) && !document.querySelector('[data-dialog]')
         ? document.querySelector(`${window.location.hash} .ui-row-main`) : null;
