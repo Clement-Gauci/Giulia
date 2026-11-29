@@ -6,6 +6,7 @@ use App\Opening\Infrastructure\Doctrine\DoctrineClosureRepository;
 use App\Shared\Domain\Clock;
 use App\Shared\Infrastructure\Photo\OrphanPhotoPurger;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Types\Types;
 use Psr\Cache\CacheItemPoolInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Cache\PruneableInterface;
@@ -18,6 +19,8 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 final readonly class Maintenance
 {
     public const CLOSURE_RETENTION_DAYS = 30;
+    /** Durée de « Rester connecté » (security.yaml, remember_me.lifetime). */
+    public const REMEMBER_ME_DAYS = 90;
     /** Sauvegardes gardées quand la place manque. */
     public const KEEP_WHEN_SHORT = 3;
 
@@ -42,6 +45,7 @@ final readonly class Maintenance
         $purged = $this->closures->purgeEndedBefore($this->clock->now()->modify(sprintf('-%d days', self::CLOSURE_RETENTION_DAYS)));
         $pruned = $this->pruneCache();
         $photos = $this->photos->purge($this->clock->now());
+        $tokens = $this->purgeRememberMeTokens();
         // Le journal WAL est activé à la connexion (SqlitePragmasMiddleware) ;
         // le checkpoint ramène ici le fichier -wal à zéro.
         $this->connection->executeQuery('PRAGMA wal_checkpoint(TRUNCATE)')->free();
@@ -49,8 +53,21 @@ final readonly class Maintenance
         @file_put_contents($this->varDir . '/entretien.last', (string) time());
 
         return sprintf(
-            '%s, %d fermeture(s) purgée(s), %d photo(s) orpheline(s) supprimée(s), cache %s, journal WAL vidé, site : %.1f Mo.',
-            $summary, $purged, $photos, $pruned ? 'nettoyé' : 'non nettoyable', $size / 1048576,
+            '%s, %d fermeture(s) purgée(s), %d photo(s) orpheline(s) supprimée(s), %d jeton(s) « Rester connecté » expiré(s) supprimé(s), cache %s, journal WAL vidé, site : %.1f Mo.',
+            $summary, $purged, $photos, $tokens, $pruned ? 'nettoyé' : 'non nettoyable', $size / 1048576,
+        );
+    }
+
+    /**
+     * Jetons « Rester connecté » inutilisés depuis plus de 90 jours : leur
+     * cookie a expiré, ils ne servent plus. Rien ne s'accumule.
+     */
+    public function purgeRememberMeTokens(): int
+    {
+        return (int) $this->connection->executeStatement(
+            'DELETE FROM rememberme_token WHERE lastUsed < ?',
+            [$this->clock->now()->modify(sprintf('-%d days', self::REMEMBER_ME_DAYS))],
+            [Types::DATETIME_IMMUTABLE],
         );
     }
 
