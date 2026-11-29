@@ -58,19 +58,28 @@ Pour vérifier l'hébergement lui-même (version de PHP, extensions, écriture),
 
 Rien n'est jamais refusé pour manque de place (seule limite d'envoi : une carte
 PDF de plus de 10 Mo). Ce sont les plafonds qui garantissent le budget ; le
-pire cas, site rempli à tous les plafonds, mesuré sur le build de production :
+pire cas, site rempli à tous les plafonds, mesuré le 29/11/2026 sur le build
+de production du dashboard complet (`make simulation`, commit 3376a51) :
 
 | Poste | Plafond | Pire cas |
 |---|---|---|
-| Code et dépendances (`vendor.phar` 23 Mo, assets compilés 2 Mo, reste 3 Mo) | fixe | 28 Mo |
+| Code et dépendances (`vendor.phar` 23,3 Mo, assets compilés 2,1 Mo, `src`, `templates`, `config`, migrations 1,7 Mo) | fixe | 27 Mo |
 | Cache de l'application (`var/cache/prod`, français seul) | fixe | 3,5 Mo |
-| Photos : 80 pizzas + la pizza du moment, une seule série de 3 variantes réencodées (760 px ≤ 100 Ko, 380 px ≤ 32 Ko, flou ≤ 4 Ko) | 81 × 136 Ko | 11 Mo |
+| Photos des pizzas : 80 au plus, 3 variantes réencodées (760 px ≤ 100 Ko, 380 px ≤ 32 Ko, flou ≤ 4 Ko) | 80 × 136 Ko | 10,6 Mo |
+| Photo de la pizza du moment : 4:3 (1000 × 750 ≤ 140 Ko, flou ≤ 4 Ko) | 144 Ko | 0,2 Mo |
 | Carte PDF : un seul fichier | 10 Mo | 10 Mo |
-| Base SQLite (80 pizzas, 30 suppléments, 50 fermetures, 20 accès) | lignes plafonnées | 1 Mo |
+| Base SQLite (80 pizzas, 30 suppléments, 50 fermetures, 20 accès, adresses des pizzas supprimées) | lignes plafonnées | 1 Mo |
 | Sauvegardes : 7 copies gzip de la base | 7 × 0,3 Mo | 2 Mo |
 | Journaux : anti-spam plafonné en taille (2 × 512 Ko) ; erreurs dans le journal de l'hébergeur | 1 Mo | 1 Mo |
 | Cache des codes de connexion et des limiteurs (plafond global de tentatives, purge horaire) | borné | < 1 Mo |
-| **Total** | | **≈ 58 Mo sur 100** |
+| **Total, état stable** | | **≈ 56 Mo sur 100** |
+
+Aujourd'hui (contenus réels, une carte de 1,5 Mo, aucune photo envoyée) : 28,8 Mo.
+
+**Pic pendant un déploiement** : l'envoi pose les nouveaux fichiers à côté des
+anciens avant de les remplacer, soit l'état stable plus un build (≈ 28 Mo).
+Mesuré aujourd'hui : 57 Mo ; pire cas (site plein) : ≈ 84 Mo, sous les
+100 Mo. `make simulation` affiche ce pic avant tout envoi.
 
 Les sessions sont rangées par l'hébergeur hors du site (`/tmp`), hors quota.
 La page Système du dashboard affiche la place utilisée : « presque plein » à

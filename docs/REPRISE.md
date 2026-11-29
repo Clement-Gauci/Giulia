@@ -8,7 +8,7 @@ système tient, où il peut casser, et quoi faire. Écrit le 28 novembre 2026
 
 > ⚠ **Avant toute autre chose** : Symfony 8.1 n'a plus de correctifs de
 > sécurité depuis janvier 2027. Première action : montée en 8.4 LTS
-> (section 7).
+> (section 8).
 
 ## 1. Vue d'ensemble
 
@@ -148,8 +148,8 @@ seule à la visite suivante.
 Connexion sans mot de passe, par code à 6 chiffres envoyé par e-mail (détail
 et limites : README, « Accès au dashboard »).
 
-- **Ajouter une adresse** : écran **Accès** du dashboard (en cours de
-  développement au 28/11/2026, branche `feat/acces-v2`). En local :
+- **Ajouter une adresse** : écran **Accès** du dashboard (`/admin/acces`,
+  20 adresses au plus ; on ne peut retirer ni la sienne ni la dernière). En local :
   `make acces EMAIL=prenom@exemple.fr`, `php bin/console app:acces:lister`,
   `php bin/console app:acces:retirer prenom@exemple.fr`.
 - **Première adresse** : `ADMIN_BOOTSTRAP_EMAIL` dans le `.env.local` du
@@ -172,7 +172,72 @@ et limites : README, « Accès au dashboard »).
 > table »). Sur un poste de développement, mettre `APP_ENV=dev` dans
 > `.env.local`, ou préfixer : `APP_ENV=dev php bin/console …`.
 
-## 6. Dépendances externes et points de casse
+## 6. Écrans du dashboard
+
+Tous en ligne depuis le 29/11/2026. Un écran = un contrôleur (`src/<Contexte>/UI/`),
+un gabarit (`templates/…`), des services du métier (`src/<Contexte>/Application/`)
+qui portent **toutes** les règles ; le contrôleur ne fait que lire la saisie,
+afficher les refus et rediriger.
+
+| Écran | Adresse | Contrôleur · gabarit | Règles (métier) |
+|---|---|---|---|
+| Connexion (ACC-01) | `/admin/connexion` | `Access/UI/LoginController` · `access/login` | `Access/Application` (codes, limiteurs) |
+| Accueil (ACC-02) | `/admin` | `Access/UI/HomeController` · `access/home` (`HomeView`) | état ouvert/fermé : `Opening/Domain/OpeningStatus` |
+| Accès (ACC-04) | `/admin/acces` | `Access/UI/AccessController` · `admin/access` | `AddAccess`, `RemoveAccess` (20 au plus, ni soi ni la dernière) |
+| Santé du site (SYS-01) | `/admin/systeme` | `Maintenance/UI/SystemController` · `access/system` (`SiteHealthView`) | `Maintenance/Infrastructure/HealthCheck`, `DiskBudget` |
+| Pizzas (CNT-01) | `/admin/pizzas` | `Menu/UI/PizzasController` · `admin/pizzas` (`PizzasView`) | `SavePizza`, `TogglePizza`, `ReorderPizzas`, `DeletePizza`, `ChangePizzaPhoto` ; `Menu/Domain/PizzaDetails` (80 pizzas, 12 ingrédients, 14 allergènes) |
+| Pizza du moment (CNT-02) | `/admin/pizza-du-moment` | `Menu/UI/SpecialController` · `admin/special` | `SaveMonthlySpecial`, `ChangeSpecialPhoto` ; `SpecialSettings` (accroche 40) |
+| Horaires (CNT-03) | `/admin/horaires` | `Opening/UI/HoursController` · `admin/hours` (`HoursView`) | `SaveWeeklySchedule` (`ScheduleRules` : 4 créneaux, 30 min, pas de minuit), `SaveHoursNote` (300) |
+| Fermetures (CNT-04) | `/admin/fermetures` | `Opening/UI/ClosuresController` · `admin/closures` (`ClosuresView`) | `SaveClosure`, `DeleteClosure` (chevauchement, purge à 30 jours par l'entretien) |
+| Annonce (CNT-05) | `/admin/annonce` | `Shared/UI/AnnouncementController` · `admin/announcement` | `SaveAnnouncement` (`AnnouncementSettings` : titre 60, texte 300) |
+| Carte PDF (CNT-06) | `/admin/carte-pdf` | `Menu/UI/MenuPdfController` · `admin/menu_pdf` | `ReplaceMenuPdf` (%PDF-, 10 Mo, même adresse) |
+| Suppléments (CNT-07) | `/admin/supplements` | `Menu/UI/SupplementsController` · `admin/supplements` | `SaveSupplements` (30 au plus, sans doublon) |
+| Liens et coordonnées (CNT-08) | `/admin/liens` | `Shared/UI/LinksController` · `admin/links` | `SaveSiteSettings` (`SiteSettings`, `LinkRules` : https, domaine attendu ; téléphone, e-mail, directeur jamais vides) |
+
+Commun à tous : la coquille `templates/admin/_app.html.twig` (menu, icônes,
+routes des rubriques), `templates/admin/ui/` (icônes, liste éditable,
+recadrage), `assets/admin.js` (comportements, tous facultatifs : chaque écran
+marche sans JavaScript), `assets/styles/admin/` (design system recopié par
+`make design`, **jamais modifié à la main** ; `base.css` pour la mise en page
+propre à l'application). Côté site public, une pizza masquée ou supprimée
+répond 301 vers `/nos-pizzas` (`MenuController`, table `retired_pizza_slug`).
+
+**Recette** (en dev seulement) : chaque écran dans chacun de ses états, avec
+des données figées ou la base de dev, sur `/admin/_recette/<écran>/<état>`
+(`src/Recette/RecetteController.php`, liste des états en tête de chaque
+méthode). En prod, ces adresses répondent 404.
+
+### Ajouter un écran
+
+1. **Contrôleur** dans `src/<Contexte>/UI/`, `#[Route('/admin/<adresse>')]`,
+   routes `admin_<chose>` (`_new`, `_edit`, `_save` en POST `/enregistrer`,
+   `_delete_confirm` en GET puis `_delete` en POST `/{id}/supprimer`). Tout
+   marche sans JavaScript : chaque fenêtre a sa propre adresse. Jeton CSRF
+   `csrf_token('submit')` lu dans `_token`. Refus du métier : même page en 422,
+   saisie conservée.
+2. **Gabarit** : `{% extends 'admin/_app.html.twig' %}`,
+   `{% set current = '<clé du menu>' %}` ; dans `_app.html.twig`, renseigner
+   `route:` de l'entrée. En-tête `.ui-page-head` + `data-hue` + `.ui-page-icon`.
+3. **Erreurs** : alerte `.ui-alert--destructive` `role="alert"`
+   `data-error="<écran>"`, puis `.ui-error id="<champ>-err"` sous le champ, relié
+   par `aria-invalid` et `aria-describedby` (le focus y va tout seul).
+4. **Toast** : `addFlash('toast', '…')` puis redirection.
+5. **Enregistrement** : formulaire `data-savebar` + `.ui-savebar
+   data-savebar-bar` (visible sans JavaScript, sinon caché jusqu'au premier
+   changement, avec confirmation avant de quitter). Interrupteur :
+   `<input class="ui-switch" type="checkbox" role="switch">`. Compteur :
+   `data-counter-for`. Liste triable : `data-sortable`.
+6. **Fenêtre** : voile `.ui-overlay--dialog` (lien vers la liste) +
+   `.ui-dialog role="(alert)dialog" data-dialog` avec un lien `data-dialog-close`.
+7. **Fichier** : `enctype="multipart/form-data"` ; un envoi plus lourd que
+   `post_max_size` arrive vide (voir `SpecialController::save`).
+8. **Recette** : une méthode dans `RecetteController`, une entrée dans son
+   `match`.
+9. **Tests** : `tests/Functional/Admin/<Ecran>PageTest.php` (`AdminTestCase`,
+   `$this->loggedIn()`) : accès réservé, lien du menu en `aria-current`,
+   enregistrement + toast, refus en 422, requête sans jeton.
+
+## 7. Dépendances externes et points de casse
 
 Aucune page ne charge de ressource externe sans consentement aux cookies.
 Avec consentement, seul Google Analytics est chargé.
@@ -190,9 +255,9 @@ Avec consentement, seul Google Analytics est chargé.
 | **Nom de domaine** | site et e-mails coupés | à garder en **renouvellement automatique** chez OVH, avec un moyen de paiement valide |
 | **DNS / e-mail** | e-mails en spam | NS, MX, SPF chez OVH ; DMARC et DKIM à ajouter (non faits au 28/11/2026) |
 | **Carte du contact** | rien | image statique (`assets/images/carte/`), régénérable par `php tools/carte-statique/generer.php` ; mention « © les contributeurs d'OpenStreetMap » obligatoire |
-| **`public/menu.pdf`** | n'expire pas, mais son contenu vieillit (prix, adresse) | URL stable à vie (fiche Google) ; à remplacer par SFTP, ou à désactiver dans le dashboard |
+| **`public/menu.pdf`** | n'expire pas, mais son contenu vieillit (prix, adresse) | URL stable à vie (fiche Google) ; à remplacer dans l'écran **Carte PDF** du dashboard (10 Mo au plus), ou à désactiver dans **Liens et coordonnées** |
 
-## 7. Ce qui vieillira
+## 8. Ce qui vieillira
 
 - **Symfony 8.1 : FIN DE VIE EN JANVIER 2027** (`php bin/console about`).
   Après cette date, plus aucun correctif de sécurité. Maintenir la 8.1 est un
@@ -204,7 +269,7 @@ Avec consentement, seul Google Analytics est chargé.
   2031 selon le calendrier Symfony). Remplacer `8.1.*` par `8.4.*` dans
   `composer.json` (dépendances et `extra.symfony.require`), puis
   `composer update`, corriger les dépréciations, et laisser la suite de tests
-  et le golden master (section 8) dire si le rendu a bougé.
+  et le golden master (section 9) dire si le rendu a bougé.
 - **PHP 8.5** : support actif jusqu'à fin 2027, sécurité jusqu'à fin 2029
   (php.net/supported-versions). OVH finira par imposer une version plus
   récente : changer `deploy/www/.ovhconfig`, lancer les tests avec cette
@@ -220,7 +285,7 @@ Avec consentement, seul Google Analytics est chargé.
   incrémenter `VERSION` si les finalités changent, pour reposer la question.
 - Le copyright du pied de page est calculé : rien à faire.
 
-## 8. Tests
+## 9. Tests
 
 ```sh
 php bin/phpunit                                  # toute la suite (~440 tests)
