@@ -1,6 +1,8 @@
 <?php
 namespace App\Opening\Domain;
 
+use App\Shared\Domain\CalendarDay;
+
 use App\Shared\Domain\Month;
 
 /**
@@ -27,9 +29,10 @@ final readonly class Closure
         \DateTimeImmutable $until,
         ?string $reason = null,
     ) {
-        $this->from = $from->setTime(0, 0);
-        $this->until = $until->setTime(0, 0);
-        if ($this->from > $this->until) {
+        // Jours du calendrier de Paris, jamais des instants (CalendarDay).
+        $this->from = CalendarDay::of($from);
+        $this->until = CalendarDay::of($until);
+        if (CalendarDay::key($this->from) > CalendarDay::key($this->until)) {
             throw new InvalidClosurePeriod();
         }
 
@@ -47,18 +50,19 @@ final readonly class Closure
 
     public function endsBefore(\DateTimeImmutable $day): bool
     {
-        return $this->until < $day->setTime(0, 0);
+        return CalendarDay::key($this->until) < CalendarDay::key($day);
     }
 
     public function overlaps(self $other): bool
     {
-        return $this->from <= $other->until && $other->from <= $this->until;
+        return CalendarDay::key($this->from) <= CalendarDay::key($other->until) && CalendarDay::key($other->from) <= CalendarDay::key($this->until);
     }
 
     /** Accolée : l'une commence le lendemain de la fin de l'autre. */
     public function touches(self $other): bool
     {
-        return $this->until->modify('+1 day') == $other->from || $other->until->modify('+1 day') == $this->from;
+        return CalendarDay::key($this->until->modify('+1 day')) === CalendarDay::key($other->from)
+            || CalendarDay::key($other->until->modify('+1 day')) === CalendarDay::key($this->from);
     }
 
     /** « du 24 au 26 décembre », « du 28 décembre 2026 au 3 janvier 2027 », « du 24 décembre ». */

@@ -1,6 +1,8 @@
 <?php
 namespace App\Opening\Domain;
 
+use App\Shared\Domain\CalendarDay;
+
 
 final readonly class ClosurePeriod
 {
@@ -8,7 +10,7 @@ final readonly class ClosurePeriod
         private \DateTimeImmutable $from,
         private \DateTimeImmutable $until,
     ) {
-        if ($this->from->format('Y-m-d') > $this->until->format('Y-m-d')) {
+        if (CalendarDay::key($this->from) > CalendarDay::key($this->until)) {
             throw new \InvalidArgumentException('Période de fermeture invalide : la fin précède le début.');
         }
     }
@@ -26,7 +28,7 @@ final readonly class ClosurePeriod
 
     public function covers(\DateTimeImmutable $date): bool
     {
-        $day = $date->format('Y-m-d');
-        return $day >= $this->from->format('Y-m-d') && $day <= $this->until->format('Y-m-d');
+        $day = CalendarDay::key($date);
+        return $day >= CalendarDay::key($this->from) && $day <= CalendarDay::key($this->until);
     }
 }

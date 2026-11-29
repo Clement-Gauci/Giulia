@@ -1,6 +1,8 @@
 <?php
 namespace App\Opening\Domain;
 
+use App\Shared\Domain\CalendarDay;
+
 use App\Shared\Domain\Weekday;
 
 final readonly class ClosureCalendar
@@ -33,10 +35,10 @@ final readonly class ClosureCalendar
     /** Prochaine fermeture qui commence après `$date` (jour exclu), la plus proche. */
     public function nextAfter(\DateTimeImmutable $date): ?ClosurePeriod
     {
-        $day = $date->format('Y-m-d');
+        $day = CalendarDay::key($date);
         $next = null;
         foreach ($this->periods as $period) {
-            if ($period->from()->format('Y-m-d') > $day && ($next === null || $period->from() < $next->from())) {
+            if (CalendarDay::key($period->from()) > $day && ($next === null || CalendarDay::key($period->from()) < CalendarDay::key($next->from()))) {
                 $next = $period;
             }
         }
@@ -52,7 +54,7 @@ final readonly class ClosureCalendar
     public function nextOpeningDay(WeeklySchedule $schedule, \DateTimeImmutable $after, int $horizonDays = 366, ?SpecialDayCalendar $specials = null): ?\DateTimeImmutable
     {
         $specials ??= new SpecialDayCalendar();
-        $midnight = $after->setTime(0, 0);
+        $midnight = CalendarDay::of($after);
         for ($i = 1; $i <= $horizonDays; $i++) {
             $day = $midnight->modify("+{$i} day");
             if ($specials->rangesFor($schedule, $day) !== [] && $this->activeOn($day) === null) {

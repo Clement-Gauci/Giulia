@@ -2,6 +2,7 @@
 
 namespace App\Opening\UI;
 
+use App\Shared\Domain\CalendarDay;
 use App\Opening\Domain\SpecialDayCalendar;
 use App\Opening\Domain\SpecialDayRepositoryInterface;
 use App\Opening\Domain\Closure;
@@ -36,7 +37,7 @@ final readonly class ClosuresView
      */
     public function lists(): array
     {
-        $today = $this->clock->now()->setTime(0, 0);
+        $today = CalendarDay::of($this->clock->now());
         $upcoming = [];
         $past = [];
         $current = null;
@@ -61,7 +62,7 @@ final readonly class ClosuresView
     /** « En congés · réouverture le dimanche 27 décembre » pour l'aperçu du formulaire. */
     public function preview(\DateTimeImmutable $until): string
     {
-        $reopening = $this->reopening($until->setTime(0, 0));
+        $reopening = $this->reopening(CalendarDay::of($until));
 
         return $reopening === null ? 'En congés' : 'En congés · réouverture le ' . $reopening;
     }
@@ -71,7 +72,7 @@ final readonly class ClosuresView
     {
         $past = $closure->endsBefore($today);
         $ongoing = !$past && $closure->from <= $today;
-        $days = (int) $closure->from->diff($closure->until)->days + 1;
+        $days = CalendarDay::daysBetween($closure->from, $closure->until) + 1;
         $reopening = $past ? null : $this->reopening($closure->until);
         $desc = array_filter([
             $ongoing ? 'En cours' : sprintf('%d %s', $days, $days > 1 ? 'jours' : 'jour'),
@@ -94,7 +95,7 @@ final readonly class ClosuresView
     /** Titre d'une fermeture, comme dans la liste (« Du jeu. 24 au sam. 26 décembre »). */
     public function label(Closure $closure): string
     {
-        return $this->title($closure, $this->clock->now()->setTime(0, 0));
+        return $this->title($closure, CalendarDay::of($this->clock->now()));
     }
 
     /** « Du jeu. 24 au sam. 26 décembre », « Ven. 1er janvier 2027 ». */

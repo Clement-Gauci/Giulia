@@ -2,6 +2,8 @@
 
 namespace App\Opening\UI;
 
+use App\Shared\Domain\CalendarDay;
+
 use App\Opening\Domain\ClosureCalendar;
 use App\Opening\Domain\SpecialDayCalendar;
 use App\Opening\Domain\TimeRange;
@@ -23,7 +25,7 @@ final class ExceptionalHours
     /** @return list<array{day: string, value: string}> « Jeu. 24 déc. » / « 10h – 14h30 », « Fermé » */
     public static function rows(ClosureCalendar $closures, SpecialDayCalendar $specials, \DateTimeImmutable $now): array
     {
-        $first = $now->setTime(0, 0);
+        $first = CalendarDay::of($now);
         $last = $first->modify(sprintf('+%d day', self::WINDOW_DAYS - 1));
 
         $items = [];
@@ -31,17 +33,17 @@ final class ExceptionalHours
             $items[] = [$day->from, $day->until, implode(' · ', array_map(static fn (TimeRange $r) => $r->openLabel() . ' – ' . $r->closeLabel(), $day->ranges))];
         }
         foreach ($closures->periods() as $period) {
-            $items[] = [$period->from()->setTime(0, 0), $period->until()->setTime(0, 0), 'Fermé'];
+            $items[] = [CalendarDay::of($period->from()), CalendarDay::of($period->until()), 'Fermé'];
         }
 
         $rows = [];
         foreach ($items as [$from, $until, $value]) {
-            if ($until < $first || $from > $last) {
+            if (CalendarDay::key($until) < CalendarDay::key($first) || CalendarDay::key($from) > CalendarDay::key($last)) {
                 continue;
             }
-            $from = max($from, $first);
-            $until = min($until, $last);
-            $rows[] = ['sort' => $from->format('Y-m-d'), 'day' => self::period($from, $until), 'value' => $value];
+            $from = CalendarDay::key($from) < CalendarDay::key($first) ? $first : CalendarDay::of($from);
+            $until = CalendarDay::key($until) > CalendarDay::key($last) ? $last : CalendarDay::of($until);
+            $rows[] = ['sort' => CalendarDay::key($from), 'day' => self::period($from, $until), 'value' => $value];
         }
         usort($rows, static fn (array $a, array $b) => $a['sort'] <=> $b['sort']);
 
@@ -55,7 +57,7 @@ final class ExceptionalHours
         $month = static fn (\DateTimeImmutable $d) => self::MONTHS[(int) $d->format('n')];
         $sameMonth = $from->format('Y-m') === $until->format('Y-m');
 
-        $days = (int) $from->diff($until)->days;
+        $days = CalendarDay::daysBetween($from, $until);
         if ($days === 0) {
             return ucfirst($day($from) . ' ' . $month($from));
         }
