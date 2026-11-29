@@ -21,7 +21,9 @@
 </IfModule>
 ErrorDocument 503 /maintenance.html
 <IfModule mod_headers.c>
-    Header always set Retry-After "120" "expr=%{REQUEST_STATUS} == 503"
+    # Page de maintenance (déploiement) : revenir vite, ne jamais la garder en cache.
+    Header always set Retry-After "15" "expr=%{REQUEST_STATUS} == 503"
+    Header always set Cache-Control "no-store" "expr=%{REQUEST_STATUS} == 503"
     # Ne pas annoncer la version de PHP (expose_php ne se règle pas par site).
     Header always unset X-Powered-By
     Header unset X-Powered-By

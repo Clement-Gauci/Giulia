@@ -1,5 +1,52 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><title>Giulia — un instant</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,sans-serif;background:#faf7f2;color:#2b2420;text-align:center;padding:16px}</style>
-</head><body><main><h1>Un instant…</h1><p>Le site de Giulia se met à jour. Revenez dans une minute.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="15">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4ede0">
+<title>Un instant… · Giulia, pizzeria à Gorges</title>
+<!-- Page de maintenance (servie en 503 par Apache tant que www/maintenance.html existe).
+     Entièrement autonome : aucun fichier ni ressource externe (les assets peuvent être en cours de remplacement).
+     Mot-signe en PNG inline (data:), polices système, rechargement automatique toutes les 15 s. -->
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:#f4ede0;color:#4a4339;font:400 16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{width:100%;max-width:440px;text-align:center}
+.card{background:#fffdf8;border:1px solid #e7ddca;border-radius:24px;padding:40px 28px 32px;box-shadow:0 1px 2px rgba(42,49,56,.04),0 12px 32px -12px rgba(42,49,56,.12)}
+.logo{display:block;width:160px;height:auto;margin:0 auto 28px}
+.dots{display:flex;justify-content:center;gap:8px;margin:0 0 20px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#d3a273;animation:b 1.2s ease-in-out infinite}
+.dots i:nth-child(2){background:#9aab93;animation-delay:.15s}
+.dots i:nth-child(3){background:#5786a0;animation-delay:.3s}
+@keyframes b{0%,80%,100%{transform:translateY(0);opacity:.45}40%{transform:translateY(-6px);opacity:1}}
+h1{margin:0 0 10px;color:#2a3138;font:700 30px/1.15 ui-rounded,"SF Pro Rounded",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.4px}
+p{margin:0 auto;max-width:34ch}
+.sub{margin-top:6px;color:#6b6459;font-size:14px}
+.call{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:28px;padding:12px 22px;border-radius:14px;background:#2a3138;color:#f4ede0;font-weight:600;text-decoration:none}
+.call:hover{background:#20262c}
+.call:focus-visible{outline:3px solid #b3743f;outline-offset:3px}
+.call svg{width:18px;height:18px;flex:none}
+.again{display:inline-block;margin-top:16px;color:#9a5f2f;font-size:14px;font-weight:600;text-underline-offset:3px}
+.again:focus-visible{outline:2px solid #b3743f;outline-offset:2px;border-radius:4px}
+footer{margin-top:20px;color:#6b6459;font-size:13px}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <img class="logo" width="160" height="50" alt="Giulia" src="data:image/png;base64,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">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1>Un instant…</h1>
+    <p>Nous mettons le site à jour. Il revient dans quelques secondes.</p>
+    <p class="sub" role="status">Cette page se recharge toute seule.</p>
+    <a class="call" href="tel:+33285528742"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Appeler le 02&nbsp;85&nbsp;52&nbsp;87&nbsp;42</a>
+    <br><a class="again" href="/">Réessayer maintenant</a>
+  </div>
+  <footer>Giulia · pizzeria à Gorges</footer>
+</main>
+</body>
+</html>

@@ -194,6 +194,13 @@ if ($confirm) {
         fail("La maintenance ne s'active pas (code $code au bout d'une minute) : arrêt avant tout envoi, site laissé en service.");
     }
     echo "✔ Site en maintenance (503, page statique).\n";
+    // Contrôle non bloquant : revenir vite, jamais en cache.
+    $headers = [];
+    exec(sprintf('curl -s -o /dev/null -D - %s', escapeshellarg(SITE . '/')), $headers);
+    $headers = strtolower(implode("\n", $headers));
+    echo (str_contains($headers, 'retry-after: 15') && str_contains($headers, 'cache-control: no-store'))
+        ? "· 503 avec Retry-After 15 et Cache-Control no-store\n"
+        : "⚠ En-têtes du 503 inattendus (Retry-After 15, Cache-Control no-store attendus) : le site reste correct, à vérifier.\n";
 } else {
     echo "· www/maintenance.html puis le nouveau www/.htaccess seraient posés : 503 partout\n";
 }
