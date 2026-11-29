@@ -52,6 +52,7 @@ services:
     App\Opening\Domain\ScheduleStoreInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineScheduleRepository'
     App\Shared\Domain\HoursNoteStoreInterface: '@App\Shared\Infrastructure\Doctrine\DoctrineHoursNoteStore'
     App\Menu\Domain\SupplementStoreInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineSupplementRepository'
+    App\Shared\Domain\SiteSettingsStoreInterface: '@App\Shared\Infrastructure\Doctrine\DoctrineSiteSettingsStore'
     App\Shared\Domain\Photo\ImageProcessorInterface: '@App\Shared\Infrastructure\Photo\GdImageProcessor'
     App\Shared\Domain\Photo\PhotoStorageInterface: '@App\Shared\Infrastructure\Photo\FilesystemPhotoStorage'
     App\Menu\Domain\MenuRepositoryInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineMenuRepository'
@@ -115,6 +116,7 @@ when@test:
         App\Opening\Application\SaveWeeklySchedule: { public: true, autowire: true }
         App\Shared\Application\SaveHoursNote: { public: true, autowire: true }
         App\Menu\Application\SaveSupplements: { public: true, autowire: true }
+        App\Shared\Application\SaveSiteSettings: { public: true, autowire: true }
 
         # Les tests fonctionnels antidatent le jeton du formulaire pour simuler
         # un visiteur qui prend le temps de le remplir.
