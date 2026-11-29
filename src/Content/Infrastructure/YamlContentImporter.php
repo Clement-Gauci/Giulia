@@ -9,7 +9,9 @@ use App\Menu\Infrastructure\Doctrine\PizzaEntity;
 use App\Menu\Infrastructure\Doctrine\SupplementEntity;
 use App\Opening\Domain\ClosurePeriod;
 use App\Opening\Domain\TimeRange;
+use App\Opening\Domain\ScheduleRules;
 use App\Opening\Infrastructure\Doctrine\ClosureEntity;
+use App\Opening\Infrastructure\Doctrine\SpecialDayEntity;
 use App\Opening\Infrastructure\Doctrine\OpeningSlotEntity;
 use App\Shared\Domain\Weekday;
 use App\Shared\Infrastructure\Doctrine\AnnouncementEntity;
@@ -32,7 +34,7 @@ final class YamlContentImporter
     /** Tables remplies par l'import, dans l'ordre où on peut les vider. */
     private const ENTITIES = [
         PizzaEntity::class, CategoryEntity::class, SupplementEntity::class, MonthlySpecialEntity::class,
-        OpeningSlotEntity::class, ClosureEntity::class,
+        OpeningSlotEntity::class, ClosureEntity::class, SpecialDayEntity::class,
         AnnouncementEntity::class, SiteSettingsEntity::class, SocialLinkEntity::class,
     ];
 
@@ -75,8 +77,10 @@ final class YamlContentImporter
             'hours' => $read('hours'), 'closures' => $read('closures') ?? [],
             'announcement' => $read('announcement'), 'establishment' => $read('establishment'),
         ];
+        // Facultatif : jours spéciaux (horaires exceptionnels), absents de la reprise initiale.
+        $specialDays = is_file($dir . '/special_days.yaml') ? (Yaml::parseFile($dir . '/special_days.yaml') ?? []) : null;
 
-        return $this->em->wrapInTransaction(function () use ($sources): array {
+        return $this->em->wrapInTransaction(function () use ($sources, $specialDays): array {
             foreach (self::ENTITIES as $class) {
                 $this->em->createQueryBuilder()->delete($class, 'e')->getQuery()->execute();
             }
@@ -90,6 +94,9 @@ final class YamlContentImporter
                 'announcement' => $this->importAnnouncement($sources['announcement']),
                 'social_link' => $this->importSettings($sources['establishment']),
             ];
+            if ($specialDays !== null) {
+                $counts['special_day'] = $this->importSpecialDays($specialDays);
+            }
             $this->em->flush();
             $this->em->clear();
 
@@ -175,6 +182,21 @@ final class YamlContentImporter
         }
 
         return count($closures);
+    }
+
+    /** @param list<array{from: string, until: string, slots: list<array{string, string}>}> $days */
+    private function importSpecialDays(array $days): int
+    {
+        foreach ($days as $row) {
+            $ranges = ScheduleRules::ranges($row['slots'], 'Jour spécial du ' . $row['from']);
+            $this->em->persist(new SpecialDayEntity(
+                new \DateTimeImmutable($row['from']),
+                new \DateTimeImmutable($row['until']),
+                array_map(static fn ($r) => [$r->openMinute(), $r->closeMinute()], $ranges),
+            ));
+        }
+
+        return count($days);
     }
 
     private function importAnnouncement(array $a): int

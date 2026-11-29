@@ -1,6 +1,7 @@
 <?php
 namespace App\Opening\UI;
 
+use App\Opening\Domain\SpecialDayCalendar;
 use App\Opening\Domain\SpecialDayRepositoryInterface;
 use App\Shared\Domain\Clock;
 use App\Opening\Domain\ClosureRepositoryInterface;
@@ -24,12 +25,19 @@ final class OpeningStatusExtension extends AbstractExtension
         return [
             new TwigFunction('opening_status', $this->status(...)),
             new TwigFunction('weekly_hours', $this->weeklyHours(...)),
+            new TwigFunction('exceptional_hours', $this->exceptionalHours(...)),
         ];
     }
 
     public function status(): OpeningStatus
     {
         return OpeningStatus::compute($this->schedule->schedule(), $this->clock->now(), $this->closures->closures(), $this->specialDays?->specialDays());
+    }
+
+    /** @return list<array{day: string, value: string}> encadré « Horaires exceptionnels » (vide : rien à afficher) */
+    public function exceptionalHours(): array
+    {
+        return ExceptionalHours::rows($this->closures->closures(), $this->specialDays?->specialDays() ?? new SpecialDayCalendar(), $this->clock->now());
     }
 
     /** @return array<int, array{day: string, hours: string, today: bool}> */

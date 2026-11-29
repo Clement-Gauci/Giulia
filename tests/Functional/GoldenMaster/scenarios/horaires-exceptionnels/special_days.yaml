@@ -1,0 +1,2 @@
+# Jour spécial le jeudi 24/12, le midi seulement (démo du plan de recette PUB-horaires-exceptionnels).
+- { from: "2026-12-24", until: "2026-12-24", slots: [["10:00", "14:30"]] }
