@@ -16,8 +16,8 @@ Les numéros de critère renvoient au RGAA 4.1 et aux WCAG 2.2, qui ont le même
 | Gravité | Nombre | Sujet |
 |---|---|---|
 | Important | 3 | contrastes de textes secondaires, liens des mentions légales indiscernables, aucun repère `main` |
-| Moyen | 4 | focus peu visible sur fond sombre, icônes SVG annoncées « image », bandeau cookies en fin de tabulation, cibles tactiles du pied de page |
-| Mineur | 4 | compteur lu dans le libellé, « Photo à venir » lu avant le nom, pas de lien d'évitement, focus des champs sans anneau |
+| Moyen | 3 | icônes SVG annoncées « image », bandeau cookies en fin de tabulation, cibles tactiles du pied de page |
+| Mineur | 5 | anneau de focus par défaut non harmonisé, compteur lu dans le libellé, « Photo à venir » lu avant le nom, pas de lien d'évitement, focus des champs sans anneau |
 
 Ce qui va bien :
 - `lang="fr"` ;
@@ -43,7 +43,12 @@ Ce qui va bien :
 | statut en direct (« Ouvert… », `live_status`) | #8a6f57 sur #f0e7dc | 3,8:1 | toutes | #6e5642 (5,6:1) |
 | `.legend__tag--sig` | #8a6f2f sur #f5ecd6 | 4,1:1 | nos pizzas | #6f5a24 (5,6:1) |
 
-Recommandation : **assombrir `--text-muted` à #6b6459** (ou l'aligner sur `--text-soft`), ce qui corrige d'un coup la moitié des cas, puis traiter les quatre couleurs restantes. Cela ne change presque rien visuellement : on garde la même teinte, plus foncée.
+**Valeurs retenues pour l'avant / après (`avant-apres-a11y/index.html`)** : la même teinte que l'original, juste assez
+foncée pour atteindre 4,6:1 sur la carte #fffdf8 ET sur le fond crème #f4ede0. Elles sont plus discrètes que les
+propositions du tableau : `--text-muted` #706a60, #a59b88 → #726957, `--green-kicker` #606e59, `--sand` #786851,
+statut fermé #7a624d, pastille signature #7f662b.
+
+Recommandation : **assombrir `--text-muted`** (ou l'aligner sur `--text-soft`), ce qui corrige d'un coup la moitié des cas, puis traiter les quatre couleurs restantes. Cela ne change presque rien visuellement : on garde la même teinte, plus foncée.
 
 ### 2. Liens des mentions légales indiscernables — important (RGAA 10.6, WCAG 1.4.1)
 
@@ -61,14 +66,15 @@ Correction :
 
 C'est une modification de balises seulement, sans effet visuel.
 
-### 4. Focus peu visible sur fond sombre — moyen (RGAA 10.7, WCAG 2.4.7)
+### 4. Anneau de focus par défaut, non harmonisé — mineur (rectifié le 28/11 après capture)
 
-Le site n'a aucun style `:focus-visible` : il utilise l'anneau par défaut de Chrome, noir et de 1 px.
-- Sur la crème, il est visible.
-- Sur la carte sombre de la pizza du moment (lien « Commander en Click & Collect ») et sur les pastilles foncées, il se voit à peine. Je n'ai pas pu capturer proprement ce cas, il reste à confirmer à l'œil.
-- Les autres navigateurs affichent un anneau différent.
+Le site n'a aucun style `:focus-visible` : c'est l'anneau par défaut de Chrome qui s'affiche. **Il est visible partout**,
+y compris sur la carte sombre de la pizza du moment, où Chrome dessine un double anneau blanc et noir. La première
+version de ce rapport le disait peu visible sur fond sombre ; la capture du vrai parcours clavier montre le contraire.
+Le seul enjeu est donc l'harmonie et l'homogénéité entre navigateurs (Firefox et Safari dessinent autrement).
 
-Correction : un anneau commun `:focus-visible { outline: 2px solid var(--terracotta-link); outline-offset: 2px; }`, avec une variante crème sur les fonds sombres. C'est la même règle que dans le dashboard.
+Proposition : `:focus-visible { outline: 2px solid var(--terracotta-link); outline-offset: 2px; }`, avec un anneau crème
+dans la carte sombre, soit la même règle que dans le dashboard. Voir l'avant / après.
 
 ### 5. Icônes SVG annoncées « image » sans nom — moyen (RGAA 1.2, WCAG 1.1.1)
 
