@@ -8,7 +8,7 @@ namespace App\Menu\Domain;
 final readonly class SpecialSettings
 {
     public const NAME_MAX_LENGTH = 60;
-    public const PERIOD_MAX_LENGTH = 60;
+    public const PERIOD_MAX_LENGTH = 40;
     public const PITCH_MAX_LENGTH = 400;
     public const INGREDIENT_MAX_LENGTH = 60;
     public const MAX_INGREDIENTS = 12;
@@ -47,7 +47,7 @@ final readonly class SpecialSettings
             throw new SpecialRejected('Le nom de la pizza est obligatoire.');
         }
         self::max($this->name, self::NAME_MAX_LENGTH, 'Le nom');
-        self::max($this->period, self::PERIOD_MAX_LENGTH, 'La période');
+        self::max($this->period, self::PERIOD_MAX_LENGTH, 'L’accroche');
         self::max($this->pitch, self::PITCH_MAX_LENGTH, 'La présentation');
         if ($priceCents < 1 || $priceCents > self::MAX_PRICE_CENTS) {
             throw new SpecialRejected('Le prix doit être compris entre 0,01 € et 999,99 €.');

@@ -131,11 +131,12 @@ if (closureForm) {
 // cachée jusqu'au premier changement, avec confirmation avant de quitter.
 for (const form of document.querySelectorAll('[data-savebar]')) {
     const bar = form.querySelector('[data-savebar-bar]');
-    const initial = new URLSearchParams(new FormData(form)).toString();
+    const snapshot = () => [...new FormData(form)].map(([k, v]) => `${k}=${v instanceof File ? `${v.name}:${v.size}` : v}`).join('&');
+    const initial = snapshot();
     let dirty = false;
     let submitting = false;
     const update = () => {
-        dirty = form.hasAttribute('data-dirty') || form.querySelector('[data-error]') !== null || new URLSearchParams(new FormData(form)).toString() !== initial;
+        dirty = form.hasAttribute('data-dirty') || form.querySelector('[data-error]') !== null || snapshot() !== initial;
         bar.hidden = !dirty;
     };
     update();
@@ -148,7 +149,17 @@ for (const form of document.querySelectorAll('[data-savebar]')) {
     bar.querySelector('a')?.addEventListener('click', () => { submitting = true; });
 }
 
-// Annonce : compteurs, aperçu du bandeau, dates de programmation.
+// Compteurs de caractères « 16/40 » sous les champs limités.
+for (const counter of document.querySelectorAll('[data-counter-for]')) {
+    const field = document.getElementById(counter.dataset.counterFor);
+    const refresh = () => {
+        counter.textContent = `${field.value.length}/${field.maxLength}`;
+        counter.classList.toggle('is-over', field.value.length >= field.maxLength);
+    };
+    field.addEventListener('input', refresh);
+}
+
+// Annonce : aperçu du bandeau, dates de programmation.
 const announcement = document.querySelector('[data-announcement-form]');
 if (announcement) {
     const title = announcement.querySelector('#titre');
@@ -159,14 +170,7 @@ if (announcement) {
     const preview = announcement.querySelector('[data-preview]');
     const label = announcement.querySelector('[data-preview-label]');
     const labelOn = active.checked && title.value ? label.textContent : 'En haut de toutes les pages du site';
-    const counters = [...announcement.querySelectorAll('[data-counter-for]')];
     const refresh = () => {
-        for (const counter of counters) {
-            const field = announcement.querySelector(`#${counter.dataset.counterFor}`);
-            const max = field.maxLength;
-            counter.textContent = `${field.value.length}/${max}`;
-            counter.classList.toggle('is-over', field.value.length >= max);
-        }
         const shown = active.checked && title.value.trim() !== '';
         preview.classList.toggle('is-muted', !shown);
         label.textContent = shown ? labelOn : 'Aucune annonce';
@@ -182,6 +186,161 @@ if (announcement) {
     };
     announcement.addEventListener('input', refresh);
     announcement.addEventListener('change', refresh);
+}
+
+// Liste éditable (ingrédients) : ajouter, retirer, déplacer à la souris
+// (poignée) ou au clavier (flèches haut et bas sur la poignée).
+for (const list of document.querySelectorAll('[data-itemlist]')) {
+    const field = list.parentElement;
+    const template = field.querySelector('[data-item-template]');
+    const add = field.querySelector('[data-item-add]');
+    const changed = () => list.closest('form')?.dispatchEvent(new Event('input', { bubbles: true }));
+    const renumber = () => {
+        [...list.children].forEach((li, i) => {
+            const input = li.querySelector('input');
+            const name = input.value.trim() || `l’ingrédient ${i + 1}`;
+            input.setAttribute('aria-label', `Ingrédient ${i + 1}`);
+            li.querySelector('[data-item-move]').setAttribute('aria-label', `Déplacer ${name} (flèches haut et bas)`);
+            li.querySelector('[data-item-remove]').setAttribute('aria-label', `Retirer ${name}`);
+        });
+        add.disabled = list.children.length >= Number(list.dataset.max);
+    };
+    add.addEventListener('click', () => {
+        list.append(template.content.firstElementChild.cloneNode(true));
+        renumber();
+        list.lastElementChild.querySelector('input').focus();
+        changed();
+    });
+    list.addEventListener('click', (event) => {
+        const remove = event.target.closest('[data-item-remove]');
+        if (!remove) return;
+        const li = remove.closest('[data-item]');
+        const next = li.nextElementSibling ?? li.previousElementSibling;
+        if (list.children.length === 1) li.querySelector('input').value = '';
+        else li.remove();
+        renumber();
+        (next ?? list.firstElementChild).querySelector('input').focus();
+        changed();
+    });
+    list.addEventListener('keydown', (event) => {
+        const handle = event.target.closest('[data-item-move]');
+        if (!handle || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+        event.preventDefault();
+        const li = handle.closest('[data-item]');
+        if (event.key === 'ArrowUp' && li.previousElementSibling) li.previousElementSibling.before(li);
+        if (event.key === 'ArrowDown' && li.nextElementSibling) li.nextElementSibling.after(li);
+        handle.focus();
+        renumber();
+        changed();
+    });
+    let dragged = null;
+    list.addEventListener('pointerdown', (event) => {
+        const handle = event.target.closest('[data-item-move]');
+        if (!handle) return;
+        dragged = handle.closest('[data-item]');
+        dragged.classList.add('is-dragging');
+        handle.setPointerCapture(event.pointerId);
+    });
+    list.addEventListener('pointermove', (event) => {
+        if (!dragged) return;
+        const over = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-item]');
+        if (!over || over === dragged || over.parentElement !== list) return;
+        const box = over.getBoundingClientRect();
+        if (event.clientY < box.top + box.height / 2) over.before(dragged); else over.after(dragged);
+    });
+    const drop = () => {
+        if (!dragged) return;
+        dragged.classList.remove('is-dragging');
+        dragged = null;
+        renumber();
+        changed();
+    };
+    list.addEventListener('pointerup', drop);
+    list.addEventListener('pointercancel', drop);
+    list.addEventListener('input', renumber);
+    renumber();
+}
+
+// Photo : réduite à 2000 px dans le navigateur avant l'envoi (une photo de
+// téléphone passe alors toujours sous les plafonds de l'hébergement) ; le
+// serveur la recadre et l'optimise ensuite. Glisser-déposer sur la zone.
+const MAX_PHOTO_SIDE = 2000;
+const shrink = async (file) => {
+    try {
+        const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(bitmap.width, bitmap.height));
+        if (scale === 1 && file.size <= 3 * 1024 * 1024) return file;
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(bitmap.width * scale);
+        canvas.height = Math.round(bitmap.height * scale);
+        canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+        return blob ? new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : file;
+    } catch {
+        return file; // format que le navigateur ne lit pas : le serveur tranchera
+    }
+};
+for (const input of document.querySelectorAll('[data-photo-input]')) {
+    const form = input.form;
+    const zone = form.querySelector('[data-dropzone]');
+    const title = form.querySelector('[data-dropzone-title]');
+    const help = form.querySelector('[data-photo-help]');
+    const submit = form.querySelector('[data-savebar-bar] button[type=submit]');
+    let busy = false;
+    const use = async (file) => {
+        if (!file || busy) return;
+        busy = true;
+        if (submit) submit.disabled = true;
+        if (title) title.textContent = 'Optimisation de la photo…';
+        const ready = await shrink(file);
+        const transfer = new DataTransfer();
+        transfer.items.add(ready);
+        input.files = transfer.files;
+        const url = URL.createObjectURL(ready);
+        for (const img of form.querySelectorAll('[data-photo-img]')) img.src = url;
+        if (title) title.textContent = `${file.name} · prête à l’envoi`;
+        if (help) help.textContent = `${file.name} : elle sera recadrée en 4:3 et optimisée à l’enregistrement.`;
+        const remove = form.querySelector('[data-photo-remove]');
+        if (remove) { remove.checked = false; remove.dispatchEvent(new Event('change', { bubbles: true })); }
+        busy = false;
+        if (submit) submit.disabled = false;
+        form.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    // Remplacer input.files par le code ne déclenche pas « change » : pas de boucle.
+    input.addEventListener('change', () => use(input.files[0]));
+    zone?.addEventListener('dragover', (event) => { event.preventDefault(); zone.classList.add('is-over'); });
+    zone?.addEventListener('dragleave', () => zone.classList.remove('is-over'));
+    zone?.addEventListener('drop', (event) => {
+        event.preventDefault();
+        zone.classList.remove('is-over');
+        use([...event.dataTransfer.files].find((f) => f.type.startsWith('image/')));
+    });
+    form.querySelector('[data-photo-remove]')?.addEventListener('change', (event) => {
+        form.querySelector('[data-photo-current]')?.classList.toggle('is-removed', event.target.checked);
+    });
+}
+
+// Pizza du moment : aide de l'interrupteur et aperçu du bloc de l'accueil.
+const special = document.querySelector('[data-special-form]');
+if (special) {
+    const active = special.querySelector('#active');
+    const help = special.querySelector('[data-active-help]');
+    const value = (id) => special.querySelector(`#${id}`).value.trim();
+    const set = (selector, text) => {
+        const el = special.querySelector(selector);
+        if (!el) return;
+        el.textContent = text;
+        el.hidden = text === '';
+    };
+    const refresh = () => {
+        help.textContent = active.checked ? help.dataset.on : help.dataset.off;
+        set('[data-sp-eyebrow]', `Pizza du moment${value('accroche') ? ` · ${value('accroche')}` : ''}`);
+        set('[data-sp-name]', value('nom'));
+        set('[data-sp-text]', value('pitch'));
+        set('[data-sp-price]', value('prix') ? `${value('prix')} €` : '');
+    };
+    special.addEventListener('input', refresh);
+    special.addEventListener('change', refresh);
 }
 
 // Toasts : ils disparaissent seuls.

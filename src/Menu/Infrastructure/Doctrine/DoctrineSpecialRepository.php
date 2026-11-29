@@ -57,4 +57,21 @@ final class DoctrineSpecialRepository implements SpecialRepositoryInterface, Spe
         $e->updatedBy = $by;
         $this->em->flush();
     }
+
+    public function photo(): ?string
+    {
+        return $this->em->find(MonthlySpecialEntity::class, MonthlySpecialEntity::ID)?->photo;
+    }
+
+    public function setPhoto(?string $photo, \DateTimeImmutable $at, string $by): void
+    {
+        $e = $this->em->find(MonthlySpecialEntity::class, MonthlySpecialEntity::ID);
+        if ($e === null) {
+            return;
+        }
+        $e->photo = $photo;
+        $e->updatedAt = $at;
+        $e->updatedBy = $by;
+        $this->em->flush();
+    }
 }

@@ -36,6 +36,7 @@ final class RecetteController extends AbstractController
             'systeme' => ['access/system.html.twig', $this->system($etat)],
             'fermetures' => ['admin/closures.html.twig', $this->closures($etat)],
             'annonce' => ['admin/announcement.html.twig', $this->announcement($etat)],
+            'pizza-du-moment' => ['admin/special.html.twig', $this->special($etat)],
             default => throw $this->createNotFoundException("Écran inconnu : $ecran"),
         };
 
@@ -212,6 +213,29 @@ final class RecetteController extends AbstractController
             ]],
             'modifiee' => ['dirty' => true] + $base,
             'enregistree' => $this->toast($base, 'Annonce enregistrée.'),
+            default => throw $this->createNotFoundException("État inconnu : $etat"),
+        };
+    }
+
+    /** CNT-02 : affichee, masquee, modifiee, erreur, enregistree, photo-traitement, photo (A à G). */
+    private function special(string $etat): array
+    {
+        $form = [
+            'active' => true, 'name' => 'L’Anatra', 'price' => '16,90', 'period' => 'Alerte au banger',
+            'pitch' => 'Anatra, c’est « canard » en italien : magret fumé, caciotta de chèvre (un fromage italien à pâte tendre, doux et fondant), éclats de groseille acidulée et croquant des noix. Notre création du moment, en édition limitée.',
+            'ingredients' => ['Crème onctueuse', 'Mozzarella fior di latte', 'Magret de canard fumé', 'Caciotta de chèvre, fromage italien à pâte tendre', 'Groseilles rouges', 'Cerneaux de noix', 'Basilic frais'],
+            'tags' => [],
+        ];
+        $base = ['form' => $form, 'errors' => [], 'photo' => null, 'tags' => \App\Menu\Domain\Tag::cases()];
+
+        return match ($etat) {
+            'affichee' => $base,
+            'masquee' => ['form' => ['active' => false] + $form] + $base,
+            'modifiee' => ['dirty' => true] + $base,
+            'erreur' => ['form' => ['price' => ''] + $form, 'errors' => ['price' => 'Saisissez un prix, par exemple 16,90.'], 'dirty' => true] + $base,
+            'enregistree' => $this->toast($base, 'Pizza du moment enregistrée.'),
+            'photo-traitement' => ['processing' => true, 'dirty' => true] + $base,
+            'photo' => ['photo' => 'demo', 'demo_photo_src' => 'images/pizzas/pistacchio.webp'] + $base,
             default => throw $this->createNotFoundException("État inconnu : $etat"),
         };
     }
