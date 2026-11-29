@@ -78,64 +78,9 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js">
 <script type="module" data-turbo-track="reload">import 'app';</script></head>
 <body>
+    <a href="#contenu" class="skip-link">Aller au contenu</a>
     <div class="page" data-controller="cookie-consent">
-        <div class="container">
-            <div class="topbar">
-    <a href="/" class="brand">
-        <img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia" class="brand__logo">
-        <span class="brand__kicker">Pizzeria napolitaine · Gorges</span>
-    </a>
-    <div class="badge badge--open"
-     data-controller="live-status" data-live-status-url-value="/api/status">
-    <span class="badge__dot"></span>
-    <span data-live-status-target="label">Ouvert</span>
-</div>
-
-</div>
-<nav class="nav">
-    <a href="/">Accueil</a>
-    <a href="/nos-pizzas">Carte</a>
-    <a href="/contact">Contact</a>
-</nav>
-                    <section class="error-card">
-        <div class="error-card__glow"></div>
-        <div class="error-card__wm">404</div>
-        <div class="error-card__body">
-            <div class="error-card__emblem"><img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia"></div>
-            <div class="error-card__pill"><span class="error-card__pill-dot"></span><span class="error-card__pill-label">Erreur 404</span></div>
-            <h1 class="error-card__title">Cette page est partie en livraison</h1>
-            <p class="error-card__msg">La page que vous cherchez n&#039;existe pas ou a été déplacée. Pas de panique — tout le reste de la pizzeria est à quelques clics.</p>
-            <div class="error-actions">
-                <a href="/" class="btn-primary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2a3138" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg>Retour à l’accueil</a>
-                <a href="/nos-pizzas" class="btn-ghost">Voir la carte<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-            </div>
-        </div>
-    </section>
-
-    <div class="help-strip">
-        <span class="help-strip__icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
-        <div class="help-strip__body">
-            <div class="help-strip__title">Une faim pressante ?</div>
-            <div class="help-strip__sub">Appelez-nous directement, on prend votre commande.</div>
-        </div>
-        <a href="tel:+33285528742" class="help-strip__cta">02 85 52 87 42</a>
-    </div>
-            <div class="footer">
-    <div class="footer__links">
-        <a href="/nos-pizzas">Nos pizzas</a>
-        <span class="footer__sep">·</span>
-        <a href="/menu.pdf?v=MTIME">Carte</a>
-        <span class="footer__sep">·</span>
-        <a href="/contact">Contact</a>
-        <span class="footer__sep">·</span>
-        <a href="/mentions-legales">Mentions légales</a>
-        <span class="footer__sep">·</span>
-        <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
-    </div>
-    <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges<span class="footer__team-sep"> · </span><a href="/admin" rel="nofollow" class="footer__team">Espace équipe</a></div>
-</div>
-        </div>
-        <div class="cookie-zone">
+                <div class="cookie-zone">
         <div class="cookie-banner" data-cookie-consent-target="banner" hidden>
         <div class="cookie-banner__ghost" aria-hidden="true">🍪</div>
         <div class="cookie-banner__head">
@@ -188,6 +133,64 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     </button>
 </div>
 
+        <div class="container">
+            <header class="topbar">
+    <a href="/" class="brand">
+        <img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia" class="brand__logo">
+        <span class="brand__kicker">Pizzeria napolitaine · Gorges</span>
+    </a>
+    <div class="badge badge--open"
+     data-controller="live-status" data-live-status-url-value="/api/status">
+    <span class="badge__dot"></span>
+    <span data-live-status-target="label">Ouvert</span>
+</div>
+
+</header>
+<nav class="nav" aria-label="Navigation principale">
+    <a href="/">Accueil</a>
+    <a href="/nos-pizzas">Carte</a>
+    <a href="/contact">Contact</a>
+</nav>
+            <main id="contenu" tabindex="-1">
+                    <section class="error-card">
+        <div class="error-card__glow"></div>
+        <div class="error-card__wm">404</div>
+        <div class="error-card__body">
+            <div class="error-card__emblem"><img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia"></div>
+            <div class="error-card__pill"><span class="error-card__pill-dot"></span><span class="error-card__pill-label">Erreur 404</span></div>
+            <h1 class="error-card__title">Cette page est partie en livraison</h1>
+            <p class="error-card__msg">La page que vous cherchez n&#039;existe pas ou a été déplacée. Pas de panique — tout le reste de la pizzeria est à quelques clics.</p>
+            <div class="error-actions">
+                <a href="/" class="btn-primary"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2a3138" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg>Retour à l’accueil</a>
+                <a href="/nos-pizzas" class="btn-ghost">Voir la carte<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+            </div>
+        </div>
+    </section>
+
+    <div class="help-strip">
+        <span class="help-strip__icon"><svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+        <div class="help-strip__body">
+            <div class="help-strip__title">Une faim pressante ?</div>
+            <div class="help-strip__sub">Appelez-nous directement, on prend votre commande.</div>
+        </div>
+        <a href="tel:+33285528742" class="help-strip__cta">02 85 52 87 42</a>
+    </div>
+            </main>
+            <footer class="footer">
+    <nav class="footer__links" aria-label="Pied de page">
+        <a href="/nos-pizzas">Nos pizzas</a>
+        <span class="footer__sep">·</span>
+        <a href="/menu.pdf?v=MTIME">Carte</a>
+        <span class="footer__sep">·</span>
+        <a href="/contact">Contact</a>
+        <span class="footer__sep">·</span>
+        <a href="/mentions-legales">Mentions légales</a>
+        <span class="footer__sep">·</span>
+        <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
+    </nav>
+    <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges<span class="footer__team-sep"> · </span><a href="/admin" rel="nofollow" class="footer__team">Espace équipe</a></div>
+</footer>
+        </div>
     </div>
 </body>
 </html>

@@ -1,13 +1,13 @@
 {% set e = establishment() %}
 {% set route = app.request.attributes.get('_route') %}
-<div class="topbar">
+<header class="topbar">
     <a href="{{ path('home') }}" class="brand">
         <img src="{{ asset('images/giulia-icon.png') }}" alt="Giulia" class="brand__logo">
         <span class="brand__kicker">{{ e.tagline }}</span>
     </a>
     {{ include('components/_status_badge.html.twig') }}
-</div>
-<nav class="nav">
+</header>
+<nav class="nav" aria-label="Navigation principale">
     <a href="{{ path('home') }}"{% if route == 'home' %} aria-current="page"{% endif %}>Accueil</a>
     <a href="{{ path('menu_index') }}"{% if route starts with 'menu' %} aria-current="page"{% endif %}>Carte</a>
     <a href="{{ path('contact') }}"{% if route == 'contact' %} aria-current="page"{% endif %}>Contact</a>

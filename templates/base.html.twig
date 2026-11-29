@@ -27,13 +27,17 @@
     {% block javascripts %}{{ importmap('app') }}{% endblock %}
 </head>
 <body>
+    <a href="#contenu" class="skip-link">Aller au contenu</a>
     <div class="page" data-controller="cookie-consent">
+        {# En tête du document : le bandeau, affiché d'emblée, est atteint au clavier avant la page. #}
+        {{ include('components/_cookie_banner.html.twig') }}
         <div class="container">
             {% block header %}{{ include('components/_header.html.twig') }}{% endblock %}
+            <main id="contenu" tabindex="-1">
             {% block body %}{% endblock %}
+            </main>
             {% block footer %}{{ include('components/_footer.html.twig') }}{% endblock %}
         </div>
-        {{ include('components/_cookie_banner.html.twig') }}
     </div>
 </body>
 </html>

@@ -516,3 +516,16 @@ form.is-submitting .btn-send__loading { display: inline-flex; }
 /* Photo en bandeau sur la fiche pizza : pas de verre, le texte est en dessous */
 .pizza-hero__photo--filled { height: clamp(240px, 34vw, 340px); background: #201d19; background-image: none; }
 .pizza-hero__photo--filled .pizza-photo img { width: auto; height: 92%; top: 50%; }
+
+/* ---------------------------------------------------------------------------
+   Accessibilité sans effet visuel
+--------------------------------------------------------------------------- */
+/* Lien d'évitement : hors champ, il n'apparaît qu'au focus clavier. */
+.skip-link { position: absolute; left: 12px; top: -100px; z-index: 2000; padding: 10px 16px; border-radius: var(--r-pill); background: var(--ink); color: var(--cream); font-weight: 600; font-size: 14px; }
+.skip-link:focus { top: 12px; }
+#contenu:focus { outline: none; }
+/* Cibles tactiles ≥ 24 px : une zone cliquable invisible déborde du lien, la
+   mise en page ne bouge pas. */
+.footer__links a, .footer__cookies, .footer__team, .crumbs a, .coord a, .featured__cta { position: relative; }
+.footer__links a::after, .footer__cookies::after, .footer__team::after, .crumbs a::after, .coord a::after, .featured__cta::after { content: ''; position: absolute; inset: -5px -2px; }
+
