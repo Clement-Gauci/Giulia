@@ -11,8 +11,10 @@ use App\Opening\Domain\TimeRange;
 /**
  * Encadré public « Horaires exceptionnels » (spec PUB-horaires-exceptionnels,
  * lot 3, choix 2A et 3A) : jours spéciaux ET fermetures qui touchent les 14
- * prochains jours (aujourd'hui compris), une ligne par période rognée à
- * cette fenêtre, dans l'ordre chronologique, 6 lignes au plus.
+ * prochains jours (aujourd'hui compris), une ligne par période, dans l'ordre
+ * chronologique, 6 lignes au plus. Une période en cours s'écrit « Jusqu'au
+ * mer. 2 déc. » ; la date de fin est toujours la vraie, même au-delà des
+ * 14 jours (recette du designer, validée le 29/11).
  */
 final class ExceptionalHours
 {
@@ -41,13 +43,24 @@ final class ExceptionalHours
             if (CalendarDay::key($until) < CalendarDay::key($first) || CalendarDay::key($from) > CalendarDay::key($last)) {
                 continue;
             }
-            $from = CalendarDay::key($from) < CalendarDay::key($first) ? $first : CalendarDay::of($from);
-            $until = CalendarDay::key($until) > CalendarDay::key($last) ? $last : CalendarDay::of($until);
-            $rows[] = ['sort' => CalendarDay::key($from), 'day' => self::period($from, $until), 'value' => $value];
+            $from = CalendarDay::of($from);
+            $until = CalendarDay::of($until);
+            $ongoing = CalendarDay::key($from) <= CalendarDay::key($first) && CalendarDay::key($until) > CalendarDay::key($first);
+            $rows[] = [
+                'sort' => max(CalendarDay::key($from), CalendarDay::key($first)),
+                'day' => $ongoing ? self::until($until) : self::period(CalendarDay::key($from) < CalendarDay::key($first) ? $first : $from, $until),
+                'value' => $value,
+            ];
         }
         usort($rows, static fn (array $a, array $b) => $a['sort'] <=> $b['sort']);
 
         return array_map(static fn (array $r) => ['day' => $r['day'], 'value' => $r['value']], array_slice($rows, 0, self::MAX_ROWS));
+    }
+
+    /** « Jusqu’au mer. 2 déc. » : période en cours (aujourd'hui compris, finit plus tard). */
+    private static function until(\DateTimeImmutable $until): string
+    {
+        return sprintf('Jusqu’au %s %s %s', self::DAYS[(int) $until->format('N')], $until->format('j') === '1' ? '1er' : $until->format('j'), self::MONTHS[(int) $until->format('n')]);
     }
 
     /** « Jeu. 24 déc. », « Ven. 25 et sam. 26 déc. », « Du lun. 28 déc. au dim. 3 janv. » */

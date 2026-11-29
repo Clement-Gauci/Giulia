@@ -40,22 +40,45 @@ final class OpeningStatusExtension extends AbstractExtension
         return ExceptionalHours::rows($this->closures->closures(), $this->specialDays?->specialDays() ?? new SpecialDayCalendar(), $this->clock->now());
     }
 
-    /** @return array<int, array{day: string, hours: string, today: bool}> */
+    /**
+     * Tableau de la semaine. La ligne d'aujourd'hui donne la VRAIE valeur du
+     * jour quand il est exceptionnel (« Fermé » pendant une fermeture, ou les
+     * créneaux du jour spécial), marquée `exceptional` : elle ne contredit
+     * jamais l'encadré « Horaires exceptionnels ». Les autres jours restent
+     * l'horaire habituel.
+     *
+     * @return array<int, array{day: string, hours: string, today: bool, exceptional: bool}>
+     */
     public function weeklyHours(): array
     {
         $schedule = $this->schedule->schedule();
-        $today = Weekday::fromDate($this->clock->now());
+        $now = $this->clock->now();
+        $today = Weekday::fromDate($now);
+        $todayExceptional = null;
+        if ($this->closures->closures()->activeOn($now) !== null) {
+            $todayExceptional = 'Fermé';
+        } elseif (($ranges = $this->specialDays?->specialDays()->rangesOn($now)) !== null) {
+            $todayExceptional = self::hours($ranges);
+        }
         $rows = [];
         foreach (Weekday::cases() as $day) {
-            $ranges = $schedule->rangesFor($day);
-            $hours = $ranges === []
-                ? 'Fermé'
-                : implode(' · ', array_map(
-                    static fn ($r) => $r->openLabel() . ' – ' . $r->closeLabel(),
-                    $ranges,
-                ));
-            $rows[] = ['day' => $day->label(), 'hours' => $hours, 'today' => $day === $today];
+            $isToday = $day === $today;
+            $exceptional = $isToday && $todayExceptional !== null;
+            $rows[] = [
+                'day' => $day->label(),
+                'hours' => $exceptional ? $todayExceptional : self::hours($schedule->rangesFor($day)),
+                'today' => $isToday,
+                'exceptional' => $exceptional,
+            ];
         }
         return $rows;
+    }
+
+    /** @param list<\App\Opening\Domain\TimeRange> $ranges « 10h – 14h30 · 17h – 21h30 », ou « Fermé » */
+    private static function hours(array $ranges): string
+    {
+        return $ranges === []
+            ? 'Fermé'
+            : implode(' · ', array_map(static fn ($r) => $r->openLabel() . ' – ' . $r->closeLabel(), $ranges));
     }
 }
