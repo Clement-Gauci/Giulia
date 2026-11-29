@@ -7,6 +7,7 @@ Planche validée : https://claude.ai/artifact/DN9yTGtNazqxmGef8ZTFTH (`LOT3-plan
 | CNT-04 v2 Fermetures et jours spéciaux | giulia-dashboard (+ métier) | `CNT-04-fermetures-jours-speciaux-v2.specs.md` | `etats/CNT04v2-*` | `tools/recette/CNT-04v2.json` |
 | Encadré public « Horaires exceptionnels » | giulia-public-website | `PUB-horaires-exceptionnels.specs.md` | `etats/PUB-HX-*` | `tools/recette/PUB-horaires-exceptionnels.json` |
 | CNT-01 Catégories | giulia-dashboard (+ métier) | `CNT-01-categories.specs.md` | `etats/CNT01-K-*` | `tools/recette/CNT-01-categories.json` |
+| CNT-01 Réordonner sur téléphone (correctif) | giulia-dashboard | `CNT-01-reordonner.specs.md` | `etats/CNT01-R-*` | `tools/recette/CNT-01-categories.json` (R1, R2) |
 | CNT-07 v2 Suppléments | giulia-dashboard (+ métier) | `CNT-07-supplements-v2.specs.md` | `etats/CNT07v2-*` | `tools/recette/CNT-07v2.json` |
 
 - CSS : section « Lot 3 » de `../components.css` (`.ui-kind`, `.ui-choice`, `.ui-slots`, `.ui-slot`, `.ui-minitrack`,

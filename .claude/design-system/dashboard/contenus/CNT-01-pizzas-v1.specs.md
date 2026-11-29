@@ -42,7 +42,7 @@ T1 pizza masquée (toast) · R1 réordonner. Mobile 390px et ordinateur 1280px p
 - **Recherche** : nom et ingrédients, sans accents ni casse. **Filtre** : Toutes / En ligne / Masquées, avec compteurs.
 - **Interrupteur « en ligne »** dans la liste : enregistré tout de suite, toast « {Nom} masquée sur le site. » ou
   « … de nouveau en ligne. » avec « Annuler » (5 s).
-- **Réordonner** : glisser la poignée dans sa catégorie ; au clavier, poignée au focus, Espace pour saisir, flèches,
+- **Réordonner** (correctif du 29/11) : en mobile, la poignée n'est visible qu'en **mode « Réordonner »** (bouton de la barre d'outils, flèches monter/descendre de 44 px) : voir `../lot3/CNT-01-reordonner.specs.md`. Sur ordinateur, glisser la poignée dans sa catégorie ; au clavier, poignée au focus, Espace pour saisir, flèches,
   Espace pour poser, Échap pour annuler ; annonce `aria-live` (« Diavola déplacée en position 4 sur 7 »). Enregistré
   au dépôt, toast discret.
 - **Tiroir** (1A) : 560px à droite sur un voile, plein écran en mobile ; titre = nom de la pizza (« Nouvelle pizza »

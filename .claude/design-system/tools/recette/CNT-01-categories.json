@@ -1,6 +1,6 @@
 {
   "code": "CNT-01-categories",
-  "title": "Catégories de pizzas",
+  "title": "Catégories de pizzas et mode Réordonner",
   "base_url": "http://127.0.0.1:8790",
   "usage": "python3 tools/recette.py tools/recette/CNT-01-categories.json --out <dossier> --largeurs 390,1280",
   "notes": [
@@ -60,6 +60,28 @@
       "reference": {
         "390": "../../dashboard/lot3/etats/CNT01-K-maximum-375.webp",
         "1280": "../../dashboard/lot3/etats/CNT01-K-maximum-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "R1",
+      "label": "Bouton Réordonner",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/pizzas/liste",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT01-R-bouton-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT01-R-bouton-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "R2",
+      "label": "Mode réordonner",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/pizzas/reordonner-mobile",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT01-R-reordonner-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT01-R-reordonner-1280.webp"
       },
       "hauteur": {}
     }

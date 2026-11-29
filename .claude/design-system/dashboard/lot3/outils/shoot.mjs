@@ -24,6 +24,8 @@ add('CNT01-K-categories', dash + D + 'pizzas/liste', 'MOCK.categories(false)', [
 add('CNT01-K-non-vide', dash + D + 'pizzas/liste', 'MOCK.categories(true)', [375, 1280], { 375: 1000 });
 add('CNT01-K-nouvelle-erreur', dash + D + 'pizzas/liste', 'MOCK.categoriesNew()', [375, 1280], { 375: 1000 });
 add('CNT01-K-maximum', dash + D + 'pizzas/liste', 'MOCK.categoriesMax()', [375, 1280], { 375: 1000 });
+add('CNT01-R-bouton', dash + D + 'pizzas/liste', 'MOCK.pizzasReorderButton()', [375, 1280]);
+add('CNT01-R-reordonner', dash + D + 'pizzas/liste', 'MOCK.pizzasReorder()', [375, 1280], { 375: 1000, 1280: 860 });
 add('CNT07v2-A-replies', dash + D + 'supplements/liste', 'MOCK.supplementsCollapsed()', [375, 1280], { 375: 900, 1280: 800 });
 add('CNT07v2-B-deplie', dash + D + 'supplements/liste', 'MOCK.supplements()', [375, 1280], { 375: 1250, 1280: 900 });
 add('CNT07v2-C-ajout-element', dash + D + 'supplements/liste', 'MOCK.supplementsAdd()', [375, 1280], { 375: 1300, 1280: 940 });

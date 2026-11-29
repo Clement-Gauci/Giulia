@@ -1,6 +1,9 @@
 // Maquettes du lot 3, construites dans les vrais écrans (coquille, CSS et composants réels).
 (() => {
   const I = {
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    sort: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
     trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>',
@@ -14,6 +17,22 @@
   };
   // CSS proposé pour le lot 3 (à intégrer au design system si validé)
   const CSS = `
+
+  .ui-reorder-btn { white-space: nowrap; }
+  .ui-reorder-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 14px; border-radius: var(--ui-radius-lg); background: var(--ui-hue-terracotta-bg); color: var(--ui-foreground); }
+  .ui-reorder-bar p { margin: 0; font-size: 14px; line-height: 20px; }
+  .ui-reorder-bar p b { display: block; font-weight: 600; }
+  .ui-reorder-bar p span { color: var(--ui-muted-foreground); }
+  .ui-row-move { display: none; gap: 2px; }
+  .ui-row-move .ui-icon-btn { width: 44px; height: 44px; }
+  .ui-row-move .ui-icon-btn[aria-disabled="true"] { opacity: .3; }
+  .is-reordering .ui-row { grid-template-columns: 32px 40px minmax(0, 1fr) auto !important; }
+  .is-reordering .ui-row .ui-handle { display: grid !important; }
+  .is-reordering .ui-row-switch, .is-reordering .ui-row-price, .is-reordering .ui-row-desc { display: none !important; }
+  .is-reordering .ui-row-move { display: flex; }
+  .is-reordering .ui-row-main { pointer-events: none; }
+  .is-reordering .ui-row .ui-tag, .is-reordering .ui-row .ui-badge { display: none; }
+  .is-reordering .ui-row.is-moved { background: var(--ui-hue-terracotta-bg); transition: background .6s; }
   .ui-kind { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
   .ui-kind::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
   .ui-kind--closed { color: var(--ui-hue-prune); background: var(--ui-hue-prune-bg); }
@@ -162,6 +181,19 @@
       const li = document.querySelector('.ui-suppgroup-items .ui-itemlist li:last-child');
       li.insertAdjacentHTML('beforebegin', `<li class="ui-item"><button class="ui-handle" type="button" aria-label="Déplacer">${I.grip}</button><input class="ui-input" type="text" value="" placeholder="Élément" aria-label="Élément 5" style="border-color:var(--ui-ring);outline:2px solid var(--ui-ring);outline-offset:2px"><button class="ui-icon-btn" type="button" aria-label="Retirer">${I.x}</button></li>`);
       document.querySelector('.ui-main').insertAdjacentHTML('beforeend', '<div class="ui-savebar" role="region" aria-label="Modifications"><span>Modifications non enregistrées</span><a class="ui-btn ui-btn--ghost ui-btn--sm" href="#">Annuler</a><button class="ui-btn ui-btn--primary ui-btn--sm" type="button">Enregistrer</button></div>'); },
+
+    pizzasReorderButton() { style(); killOverlays();
+      const seg = document.querySelector('.ui-toolbar .ui-segmented');
+      seg.insertAdjacentHTML('afterend', `<button class="ui-btn ui-btn--outline ui-btn--sm ui-reorder-btn" type="button">${I.sort}Réordonner</button>`); },
+    pizzasReorder() { style(); killOverlays();
+      const tb = document.querySelector('.ui-toolbar');
+      tb.outerHTML = `<div class="ui-reorder-bar" role="region" aria-label="Réordonner la carte"><p><b>Réordonner la carte</b><span>Flèches ou poignée, dans chaque catégorie. Enregistré à chaque déplacement.</span></p><button class="ui-btn ui-btn--primary ui-btn--sm" type="button">Terminé</button></div>`;
+      document.querySelector('.ui-main').classList.add('is-reordering');
+      document.querySelectorAll('[data-rows]').forEach((body) => { const rows = [...body.querySelectorAll('.ui-row')];
+        rows.forEach((r, i) => { const n = r.dataset.name;
+          r.insertAdjacentHTML('beforeend', `<span class="ui-row-move"><button class="ui-icon-btn" type="button" aria-label="Monter ${n}"${i === 0 ? ' aria-disabled="true"' : ''}>${I.up}</button><button class="ui-icon-btn" type="button" aria-label="Descendre ${n}"${i === rows.length - 1 ? ' aria-disabled="true"' : ''}>${I.down}</button></span>`); }); });
+      const moved = document.querySelectorAll('.ui-row')[2]; if (moved) moved.classList.add('is-moved');
+      const al = document.querySelector('.ui-alert--warning'); if (al) al.remove(); },
     // Site public : encadré « Horaires exceptionnels » sous le tableau des horaires
     publicBox(variant) {
       const h = document.querySelector('#contact.hours, .hours'); if (!h) return 'pas de bloc horaires';
