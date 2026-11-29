@@ -3,6 +3,13 @@
 {% block title %}Toutes nos pizzas — Giulia, pizzeria napolitaine à Gorges{% endblock %}
 {% block description %}La carte complète des pizzas napolitaines de Giulia à Gorges : pâte maturée 48h, 33 cm, à emporter en click & collect.{% endblock %}
 
+{# Image LCP de la page : la photo de la première pizza qui en a une. Préchargée
+   dans <head> et chargée tout de suite, en priorité (les autres restent différées). #}
+{% set lcpPizza = null %}
+{% for category in categories %}{% for pizza in category.pizzas %}{% if lcpPizza is null and pizza.hasPhoto %}{% set lcpPizza = pizza %}{% endif %}{% endfor %}{% endfor %}
+
+{% block preload %}{% if lcpPizza %}<link rel="preload" as="image" href="{{ photo_url('pizzas', lcpPizza.photo, 'sm') }}" fetchpriority="high">{% endif %}{% endblock %}
+
 {% block body %}
     {# Diamètres hors standard, signalés dès la carte #}
     {% set diameterExceptions = [] %}
@@ -36,7 +43,7 @@
                 {% for pizza in category.pizzas %}
                     <a href="{{ path('menu_show', { slug: pizza.slug }) }}" class="pizza-tile pizza-tile--{{ pizza.hasPhoto ? 'photo' : 'empty' }}" data-ga-event="pizza_view" data-ga-slug="{{ pizza.slug }}">
                         {% if pizza.hasPhoto %}
-                            {{ include('components/_pizza_photo.html.twig', { pizza: pizza }) }}
+                            {{ include('components/_pizza_photo.html.twig', { pizza: pizza, priority: lcpPizza and pizza.slug == lcpPizza.slug }) }}
                         {% else %}
                             <div class="pizza-tile__photo tone--dark"><span class="ph-label" aria-hidden="true">Photo à venir</span></div>
                         {% endif %}

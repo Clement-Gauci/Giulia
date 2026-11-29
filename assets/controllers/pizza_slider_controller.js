@@ -1,7 +1,10 @@
 import { Controller } from '@hotwired/stimulus';
 
 // Slider horizontal des pizzas : défilement auto (respecte prefers-reduced-motion),
-// pause au survol, et boutons précédent/suivant.
+// pause au survol, et boutons précédent/suivant. Les photos au-delà des premières
+// cartes (img[data-src]) ne sont chargées qu'à l'approche : ~2 cartes d'avance,
+// soit plus de 6 s avant d'apparaître au rythme du défilement automatique.
+// (Le seuil du « loading=lazy » natif chargeait d'emblée les cartes 3 à 5.)
 export default class extends Controller {
     static targets = ['scroller'];
     static values = { interval: { type: Number, default: 3200 }, step: { type: Number, default: 248 } };
@@ -9,6 +12,20 @@ export default class extends Controller {
     connect() {
         this.paused = false;
         const el = this.scrollerTarget;
+        const deferred = el.querySelectorAll('img[data-src]');
+        const load = (img) => { img.src = img.dataset.src; delete img.dataset.src; };
+        if ('IntersectionObserver' in window) {
+            this.observer = new IntersectionObserver((entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    load(entry.target);
+                    this.observer.unobserve(entry.target);
+                }
+            }, { root: el, rootMargin: '0px 600px' });
+            deferred.forEach((img) => this.observer.observe(img));
+        } else {
+            deferred.forEach(load);
+        }
         el.addEventListener('pointerenter', this.pause);
         el.addEventListener('pointerleave', this.resume);
         el.addEventListener('touchstart', this.pause, { passive: true });
@@ -20,6 +37,7 @@ export default class extends Controller {
 
     disconnect() {
         clearInterval(this.timer);
+        this.observer?.disconnect();
         const el = this.scrollerTarget;
         el.removeEventListener('pointerenter', this.pause);
         el.removeEventListener('pointerleave', this.resume);

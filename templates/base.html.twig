@@ -23,7 +23,7 @@
     <meta name="twitter:description" content="{{ block('description') }}">
     <meta name="twitter:image" content="{{ social_image }}">
     <script type="application/ld+json">{{ giulia_structured_data(social_image)|raw }}</script>
-    {% block stylesheets %}{% endblock %}
+    {% block preload %}{% endblock %}{% block stylesheets %}{% endblock %}
     {% block javascripts %}{{ importmap('app') }}{% endblock %}
 </head>
 <body>

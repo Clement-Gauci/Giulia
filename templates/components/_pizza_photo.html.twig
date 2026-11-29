@@ -5,15 +5,29 @@
     pizza  : App\Menu\Domain\Pizza
     size   : 'card' (vignettes, 380 px) ou 'hero' (fiche pizza, 760 px)
     eager  : true pour les premières images visibles, qui ne doivent pas être différées
+    priority : true pour l'image LCP de la page (chargée tout de suite, en priorité)
+    defer  : true dans le carrousel de l'accueil, hors des premières cartes : l'image
+             n'est chargée qu'à l'approche (pizza_slider_controller) ; le halo flou
+             tient la place d'ici là. Sans JavaScript, la balise <noscript> la charge.
 #}
 {% set size = size|default('card') %}
 {% set px = size == 'hero' ? 760 : 380 %}
 <div class="pizza-photo pizza-photo--{{ size }}">
     <div class="pizza-photo__glow" style="background-image: url('{{ photo_url('pizzas', pizza.photo, 'blur') }}')"></div>
     <div class="pizza-photo__shade"></div>
-    <img src="{{ photo_url('pizzas', pizza.photo, size == 'hero' ? 'main' : 'sm') }}"
+    {%~ set src = photo_url('pizzas', pizza.photo, size == 'hero' ? 'main' : 'sm') %}
+    {%~ set alt = 'Pizza ' ~ pizza.name ~ ' — ' ~ pizza.ingredients|join(', ') %}
+    {%~ if defer|default(false) %}
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="{{ src }}"
          width="{{ px }}" height="{{ px }}"
-         loading="{{ eager|default(false) ? 'eager' : 'lazy' }}"
          decoding="async"
-         alt="Pizza {{ pizza.name }} — {{ pizza.ingredients|join(', ') }}">
+         alt="{{ alt }}">
+    <noscript><img src="{{ src }}" width="{{ px }}" height="{{ px }}" loading="lazy" decoding="async" alt=""></noscript>
+    {%~ else %}
+    <img src="{{ src }}"
+         width="{{ px }}" height="{{ px }}"
+         loading="{{ eager|default(false) or priority|default(false) ? 'eager' : 'lazy' }}"{{ priority|default(false) ? ' fetchpriority="high"' : '' }}
+         decoding="async"
+         alt="{{ alt }}">
+    {%~ endif %}
 </div>
