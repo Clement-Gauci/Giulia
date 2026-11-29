@@ -30,5 +30,9 @@ interface PizzaStoreInterface
     /** @param list<int> $ids les pizzas de la section, dans le nouvel ordre */
     public function reorder(int $sectionId, array $ids, \DateTimeImmutable $at, string $by): void;
 
+    /** Supprime la pizza ; son slug est gardé pour rediriger son ancienne adresse vers la carte. */
     public function delete(int $id): void;
+
+    /** Slug d'une pizza masquée ou supprimée (son ancienne fiche redirige vers la carte). */
+    public function isRetiredSlug(string $slug): bool;
 }

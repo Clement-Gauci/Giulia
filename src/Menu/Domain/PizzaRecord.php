@@ -11,5 +11,7 @@ final readonly class PizzaRecord
         public bool $active,
         public ?string $photo,
         public int $position,
+        /** Dernière modification depuis le dashboard (null : jamais modifiée depuis la reprise). */
+        public ?\DateTimeImmutable $updatedAt = null,
     ) {}
 }

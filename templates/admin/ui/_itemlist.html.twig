@@ -1,0 +1,23 @@
+{#- Liste éditable (CNT-01, commun) : une ligne par élément, poignée pour
+    réordonner (souris, doigt, flèches), croix pour retirer, « Ajouter ».
+    Sans JavaScript : les lignes vides sont ignorées à l'enregistrement.
+    Paramètres : name (champ, ex. « ingredients »), values, max, maxlength,
+    label (« Ingrédient »), add (« Ajouter un ingrédient »), describedby. -#}
+{%- set grip = '<circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle>' -%}
+{%- set cross = '<path d="M18 6 6 18M6 6l12 12"></path>' -%}
+{%- set plus = '<path d="M12 5v14M5 12h14"></path>' -%}
+{%- macro svg(paths) %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ paths|raw }}</svg>{% endmacro -%}
+{%- macro item(value, n, name, maxlength, label, grip, cross) -%}
+    {%- from _self import svg -%}
+    <li class="ui-item" data-item>
+        <button class="ui-handle" type="button" aria-label="Déplacer {{ value ?: 'la ligne ' ~ n }} (flèches haut et bas)" data-item-move>{{ svg(grip) }}</button>
+        <input class="ui-input" type="text" name="{{ name }}[]" value="{{ value }}" maxlength="{{ maxlength }}" aria-label="{{ label }} {{ n }}">
+        <button class="ui-icon-btn" type="button" aria-label="Retirer {{ value ?: 'la ligne ' ~ n }}" data-item-remove>{{ svg(cross) }}</button>
+    </li>
+{%- endmacro -%}
+{%- from _self import item, svg -%}
+<ul class="ui-itemlist" aria-label="{{ label }}s, dans l’ordre d’affichage" data-itemlist data-label="{{ label }}" data-max="{{ max }}"{% if describedby|default %} aria-describedby="{{ describedby }}"{% endif %}>
+    {%- for value in values %}{{ item(value, loop.index, name, maxlength, label, grip, cross) }}{% else %}{{ item('', 1, name, maxlength, label, grip, cross) }}{% endfor -%}
+</ul>
+<template data-item-template>{{ item('', 0, name, maxlength, label, grip, cross) }}</template>
+<button class="ui-btn ui-btn--ghost ui-btn--sm ui-item-add" type="button" data-item-add>{{ svg(plus) }}{{ add }}</button>

@@ -12,6 +12,7 @@ use App\Menu\Domain\SpecialStoreInterface;
 use App\Menu\Domain\Tag;
 use App\Shared\Domain\Money;
 use App\Shared\Domain\Photo\PhotoRejected;
+use App\Shared\UI\PriceInput;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
@@ -119,16 +120,10 @@ final class SpecialController extends AbstractController
         ], new Response(status: $status));
     }
 
-    /** « 16,90 », « 16.9 », « 16 », « 16,90 € » → 1690 ; null si illisible. */
+    /** @see PriceInput::cents() */
     public static function cents(string $price): ?int
     {
-        $price = str_replace([' ', "\u{a0}", "\u{202f}", '€'], '', $price);
-        if (preg_match('/^(\d{1,3})(?:[.,](\d{1,2}))?$/', $price, $m) !== 1) {
-            return null;
-        }
-        $cents = (int) $m[1] * 100 + (int) str_pad($m[2] ?? '0', 2, '0');
-
-        return $cents > 0 ? $cents : null;
+        return PriceInput::cents($price);
     }
 
     /** 1690 → « 16,90 » (sans le symbole, affiché à côté du champ). */

@@ -97,5 +97,23 @@ final class InMemoryPizzaStore implements PizzaStoreInterface
         }
     }
 
-    public function delete(int $id): void { unset($this->pizzas[$id]); }
+    /** @var list<string> */
+    private array $retired = [];
+
+    public function delete(int $id): void
+    {
+        $this->retired[] = $this->pizzas[$id]->slug;
+        unset($this->pizzas[$id]);
+    }
+
+    public function isRetiredSlug(string $slug): bool
+    {
+        foreach ($this->pizzas as $p) {
+            if ($p->slug === $slug) {
+                return !$p->active;
+            }
+        }
+
+        return in_array($slug, $this->retired, true);
+    }
 }
