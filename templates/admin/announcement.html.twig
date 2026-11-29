@@ -24,7 +24,7 @@
     <span class="ui-badge{% if state.tone %} ui-badge--{{ state.tone }}{% endif %}" data-badge>{{ state.badge }}</span>
 </div>
 
-<form class="ui-form ui-form--cards" method="post" action="{{ path('admin_announcement_save') }}" data-announcement-form data-savebar novalidate>
+<form class="ui-form ui-form--cards" method="post" action="{{ path('admin_announcement_save') }}" data-announcement-form data-savebar{% if dirty ?? false %} data-dirty{% endif %} novalidate>
     {% if error %}
         <div class="ui-alert ui-alert--destructive" role="alert" id="a-error" data-error="announcement">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">{{ error }}</div></div>
     {% endif %}

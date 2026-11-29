@@ -132,10 +132,10 @@ if (closureForm) {
 for (const form of document.querySelectorAll('[data-savebar]')) {
     const bar = form.querySelector('[data-savebar-bar]');
     const initial = new URLSearchParams(new FormData(form)).toString();
-    let dirty = form.querySelector('[data-error]') !== null;
+    let dirty = false;
     let submitting = false;
     const update = () => {
-        dirty = form.querySelector('[data-error]') !== null || new URLSearchParams(new FormData(form)).toString() !== initial;
+        dirty = form.hasAttribute('data-dirty') || form.querySelector('[data-error]') !== null || new URLSearchParams(new FormData(form)).toString() !== initial;
         bar.hidden = !dirty;
     };
     update();

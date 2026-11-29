@@ -37,7 +37,7 @@
             {% set good = group.checks|filter(c => c.status == 'ok')|length %}
             {% set alert = good < group.checks|length %}
             <details class="sys-group"{% if alert %} open{% endif %}>
-                <summary>{{ svg('<path d="m9 6 6 6-6 6"></path>')|replace({'<svg ': '<svg class="sys-chev" '})|raw }}{{ group.label }}<span class="sys-count">{% if alert %}{{ group.checks|length - good }} à vérifier{% else %}{{ good }} sur {{ group.checks|length }} au vert{% endif %}</span></summary>
+                <summary>{{ svg('<path d="m9 6 6 6-6 6"></path>')|replace({'<svg ': '<svg class="sys-chev" '})|raw }}{{ group.label }}<span class="sys-count">{% if alert %}{% set errors = group.checks|filter(c => c.status == 'error')|length %}{% if errors %}{{ errors }} {{ errors > 1 ? 'problèmes' : 'problème' }}{% else %}{{ group.checks|length - good }} à vérifier{% endif %}{% else %}{{ good }} sur {{ group.checks|length }} au vert{% endif %}</span></summary>
                 {% for check in group.checks %}
                     <div class="sys-check" data-level="{{ check.status }}">
                         <span class="sys-st {{ check.status }}" role="img" aria-label="{{ st[check.status].label }}">{{ svg(st[check.status].path) }}</span>
@@ -60,7 +60,7 @@
             {% for name in ['code', 'photos', 'pdf', 'sauvegardes', 'journaux'] %}<li><i style="background: {{ colors[name] }};"></i>{{ names[name] }}<span>{{ mo(disk.parts[name]) }}</span></li>{% endfor %}
         </ul>
         {% if disk.used >= disk.warning %}
-            <div class="ui-alert ui-alert--warning" role="status">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">Place presque pleine.</div><div class="ui-alert-desc">Rien à faire : à {{ mo(disk.limit) }}, le site fait le ménage tout seul (sauvegardes réduites, journaux et cache vidés).</div></div>
+            <div class="ui-alert ui-alert--warning" role="status">{{ include('admin/ui/_icon.html.twig', {name: 'alert-triangle'}) }}<div class="ui-alert-title">Place presque pleine.</div><div class="ui-alert-desc">Rien à faire : à {{ mo(disk.limit) }}, le site fait le ménage tout seul (sauvegardes réduites, journaux et cache vidés). Vos envois ne sont jamais refusés.</div></div>
         {% endif %}
         <p class="ui-help sys-note">Repère orange : presque plein ({{ mo(disk.warning) }}). Repère noir : ménage automatique ({{ mo(disk.limit) }}). Les envois ne sont jamais refusés faute de place ; les photos sont optimisées pour en prendre le moins possible.</p>
         <div class="sys-backup">
