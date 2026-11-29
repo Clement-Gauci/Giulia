@@ -224,7 +224,7 @@ final class RecetteController extends AbstractController
             'erreur-dates' => $lists + [
                 'form' => ['id' => null, 'from' => '2026-12-25', 'until' => '2026-12-28', 'reason' => ''],
                 'preview' => 'En congés · réouverture le mardi 29 décembre',
-                'error' => 'Cette fermeture chevauche celle du 24 au 26 décembre.', 'invalid' => 'until',
+                'error' => 'Ces dates chevauchent une autre fermeture.', 'errorDesc' => 'Du jeu. 24 au sam. 26 décembre est déjà prévue. Modifiez-la plutôt.', 'invalid' => 'until',
             ],
             'suppression' => $lists + ['delete' => ['id' => 1, 'period' => 'du 24 au 26 décembre']],
             'ajoutee' => $this->toast($lists, 'Fermeture ajoutée : du 24 au 26 décembre.'),

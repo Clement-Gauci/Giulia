@@ -88,6 +88,12 @@ final readonly class ClosuresView
         ];
     }
 
+    /** Titre d'une fermeture, comme dans la liste (« Du jeu. 24 au sam. 26 décembre »). */
+    public function label(Closure $closure): string
+    {
+        return $this->title($closure, $this->clock->now()->setTime(0, 0));
+    }
+
     /** « Du jeu. 24 au sam. 26 décembre », « Ven. 1er janvier 2027 ». */
     private function title(Closure $c, \DateTimeImmutable $today): string
     {
