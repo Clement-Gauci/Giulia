@@ -10,7 +10,7 @@
     {# Fil d'Ariane #}
     <div class="crumbs">
         <a href="{{ path('home') }}">Accueil</a>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+        <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
         <span class="crumbs__here">Mentions légales</span>
     </div>
 
@@ -24,7 +24,7 @@
         {# Éditeur #}
         <section class="legal-section">
             <div class="panel__head">
-                <span class="panel__icon ic-warm"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1"></path></svg></span>
+                <span class="panel__icon ic-warm"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1"></path></svg></span>
                 <h2 class="panel__title">Éditeur du site</h2>
             </div>
             <div>
@@ -52,7 +52,7 @@
         {# Directeur de publication #}
         <section class="legal-section">
             <div class="panel__head">
-                <span class="panel__icon ic-green"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
+                <span class="panel__icon ic-green"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
                 <h2 class="panel__title">Directeur de la publication</h2>
             </div>
             <p class="legal-text">Le directeur de la publication est <strong>{{ n.publicationDirector }}</strong>, représentant légal de la pizzeria {{ e.name }}. Pour toute question relative au contenu du site, vous pouvez le contacter par courriel à <a href="mailto:{{ e.legalEmail }}">{{ e.legalEmail }}</a>.</p>
@@ -61,7 +61,7 @@
         {# Hébergement #}
         <section class="legal-section">
             <div class="panel__head">
-                <span class="panel__icon ic-blue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"></rect><rect x="2" y="13" width="20" height="8" rx="2"></rect><path d="M6 7h.01M6 17h.01"></path></svg></span>
+                <span class="panel__icon ic-blue"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"></rect><rect x="2" y="13" width="20" height="8" rx="2"></rect><path d="M6 7h.01M6 17h.01"></path></svg></span>
                 <h2 class="panel__title">Hébergement</h2>
             </div>
             <p class="legal-text">Ce site est hébergé par <strong>{{ n.host.name }}</strong>, {{ n.host.address }} — téléphone : {{ n.host.phone }}.{% if n.host.note %} {{ n.host.note }}{% endif %}</p>
@@ -70,7 +70,7 @@
         {# Propriété intellectuelle #}
         <section class="legal-section">
             <div class="panel__head">
-                <span class="panel__icon ic-warm"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.5 5.82 21 7 14.14l-5-4.87 7.1-1.01z"></path></svg></span>
+                <span class="panel__icon ic-warm"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.5 5.82 21 7 14.14l-5-4.87 7.1-1.01z"></path></svg></span>
                 <h2 class="panel__title">Propriété intellectuelle</h2>
             </div>
             <p class="legal-text">L’ensemble des éléments de ce site — textes, photographies, logo, identité visuelle, mise en page — est la propriété exclusive de la pizzeria {{ e.name }}, sauf mention contraire. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation écrite préalable est interdite et constituerait une contrefaçon au sens des articles L.335-2 et suivants du Code de la propriété intellectuelle.</p>
@@ -79,7 +79,7 @@
         {# Données personnelles #}
         <section class="legal-section">
             <div class="panel__head">
-                <span class="panel__icon ic-green"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+                <span class="panel__icon ic-green"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
                 <h2 class="panel__title">Données personnelles</h2>
             </div>
             <p class="legal-text">Les informations recueillies via le formulaire de contact (nom, téléphone, courriel) sont utilisées uniquement pour répondre à votre demande et ne sont jamais cédées à des tiers. Conformément au Règlement général sur la protection des données (RGPD) et à la loi « Informatique et Libertés », vous disposez d’un droit d’accès, de rectification, d’opposition et de suppression de vos données. Pour l’exercer, écrivez-nous à <a href="mailto:{{ e.legalEmail }}">{{ e.legalEmail }}</a>.</p>
@@ -88,7 +88,7 @@
         {# Cookies #}
         <section class="legal-section">
             <div class="panel__head">
-                <span class="panel__icon ic-warm"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z"></path><path d="M8.5 8.5h.01M15 9h.01M9 15h.01M14 14h.01"></path></svg></span>
+                <span class="panel__icon ic-warm"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z"></path><path d="M8.5 8.5h.01M15 9h.01M9 15h.01M14 14h.01"></path></svg></span>
                 <h2 class="panel__title">Cookies</h2>
             </div>
             <p class="legal-text">Ce site utilise uniquement des cookies techniques nécessaires à son bon fonctionnement et, le cas échéant, à la mesure d’audience anonyme. Aucun cookie publicitaire ni de traçage tiers n’est déposé sans votre consentement. Vous pouvez à tout moment revoir vos choix ci-dessous ou configurer votre navigateur pour refuser les cookies.</p>
@@ -101,7 +101,7 @@
         {# Médiation #}
         <section class="legal-section legal-section--warm">
             <div class="legal-med">
-                <svg class="ico--t2" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+                <svg aria-hidden="true" focusable="false" class="ico--t2" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
                 <div>
                     <h2 class="legal-med__title">Médiation de la consommation</h2>
                     <p class="legal-med__text">En cas de litige, vous pouvez recourir gratuitement au service de médiation de la consommation. La plateforme européenne de règlement en ligne des litiges est accessible à l’adresse <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>.</p>
@@ -111,7 +111,7 @@
     </div>
 
     <a href="{{ path('home') }}" class="back-cta">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+        <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
         Retour à l’accueil
     </a>
 {% endblock %}

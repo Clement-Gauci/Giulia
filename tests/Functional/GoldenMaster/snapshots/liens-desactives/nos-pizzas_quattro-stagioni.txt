@@ -78,9 +78,63 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js">
 <script type="module" data-turbo-track="reload">import 'app';</script></head>
 <body>
+    <a href="#contenu" class="skip-link">Aller au contenu</a>
     <div class="page" data-controller="cookie-consent">
+                <div class="cookie-zone">
+        <div class="cookie-banner" data-cookie-consent-target="banner" hidden>
+        <div class="cookie-banner__ghost" aria-hidden="true">🍪</div>
+        <div class="cookie-banner__head">
+            <div class="cookie-banner__badge" aria-hidden="true">🍪</div>
+            <div class="cookie-banner__head-body">
+                <div class="cookie-banner__eyebrow">Chez Giulia, on aime les cookies</div>
+                <h2 class="cookie-banner__title">Un p'tit cookie avec ça&nbsp;?</h2>
+                <p class="cookie-banner__text">Comme à la maison, on utilise quelques cookies pour que le site tourne bien et pour savoir quelles pizzas vous font de l'œil. Rien de piquant, promis&nbsp;— c'est vous qui choisissez la garniture. <a href="/mentions-legales">En savoir plus</a></p>
+            </div>
+        </div>
+
+        <div class="cookie-prefs" data-cookie-consent-target="prefs" hidden>
+            <div class="cookie-pref cookie-pref--locked">
+                <span class="cookie-pref__emoji" aria-hidden="true">🧀</span>
+                <span class="cookie-pref__body">
+                    <span class="cookie-pref__name">La pâte de base</span>
+                    <span class="cookie-pref__desc">Indispensables au bon fonctionnement du site.</span>
+                </span>
+                <span class="cookie-pref__tag">Toujours actif</span>
+            </div>
+            <button type="button" class="cookie-pref" data-action="cookie-consent#toggleAnalytics">
+                <span class="cookie-pref__emoji" aria-hidden="true">📊</span>
+                <span class="cookie-pref__body">
+                    <span class="cookie-pref__name">La garniture (mesure d'audience)</span>
+                    <span class="cookie-pref__desc">Pour voir quelles pages vous régalent le plus.</span>
+                </span>
+                <span class="ck-switch" role="switch" aria-checked="false" data-cookie-consent-target="analyticsToggle"></span>
+            </button>
+            <button type="button" class="cookie-pref" data-action="cookie-consent#toggleMarketing">
+                <span class="cookie-pref__emoji" aria-hidden="true">🌶️</span>
+                <span class="cookie-pref__body">
+                    <span class="cookie-pref__name">Le supplément piquant (marketing)</span>
+                    <span class="cookie-pref__desc">Des offres et nouveautés qui vous ressemblent.</span>
+                </span>
+                <span class="ck-switch" role="switch" aria-checked="false" data-cookie-consent-target="marketingToggle"></span>
+            </button>
+        </div>
+
+        <div class="cookie-actions">
+            <button type="button" class="cookie-btn cookie-btn--accept" data-action="cookie-consent#acceptAll">Tout accepter, régalez-moi&nbsp;!</button>
+            <button type="button" class="cookie-btn cookie-btn--refuse" data-action="cookie-consent#refuseAll">Le strict nécessaire</button>
+        </div>
+        <button type="button" class="cookie-link" data-cookie-consent-target="prefsButton" data-action="cookie-consent#openPrefs">Composer ma recette</button>
+        <button type="button" class="cookie-link" data-cookie-consent-target="saveButton" data-action="cookie-consent#saveChoices" hidden>Enregistrer mes choix</button>
+    </div>
+
+        <button type="button" class="cookie-chip" data-cookie-consent-target="chip" data-action="cookie-consent#reopen" hidden>
+        <span class="cookie-chip__emoji" aria-hidden="true">🍪</span>
+        Gérer les cookies
+    </button>
+</div>
+
         <div class="container">
-            <div class="topbar">
+            <header class="topbar">
     <a href="/" class="brand">
         <img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia" class="brand__logo">
         <span class="brand__kicker">Pizzeria napolitaine · Gorges</span>
@@ -91,15 +145,16 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <span data-live-status-target="label">Ouvert</span>
 </div>
 
-</div>
-<nav class="nav">
+</header>
+<nav class="nav" aria-label="Navigation principale">
     <a href="/">Accueil</a>
     <a href="/nos-pizzas" aria-current="page">Carte</a>
     <a href="/contact">Contact</a>
 </nav>
+            <main id="contenu" tabindex="-1">
                     <div class="crumbs">
         <a href="/nos-pizzas">Toutes nos pizzas</a>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+        <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
         <span class="crumbs__here">Quattro Stagioni</span>
     </div>
 
@@ -188,13 +243,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 
 
         <div class="note u-mt14">
-        <svg class="ico--t2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+        <svg aria-hidden="true" focusable="false" class="ico--t2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
         <p>Une intolérance ? Signalez-le à la commande, on adapte quand c’est possible.</p>
     </div>
 
         
     <a href="/nos-pizzas" class="back-cta back-cta--tight">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+        <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
         Retour à toutes nos pizzas
     </a>
 
@@ -229,16 +284,17 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
             <span class="hours__val">18h – 21h30</span>
         </div>
         <div class="note note--tight">
-        <svg class="ico--t1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+        <svg aria-hidden="true" focusable="false" class="ico--t1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
         <p>Nous proposons les <strong>grandes pizzas à la demande</strong>, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.</p>
     </div>
     <div class="hours__coords">
-        <div class="coord coord--top"><svg class="ico--t2" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges</span></div>
+        <div class="coord coord--top"><svg aria-hidden="true" focusable="false" class="ico--t2" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges</span></div>
     </div>
 </div>
 
-            <div class="footer">
-    <div class="footer__links">
+            </main>
+            <footer class="footer">
+    <nav class="footer__links" aria-label="Pied de page">
         <a href="/nos-pizzas">Nos pizzas</a>
         <span class="footer__sep">·</span>
         <a href="/contact">Contact</a>
@@ -246,63 +302,10 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <a href="/mentions-legales">Mentions légales</a>
         <span class="footer__sep">·</span>
         <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
-    </div>
+    </nav>
     <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges<span class="footer__team-sep"> · </span><a href="/admin" rel="nofollow" class="footer__team">Espace équipe</a></div>
-</div>
+</footer>
         </div>
-        <div class="cookie-zone">
-        <div class="cookie-banner" data-cookie-consent-target="banner" hidden>
-        <div class="cookie-banner__ghost" aria-hidden="true">🍪</div>
-        <div class="cookie-banner__head">
-            <div class="cookie-banner__badge" aria-hidden="true">🍪</div>
-            <div class="cookie-banner__head-body">
-                <div class="cookie-banner__eyebrow">Chez Giulia, on aime les cookies</div>
-                <h2 class="cookie-banner__title">Un p'tit cookie avec ça&nbsp;?</h2>
-                <p class="cookie-banner__text">Comme à la maison, on utilise quelques cookies pour que le site tourne bien et pour savoir quelles pizzas vous font de l'œil. Rien de piquant, promis&nbsp;— c'est vous qui choisissez la garniture. <a href="/mentions-legales">En savoir plus</a></p>
-            </div>
-        </div>
-
-        <div class="cookie-prefs" data-cookie-consent-target="prefs" hidden>
-            <div class="cookie-pref cookie-pref--locked">
-                <span class="cookie-pref__emoji" aria-hidden="true">🧀</span>
-                <span class="cookie-pref__body">
-                    <span class="cookie-pref__name">La pâte de base</span>
-                    <span class="cookie-pref__desc">Indispensables au bon fonctionnement du site.</span>
-                </span>
-                <span class="cookie-pref__tag">Toujours actif</span>
-            </div>
-            <button type="button" class="cookie-pref" data-action="cookie-consent#toggleAnalytics">
-                <span class="cookie-pref__emoji" aria-hidden="true">📊</span>
-                <span class="cookie-pref__body">
-                    <span class="cookie-pref__name">La garniture (mesure d'audience)</span>
-                    <span class="cookie-pref__desc">Pour voir quelles pages vous régalent le plus.</span>
-                </span>
-                <span class="ck-switch" role="switch" aria-checked="false" data-cookie-consent-target="analyticsToggle"></span>
-            </button>
-            <button type="button" class="cookie-pref" data-action="cookie-consent#toggleMarketing">
-                <span class="cookie-pref__emoji" aria-hidden="true">🌶️</span>
-                <span class="cookie-pref__body">
-                    <span class="cookie-pref__name">Le supplément piquant (marketing)</span>
-                    <span class="cookie-pref__desc">Des offres et nouveautés qui vous ressemblent.</span>
-                </span>
-                <span class="ck-switch" role="switch" aria-checked="false" data-cookie-consent-target="marketingToggle"></span>
-            </button>
-        </div>
-
-        <div class="cookie-actions">
-            <button type="button" class="cookie-btn cookie-btn--accept" data-action="cookie-consent#acceptAll">Tout accepter, régalez-moi&nbsp;!</button>
-            <button type="button" class="cookie-btn cookie-btn--refuse" data-action="cookie-consent#refuseAll">Le strict nécessaire</button>
-        </div>
-        <button type="button" class="cookie-link" data-cookie-consent-target="prefsButton" data-action="cookie-consent#openPrefs">Composer ma recette</button>
-        <button type="button" class="cookie-link" data-cookie-consent-target="saveButton" data-action="cookie-consent#saveChoices" hidden>Enregistrer mes choix</button>
-    </div>
-
-        <button type="button" class="cookie-chip" data-cookie-consent-target="chip" data-action="cookie-consent#reopen" hidden>
-        <span class="cookie-chip__emoji" aria-hidden="true">🍪</span>
-        Gérer les cookies
-    </button>
-</div>
-
     </div>
 </body>
 </html>
