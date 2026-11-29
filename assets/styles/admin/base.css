@@ -121,3 +121,14 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 /* Mode « Réordonner » : chaque flèche est un petit formulaire (marche sans
    JavaScript) ; le formulaire ne compte pas dans la mise en page. */
 .ui-row-move form { display: contents; }
+/* CNT-04 v2 : le choix Fermé / Horaires spéciaux est fait de liens (marche
+   sans JavaScript) ; même dessin que les boutons de .ui-choice. */
+.ui-choice a { display: grid; place-items: center; height: 40px; border-radius: 6px; font: 500 14px/20px var(--font-ui); color: var(--ui-muted-foreground); text-decoration: none; }
+.ui-choice a[aria-pressed="true"] { background: var(--ui-background); color: var(--ui-foreground); box-shadow: var(--ui-shadow-xs); }
+.ui-choice a:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-empty-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.ui-slot[hidden] { display: none; }
+.ui-slot-add { justify-self: start; }
+/* Fenêtre plus haute que l'écran (jour spécial à 4 créneaux, téléphone) :
+   elle tient dans l'écran et défile à l'intérieur, titre toujours visible. */
+.ui-app .ui-dialog { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }

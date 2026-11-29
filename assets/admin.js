@@ -110,26 +110,110 @@ if (dialog) {
     });
 }
 
-// Fermetures : aperçu « En congés · réouverture le … » recalculé par le serveur
-// (horaires et autres fermetures) à chaque changement de la date de fin.
+// Fermetures et jours spéciaux (CNT-04 v2) : choix Fermé / Horaires
+// spéciaux sur place (dates et motif gardés), créneaux en champs d'heure
+// (1 à 4), frise d'aperçu en lecture seule, aperçu recalculé par le serveur
+// (horaires, autres fermetures) au format du site.
 const closureForm = document.querySelector('[data-closure-form]');
 if (closureForm) {
     const preview = closureForm.querySelector('[data-preview]');
     const until = closureForm.querySelector('input[name=until]');
     const from = closureForm.querySelector('input[name=from]');
+    const kindInput = closureForm.querySelector('[data-kind]');
+    const fieldset = closureForm.querySelector('[data-slots-fieldset]');
+    const slots = [...closureForm.querySelectorAll('[data-slot]')];
+    const addSlot = closureForm.querySelector('[data-slot-add]');
+    const track = closureForm.querySelector('[data-minitrack]');
+    const reasonField = closureForm.querySelector('[data-reason-field]');
+    const titles = JSON.parse(closureForm.dataset.titles);
+    const submits = JSON.parse(closureForm.dataset.submits);
+    const minutes = (v) => { const m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+    const visible = () => slots.filter((s) => !s.hidden);
+    const values = () => visible().map((s) => [s.querySelector('[data-slot-from]').value, s.querySelector('[data-slot-to]').value]);
+    const drawTrack = () => {
+        const ok = [];
+        track.replaceChildren(...values().map(([a, b]) => {
+            const o = minutes(a); let c = minutes(b); if (c === 0) c = 1440;
+            if (o === null || c === null || c <= o) return null;
+            const bad = c - o < 30 || ok.some(([po, pc]) => o < pc && po < c);
+            ok.push([o, c]);
+            const i = document.createElement('i');
+            i.style.left = `${(o / 1440) * 100}%`; i.style.width = `${((c - o) / 1440) * 100}%`;
+            if (bad) i.style.background = 'var(--ui-destructive)';
+            return i;
+        }).filter(Boolean));
+    };
+    const special = () => kindInput.value === 'special';
     const refresh = async () => {
-        if (!until.value) return;
+        drawTrack();
+        const params = new URLSearchParams({ type: special() ? 'special' : 'closed', du: from.value, au: until.value });
+        if (special()) for (const [a, b] of values()) if (a && b) params.append('c[]', `${a}-${b}`);
         try {
-            const response = await fetch(`${closureForm.dataset.previewUrl}?au=${encodeURIComponent(until.value)}`, { headers: { Accept: 'application/json' } });
+            const response = await fetch(`${closureForm.dataset.previewUrl}?${params}`, { headers: { Accept: 'application/json' } });
             const { label } = await response.json();
-            preview.innerHTML = label.replace('En congés', '<b>En congés</b>');
+            preview.innerHTML = label.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[ch]))
+                .replace('En congés', '<b>En congés</b>').replace('Horaires exceptionnels', '<b>Horaires exceptionnels</b>');
         } catch { /* l'aperçu n'est qu'une aide */ }
     };
-    until.addEventListener('change', refresh);
-    // Une fermeture d'un jour : « au » suit « du » tant qu'il est vide ou avant.
-    from.addEventListener('change', () => {
-        if (!until.value || until.value < from.value) { until.value = from.value; refresh(); }
+    const updateSlotButtons = () => {
+        const shown = visible();
+        for (const s of shown) {
+            const remove = s.querySelector('[data-slot-remove]');
+            remove.hidden = false;
+            if (shown.length === 1) remove.setAttribute('aria-disabled', 'true'); else remove.removeAttribute('aria-disabled');
+        }
+        addSlot.hidden = shown.length >= slots.length;
+    };
+    const setKind = (kind) => {
+        kindInput.value = kind;
+        for (const choice of closureForm.querySelectorAll('[data-kind-choice]')) choice.setAttribute('aria-pressed', String(choice.dataset.kindChoice === kind));
+        closureForm.querySelector('[data-closure-title]').textContent = titles[kind];
+        closureForm.querySelector('[data-closure-submit]').textContent = submits[kind];
+        fieldset.hidden = kind !== 'special';
+        fieldset.disabled = kind !== 'special';
+        reasonField.hidden = kind === 'special' && reasonField.dataset.specialReason !== '1';
+        if (kind === 'special' && visible().length === 0) { slots[0].hidden = false; }
+        updateSlotButtons();
+        refresh();
+        closureForm.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    for (const choice of closureForm.querySelectorAll('[data-kind-choice]')) {
+        choice.addEventListener('click', (event) => { event.preventDefault(); setKind(choice.dataset.kindChoice); });
+    }
+    addSlot.addEventListener('click', () => {
+        const next = slots.find((s) => s.hidden);
+        if (!next) return;
+        const last = values().at(-1);
+        const start = last && minutes(last[1]) !== null ? Math.min(23 * 60, minutes(last[1]) + 60) : 18 * 60;
+        const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+        next.querySelector('[data-slot-from]').value = hm(start);
+        // Par défaut 18:00 – 22:00 ; après un créneau, 4 h plus tard (minuit au plus).
+        next.querySelector('[data-slot-to]').value = hm(start + 240 >= 1440 ? 0 : start + 240);
+        next.hidden = false;
+        updateSlotButtons();
+        next.querySelector('[data-slot-from]').focus();
+        refresh();
     });
+    fieldset.addEventListener('click', (event) => {
+        const remove = event.target.closest('[data-slot-remove]');
+        if (!remove || remove.getAttribute('aria-disabled') === 'true') return;
+        const slot = remove.closest('[data-slot]');
+        slot.querySelectorAll('input').forEach((i) => { i.value = ''; });
+        slot.hidden = true;
+        slot.nextElementSibling?.matches('.ui-error') && slot.nextElementSibling.remove();
+        updateSlotButtons();
+        (visible().at(-1)?.querySelector('[data-slot-to]') ?? addSlot).focus();
+        refresh();
+    });
+    fieldset.addEventListener('change', refresh);
+    until.addEventListener('change', refresh);
+    // Un seul jour : « au » suit « du » tant qu'il est vide ou avant.
+    from.addEventListener('change', () => {
+        if (!until.value || until.value < from.value) until.value = from.value;
+        refresh();
+    });
+    if (special()) updateSlotButtons();
+    drawTrack();
 }
 
 // Barre « Modifications non enregistrées » : visible sans JavaScript ; ici,
