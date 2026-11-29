@@ -57,7 +57,7 @@ final class DoctrinePizzaStoreTest extends DatabaseTestCase
         self::assertSame('napoli', $row->slug);
         self::assertSame(['gluten', 'poissons'], $row->allergens);
         self::assertSame('gerant@example.test', $row->updatedBy);
-        self::assertSame('2026-11-25 12:00', $row->updatedAt->format('Y-m-d H:i'));
+        self::assertSame('2026-11-25 12:00', $row->updatedAt->setTimezone(new \DateTimeZone('Europe/Paris'))->format('Y-m-d H:i'));
 
         $save(new PizzaInput($id, $cream->id, 'Napoli', 1290, ['Anchois'], [], []), $this->by());
         $this->em->clear();
