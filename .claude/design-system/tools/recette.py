@@ -108,9 +108,15 @@ def main():
 
     plan_path = Path(a.plan).resolve()
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
-    screen_path = (plan_path.parent / plan["screen"]).resolve()
-    screen_cfg = json.loads(screen_path.read_text(encoding="utf-8"))
-    screen_states = {s["id"]: s for s in screen_cfg["states"]}
+    # Deux sortes de plans : « screen » (maquette rendue depuis sa configuration) ou « reference » par état
+    # (image de référence figée, ex. lot 3 : captures des maquettes construites dans les vrais écrans).
+    if plan.get("screen"):
+        screen_path = (plan_path.parent / plan["screen"]).resolve()
+        screen_cfg = json.loads(screen_path.read_text(encoding="utf-8"))
+        screen_states = {s["id"]: s for s in screen_cfg["states"]}
+    else:
+        screen_path, screen_cfg = plan_path, None
+        screen_states = {s["id"]: s for s in plan["states"]}
     base_url = (a.base or plan["base_url"]).rstrip("/")
     variables = {**plan.get("variables", {}), **dict(v.split("=", 1) for v in a.var)}
     widths = [int(w) for w in a.largeurs.split(",")]
@@ -140,8 +146,15 @@ def main():
             for w in widths:
                 h = st.get("hauteur", {}).get(str(w)) or (844 if w < 640 else 800)
                 m_png, r_png, d_png = out / "img" / f"{sid}-{w}-maquette.png", out / "img" / f"{sid}-{w}-reel.png", out / "img" / f"{sid}-{w}-diff.png"
-                mq = maquette_html(screen_cfg, screen_path.parent, screen_states[sid]["vals"], w, h, tmp)
-                jobs.append({"url": mq.as_uri(), "width": w, "height": h, "out": str(m_png), "settle": 600})
+                if screen_cfg is None:
+                    ref = st.get("reference", {}).get(str(w))
+                    if ref:
+                        from PIL import Image  # image de référence : réduite à la taille CSS de la capture réelle
+                        im = Image.open(plan_path.parent / ref).convert("RGB")
+                        im.resize((w, round(im.height * w / im.width))).save(m_png)
+                else:
+                    mq = maquette_html(screen_cfg, screen_path.parent, screen_states[sid]["vals"], w, h, tmp)
+                    jobs.append({"url": mq.as_uri(), "width": w, "height": h, "out": str(m_png), "settle": 600})
                 if reach:
                     jobs.append({"url": reach["url"], "width": w, "height": h, "out": str(r_png), "steps": reach["steps"], "settle": 600})
                 rows.append((st, w, m_png, r_png if reach else None, d_png))

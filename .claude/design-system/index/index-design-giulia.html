@@ -127,13 +127,15 @@ section { display: flex; flex-direction: column; gap: 16px; }
         <p class="desc">Un seul formulaire (P2) : interrupteur actif ou inactif, nom, accroche, pitch, prix, ingrédients, tags, photo. Pas de dates ni d'historique.</p></div>
       <div class="row"><span class="code">CNT-03</span><span class="name">Horaires <small>v2</small></span><span class="badge s-dev">Validé v2</span>
         <p class="desc">Pattern P3 paramètres : grille de 7 jours, 0 à 2 créneaux par jour.</p></div>
-      <div class="row"><span class="code">CNT-04</span><span class="name">Fermetures exceptionnelles <small>v1</small></span><span class="badge s-dev">Validé v1</span>
-        <p class="desc">Pattern P4 liste datée : du … au …, motif interne, listes à venir et passées.</p></div>
+      <div class="row"><span class="code">CNT-04</span><span class="name">Fermetures et jours spéciaux <small>v2</small></span><span class="badge s-dev">Validé v2</span>
+        <p class="desc">Fermé ou horaires spéciaux (1 à 4 créneaux en champs d’heure, frise d’aperçu), liste unique avec pastille de type ; encadré « Horaires exceptionnels » sur le site public (14 jours, jours spéciaux et fermetures). Handoff : dashboard/lot3/.</p>
+        <span class="links"><a href="https://claude.ai/artifact/DN9yTGtNazqxmGef8ZTFTH">Planche lot 3</a></span></div>
       <div class="row"><span class="code">CNT-05</span><span class="name">Annonce <small>v1</small></span><span class="badge s-dev">Validé v1</span>
         <p class="desc">Titre, texte, actif ou inactif, programmation facultative du … au ….</p></div>
       <div class="row"><span class="code">CNT-06</span><span class="name">Carte PDF <small>v1</small></span><span class="badge s-dev">Validé v1</span>
         <p class="desc">Remplacer le PDF de la carte : envoi de fichier, nom et date du fichier actuel, lien pour le voir.</p></div>
-      <div class="row"><span class="code">CNT-07</span><span class="name">Suppléments <small>v1</small></span><span class="badge s-dev">Validé v1</span>
+      <div class="row"><span class="code">CNT-07</span><span class="name">Suppléments <small>v2</small></span><span class="badge s-dev">Validé v2</span>
+        <p class="desc">v2 (29/11) : chaque supplément a une liste d’éléments (0 à 15), en lignes dépliables. Handoff : dashboard/lot3/.</p>
         <p class="desc">Nom, prix, détail facultatif ; créer, modifier (prix compris), réordonner, supprimer avec confirmation. P1 allégé, édition en ligne recommandée (trois champs courts, pas besoin de tiroir).</p></div>
       <div class="row"><span class="code">CNT-08</span><span class="name">Liens et coordonnées <small>v1</small></span><span class="badge s-dev">Validé v1</span>
         <p class="desc">Pattern P3 paramètres : réseaux sociaux, groupe WhatsApp anti-gaspi, avis Google, lien de commande, itinéraire, téléphone et e-mail de contact. Validation en ligne (https, domaine attendu), lien « Tester » qui ouvre un nouvel onglet ; un champ vide masque le lien sur le site. Chaque lien a son interrupteur actif ou inactif : désactivé, il est masqué sur le site mais garde son URL, et reste visible et modifiable dans le formulaire, à l'état atténué.</p></div>
@@ -167,6 +169,7 @@ section { display: flex; flex-direction: column; gap: 16px; }
   <section aria-labelledby="journal">
     <div class="sec-head"><h2 id="journal">Journal des décisions</h2><span class="muted">Du plus récent au plus ancien</span></div>
     <div class="journal">
+      <div class="j"><time datetime="2026-11-29">29/11/2026</time><p>Lot 3 validé (1A 2A 3A 4A 5A, « c’est parfait ») et livré (specs, états, plans de recette dans dashboard/lot3/) : catégories de pizzas gérées dans un tiroir de CNT-01. <span class="who">Clément</span></p></div>
       <div class="j"><time datetime="2026-11-29">29/11/2026</time><p>Lot 3 à valider (<a href="https://claude.ai/artifact/DN9yTGtNazqxmGef8ZTFTH">planche</a>) : CNT-04 v2 « Fermetures et jours spéciaux » (horaires spéciaux de 1 à 4 créneaux), encadré « Horaires exceptionnels » sur le site public, catégories de pizzas modifiables (CNT-01), suppléments avec liste d’éléments (CNT-07 v2). Recommandation 1A 2A 3A 4A 5A. Passage « qualité d’usage sur téléphone » : cibles tactiles portées à 40–44 px en mobile. <span class="who">Clément</span></p></div>
       <div class="j"><time datetime="2026-11-29">29/11/2026</time><p>Recette de tout le dashboard : conforme sauf un bloquant tactile (la liste des pizzas ne défile plus au doigt). CNT-03 : récapitulatif au format du site et 4 créneaux par jour acceptés ; glisser immédiat au doigt refusé (déplacements involontaires), appui long de 300 ms. Frise : l’étiquette d’un créneau trop étroit est masquée au lieu d’être coupée ; placeholder « Détail (facultatif) » dans Suppléments. Captures du guide des associés livrées. <span class="who">giulia-designer</span></p></div>
       <div class="j"><time datetime="2026-11-29">29/11/2026</time><p>Design system : champs à 44 px en mobile partout (listes éditables, suppléments, édition de la frise), 40 ou 36 px sur ordinateur, texte 16 px en mobile. CNT-08 : section « Mentions légales » (directeur de la publication, obligatoire, 120 caractères), livrée par le dev. Recette : CNT-04 (1 mineur), CNT-05, CNT-02 et SYS-01 conformes. <span class="who">giulia-master</span></p></div>

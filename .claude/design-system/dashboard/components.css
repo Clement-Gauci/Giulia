@@ -853,3 +853,41 @@ a.ui-feature:hover { transform: translateY(-2px); }
 .sys-limit.is-75::after { top: auto; bottom: -18px; } .sys-bar { margin-bottom: 14px; }
 .ui-nav-dot { width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: var(--ui-warning); box-shadow: 0 0 0 2px var(--ui-warning-subtle); }
 .ui-nav-dot.is-error { background: var(--ui-destructive); box-shadow: 0 0 0 2px var(--ui-destructive-subtle); }
+
+/* ───────── Lot 3 (validé le 29/11/2026) : jours spéciaux (CNT-04 v2), catégories (CNT-01), suppléments v2 (CNT-07) ─────────
+   .ui-kind : pastille de type (Fermé / Horaires spéciaux) · .ui-choice : choix à deux boutons pleine largeur ·
+   .ui-slots/.ui-slot : créneaux en champs d'heure · .ui-minitrack : frise d'aperçu en lecture seule ·
+   .ui-cat : ligne de catégorie · .ui-inline-note : message d'aide sous une ligne · .ui-suppgroup : supplément dépliable. */
+.ui-kind { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .ui-kind::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .ui-kind--closed { color: var(--ui-hue-prune); background: var(--ui-hue-prune-bg); }
+  .ui-kind--special { color: #3f6435; background: var(--ui-hue-sauge-bg); }
+  .ui-daterow-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .ui-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: var(--ui-radius-md); background: var(--ui-muted); }
+  .ui-choice button { height: 40px; border: 0; border-radius: 6px; background: none; font: 500 14px/20px var(--font-ui); color: var(--ui-muted-foreground); }
+  .ui-choice button[aria-pressed="true"] { background: var(--ui-background); color: var(--ui-foreground); box-shadow: var(--ui-shadow-xs); }
+  .ui-slots { display: grid; gap: 8px; } .ui-slots-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 8px; } .ui-slot .ui-input { min-width: 0; padding: 0 8px; }
+  .ui-slot { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) 44px; align-items: center; gap: 8px; }
+  .ui-slot span { color: var(--ui-muted-foreground); font-size: 14px; }
+  .ui-minitrack { position: relative; height: 24px; border-radius: 6px; background: repeating-linear-gradient(90deg, var(--ui-muted) 0 1px, transparent 1px 12.5%), var(--ui-canvas); border: 1px solid var(--ui-border); }
+  .ui-minitrack i { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: linear-gradient(180deg, #5e8c51, var(--ui-hue-sauge)); }
+  .ui-minitrack-axis { display: flex; justify-content: space-between; font: 500 11px/16px var(--font-ui-mono); color: var(--ui-muted-foreground); margin-top: 2px; }
+  .ui-cat { display: grid; grid-template-columns: 32px 1fr 44px; gap: 8px 8px; align-items: start; padding: 12px 0; border-top: 1px solid var(--ui-border); }
+  .ui-cat:first-child { border-top: 0; }
+  .ui-cat-fields { display: grid; gap: 8px; }
+  .ui-cat-meta { grid-column: 2 / 4; font-size: 13px; color: var(--ui-muted-foreground); margin-top: -2px; }
+  .ui-cat .ui-icon-btn[aria-disabled="true"] { opacity: .35; }
+  .ui-inline-note { grid-column: 2 / 4; display: flex; gap: 8px; padding: 10px 12px; border-radius: var(--ui-radius-md); background: var(--ui-warning-subtle); color: #7a2e0e; font-size: 13px; line-height: 18px; }
+  .ui-inline-note svg { flex: none; width: 16px; height: 16px; color: var(--ui-warning); margin-top: 1px; }
+  .ui-suppgroup { border-top: 1px solid var(--ui-border); }
+  .ui-suppgroup:first-child { border-top: 0; }
+  .ui-suppgroup-row { display: grid; grid-template-columns: 32px 1fr 104px 44px; gap: 8px; align-items: center; padding: 10px 12px 10px 4px; }
+  .ui-suppgroup-toggle { grid-column: 2 / 5; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 8px 0 0; border: 0; background: none; font: 400 14px/20px var(--font-ui); color: var(--ui-muted-foreground); text-align: left; }
+  .ui-suppgroup-toggle svg { width: 16px; height: 16px; flex: none; color: var(--ui-foreground); }
+  .ui-suppgroup-toggle b { font-weight: 500; color: var(--ui-foreground); white-space: nowrap; flex: none; }
+  .ui-suppgroup-toggle span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ui-suppgroup-toggle.is-open svg { transform: rotate(180deg); }
+  .ui-suppgroup-items { padding: 0 12px 14px 40px; }
+  .ui-suppgroup-items .ui-itemlist { margin: 0; }
+  .ui-suppgroup-none { grid-column: 2 / 5; font-size: 13px; color: var(--ui-muted-foreground); padding: 0 0 2px; }
+  @media (min-width: 640px) { .ui-slot { grid-template-columns: 140px auto 140px 44px; justify-content: start; } .ui-cat { grid-template-columns: 32px 1fr 1fr 44px; align-items: center; } .ui-cat-fields { display: contents; } .ui-cat-meta { grid-column: 2 / 4; margin: 0; } .ui-inline-note { grid-column: 2 / 5; } .ui-suppgroup-row { grid-template-columns: 32px 1fr 120px 44px; } }

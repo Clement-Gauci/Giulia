@@ -1,0 +1,36 @@
+{
+  "code": "PUB-horaires-exceptionnels",
+  "title": "Encadré Horaires exceptionnels (site public)",
+  "base_url": "http://127.0.0.1:8790",
+  "usage": "python3 tools/recette.py tools/recette/PUB-horaires-exceptionnels.json --out <dossier> --largeurs 390,1280",
+  "notes": [
+    "Comparer le bloc #contact.hours avec un jour spécial le 24/12 (10h–14h30) et une fermeture les 25–26/12 dans les 14 jours.",
+    "Images de référence : captures des maquettes construites dans les vrais écrans (planche validée le 29/11/2026)."
+  ],
+  "states": [
+    {
+      "id": "H1",
+      "label": "Accueil",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": null,
+      "reference": {
+        "390": "../../dashboard/lot3/etats/PUB-HX-accueil-375.webp",
+        "1280": "../../dashboard/lot3/etats/PUB-HX-accueil-1280.webp"
+      },
+      "hauteur": {},
+      "path": "/"
+    },
+    {
+      "id": "H2",
+      "label": "Contact",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": null,
+      "reference": {
+        "390": "../../dashboard/lot3/etats/PUB-HX-contact-375.webp",
+        "1280": "../../dashboard/lot3/etats/PUB-HX-contact-1280.webp"
+      },
+      "hauteur": {},
+      "path": "/contact"
+    }
+  ]
+}

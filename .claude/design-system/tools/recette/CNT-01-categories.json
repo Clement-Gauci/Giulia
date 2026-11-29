@@ -1,0 +1,67 @@
+{
+  "code": "CNT-01-categories",
+  "title": "Catégories de pizzas",
+  "base_url": "http://127.0.0.1:8790",
+  "usage": "python3 tools/recette.py tools/recette/CNT-01-categories.json --out <dossier> --largeurs 390,1280",
+  "notes": [
+    "Données : les 3 catégories réelles + « Pizzas du chef » vide.",
+    "Images de référence : captures des maquettes construites dans les vrais écrans (planche validée le 29/11/2026)."
+  ],
+  "states": [
+    {
+      "id": "K1",
+      "label": "Bouton Catégories",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/pizzas/liste",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT01-K-bouton-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT01-K-bouton-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "K2",
+      "label": "Tiroir des catégories",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/pizzas/categories",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT01-K-categories-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT01-K-categories-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "K3",
+      "label": "Catégorie non vide",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/pizzas/categories-non-vide",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT01-K-non-vide-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT01-K-non-vide-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "K4",
+      "label": "Nouvelle catégorie sans titre",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/pizzas/categories-erreur",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT01-K-nouvelle-erreur-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT01-K-nouvelle-erreur-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "K5",
+      "label": "8 catégories",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/pizzas/categories-maximum",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT01-K-maximum-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT01-K-maximum-1280.webp"
+      },
+      "hauteur": {}
+    }
+  ]
+}

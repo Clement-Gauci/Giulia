@@ -1,0 +1,89 @@
+{
+  "code": "CNT-04v2",
+  "title": "Fermetures et jours spéciaux",
+  "base_url": "http://127.0.0.1:8790",
+  "usage": "python3 tools/recette.py tools/recette/CNT-04v2.json --out <dossier> --largeurs 390,1280",
+  "notes": [
+    "Données de démo : 24/12 horaires spéciaux 10:00–14:30 (Réveillon), 25–26/12 fermé (Noël), 01/01 horaires spéciaux 18:00–22:00.",
+    "Images de référence : captures des maquettes construites dans les vrais écrans (planche validée le 29/11/2026)."
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Liste",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/fermetures/liste",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT04v2-A-liste-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT04v2-A-liste-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "B",
+      "label": "Vide",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/fermetures/vide",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT04v2-B-vide-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT04v2-B-vide-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "C",
+      "label": "Ajout d’un jour fermé",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/fermetures/ajout",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT04v2-C-ajout-ferme-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT04v2-C-ajout-ferme-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "D",
+      "label": "Ajout d’horaires spéciaux",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/fermetures/ajout-special",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT04v2-D-ajout-special-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT04v2-D-ajout-special-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "E",
+      "label": "Deux créneaux",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/fermetures/special-2-creneaux",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT04v2-E-special-2-creneaux-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT04v2-E-special-2-creneaux-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "F",
+      "label": "Créneau en erreur",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/fermetures/erreur-creneau",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT04v2-F-erreur-creneau-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT04v2-F-erreur-creneau-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "G",
+      "label": "Chevauche une fermeture",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/fermetures/erreur-dates-special",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT04v2-G-erreur-fermeture-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT04v2-G-erreur-fermeture-1280.webp"
+      },
+      "hauteur": {}
+    }
+  ]
+}

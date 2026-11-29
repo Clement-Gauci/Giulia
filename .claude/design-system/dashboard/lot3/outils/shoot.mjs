@@ -8,24 +8,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const [dash, site, out] = process.argv.slice(2);
 const MOCKJS = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'mocks.js'), 'utf8');
 const D = '/admin/_recette/';
-const JOBS = [
-  ['cnt04-liste-375', dash + D + 'fermetures/liste', 390, 844, 'MOCK.closuresList()'],
-  ['cnt04-ferme-375', dash + D + 'fermetures/ajout', 390, 844, 'MOCK.closuresClosed()'],
-  ['cnt04-special-375', dash + D + 'fermetures/ajout', 390, 980, 'MOCK.closuresSpecial()'],
-  ['cnt04-liste-1280', dash + D + 'fermetures/liste', 1280, 760, 'MOCK.closuresList()'],
-  ['cnt04-special-1280', dash + D + 'fermetures/ajout', 1280, 860, 'MOCK.closuresSpecial()'],
-  ['pub-accueil-A-375', site + '/', 390, 844, "MOCK.publicBox('A')", true],
-  ['pub-accueil-B-375', site + '/', 390, 844, "MOCK.publicBox('B')", true],
-  ['pub-contact-A-375', site + '/contact', 390, 844, "MOCK.publicBox('A')", true],
-  ['pub-accueil-A-1280', site + '/', 1280, 800, "MOCK.publicBox('A')", true],
-  ['pub-contact-A-1280', site + '/contact', 1280, 800, "MOCK.publicBox('A')", true],
-  ['cnt01-tete-375', dash + D + 'pizzas/liste', 390, 600, 'MOCK.pizzasHead()'],
-  ['cnt01-categories-375', dash + D + 'pizzas/liste', 390, 1000, 'MOCK.categories(false)'],
-  ['cnt01-categories-msg-375', dash + D + 'pizzas/liste', 390, 1000, 'MOCK.categories(true)'],
-  ['cnt01-categories-1280', dash + D + 'pizzas/liste', 1280, 800, 'MOCK.categories(true)'],
-  ['cnt07-375', dash + D + 'supplements/liste', 390, 1250, 'MOCK.supplements()'],
-  ['cnt07-1280', dash + D + 'supplements/liste', 1280, 900, 'MOCK.supplements()'],
-];
+const JOBS = [];
+const add = (id, url, call, widths, hs = {}, site = false) => widths.forEach((w) => JOBS.push([`${id}-${w}`, url, w === 375 ? 390 : 1280, hs[w] || (w === 375 ? 844 : 800), call, site]));
+add('CNT04v2-A-liste', dash + D + 'fermetures/liste', 'MOCK.closuresList()', [375, 1280]);
+add('CNT04v2-B-vide', dash + D + 'fermetures/liste', 'MOCK.closuresEmpty()', [375, 1280]);
+add('CNT04v2-C-ajout-ferme', dash + D + 'fermetures/ajout', 'MOCK.closuresClosed()', [375, 1280]);
+add('CNT04v2-D-ajout-special', dash + D + 'fermetures/ajout', 'MOCK.closuresSpecial()', [375, 1280], { 375: 980, 1280: 860 });
+add('CNT04v2-E-special-2-creneaux', dash + D + 'fermetures/ajout', 'MOCK.closuresSpecialTwo()', [375, 1280], { 375: 1040, 1280: 900 });
+add('CNT04v2-F-erreur-creneau', dash + D + 'fermetures/ajout', 'MOCK.closuresSpecialError()', [375, 1280], { 375: 1180, 1280: 980 });
+add('CNT04v2-G-erreur-fermeture', dash + D + 'fermetures/ajout', 'MOCK.closuresConflict()', [375, 1280], { 375: 980, 1280: 860 });
+add('PUB-HX-accueil', site + '/', "MOCK.publicBox('A')", [375, 1280], {}, true);
+add('PUB-HX-contact', site + '/contact', "MOCK.publicBox('A')", [375, 1280], {}, true);
+add('CNT01-K-bouton', dash + D + 'pizzas/liste', 'MOCK.pizzasHead()', [375, 1280], { 375: 600 });
+add('CNT01-K-categories', dash + D + 'pizzas/liste', 'MOCK.categories(false)', [375, 1280], { 375: 1000 });
+add('CNT01-K-non-vide', dash + D + 'pizzas/liste', 'MOCK.categories(true)', [375, 1280], { 375: 1000 });
+add('CNT01-K-nouvelle-erreur', dash + D + 'pizzas/liste', 'MOCK.categoriesNew()', [375, 1280], { 375: 1000 });
+add('CNT01-K-maximum', dash + D + 'pizzas/liste', 'MOCK.categoriesMax()', [375, 1280], { 375: 1000 });
+add('CNT07v2-A-replies', dash + D + 'supplements/liste', 'MOCK.supplementsCollapsed()', [375, 1280], { 375: 900, 1280: 800 });
+add('CNT07v2-B-deplie', dash + D + 'supplements/liste', 'MOCK.supplements()', [375, 1280], { 375: 1250, 1280: 900 });
+add('CNT07v2-C-ajout-element', dash + D + 'supplements/liste', 'MOCK.supplementsAdd()', [375, 1280], { 375: 1300, 1280: 940 });
 const HIDE = "document.querySelectorAll('.sf-toolbar, [id^=sfwdt], .sf-minitoolbar, .cookie-zone, .cookie-banner, aside[aria-label=Cookies]').forEach((e) => e.remove())";
 const profile = mkdtempSync(join(tmpdir(), 'lot3-'));
 const chrome = spawn('google-chrome-stable', ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--force-color-profile=srgb', '--lang=fr-FR', '--accept-lang=fr-FR', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', env: { ...process.env, LANG: 'fr_FR.UTF-8', LC_ALL: 'fr_FR.UTF-8', LANGUAGE: 'fr' } });

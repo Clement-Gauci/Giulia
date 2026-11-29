@@ -19,34 +19,34 @@
   .ui-kind--closed { color: var(--ui-hue-prune); background: var(--ui-hue-prune-bg); }
   .ui-kind--special { color: #3f6435; background: var(--ui-hue-sauge-bg); }
   .ui-daterow-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
-  .lx-type { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: var(--ui-radius-md); background: var(--ui-muted); }
-  .lx-type button { height: 40px; border: 0; border-radius: 6px; background: none; font: 500 14px/20px var(--font-ui); color: var(--ui-muted-foreground); }
-  .lx-type button[aria-pressed="true"] { background: var(--ui-background); color: var(--ui-foreground); box-shadow: var(--ui-shadow-xs); }
-  .lx-slots { display: grid; gap: 8px; } .lx-fs { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 8px; } .lx-slot .ui-input { min-width: 0; padding: 0 8px; }
-  .lx-slot { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) 44px; align-items: center; gap: 8px; }
-  .lx-slot span { color: var(--ui-muted-foreground); font-size: 14px; }
-  .lx-mini { position: relative; height: 24px; border-radius: 6px; background: repeating-linear-gradient(90deg, var(--ui-muted) 0 1px, transparent 1px 12.5%), var(--ui-canvas); border: 1px solid var(--ui-border); }
-  .lx-mini i { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: linear-gradient(180deg, #5e8c51, var(--ui-hue-sauge)); }
-  .lx-mini-axis { display: flex; justify-content: space-between; font: 500 11px/16px var(--font-ui-mono); color: var(--ui-muted-foreground); margin-top: 2px; }
-  .lx-cat { display: grid; grid-template-columns: 32px 1fr 44px; gap: 8px 8px; align-items: start; padding: 12px 0; border-top: 1px solid var(--ui-border); }
-  .lx-cat:first-child { border-top: 0; }
-  .lx-cat-fields { display: grid; gap: 8px; }
-  .lx-cat-meta { grid-column: 2 / 4; font-size: 13px; color: var(--ui-muted-foreground); margin-top: -2px; }
-  .lx-cat .ui-icon-btn[aria-disabled="true"] { opacity: .35; }
-  .lx-msg { grid-column: 2 / 4; display: flex; gap: 8px; padding: 10px 12px; border-radius: var(--ui-radius-md); background: var(--ui-warning-subtle); color: #7a2e0e; font-size: 13px; line-height: 18px; }
-  .lx-msg svg { flex: none; width: 16px; height: 16px; color: var(--ui-warning); margin-top: 1px; }
-  .lx-supp { border-top: 1px solid var(--ui-border); }
-  .lx-supp:first-child { border-top: 0; }
-  .lx-supp-row { display: grid; grid-template-columns: 32px 1fr 104px 44px; gap: 8px; align-items: center; padding: 10px 12px 10px 4px; }
-  .lx-supp-sum { grid-column: 2 / 5; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 8px 0 0; border: 0; background: none; font: 400 14px/20px var(--font-ui); color: var(--ui-muted-foreground); text-align: left; }
-  .lx-supp-sum svg { width: 16px; height: 16px; flex: none; color: var(--ui-foreground); }
-  .lx-supp-sum b { font-weight: 500; color: var(--ui-foreground); white-space: nowrap; flex: none; }
-  .lx-supp-sum span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .lx-supp-sum.is-open svg { transform: rotate(180deg); }
-  .lx-supp-items { padding: 0 12px 14px 40px; }
-  .lx-supp-items .ui-itemlist { margin: 0; }
-  .lx-supp-none { grid-column: 2 / 5; font-size: 13px; color: var(--ui-muted-foreground); padding: 0 0 2px; }
-  @media (min-width: 640px) { .lx-slot { grid-template-columns: 140px auto 140px 44px; justify-content: start; } .lx-cat { grid-template-columns: 32px 1fr 1fr 44px; align-items: center; } .lx-cat-fields { display: contents; } .lx-cat-meta { grid-column: 2 / 4; margin: 0; } .lx-msg { grid-column: 2 / 5; } .lx-supp-row { grid-template-columns: 32px 1fr 120px 44px; } }
+  .ui-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: var(--ui-radius-md); background: var(--ui-muted); }
+  .ui-choice button { height: 40px; border: 0; border-radius: 6px; background: none; font: 500 14px/20px var(--font-ui); color: var(--ui-muted-foreground); }
+  .ui-choice button[aria-pressed="true"] { background: var(--ui-background); color: var(--ui-foreground); box-shadow: var(--ui-shadow-xs); }
+  .ui-slots { display: grid; gap: 8px; } .ui-slots-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 8px; } .ui-slot .ui-input { min-width: 0; padding: 0 8px; }
+  .ui-slot { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) 44px; align-items: center; gap: 8px; }
+  .ui-slot span { color: var(--ui-muted-foreground); font-size: 14px; }
+  .ui-minitrack { position: relative; height: 24px; border-radius: 6px; background: repeating-linear-gradient(90deg, var(--ui-muted) 0 1px, transparent 1px 12.5%), var(--ui-canvas); border: 1px solid var(--ui-border); }
+  .ui-minitrack i { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: linear-gradient(180deg, #5e8c51, var(--ui-hue-sauge)); }
+  .ui-minitrack-axis { display: flex; justify-content: space-between; font: 500 11px/16px var(--font-ui-mono); color: var(--ui-muted-foreground); margin-top: 2px; }
+  .ui-cat { display: grid; grid-template-columns: 32px 1fr 44px; gap: 8px 8px; align-items: start; padding: 12px 0; border-top: 1px solid var(--ui-border); }
+  .ui-cat:first-child { border-top: 0; }
+  .ui-cat-fields { display: grid; gap: 8px; }
+  .ui-cat-meta { grid-column: 2 / 4; font-size: 13px; color: var(--ui-muted-foreground); margin-top: -2px; }
+  .ui-cat .ui-icon-btn[aria-disabled="true"] { opacity: .35; }
+  .ui-inline-note { grid-column: 2 / 4; display: flex; gap: 8px; padding: 10px 12px; border-radius: var(--ui-radius-md); background: var(--ui-warning-subtle); color: #7a2e0e; font-size: 13px; line-height: 18px; }
+  .ui-inline-note svg { flex: none; width: 16px; height: 16px; color: var(--ui-warning); margin-top: 1px; }
+  .ui-suppgroup { border-top: 1px solid var(--ui-border); }
+  .ui-suppgroup:first-child { border-top: 0; }
+  .ui-suppgroup-row { display: grid; grid-template-columns: 32px 1fr 104px 44px; gap: 8px; align-items: center; padding: 10px 12px 10px 4px; }
+  .ui-suppgroup-toggle { grid-column: 2 / 5; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 8px 0 0; border: 0; background: none; font: 400 14px/20px var(--font-ui); color: var(--ui-muted-foreground); text-align: left; }
+  .ui-suppgroup-toggle svg { width: 16px; height: 16px; flex: none; color: var(--ui-foreground); }
+  .ui-suppgroup-toggle b { font-weight: 500; color: var(--ui-foreground); white-space: nowrap; flex: none; }
+  .ui-suppgroup-toggle span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ui-suppgroup-toggle.is-open svg { transform: rotate(180deg); }
+  .ui-suppgroup-items { padding: 0 12px 14px 40px; }
+  .ui-suppgroup-items .ui-itemlist { margin: 0; }
+  .ui-suppgroup-none { grid-column: 2 / 5; font-size: 13px; color: var(--ui-muted-foreground); padding: 0 0 2px; }
+  @media (min-width: 640px) { .ui-slot { grid-template-columns: 140px auto 140px 44px; justify-content: start; } .ui-cat { grid-template-columns: 32px 1fr 1fr 44px; align-items: center; } .ui-cat-fields { display: contents; } .ui-cat-meta { grid-column: 2 / 4; margin: 0; } .ui-inline-note { grid-column: 2 / 5; } .ui-suppgroup-row { grid-template-columns: 32px 1fr 120px 44px; } }
   `;
   const style = () => { const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); };
   const content = () => document.querySelector('.ui-content-narrow');
@@ -67,21 +67,21 @@
   const dialog = (special) => {
     const d = document.querySelector('.ui-dialog');
     d.innerHTML = `<h2 id="f-title">${special ? 'Jour aux horaires spéciaux' : 'Nouveau jour fermé'}</h2>
-    <div class="lx-type" role="group" aria-label="Ce jour-là"><button type="button" aria-pressed="${!special}">Fermé</button><button type="button" aria-pressed="${special}">Horaires spéciaux</button></div>
+    <div class="ui-choice" role="group" aria-label="Ce jour-là"><button type="button" aria-pressed="${!special}">Fermé</button><button type="button" aria-pressed="${special}">Horaires spéciaux</button></div>
     <div class="ui-grid-2"><label class="ui-field"><span class="ui-label">Du</span><input class="ui-input" type="date" value="${special ? '2026-12-24' : '2026-12-25'}"></label><label class="ui-field"><span class="ui-label">Au (inclus)</span><input class="ui-input" type="date" value="${special ? '2026-12-24' : '2026-12-26'}"></label></div>
-    ${special ? `<fieldset class="lx-fs"><span class="ui-label-row"><span class="ui-label">Créneaux</span><span class="ui-help">1 à 4</span></span>
-      <div class="lx-slots"><div class="lx-slot"><input class="ui-input" type="time" value="10:00" aria-label="Ouverture"><span>à</span><input class="ui-input" type="time" value="14:30" aria-label="Fermeture"><button class="ui-icon-btn" type="button" aria-label="Retirer ce créneau" aria-disabled="true" style="opacity:.35">${I.x}</button></div></div>
+    ${special ? `<fieldset class="ui-slots-fieldset"><span class="ui-label-row"><span class="ui-label">Créneaux</span><span class="ui-help">1 à 4</span></span>
+      <div class="ui-slots"><div class="ui-slot"><input class="ui-input" type="time" value="10:00" aria-label="Ouverture"><span>à</span><input class="ui-input" type="time" value="14:30" aria-label="Fermeture"><button class="ui-icon-btn" type="button" aria-label="Retirer ce créneau" aria-disabled="true" style="opacity:.35">${I.x}</button></div></div>
       <button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" style="justify-self:start">${I.plus}Ajouter un créneau</button>
-      <div aria-hidden="true"><div class="lx-mini"><i style="left:41.7%;width:18.75%"></i></div><div class="lx-mini-axis"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div></div></fieldset>` : ''}
+      <div aria-hidden="true"><div class="ui-minitrack"><i style="left:41.7%;width:18.75%"></i></div><div class="ui-minitrack-axis"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div></div></fieldset>` : ''}
     <label class="ui-field"><span class="ui-label-row"><span class="ui-label">Motif</span><span class="ui-help">Interne, jamais affiché</span></span><input class="ui-input" type="text" value="${special ? 'Réveillon' : 'Noël'}"></label>
     <div class="ui-preview"><span class="ui-preview-label">Ce jour-là, le site affichera</span><div class="ui-preview-box">${special ? '<b>Horaires exceptionnels</b> · jeu. 24 déc. : 10h – 14h30' : '<b>En congés</b> · réouverture le dimanche 27 décembre'}</div></div>
     <div class="ui-dialog-actions"><a class="ui-btn ui-btn--outline" href="#">Annuler</a><button class="ui-btn ui-btn--primary" type="button">${special ? 'Ajouter le jour' : 'Ajouter la fermeture'}</button></div>`;
   };
-  const catRow = (title, sub, n, msg) => `<div class="lx-cat"><button class="ui-handle" type="button" aria-label="Déplacer ${title}">${I.grip}</button><div class="lx-cat-fields"><input class="ui-input" type="text" value="${title}" aria-label="Titre" placeholder="Titre de la catégorie"><input class="ui-input" type="text" value="${sub}" aria-label="Surtitre" placeholder="Surtitre (facultatif)"></div><button class="ui-icon-btn" type="button" aria-label="Supprimer ${title}"${n ? ' aria-disabled="true"' : ''}>${I.trash}</button><span class="lx-cat-meta">${n === 0 ? 'Aucune pizza' : n + ' pizzas'}</span>${msg ? `<div class="lx-msg" role="status">${I.info}<span>${msg}</span></div>` : ''}</div>`;
+  const catRow = (title, sub, n, msg) => `<div class="ui-cat"><button class="ui-handle" type="button" aria-label="Déplacer ${title}">${I.grip}</button><div class="ui-cat-fields"><input class="ui-input" type="text" value="${title}" aria-label="Titre" placeholder="Titre de la catégorie"><input class="ui-input" type="text" value="${sub}" aria-label="Surtitre" placeholder="Surtitre (facultatif)"></div><button class="ui-icon-btn" type="button" aria-label="Supprimer ${title}"${n ? ' aria-disabled="true"' : ''}>${I.trash}</button><span class="ui-cat-meta">${n === 0 ? 'Aucune pizza' : n + ' pizzas'}</span>${msg ? `<div class="ui-inline-note" role="status">${I.info}<span>${msg}</span></div>` : ''}</div>`;
   const items = (arr) => `<ul class="ui-itemlist">${arr.map((v) => `<li class="ui-item"><button class="ui-handle" type="button" aria-label="Déplacer ${v}">${I.grip}</button><input class="ui-input" type="text" value="${v}" aria-label="Élément"><button class="ui-icon-btn" type="button" aria-label="Retirer ${v}">${I.x}</button></li>`).join('')}<li><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button">${I.plus}Ajouter un élément</button></li></ul>`;
-  const supp = (name, price, els, open) => `<div class="lx-supp"><div class="lx-supp-row"><button class="ui-handle" type="button" aria-label="Déplacer ${name}">${I.grip}</button><input class="ui-input" type="text" value="${name}" aria-label="Nom"><span class="ui-affix"><input class="ui-input" type="text" value="${price}" aria-label="Prix"><span class="ui-affix-text">€</span></span><button class="ui-icon-btn" type="button" aria-label="Retirer ${name}">${I.x}</button>
-    ${els.length ? `<button class="lx-supp-sum${open ? ' is-open' : ''}" type="button" aria-expanded="${open}">${I.chev}<b>${els.length} élément${els.length > 1 ? 's' : ''}</b><span>${open ? '' : els.join(', ')}</span></button>` : `<button class="lx-supp-sum" type="button" aria-expanded="false">${I.plus}<span>Ajouter des éléments (facultatif)</span></button>`}</div>
-    ${open ? `<div class="lx-supp-items">${items(els)}</div>` : ''}</div>`;
+  const supp = (name, price, els, open) => `<div class="ui-suppgroup"><div class="ui-suppgroup-row"><button class="ui-handle" type="button" aria-label="Déplacer ${name}">${I.grip}</button><input class="ui-input" type="text" value="${name}" aria-label="Nom"><span class="ui-affix"><input class="ui-input" type="text" value="${price}" aria-label="Prix"><span class="ui-affix-text">€</span></span><button class="ui-icon-btn" type="button" aria-label="Retirer ${name}">${I.x}</button>
+    ${els.length ? `<button class="ui-suppgroup-toggle${open ? ' is-open' : ''}" type="button" aria-expanded="${open}">${I.chev}<b>${els.length} élément${els.length > 1 ? 's' : ''}</b><span>${open ? '' : els.join(', ')}</span></button>` : `<button class="ui-suppgroup-toggle" type="button" aria-expanded="false">${I.plus}<span>Ajouter des éléments (facultatif)</span></button>`}</div>
+    ${open ? `<div class="ui-suppgroup-items">${items(els)}</div>` : ''}</div>`;
   window.MOCK = {
     style, killOverlays,
     closuresList() { style(); killOverlays(); nav('Fermetures et jours spéciaux'); closuresList(); },
@@ -118,6 +118,50 @@
       ${supp('Burrata', '4,00', [], false)}
       </div><div style="padding:8px 12px 12px"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button">${I.plus}Ajouter un supplément</button></div></section>`;
     },
+
+    closuresSpecialTwo() { style(); nav('Fermetures et jours spéciaux'); closuresList(); dialog(true);
+      const sl = document.querySelector('.ui-slots'); const first = sl.querySelector('.ui-slot');
+      first.querySelectorAll('input')[0].value = '12:00'; first.querySelectorAll('input')[1].value = '14:00';
+      first.querySelector('.ui-icon-btn').removeAttribute('aria-disabled'); first.querySelector('.ui-icon-btn').style.opacity = '';
+      const two = first.cloneNode(true); two.querySelectorAll('input')[0].value = '18:00'; two.querySelectorAll('input')[1].value = '22:00'; sl.appendChild(two);
+      document.querySelector('.ui-minitrack').innerHTML = '<i style="left:50%;width:8.33%"></i><i style="left:75%;width:16.67%"></i>';
+      document.querySelector('.ui-preview-box').innerHTML = '<b>Horaires exceptionnels</b> · jeu. 24 déc. : 12h – 14h · 18h – 22h'; },
+    closuresSpecialError() { this.closuresSpecialTwo();
+      const two = document.querySelectorAll('.ui-slot')[1]; two.querySelectorAll('input')[0].value = '13:30';
+      two.querySelectorAll('input').forEach((i) => i.setAttribute('aria-invalid', 'true'));
+      const e = document.createElement('span'); e.className = 'ui-error'; e.innerHTML = I.info + 'Ce créneau chevauche le précédent (12:00 – 14:00).'; two.after(e);
+      document.querySelector('.ui-minitrack').innerHTML = '<i style="left:50%;width:8.33%"></i><i style="left:56.25%;width:35.4%;background:#c8463a"></i>';
+      const a = document.createElement('div'); a.className = 'ui-alert ui-alert--destructive'; a.setAttribute('role', 'alert');
+      a.innerHTML = I.info + '<div class="ui-alert-title">1 créneau à corriger.</div><div class="ui-alert-desc">Le jour spécial n’est pas enregistré.</div>';
+      document.querySelector('.ui-choice').after(a); },
+    closuresConflict() { style(); nav('Fermetures et jours spéciaux'); closuresList(); dialog(true);
+      document.querySelectorAll('.ui-grid-2 input')[0].value = '2026-12-25'; document.querySelectorAll('.ui-grid-2 input')[1].value = '2026-12-25';
+      document.querySelectorAll('.ui-grid-2 input').forEach((i) => i.setAttribute('aria-invalid', 'true'));
+      const a = document.createElement('div'); a.className = 'ui-alert ui-alert--destructive'; a.setAttribute('role', 'alert');
+      a.innerHTML = I.info + '<div class="ui-alert-title">Ces dates chevauchent une fermeture.</div><div class="ui-alert-desc">Du ven. 25 au sam. 26 décembre est déjà fermé. Modifiez cette fermeture, ou choisissez d’autres dates.</div>';
+      document.querySelector('.ui-choice').after(a);
+      document.querySelector('.ui-preview').remove(); },
+    closuresEmpty() { style(); killOverlays(); nav('Fermetures et jours spéciaux'); closuresList();
+      document.querySelectorAll('.ui-list').forEach((l) => l.remove());
+      const e = document.createElement('div'); e.className = 'ui-empty';
+      e.innerHTML = '<span class="ui-empty-icon">' + I.clock + '</span><h2 style="margin:0;font-size:16px">Aucun jour fermé ni horaire spécial à venir</h2><p style="margin:0;max-width:44ch;color:var(--ui-muted-foreground)">Ajoutez vos congés, jours fériés ou soirées aux horaires différents : le site les affichera le moment venu.</p>';
+      content().appendChild(e); },
+    categoriesNew() { this.categories(false);
+      const last = [...document.querySelectorAll('.ui-cat')].pop(); const inp = last.querySelector('input');
+      inp.value = ''; inp.setAttribute('aria-invalid', 'true'); inp.placeholder = 'Titre de la catégorie';
+      const e = document.createElement('span'); e.className = 'ui-error'; e.style.gridColumn = '2 / 4'; e.innerHTML = I.info + 'Saisissez le titre de la catégorie.';
+      last.querySelector('.ui-cat-meta').before(e); },
+    categoriesMax() { this.categories(false);
+      const box = document.querySelector('.ui-cat').parentElement;
+      ['Pizzas blanches|', 'Calzones|Chaussons', 'Focaccias|', 'Desserts|Pizzas sucrées'].forEach((x) => { const [t, s] = x.split('|'); box.insertAdjacentHTML('beforeend', catRow(t, s, 2)); });
+      const b = [...document.querySelectorAll('.ui-sheet-body .ui-btn')].pop(); b.setAttribute('aria-disabled', 'true'); b.style.opacity = '.5';
+      const p = document.querySelector('.ui-sheet-body .ui-help'); p.textContent = '8 catégories sur 8 : supprimez une catégorie vide pour en ajouter une autre.'; },
+    supplementsCollapsed() { this.supplements(); document.querySelectorAll('.ui-suppgroup-items').forEach((e) => e.remove());
+      const t = document.querySelectorAll('.ui-suppgroup-toggle')[1]; t.classList.remove('is-open'); t.setAttribute('aria-expanded', 'false'); t.querySelector('span').textContent = 'champignons, olives taggiasche, pommes de terre cuisinées, tomates séchées'; },
+    supplementsAdd() { this.supplements();
+      const li = document.querySelector('.ui-suppgroup-items .ui-itemlist li:last-child');
+      li.insertAdjacentHTML('beforebegin', `<li class="ui-item"><button class="ui-handle" type="button" aria-label="Déplacer">${I.grip}</button><input class="ui-input" type="text" value="" placeholder="Élément" aria-label="Élément 5" style="border-color:var(--ui-ring);outline:2px solid var(--ui-ring);outline-offset:2px"><button class="ui-icon-btn" type="button" aria-label="Retirer">${I.x}</button></li>`);
+      document.querySelector('.ui-main').insertAdjacentHTML('beforeend', '<div class="ui-savebar" role="region" aria-label="Modifications"><span>Modifications non enregistrées</span><a class="ui-btn ui-btn--ghost ui-btn--sm" href="#">Annuler</a><button class="ui-btn ui-btn--primary ui-btn--sm" type="button">Enregistrer</button></div>'); },
     // Site public : encadré « Horaires exceptionnels » sous le tableau des horaires
     publicBox(variant) {
       const h = document.querySelector('#contact.hours, .hours'); if (!h) return 'pas de bloc horaires';

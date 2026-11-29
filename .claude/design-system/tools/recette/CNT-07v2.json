@@ -1,0 +1,45 @@
+{
+  "code": "CNT-07v2",
+  "title": "Suppléments v2",
+  "base_url": "http://127.0.0.1:8790",
+  "usage": "python3 tools/recette.py tools/recette/CNT-07v2.json --out <dossier> --largeurs 390,1280",
+  "notes": [
+    "Données : Œuf, Légumes (4), Fromages (5), Viandes (6), Burrata.",
+    "Images de référence : captures des maquettes construites dans les vrais écrans (planche validée le 29/11/2026)."
+  ],
+  "states": [
+    {
+      "id": "A",
+      "label": "Tous repliés",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/supplements/liste",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT07v2-A-replies-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT07v2-A-replies-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "B",
+      "label": "Légumes déplié",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/supplements/deplie",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT07v2-B-deplie-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT07v2-B-deplie-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "C",
+      "label": "Ajout d’un élément",
+      "how": "Mode démonstration (route à fournir par le dev).",
+      "demo": "/admin/_recette/supplements/ajout-element",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT07v2-C-ajout-element-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT07v2-C-ajout-element-1280.webp"
+      },
+      "hauteur": {}
+    }
+  ]
+}
