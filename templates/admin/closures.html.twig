@@ -1,11 +1,13 @@
 {#
-    CNT-04 Fermetures exceptionnelles (.claude/design-system/dashboard/contenus/CNT-04-fermetures-v1.*).
-    Variables : upcoming, past, ongoing ; form (petite fenêtre d'ajout ou de
-    modification), error, invalid ; delete (confirmation) ; preview.
+    CNT-04 v2 Fermetures et jours spéciaux (.claude/design-system/dashboard/lot3/CNT-04-fermetures-jours-speciaux-v2.specs.md).
+    Variables : upcoming, past (lignes : kind closed|special), ongoing ;
+    form (id, origin, kind, from, until, reason, slots), error, errorDesc,
+    invalid (from|until|dates|reason), slotErrors, hidePreview, preview,
+    track ; delete (id, kind, period) ; maxSlots.
 #}
 {% extends 'admin/_app.html.twig' %}
 
-{% block title 'Fermetures exceptionnelles' %}
+{% block title 'Fermetures et jours spéciaux' %}
 
 {% set current = 'closures' %}
 
@@ -15,14 +17,16 @@
 {% set pen = '<path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path>' %}
 {% set bin = '<path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path>' %}
 {% set check = '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>' %}
+{% set cross = '<path d="M18 6 6 18M6 6l12 12"></path>' %}
+{% set clock = '<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>' %}
 
 <div class="ui-content-narrow" data-page="closures">
 <div class="ui-page-head" data-hue="p">
     <div>
-        <h1><span class="ui-page-icon" aria-hidden="true">{{ svg(icons.closures) }}</span>Fermetures exceptionnelles</h1>
-        <p>Congés, jours fériés, imprévus : pendant une fermeture, le site affiche « En congés » et la date de réouverture.</p>
+        <h1><span class="ui-page-icon" aria-hidden="true">{{ svg(icons.closures) }}</span>Fermetures et jours spéciaux</h1>
+        <p>Jours fermés (congés, jours fériés) ou jours aux horaires différents : le site les affiche à la place des horaires habituels.</p>
     </div>
-    <a class="ui-btn ui-btn--primary" href="{{ path('admin_closure_new') }}">{{ svg(plus) }}Ajouter une fermeture</a>
+    <a class="ui-btn ui-btn--primary" href="{{ path('admin_closure_new') }}">{{ svg(plus) }}Ajouter un jour</a>
 </div>
 
 {% if ongoing %}
@@ -31,37 +35,39 @@
 
 {% macro row(c, pen, bin) %}
     {% from 'admin/_app.html.twig' import svg %}
-    <div class="ui-daterow{% if c.past %} is-past{% endif %}" data-closure="{{ c.id }}">
+    {% set special = c.kind == 'special' %}
+    <div class="ui-daterow{% if c.past %} is-past{% endif %}" data-closure="{{ c.id }}" data-kind="{{ c.kind }}">
         <span class="ui-datebox"><b>{{ c.day }}</b><span>{{ c.month }}</span></span>
         <span class="ui-daterow-main">
-            <span class="ui-daterow-title">{{ c.title }}{% if c.ongoing %}<span class="ui-badge ui-badge--warning">En cours</span>{% endif %}</span>
+            <span class="ui-daterow-title">{{ c.title }}
+                {%- if special %}<span class="ui-kind ui-kind--special">Horaires spéciaux</span>{% else %}<span class="ui-kind ui-kind--closed">Fermé</span>{% endif -%}
+                {%- if c.ongoing %}<span class="ui-badge ui-badge--warning">En cours</span>{% endif -%}
+            </span>
             <span class="ui-daterow-desc">{{ c.desc }}</span>
         </span>
         <span class="ui-daterow-actions">
-            <a class="ui-icon-btn" href="{{ path('admin_closure_edit', {id: c.id}) }}" aria-label="Modifier {{ c.title }}">{{ svg(pen) }}</a>
-            <a class="ui-icon-btn" href="{{ path('admin_closure_delete_confirm', {id: c.id}) }}" aria-label="Supprimer {{ c.title }}">{{ svg(bin) }}</a>
+            <a class="ui-icon-btn" href="{{ path(special ? 'admin_special_day_edit' : 'admin_closure_edit', {id: c.id}) }}" aria-label="Modifier {{ c.title }}">{{ svg(pen) }}</a>
+            <a class="ui-icon-btn" href="{{ path(special ? 'admin_special_day_delete_confirm' : 'admin_closure_delete_confirm', {id: c.id}) }}" aria-label="Supprimer {{ c.title }}">{{ svg(bin) }}</a>
         </span>
     </div>
 {% endmacro %}
 {% from _self import row %}
 
 {% if upcoming is empty and past is empty %}
-    <section class="ui-list">
-        <div class="ui-empty">
-            <span class="ui-empty-icon">{{ svg(icons.closures) }}</span>
-            <h3>Aucune fermeture prévue</h3>
-            <p>Le site suit les horaires habituels. Ajoutez vos congés à l’avance : ils s’afficheront automatiquement le moment venu.</p>
-            <a class="ui-btn ui-btn--outline" href="{{ path('admin_closure_new') }}">{{ svg(plus) }}Ajouter une fermeture</a>
-        </div>
-    </section>
+    <div class="ui-empty">
+        <span class="ui-empty-icon">{{ svg(clock) }}</span>
+        <h2 class="ui-empty-title">Aucun jour fermé ni horaire spécial à venir</h2>
+        <p>Ajoutez vos congés, jours fériés ou soirées aux horaires différents : le site les affichera le moment venu.</p>
+        <a class="ui-btn ui-btn--outline" href="{{ path('admin_closure_new') }}">{{ svg(plus) }}Ajouter un jour</a>
+    </div>
 {% else %}
     <section class="ui-list" aria-labelledby="h-upcoming">
         <div class="ui-list-head"><h2 id="h-upcoming">À venir</h2><span>{{ upcoming|length }}</span></div>
-        {% for c in upcoming %}{{ row(c, pen, bin) }}{% else %}<p class="ui-help ui-list-none">Aucune fermeture à venir.</p>{% endfor %}
+        {% for c in upcoming %}{{ row(c, pen, bin) }}{% else %}<p class="ui-help ui-list-none">Aucun jour à venir.</p>{% endfor %}
     </section>
     {% if past is not empty %}
         <section class="ui-list" aria-labelledby="h-past">
-            <div class="ui-list-head"><h2 id="h-past">Passées</h2><span>{{ past|length }} · effacées 30 jours après la fin</span></div>
+            <div class="ui-list-head"><h2 id="h-past">Passés</h2><span>{{ past|length }} · effacés 30 jours après la fin</span></div>
             {% for c in past %}{{ row(c, pen, bin) }}{% endfor %}
         </section>
     {% endif %}
@@ -69,39 +75,74 @@
 </div>
 
 {% if form is defined %}
+    {% set special = form.kind == 'special' %}
+    {% set editing = form.id is not null %}
+    {% set titles = {closed: editing ? 'Modifier le jour fermé' : 'Nouveau jour fermé', special: editing ? 'Modifier le jour aux horaires spéciaux' : 'Jour aux horaires spéciaux'} %}
+    {% set submits = {closed: editing ? 'Enregistrer' : 'Ajouter la fermeture', special: editing ? 'Enregistrer' : 'Ajouter le jour'} %}
+    {% set inv = invalid ?? '' %}
+    {% set editRoute = form.origin == 'special' ? 'admin_special_day_edit' : 'admin_closure_edit' %}
     <a class="ui-overlay ui-overlay--dialog" href="{{ path('admin_closures') }}" aria-label="Fermer" tabindex="-1"></a>
-    <form class="ui-dialog ui-dialog--form" role="dialog" aria-modal="true" aria-labelledby="f-title" method="post" action="{{ path('admin_closure_save') }}" data-dialog data-closure-form data-preview-url="{{ path('admin_closure_preview') }}" novalidate>
-        <h2 id="f-title">{{ form.id ? 'Modifier la fermeture' : 'Nouvelle fermeture' }}</h2>
+    <form class="ui-dialog ui-dialog--form" role="dialog" aria-modal="true" aria-labelledby="f-title" method="post" action="{{ path('admin_closure_save') }}" data-dialog data-closure-form data-preview-url="{{ path('admin_closure_preview') }}" data-titles="{{ titles|json_encode }}" data-submits="{{ submits|json_encode }}" novalidate>
+        <h2 id="f-title" data-closure-title>{{ titles[form.kind] }}</h2>
+        <div class="ui-choice" role="group" aria-label="Ce jour-là">
+            {%- for kind, label in {closed: 'Fermé', special: 'Horaires spéciaux'} %}
+                <a role="button" href="{{ editing ? path(editRoute, {id: form.id, type: kind == 'special' ? 'special' : 'ferme'}) : path('admin_closure_new', {type: kind == 'special' ? 'special' : 'ferme'}) }}" aria-pressed="{{ form.kind == kind ? 'true' : 'false' }}" data-kind-choice="{{ kind }}">{{ label }}</a>
+            {%- endfor %}
+        </div>
         {% if error is defined %}
             <div class="ui-alert ui-alert--destructive" role="alert" id="f-error" data-error="closure">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">{{ error }}</div>{% if errorDesc is defined %}<div class="ui-alert-desc">{{ errorDesc }}</div>{% endif %}</div>
         {% endif %}
         <div class="ui-grid-2">
-            <label class="ui-field" for="du"><span class="ui-label">Du</span><input class="ui-input" id="du" name="from" type="date" value="{{ form.from }}" required autofocus{% if (invalid ?? '') == 'from' %} aria-invalid="true" aria-describedby="f-error"{% endif %}></label>
-            <label class="ui-field" for="au"><span class="ui-label">Au (inclus)</span><input class="ui-input" id="au" name="until" type="date" value="{{ form.until }}" required{% if (invalid ?? '') == 'until' %} aria-invalid="true" aria-describedby="f-error"{% endif %}></label>
+            <label class="ui-field" for="du"><span class="ui-label">Du</span><input class="ui-input" id="du" name="from" type="date" value="{{ form.from }}" required{% if not error is defined %} autofocus{% endif %}{% if inv in ['from', 'dates'] %} aria-invalid="true" aria-describedby="f-error"{% endif %}></label>
+            <label class="ui-field" for="au"><span class="ui-label">Au (inclus)</span><input class="ui-input" id="au" name="until" type="date" value="{{ form.until }}" required{% if inv in ['until', 'dates'] %} aria-invalid="true" aria-describedby="f-error"{% endif %}></label>
         </div>
-        <label class="ui-field" for="motif">
+        <fieldset class="ui-slots-fieldset" data-slots-fieldset{% if not special %} hidden disabled{% endif %}>
+            <span class="ui-label-row"><legend class="ui-label">Créneaux</legend><span class="ui-help">1 à {{ maxSlots }}</span></span>
+            <div class="ui-slots" data-slots>
+                {% for i in 0..(maxSlots - 1) %}
+                    {% set slot = form.slots[i] ?? null %}
+                    {% set err = (slotErrors ?? {})[i] ?? null %}
+                    <div class="ui-slot" data-slot{% if not slot %} hidden{% endif %}>
+                        <input class="ui-input" type="time" step="900" name="slots[{{ i }}][from]" value="{{ slot[0] ?? '' }}" aria-label="Créneau {{ i + 1 }}, ouverture"{% if err %} aria-invalid="true" aria-describedby="slot-{{ i }}-err"{% endif %} data-slot-from>
+                        <span>à</span>
+                        <input class="ui-input" type="time" step="900" name="slots[{{ i }}][to]" value="{{ slot[1] ?? '' }}" aria-label="Créneau {{ i + 1 }}, fermeture"{% if err %} aria-invalid="true" aria-describedby="slot-{{ i }}-err"{% endif %} data-slot-to>
+                        <button class="ui-icon-btn" type="button" aria-label="Retirer ce créneau" data-slot-remove hidden>{{ svg(cross) }}</button>
+                    </div>
+                    {% if err %}<span class="ui-error" id="slot-{{ i }}-err">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{{ err }}</span>{% endif %}
+                {% endfor %}
+            </div>
+            <button class="ui-btn ui-btn--ghost ui-btn--sm ui-slot-add" type="button" data-slot-add hidden>{{ svg(plus) }}Ajouter un créneau</button>
+            <div aria-hidden="true">
+                <div class="ui-minitrack" data-minitrack>{% for b in track %}<i style="left: {{ b.left }}%; width: {{ b.width }}%;{% if b.error %} background: var(--ui-destructive);{% endif %}"></i>{% endfor %}</div>
+                <div class="ui-minitrack-axis"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div>
+            </div>
+        </fieldset>
+        <label class="ui-field" for="motif" data-reason-field data-special-reason="{{ specialReason ? '1' : '0' }}"{% if special and not specialReason %} hidden{% endif %}>
             <span class="ui-label-row"><span class="ui-label">Motif</span><span class="ui-help">Interne, jamais affiché</span></span>
-            <input class="ui-input" id="motif" name="reason" type="text" value="{{ form.reason }}" maxlength="{{ constant('App\\Opening\\Domain\\Closure::REASON_MAX_LENGTH') }}" placeholder="Congés, jour férié, travaux…"{% if (invalid ?? '') == 'reason' %} aria-invalid="true" aria-describedby="f-error"{% endif %}>
+            <input class="ui-input" id="motif" name="reason" type="text" value="{{ form.reason }}" maxlength="{{ constant('App\\Opening\\Domain\\Closure::REASON_MAX_LENGTH') }}" placeholder="Congés, jour férié, travaux…"{% if inv == 'reason' %} aria-invalid="true" aria-describedby="f-error"{% endif %}>
         </label>
-        <div class="ui-preview"><span class="ui-preview-label">Sur le site pendant la fermeture</span><div class="ui-preview-box" data-preview aria-live="polite">{{ preview|e|replace({'En congés': '<b>En congés</b>'})|raw }}</div></div>
+        <div class="ui-preview" data-preview-block{% if hidePreview ?? false %} hidden{% endif %}><span class="ui-preview-label">Ce jour-là, le site affichera</span><div class="ui-preview-box" data-preview aria-live="polite">{{ preview|e|replace({'En congés': '<b>En congés</b>', 'Horaires exceptionnels': '<b>Horaires exceptionnels</b>'})|raw }}</div></div>
         <input type="hidden" name="id" value="{{ form.id }}">
+        <input type="hidden" name="origin" value="{{ form.origin }}">
+        <input type="hidden" name="kind" value="{{ form.kind }}" data-kind>
         <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
         <div class="ui-dialog-actions">
             <a class="ui-btn ui-btn--outline" href="{{ path('admin_closures') }}" data-dialog-close>Annuler</a>
-            <button class="ui-btn ui-btn--primary" type="submit">{{ form.id ? 'Enregistrer' : 'Ajouter la fermeture' }}</button>
+            <button class="ui-btn ui-btn--primary" type="submit" data-closure-submit>{{ submits[form.kind] }}</button>
         </div>
     </form>
 {% endif %}
 
 {% if delete is defined %}
+    {% set special = delete.kind == 'special' %}
     <a class="ui-overlay ui-overlay--dialog" href="{{ path('admin_closures') }}" aria-label="Fermer" tabindex="-1"></a>
-    <form class="ui-dialog" role="alertdialog" aria-modal="true" aria-labelledby="d-title" aria-describedby="d-desc" method="post" action="{{ path('admin_closure_delete', {id: delete.id}) }}" data-dialog>
-        <h2 id="d-title">Supprimer la fermeture {{ delete.period }} ?</h2>
+    <form class="ui-dialog" role="alertdialog" aria-modal="true" aria-labelledby="d-title" aria-describedby="d-desc" method="post" action="{{ path(special ? 'admin_special_day_delete' : 'admin_closure_delete', {id: delete.id}) }}" data-dialog>
+        <h2 id="d-title">Supprimer {{ special ? 'le jour spécial' : 'la fermeture' }} {{ delete.period }} ?</h2>
         <p id="d-desc">Le site affichera les horaires habituels ces jours-là.</p>
         <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
         <div class="ui-dialog-actions">
             <a class="ui-btn ui-btn--outline" href="{{ path('admin_closures') }}" data-dialog-close autofocus>Annuler</a>
-            <button class="ui-btn ui-btn--destructive" type="submit">Supprimer la fermeture</button>
+            <button class="ui-btn ui-btn--destructive" type="submit">Supprimer {{ special ? 'le jour' : 'la fermeture' }}</button>
         </div>
     </form>
 {% endif %}

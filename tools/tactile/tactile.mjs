@@ -120,6 +120,22 @@ await tap(`${sel} [data-supp-toggle]`);
 check(await evaluate(`document.querySelector('${sel} [data-supp-toggle] b').textContent === '5 éléments' && document.querySelector('${sel} [data-supp-toggle] span').textContent.endsWith('artichauts')`), 'Suppléments : replié, le résumé dit « 5 éléments … artichauts »');
 check(await evaluate(`!document.querySelector('[data-savebar-bar]').hidden`), 'Suppléments : la barre d’enregistrement apparaît');
 
+// 8. Fermetures et jours spéciaux : choix du type au doigt, créneaux, frise.
+await open('/admin/_recette/fermetures/ajout');
+const dates = await evaluate(`[document.querySelector('#du').value, document.querySelector('#au').value].join(' → ')`);
+await tap('[data-kind-choice="special"]');
+const state = await evaluate(`[document.querySelector('input[name=kind]').value, document.querySelector('[data-slots-fieldset]').hidden, document.querySelector('[data-closure-title]').textContent].join(' | ')`);
+check(state === 'special | false | Jour aux horaires spéciaux', `Jours : « Horaires spéciaux » bascule la fenêtre (${state})`);
+check(await evaluate(`[document.querySelector('#du').value, document.querySelector('#au').value].join(' → ')`) === dates, `Jours : les dates sont gardées (${dates})`);
+check(await evaluate(`document.querySelector('[data-closure-submit]').textContent === 'Ajouter le jour'`), 'Jours : le bouton devient « Ajouter le jour »');
+await tap('[data-slot-add]');
+check(await evaluate(`document.querySelectorAll('[data-slot]:not([hidden])').length === 2 && document.querySelectorAll('[data-minitrack] i').length === 2`), 'Jours : « Ajouter un créneau » ajoute une ligne et un bloc à la frise');
+await evaluate(`[...document.querySelectorAll('[data-slot]')].filter((s) => !s.hidden).at(-1).querySelector('[data-slot-remove]').id = 'retirer-dernier'`);
+await tap('#retirer-dernier');
+check(await evaluate(`document.querySelectorAll('[data-slot]:not([hidden])').length === 1 && document.querySelector('[data-slot]:not([hidden]) [data-slot-remove]').getAttribute('aria-disabled') === 'true'`), 'Jours : retirer un créneau ; le dernier « Retirer » est désactivé');
+await tap('[data-kind-choice="closed"]');
+check(await evaluate(`document.querySelector('[data-slots-fieldset]').hidden && document.querySelector('[data-slots-fieldset]').disabled`), 'Jours : retour à « Fermé », créneaux masqués et non envoyés');
+
 ws.close();
 await new Promise((r) => { chrome.once('exit', r); chrome.kill(); });
 try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* profil temporaire : le système le videra */ }
