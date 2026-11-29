@@ -22,7 +22,15 @@ class SupplementEntity
         public int $priceCents,
         #[ORM\Column]
         public int $position,
-        #[ORM\Column(length: 200, nullable: true)]
+        /** @var list<string> éléments de la catégorie de prix */
+        #[ORM\Column(type: Types::JSON, options: ['default' => '[]'])]
+        public array $items = [],
+        /**
+         * Ancien texte libre, gardé à jour (éléments joints par « · ») pour qu'un
+         * retour à la version précédente du code reste sans casse ; à supprimer
+         * dans une migration ultérieure.
+         */
+        #[ORM\Column(length: 1000, nullable: true)]
         public ?string $detail = null,
         /** Enregistrement de la liste depuis le dashboard (null : reprise initiale). */
         #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]

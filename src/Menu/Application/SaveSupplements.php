@@ -35,7 +35,7 @@ final readonly class SaveSupplements
         $parsed = [];
         $names = [];
         foreach (array_values($lines) as $line) {
-            $supplement = new SupplementLine($line->name, $line->priceCents, $line->detail);
+            $supplement = new SupplementLine($line->name, $line->priceCents, $line->items);
             $key = mb_strtolower($supplement->name);
             if (isset($names[$key])) {
                 throw new SupplementsRejected(sprintf('« %s » figure deux fois dans la liste.', $supplement->name));

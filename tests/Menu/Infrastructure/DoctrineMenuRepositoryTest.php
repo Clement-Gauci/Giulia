@@ -86,6 +86,7 @@ final class DoctrineMenuRepositoryTest extends DatabaseTestCase
 
         self::assertSame(['Œuf', 'Légumes', 'Fromages', 'Viandes', 'Burrata'], array_map(static fn ($s) => $s->name(), $supplements));
         self::assertSame('4,00', $supplements[4]->price()->amount());
-        self::assertNull($supplements[0]->detail());
+        self::assertSame([], $supplements[0]->items());
+        self::assertSame(['champignons', 'olives taggiasche', 'pommes de terre cuisinées', 'tomates séchées'], $supplements[1]->items());
     }
 }

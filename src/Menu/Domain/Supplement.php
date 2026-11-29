@@ -10,10 +10,12 @@ final readonly class Supplement
     public function __construct(
         private string $name,
         private Money $price,
-        private ?string $detail = null,
+        /** @var list<string> */
+        private array $items = [],
     ) {}
 
     public function name(): string { return $this->name; }
     public function price(): Money { return $this->price; }
-    public function detail(): ?string { return $this->detail; }
+    /** @return list<string> */
+    public function items(): array { return $this->items; }
 }

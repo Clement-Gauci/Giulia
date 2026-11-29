@@ -30,7 +30,7 @@ final class SupplementsController extends AbstractController
     public function edit(): Response
     {
         $rows = array_map(static fn (SupplementLine $l) => [
-            'name' => $l->name, 'price' => Money::fromCents($l->priceCents)->amount(), 'detail' => (string) $l->detail,
+            'name' => $l->name, 'price' => Money::fromCents($l->priceCents)->amount(), 'detail' => implode(' · ', $l->items), // écran CNT-07 : texte « a · b » en attendant la saisie en liste
         ], $this->store->lines());
 
         return $this->page($rows);
@@ -61,7 +61,8 @@ final class SupplementsController extends AbstractController
                 $errors[$i]['price'] = 'Saisissez un prix, par exemple 2,50.';
             }
             if (!isset($errors[$i])) {
-                $lines[] = new SupplementInput($row['name'], $cents, $row['detail']);
+                $items = array_values(array_filter(array_map('trim', explode('·', $row['detail'])), static fn (string $s): bool => $s !== ''));
+                $lines[] = new SupplementInput($row['name'], $cents, $items);
             }
         }
         $general = null;
