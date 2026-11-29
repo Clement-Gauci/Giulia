@@ -23,7 +23,39 @@ final class Snapshot
         $html = str_replace('© ' . date('Y') . ' ', '© ANNEE ', $html);
         $html = preg_replace('#<div id="sfwdt.*$#s', '', $html);
 
-        return $html;
+        return self::sortImportmap($html);
+    }
+
+    /**
+     * L'ordre des entrées de l'importmap et des <link rel="modulepreload">
+     * dépend de l'ordre de lecture des fichiers d'assets/vendor (copié ou
+     * installé) : sans effet pour le navigateur (l'importmap est un objet ; le
+     * préchargement ne change que l'ordre des téléchargements). On les trie,
+     * et eux seuls, pour que l'instantané n'en dépende pas.
+     */
+    public static function sortImportmap(string $html): string
+    {
+        $html = preg_replace_callback(
+            '#(<script type="importmap"[^>]*>\s*\{\s*"imports": \{\n)(.*?)(\n\s*\})#s',
+            static function (array $m): string {
+                $lines = array_map(static fn (string $l): string => rtrim($l, ','), explode("\n", $m[2]));
+                sort($lines, SORT_STRING);
+
+                return $m[1] . implode(",\n", $lines) . $m[3];
+            },
+            $html,
+        );
+
+        return preg_replace_callback(
+            '#(?:^[ \t]*<link rel="modulepreload"[^>]*>\n)+#m',
+            static function (array $m): string {
+                $lines = explode("\n", rtrim($m[0], "\n"));
+                sort($lines, SORT_STRING);
+
+                return implode("\n", $lines) . "\n";
+            },
+            $html,
+        );
     }
 
     /** Compare à l'instantané ; GOLDEN_MASTER_UPDATE=1 le réécrit (rendu voulu et validé seulement). */
