@@ -1131,11 +1131,6 @@ if (linksForm) {
     refresh();
 }
 
-// Toasts : ils disparaissent seuls.
-for (const el of document.querySelectorAll('[data-toast]')) {
-    setTimeout(() => el.remove(), 6000);
-}
-
 // Carte PDF (CNT-06) : envoi dès le choix du fichier (ou le dépôt), avec barre
 // de progression et « Annuler ». Sans JavaScript, le bouton « Envoyer » suffit.
 for (const form of document.querySelectorAll('[data-pdf-form]')) {
@@ -1173,4 +1168,9 @@ for (const form of document.querySelectorAll('[data-pdf-form]')) {
     zone.addEventListener('dragover', (event) => { event.preventDefault(); zone.classList.add('is-over'); });
     zone.addEventListener('dragleave', () => zone.classList.remove('is-over'));
     zone.addEventListener('drop', (event) => { event.preventDefault(); zone.classList.remove('is-over'); send(event.dataTransfer.files[0]); });
+}
+
+// Toasts : ils disparaissent seuls.
+for (const el of document.querySelectorAll('[data-toast]')) {
+    setTimeout(() => el.remove(), 6000);
 }
