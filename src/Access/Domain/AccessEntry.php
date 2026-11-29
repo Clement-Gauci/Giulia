@@ -8,5 +8,6 @@ final readonly class AccessEntry
         public EmailAddress $email,
         public \DateTimeImmutable $addedAt,
         public ?string $addedBy,
+        public ?\DateTimeImmutable $lastLoginAt = null,
     ) {}
 }

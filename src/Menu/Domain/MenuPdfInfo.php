@@ -9,5 +9,7 @@ final readonly class MenuPdfInfo
         public int $bytes,
         public ?\DateTimeImmutable $updatedAt,
         public ?string $updatedBy,
+        /** Nom du fichier envoyé (« menu.pdf » pour la carte d'origine). */
+        public string $name = 'menu.pdf',
     ) {}
 }

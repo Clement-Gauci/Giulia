@@ -2,6 +2,8 @@
 
 namespace App\Recette;
 
+use App\Menu\Application\ReplaceMenuPdf;
+use App\Menu\Domain\MenuPdfInfo;
 use App\Menu\Domain\PizzaStoreInterface;
 use App\Menu\Domain\Tag;
 use App\Menu\UI\PizzasView;
@@ -43,6 +45,8 @@ final class RecetteController extends AbstractController
             'annonce' => ['admin/announcement.html.twig', $this->announcement($etat)],
             'pizza-du-moment' => ['admin/special.html.twig', $this->special($etat)],
             'pizzas' => ['admin/pizzas.html.twig', $this->pizzas($etat)],
+            'acces' => ['admin/access.html.twig', $this->access($etat)],
+            'carte-pdf' => ['admin/menu_pdf.html.twig', $this->menuPdf($etat)],
             default => throw $this->createNotFoundException("Écran inconnu : $ecran"),
         };
 
@@ -275,6 +279,40 @@ final class RecetteController extends AbstractController
             'suppression' => $edit($withPhoto) + ['delete' => ['id' => $withPhoto->id, 'name' => $withPhoto->details->name]] + $base,
             'masquee' => $this->undo($this->toast($base, sprintf('%s masquée sur le site.', $first->details->name)), $first->id),
             'reordonner' => ['grabbed' => $first->id] + $base,
+            default => throw $this->createNotFoundException("État inconnu : $etat"),
+        };
+    }
+
+    /** ACC-04 : base, erreur, retrait, seul, ajoutee (états A à E). */
+    private function access(string $etat): array
+    {
+        $paris = new \DateTimeZone('Europe/Paris');
+        $me = ['email' => self::EMAIL, 'me' => true, 'lastLogin' => new \DateTimeImmutable('today 18:42', $paris)];
+        $giulia = ['email' => 'giulia@exemple.fr', 'me' => false, 'lastLogin' => new \DateTimeImmutable('2026-11-26 20:10', $paris)];
+        $base = ['members' => [$me, $giulia], 'new_email' => ''];
+
+        return match ($etat) {
+            'base' => $base,
+            'erreur' => ['new_email' => 'giulia@exemple.fr', 'error' => 'Cette adresse a déjà accès.'] + $base,
+            'retrait' => ['remove' => 'giulia@exemple.fr'] + $base,
+            'seul' => ['members' => [$me]] + $base,
+            'ajoutee' => $this->toast($base, 'nina@exemple.fr peut maintenant se connecter.'),
+            default => throw $this->createNotFoundException("État inconnu : $etat"),
+        };
+    }
+
+    /** CNT-06 : base, envoi, erreur, trop-lourd, remplacee (états A à E). */
+    private function menuPdf(string $etat): array
+    {
+        $paris = new \DateTimeZone('Europe/Paris');
+        $base = ['pdf' => new MenuPdfInfo(true, (int) (1.5 * 1048576), new \DateTimeImmutable('2026-07-22 12:00', $paris), null), 'max' => ReplaceMenuPdf::MAX_BYTES];
+
+        return match ($etat) {
+            'base' => $base,
+            'envoi' => ['uploading' => ['name' => 'carte-hiver-2026.pdf', 'status' => '2,1 Mo · envoi en cours, 64 %', 'percent' => 64]] + $base,
+            'erreur' => ['error' => ['title' => 'Ce fichier n’est pas un PDF.', 'desc' => 'carte-hiver.docx n’a pas été envoyé. Exportez la carte en PDF, puis renvoyez-la.']] + $base,
+            'trop-lourd' => ['error' => ['title' => 'Le PDF dépasse 10 Mo.', 'desc' => 'carte-hiver-2026.pdf fait 14,2 Mo. Réduisez-le (export « taille réduite ») puis renvoyez-le.']] + $base,
+            'remplacee' => $this->toast(['pdf' => new MenuPdfInfo(true, (int) (2.1 * 1048576), new \DateTimeImmutable('today 18:42', $paris), self::EMAIL, 'carte-hiver-2026.pdf')] + $base, 'Nouvelle carte en ligne.'),
             default => throw $this->createNotFoundException("État inconnu : $etat"),
         };
     }

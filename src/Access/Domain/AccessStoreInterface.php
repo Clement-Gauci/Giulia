@@ -15,4 +15,7 @@ interface AccessStoreInterface
 
     /** @return bool false si l'adresse n'était pas autorisée */
     public function revoke(EmailAddress $email): bool;
+
+    /** Note une connexion réussie (affichée « Dernière connexion … »). */
+    public function recordLogin(EmailAddress $email, \DateTimeImmutable $at): void;
 }

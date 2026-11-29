@@ -1,0 +1,66 @@
+{#
+    CNT-06 Carte PDF (.claude/design-system/dashboard/contenus/CNT-06-carte-pdf-v1.*).
+    Variables : pdf (MenuPdfInfo), max (octets), error {title, desc}.
+#}
+{% extends 'admin/_app.html.twig' %}
+
+{% block title 'Carte PDF' %}
+
+{% set current = 'pdf' %}
+
+{% block content %}
+{% from 'admin/_app.html.twig' import svg %}
+{% set eye = '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle>' %}
+{% set upload = '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m17 8-5-5-5 5"></path><path d="M12 3v12"></path>' %}
+{% set check = '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>' %}
+
+<div class="ui-content-narrow" data-page="menu-pdf">
+<div class="ui-page-head" data-hue="e">
+    <div>
+        <h1><span class="ui-page-icon" aria-hidden="true">{{ svg(icons.pdf) }}</span>Carte PDF</h1>
+        <p>Le menu à télécharger depuis le site. Le nouveau fichier remplace l’ancien à la même adresse : les liens déjà partagés restent valables.</p>
+    </div>
+</div>
+
+{% if error is defined %}
+    <div class="ui-alert ui-alert--destructive" role="alert" data-error="menu-pdf">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">{{ error.title }}</div>{% if error.desc %}<div class="ui-alert-desc">{{ error.desc }}</div>{% endif %}</div>
+{% endif %}
+
+<section class="ui-form-card" aria-labelledby="h-online">
+    <h2 id="h-online">Fichier en ligne</h2>
+    {% if pdf.exists %}
+        <div class="ui-filecard" data-pdf-online>
+            <span class="ui-fileicon">PDF</span>
+            <span class="ui-filecard-main">
+                <b>{{ pdf.name }}</b>
+                <span class="ui-help">{{ (pdf.bytes / 1048576)|number_format(1, ',') }} Mo{% if pdf.updatedAt %} · en ligne depuis {{ pdf.updatedAt|date('Y-m-d') == 'now'|date('Y-m-d') ? 'aujourd’hui, ' ~ pdf.updatedAt|date('H:i') : 'le ' ~ pdf.updatedAt|date('d/m/Y') }}{% endif %}</span>
+            </span>
+            <span class="ui-filecard-actions"><a class="ui-btn ui-btn--outline ui-btn--sm" href="/menu.pdf{% if pdf.updatedAt %}?v={{ pdf.updatedAt|date('U') }}{% endif %}" target="_blank" rel="noopener">{{ svg(eye) }}Voir</a></span>
+        </div>
+    {% else %}
+        <p class="ui-help">Aucune carte en ligne pour le moment.</p>
+    {% endif %}
+</section>
+
+<section class="ui-form-card" aria-labelledby="h-replace">
+    <h2 id="h-replace">Remplacer la carte</h2>
+    <form method="post" action="{{ path('admin_menu_pdf_replace') }}" enctype="multipart/form-data" data-pdf-form data-pdf-max="{{ max }}">
+        <input class="ui-file-input" id="pdf" name="pdf" type="file" accept="application/pdf,.pdf" aria-describedby="pdf-help" required>
+        <label class="ui-dropzone" for="pdf" data-dropzone{% if uploading ?? false %} hidden{% endif %}>{{ svg(upload) }}<b>Choisir un PDF</b><span id="pdf-help">Ou glissez-le ici. PDF uniquement, 10 Mo au plus.</span></label>
+        {# `uploading` : démonstration de la recette ; en vrai, admin.js remplit cette carte. #}
+        {% set up = uploading ?? null %}
+        <div class="ui-filecard" data-pdf-progress{% if not up %} hidden{% endif %}>
+            <span class="ui-fileicon">PDF</span>
+            <span class="ui-filecard-main"><b data-pdf-name>{{ up.name ?? '' }}</b><span class="ui-help" data-pdf-status>{{ up.status ?? '' }}</span><div class="ui-progress" role="progressbar" aria-valuenow="{{ up.percent ?? 0 }}" aria-valuemin="0" aria-valuemax="100" aria-label="Envoi"><span style="width: {{ up.percent ?? 0 }}%;"></span></div></span>
+            <span class="ui-filecard-actions"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-pdf-cancel>Annuler</button></span>
+        </div>
+        <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+        <button class="ui-btn ui-btn--primary" type="submit" data-pdf-submit>{{ svg(upload) }}Envoyer la carte</button>
+    </form>
+</section>
+</div>
+
+{% for message in app.flashes('toast') %}
+    <div class="ui-toast" role="status" data-toast>{{ svg(check) }}<span>{{ message }}</span></div>
+{% endfor %}
+{% endblock %}

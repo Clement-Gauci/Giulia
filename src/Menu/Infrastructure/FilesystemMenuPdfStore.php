@@ -23,10 +23,10 @@ final class FilesystemMenuPdfStore implements MenuPdfStoreInterface
         $s = $this->em->find(SiteSettingsEntity::class, SiteSettingsEntity::ID);
         $exists = is_file($this->file);
 
-        return new MenuPdfInfo($exists, $exists ? (int) filesize($this->file) : 0, $s?->menuPdfUpdatedAt, $s?->menuPdfUpdatedBy);
+        return new MenuPdfInfo($exists, $exists ? (int) filesize($this->file) : 0, $s?->menuPdfUpdatedAt ?? ($exists ? (new \DateTimeImmutable())->setTimestamp((int) filemtime($this->file)) : null), $s?->menuPdfUpdatedBy, $s?->menuPdfName ?? 'menu.pdf');
     }
 
-    public function replace(string $uploadedPath, \DateTimeImmutable $at, string $by): void
+    public function replace(string $uploadedPath, \DateTimeImmutable $at, string $by, ?string $originalName = null): void
     {
         // Copie à part puis renommage : jamais de carte à moitié écrite, même quota plein.
         $part = $this->file . '.part';
@@ -43,6 +43,7 @@ final class FilesystemMenuPdfStore implements MenuPdfStoreInterface
         if ($s !== null) {
             $s->menuPdfUpdatedAt = $at;
             $s->menuPdfUpdatedBy = $by;
+            $s->menuPdfName = $originalName;
             $this->em->flush();
         }
     }

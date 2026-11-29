@@ -84,4 +84,5 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 .ui-app .ui-crop-layer .ui-overlay--dialog, .ui-app .ui-crop-layer .ui-dialog { z-index: 50; }
 .ui-app .ui-crop-layer .ui-overlay--dialog { z-index: 49; }
 .ui-crop-layer[hidden] { display: none; }
+.ui-app [data-pdf-form] [hidden] { display: none; }
 .ui-sheet h2[tabindex="-1"]:focus, .ui-dialog h2[tabindex="-1"]:focus { outline: none; }

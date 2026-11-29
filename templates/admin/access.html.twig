@@ -1,0 +1,75 @@
+{#
+    ACC-04 Accès (.claude/design-system/dashboard/acces/ACC-04-acces-v1.*).
+    Variables : members (email, me, lastLogin), new_email (saisie ; `email` est l'adresse connectée, posée par _app), error ; remove (confirmation).
+#}
+{% extends 'admin/_app.html.twig' %}
+
+{% block title 'Accès' %}
+
+{% set current = 'access' %}
+
+{% block content %}
+{% from 'admin/_app.html.twig' import svg %}
+{% set plus = '<path d="M12 5v14M5 12h14"></path>' %}
+{% set check = '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>' %}
+{% set alone = members|length <= 1 %}
+
+<div class="ui-content-narrow" data-page="access">
+<div class="ui-page-head" data-hue="n">
+    <div>
+        <h1><span class="ui-page-icon" aria-hidden="true">{{ svg(icons.access) }}</span>Accès</h1>
+        <p>Les adresses e-mail autorisées à se connecter au dashboard. Une adresse ajoutée reçoit un code à sa première connexion, sans invitation ni mot de passe.</p>
+    </div>
+</div>
+
+<section class="ui-form-card" aria-labelledby="h-add">
+    <h2 id="h-add">Ajouter une adresse</h2>
+    <form class="ui-inline-form" method="post" action="{{ path('admin_access_add') }}" novalidate>
+        <label class="ui-field" for="new">
+            <span class="ui-label">Adresse e-mail</span>
+            <input class="ui-input" id="new" name="email" type="email" placeholder="prenom@exemple.fr" value="{{ new_email }}" autocomplete="off" required{% if error is defined %} aria-invalid="true" aria-describedby="new-err"{% endif %}>
+            {% if error is defined %}<span class="ui-error" id="new-err" role="alert" data-error="access">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{{ error }}</span>{% endif %}
+        </label>
+        <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+        <button class="ui-btn ui-btn--primary" type="submit" style="margin-top: 28px;">{{ svg(plus) }}Ajouter</button>
+    </form>
+</section>
+
+<section class="ui-list" aria-labelledby="h-members">
+    <div class="ui-list-head"><h2 id="h-members">Adresses autorisées</h2><span>{{ members|length }}</span></div>
+    {% for m in members %}
+        <div class="ui-member" data-member="{{ m.email }}">
+            <span class="ui-avatar">{{ svg(icons.user) }}</span>
+            <span class="ui-member-main">
+                <b>{{ m.email }}{% if m.me %}<span class="ui-badge">Vous</span>{% endif %}</b>
+                <span>{% if m.lastLogin %}Dernière connexion {{ m.lastLogin|date('Y-m-d') == 'now'|date('Y-m-d') ? 'aujourd’hui, ' ~ m.lastLogin|date('H:i') : 'le ' ~ m.lastLogin|date('d/m/Y') }}{% else %}Pas encore connectée{% endif %}</span>
+            </span>
+            {% if m.me or alone %}
+                <button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" disabled title="{{ m.me ? 'Vous ne pouvez pas retirer votre propre accès' : 'C’est la seule adresse autorisée' }}">Retirer</button>
+            {% else %}
+                <a class="ui-btn ui-btn--ghost ui-btn--sm" href="{{ path('admin_access_remove_confirm', {email: m.email}) }}" aria-label="Retirer l’accès de {{ m.email }}">Retirer</a>
+            {% endif %}
+        </div>
+    {% endfor %}
+</section>
+{% if alone %}<p class="ui-help">Vous êtes la seule adresse autorisée : ajoutez-en une autre avant de pouvoir retirer la vôtre.</p>{% endif %}
+<p class="ui-help">Retirer une adresse ferme aussi ses sessions ouvertes, y compris « Rester connecté ».</p>
+</div>
+
+{% if remove is defined %}
+    <a class="ui-overlay ui-overlay--dialog" href="{{ path('admin_access') }}" aria-label="Fermer" tabindex="-1"></a>
+    <form class="ui-dialog" role="alertdialog" aria-modal="true" aria-labelledby="d-title" aria-describedby="d-desc" method="post" action="{{ path('admin_access_remove', {email: remove}) }}" data-dialog>
+        <h2 id="d-title">Retirer l’accès de {{ remove }} ?</h2>
+        <p id="d-desc">Cette adresse ne pourra plus se connecter et ses sessions ouvertes sont fermées immédiatement.</p>
+        <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+        <div class="ui-dialog-actions">
+            <a class="ui-btn ui-btn--outline" href="{{ path('admin_access') }}" data-dialog-close autofocus>Annuler</a>
+            <button class="ui-btn ui-btn--destructive" type="submit">Retirer l’accès</button>
+        </div>
+    </form>
+{% endif %}
+
+{% for message in app.flashes('toast') %}
+    <div class="ui-toast" role="status" data-toast>{{ svg(check) }}<span>{{ message }}</span></div>
+{% endfor %}
+{% endblock %}

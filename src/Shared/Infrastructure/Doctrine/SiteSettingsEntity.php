@@ -75,5 +75,7 @@ class SiteSettingsEntity
         public ?\DateTimeImmutable $menuPdfUpdatedAt = null,
         #[ORM\Column(length: 254, nullable: true)]
         public ?string $menuPdfUpdatedBy = null,
+        #[ORM\Column(length: 200, nullable: true)]
+        public ?string $menuPdfName = null,
     ) {}
 }

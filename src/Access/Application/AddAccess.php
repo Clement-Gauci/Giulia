@@ -30,7 +30,7 @@ final readonly class AddAccess
         }
         foreach ($this->accesses->entries() as $entry) {
             if ($entry->email->equals($address)) {
-                throw new AccessRejected(sprintf('%s a déjà accès au dashboard.', $address->value));
+                throw new AccessRejected('Cette adresse a déjà accès.');
             }
         }
         if (count($this->accesses->entries()) >= self::MAX_ACCESSES) {
