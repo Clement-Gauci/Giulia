@@ -70,5 +70,10 @@ class SiteSettingsEntity
         public ?\DateTimeImmutable $updatedAt = null,
         #[ORM\Column(length: 254, nullable: true)]
         public ?string $updatedBy = null,
+        /** Dernier remplacement de la carte PDF depuis le dashboard. */
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+        public ?\DateTimeImmutable $menuPdfUpdatedAt = null,
+        #[ORM\Column(length: 254, nullable: true)]
+        public ?string $menuPdfUpdatedBy = null,
     ) {}
 }
