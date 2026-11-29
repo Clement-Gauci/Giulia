@@ -10,7 +10,7 @@
 
 {% block content %}
 {% from 'admin/_app.html.twig' import svg %}
-{% set eye = '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle>' %}
+{% set external = '<path d="M14 4h6v6"></path><path d="M20 4 11 13"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path>' %}
 {% set upload = '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m17 8-5-5-5 5"></path><path d="M12 3v12"></path>' %}
 {% set check = '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>' %}
 
@@ -37,7 +37,7 @@
                 <b>{{ pdf.name }}</b>
                 <span class="ui-help">{{ (pdf.bytes / 1048576)|number_format(1, ',') }} Mo{% if pdf.updatedAt %} · en ligne depuis {{ pdf.updatedAt|date('Y-m-d') == 'now'|date('Y-m-d') ? 'aujourd’hui, ' ~ pdf.updatedAt|date('H:i') : 'le ' ~ pdf.updatedAt|date('d/m/Y') }}{% endif %}</span>
             </span>
-            <span class="ui-filecard-actions"><a class="ui-btn ui-btn--outline ui-btn--sm" href="/menu.pdf{% if pdf.updatedAt %}?v={{ pdf.updatedAt|date('U') }}{% endif %}" target="_blank" rel="noopener">{{ svg(eye) }}Voir</a></span>
+            <span class="ui-filecard-actions"><a class="ui-btn ui-btn--outline ui-btn--sm" href="/menu.pdf{% if pdf.updatedAt %}?v={{ pdf.updatedAt|date('U') }}{% endif %}" target="_blank" rel="noopener">{{ svg(external) }}Voir</a></span>
         </div>
     {% else %}
         <p class="ui-help">Aucune carte en ligne pour le moment.</p>
