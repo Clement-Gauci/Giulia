@@ -13,7 +13,7 @@
       "id": "A",
       "label": "Tous les liens",
       "how": "Parcours réel possible (connecté avec --cookie).",
-      "demo": "/admin/_recette/liens/base",
+      "demo": "/admin/_recette/liens/tous",
       "path": "/admin/liens",
       "steps": []
     },
@@ -21,7 +21,7 @@
       "id": "B",
       "label": "Lien masqué sur le site",
       "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
-      "demo": "/admin/_recette/liens/lien-masque"
+      "demo": "/admin/_recette/liens/masque"
     },
     {
       "id": "C",
@@ -33,12 +33,12 @@
       "id": "D",
       "label": "Enregistrés",
       "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
-      "demo": "/admin/_recette/liens/enregistre"
+      "demo": "/admin/_recette/liens/enregistres"
     },
     {
       "id": "E",
       "label": "Plus aucun moyen de commander",
-      "demo": "/admin/_recette/liens/sans-commande",
+      "demo": "/admin/_recette/liens/plus-de-commande",
       "how": "Mode démonstration (ou désactiver commande et téléphone sans enregistrer)."
     }
   ]

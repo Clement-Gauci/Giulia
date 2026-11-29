@@ -30,6 +30,12 @@
       "demo": "/admin/_recette/carte-pdf/erreur"
     },
     {
+      "id": "E",
+      "label": "PDF de plus de 10 Mo",
+      "how": "Mode démonstration.",
+      "demo": "/admin/_recette/carte-pdf/trop-lourd"
+    },
+    {
       "id": "D",
       "label": "Carte remplacée",
       "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",

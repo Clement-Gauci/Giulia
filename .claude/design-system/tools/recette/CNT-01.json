@@ -18,18 +18,6 @@
       "steps": []
     },
     {
-      "id": "C1",
-      "label": "Chargement",
-      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
-      "demo": "/admin/_recette/pizzas/chargement"
-    },
-    {
-      "id": "C2",
-      "label": "Erreur de chargement",
-      "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
-      "demo": "/admin/_recette/pizzas/erreur"
-    },
-    {
       "id": "C3",
       "label": "Recherche sans résultat",
       "how": "Parcours réel possible (connecté avec --cookie).",
@@ -49,7 +37,7 @@
       "id": "E1",
       "label": "Modifier une pizza",
       "how": "Parcours réel possible (connecté avec --cookie).",
-      "demo": "/admin/_recette/pizzas/edition",
+      "demo": "/admin/_recette/pizzas/modifier",
       "path": "/admin/pizzas",
       "steps": [
         {
@@ -64,7 +52,7 @@
       "id": "E2",
       "label": "Nouvelle pizza, champs à corriger",
       "how": "Parcours réel possible (connecté avec --cookie).",
-      "demo": "/admin/_recette/pizzas/creation-erreurs",
+      "demo": "/admin/_recette/pizzas/nouvelle-erreurs",
       "path": "/admin/pizzas",
       "steps": [
         {
@@ -124,7 +112,10 @@
       "id": "R1",
       "label": "Réordonner",
       "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
-      "demo": "/admin/_recette/pizzas/glisser"
+      "demo": "/admin/_recette/pizzas/reordonner"
     }
+  ],
+  "notes": [
+    "C1 et C2 sans objet : la liste est rendue par le serveur avec la page (29/11)."
   ]
 }

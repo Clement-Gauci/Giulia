@@ -20,7 +20,7 @@
     {
       "id": "B",
       "label": "Prix modifié",
-      "demo": "/admin/_recette/supplements/modifiee",
+      "demo": "/admin/_recette/supplements/prix-modifie",
       "how": "Mode démonstration."
     },
     {
@@ -38,7 +38,7 @@
     {
       "id": "E",
       "label": "Enregistrés",
-      "demo": "/admin/_recette/supplements/enregistre",
+      "demo": "/admin/_recette/supplements/enregistres",
       "how": "Mode démonstration."
     }
   ]
