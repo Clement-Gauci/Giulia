@@ -49,6 +49,8 @@ services:
     App\Shared\Domain\AnnouncementStoreInterface: '@App\Shared\Infrastructure\Doctrine\DoctrineAnnouncementStore'
     App\Menu\Domain\SpecialStoreInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineSpecialRepository'
     App\Menu\Domain\PizzaStoreInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineMenuRepository'
+    App\Opening\Domain\ScheduleStoreInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineScheduleRepository'
+    App\Shared\Domain\HoursNoteStoreInterface: '@App\Shared\Infrastructure\Doctrine\DoctrineHoursNoteStore'
     App\Shared\Domain\Photo\ImageProcessorInterface: '@App\Shared\Infrastructure\Photo\GdImageProcessor'
     App\Shared\Domain\Photo\PhotoStorageInterface: '@App\Shared\Infrastructure\Photo\FilesystemPhotoStorage'
     App\Menu\Domain\MenuRepositoryInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineMenuRepository'
@@ -109,6 +111,8 @@ when@test:
         App\Menu\Application\DeletePizza: { public: true, autowire: true }
         App\Menu\Application\ReorderPizzas: { public: true, autowire: true }
         App\Menu\Application\ChangePizzaPhoto: { public: true, autowire: true }
+        App\Opening\Application\SaveWeeklySchedule: { public: true, autowire: true }
+        App\Shared\Application\SaveHoursNote: { public: true, autowire: true }
 
         # Les tests fonctionnels antidatent le jeton du formulaire pour simuler
         # un visiteur qui prend le temps de le remplir.
