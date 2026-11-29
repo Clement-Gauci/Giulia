@@ -37,7 +37,7 @@ final class DoctrineClosureStoreTest extends DatabaseTestCase
         $row = $this->em->find(ClosureEntity::class, $id);
         self::assertSame('Noël', $row->reason);
         self::assertSame('gerant@example.test', $row->updatedBy);
-        self::assertSame('2026-11-25 12:00', $row->updatedAt->format('Y-m-d H:i'));
+        self::assertSame('2026-11-25 12:00', $row->updatedAt->setTimezone(new \DateTimeZone('Europe/Paris'))->format('Y-m-d H:i'));
 
         $save(new ClosureInput($id, new \DateTimeImmutable('2026-12-24'), new \DateTimeImmutable('2026-12-27'), null), $by);
         $this->em->clear();

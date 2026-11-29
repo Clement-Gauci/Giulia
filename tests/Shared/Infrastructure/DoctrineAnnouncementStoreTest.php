@@ -46,7 +46,7 @@ final class DoctrineAnnouncementStoreTest extends DatabaseTestCase
         self::assertSame('Joyeux Noël 🎄', $row->title);
         self::assertSame('2026-12-20', $row->startsOn->format('Y-m-d'));
         self::assertSame('gerant@example.test', $row->updatedBy);
-        self::assertSame('2026-12-24 12:00', $row->updatedAt->format('Y-m-d H:i'));
+        self::assertSame('2026-12-24 12:00', $row->updatedAt->setTimezone(new \DateTimeZone('Europe/Paris'))->format('Y-m-d H:i'));
 
         $establishments = new EstablishmentRepository(self::getContainer()->getParameter('kernel.project_dir') . '/config/giulia/establishment.yaml', $this->em, $clock);
         $shown = $establishments->get()->announcement();

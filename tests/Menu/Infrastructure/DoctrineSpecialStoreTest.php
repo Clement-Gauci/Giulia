@@ -48,7 +48,7 @@ final class DoctrineSpecialStoreTest extends DatabaseTestCase
         self::assertSame('anatra', $row->photo);
         self::assertSame(['veg'], $row->tags);
         self::assertSame('gerant@example.test', $row->updatedBy);
-        self::assertSame('2026-11-25 12:00', $row->updatedAt->format('Y-m-d H:i'));
+        self::assertSame('2026-11-25 12:00', $row->updatedAt->setTimezone(new \DateTimeZone('Europe/Paris'))->format('Y-m-d H:i'));
 
         $public = $repository->current();
         self::assertSame('La Fresca', $public->name());

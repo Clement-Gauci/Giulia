@@ -4,6 +4,11 @@ doctrine:
         url: '%env(resolve:DATABASE_URL)%'
 
         profiling_collect_backtrace: '%kernel.debug%'
+
+        # Instants toujours stockés en UTC (l'horloge du site est à l'heure de
+        # Paris ; SQLite ne garde pas le fuseau). Voir UtcDateTimeImmutableType.
+        types:
+            datetime_immutable: App\Shared\Infrastructure\Doctrine\UtcDateTimeImmutableType
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore
