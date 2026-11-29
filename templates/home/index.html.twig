@@ -3,6 +3,13 @@
 {% block title %}Giulia — Pizzeria napolitaine & pizzas à emporter à Gorges (Clisson, Nantes){% endblock %}
 {% block description %}Giulia, pizzeria napolitaine à Gorges : vraies pizzas napolitaines à emporter en click & collect, tout près de Clisson et Nantes. Menu, horaires, avis et commande en ligne.{% endblock %}
 
+{# Polices du texte courant et des sous-titres de l'en-tête (DM Sans 400 et 600) :
+   chargées dès le <head> plutôt qu'après la lecture du CSS. Rendu final identique ;
+   la police de secours est remplacée plus tôt (LCP mobile −40 ms). Sur /nos-pizzas,
+   elles retardaient l'image LCP (+40 ms) : préchargement réservé à l'accueil.
+   crossorigin est obligatoire pour une police, sinon elle est téléchargée deux fois. #}
+{% block preload_fonts %}<link rel="preload" href="{{ asset('fonts/dmsans-400.woff2') }}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{{ asset('fonts/dmsans-600.woff2') }}" as="font" type="font/woff2" crossorigin>{% endblock %}
+
 {% block body %}
     {% set e = establishment() %}
     {% set status = opening_status() %}
