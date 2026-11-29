@@ -30,7 +30,7 @@
   /* accents */
   --terracotta: #d3a273;
   --terracotta-soft: #c9a27a;
-  --terracotta-link: #b3743f;
+  --terracotta-link: #925e33; /* liens du texte et anneau de focus : 5,3:1 sur #fffdf8, 4,7:1 sur la crème (#b3743f : 3,8:1) ; validé par Clément le 29/11 */
   --sand: #786851;
   --green: #5c8a49;
   --green-deep: #4a6a3f;
