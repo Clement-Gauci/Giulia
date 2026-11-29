@@ -54,7 +54,7 @@ strong { color: var(--text-mid); }
 /* ---- Badge statut (mis à jour par le contrôleur live-status) ----------- */
 .badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px 7px 11px; border-radius: var(--r-pill); font-weight: 600; font-size: 13.5px; }
 .badge--open { background: #eaf1e6; border: 1px solid #cfe0c6; color: var(--green-deep); }
-.badge--closed { background: #f0e7dc; border: 1px solid #ddcdb9; color: #8a6f57; }
+.badge--closed { background: #f0e7dc; border: 1px solid #ddcdb9; color: #7a624d; }
 .badge__dot { width: 8px; height: 8px; border-radius: 50%; }
 .badge--open .badge__dot { background: var(--green); animation: gPulse 1.8s ease-in-out infinite; }
 .badge--closed .badge__dot { background: #b98e5e; }
@@ -65,7 +65,7 @@ strong { color: var(--text-mid); }
 .footer__links a { color: var(--text-muted); }
 .footer__links a[aria-current="page"] { color: var(--text-mid); font-weight: 600; }
 .footer__sep { color: #d9cdb7; }
-.footer__copy { font-size: 12.5px; color: #a59b88; letter-spacing: .3px; }
+.footer__copy { font-size: 12.5px; color: #726957; letter-spacing: .3px; }
 /* Accès discret au dashboard : même ton que la ligne, souligné au survol seulement. */
 .footer__team { color: inherit; text-decoration: none; white-space: nowrap; }
 .footer__team:hover, .footer__team:focus-visible { text-decoration: underline; }
@@ -211,7 +211,7 @@ strong { color: var(--text-mid); }
 .legend__tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: var(--r-pill); }
 .legend__tag--veg { color: var(--green-deep); background: #eaf1e6; border: 1px solid #cfe0c6; }
 .legend__tag--spicy { color: var(--red); background: #f7e6df; border: 1px solid #ecc9bd; }
-.legend__tag--sig { color: #8a6f2f; background: #f5ecd6; border: 1px solid #e6d5a8; }
+.legend__tag--sig { color: #7f662b; background: #f5ecd6; border: 1px solid #e6d5a8; }
 .legend__ico { font-size: 11px; }
 
 .menu-cat { margin-top: 34px; }
@@ -286,7 +286,7 @@ strong { color: var(--text-mid); }
 .chip__body { min-width: 0; }
 .chip__k { display: block; font-size: 11.5px; letter-spacing: .4px; text-transform: uppercase; }
 .chip--dark .chip__k { color: #b9b1a4; }
-.chip--light .chip__k { color: #a59b88; }
+.chip--light .chip__k { color: #726957; }
 .chip__v { display: block; font-family: var(--font-title); font-weight: 700; font-size: 15.5px; }
 .chip--light .chip__v { font-size: 14px; color: var(--text-strong); overflow: hidden; text-overflow: ellipsis; }
 .ic-terra { background: var(--terracotta); }
@@ -307,7 +307,7 @@ strong { color: var(--text-mid); }
 .field__label { font-size: 12.5px; font-weight: 600; color: var(--text-soft); }
 .field__label--row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .field__opt { color: #b0a894; font-weight: 400; }
-.field__count { font-size: 12px; font-weight: 600; color: #a59b88; }
+.field__count { font-size: 12px; font-weight: 600; color: #726957; }
 .field__input { padding: 11px 13px; border-radius: 11px; border: 1px solid var(--field-border); background: var(--field-bg); font-size: 14.5px; color: var(--ink); width: 100%; box-sizing: border-box; font-family: inherit; }
 .field__input::placeholder { color: #b0a894; }
 .field__input:focus { outline: none; border-color: var(--terracotta-link); background: var(--card); }
@@ -327,7 +327,7 @@ form.is-submitting .btn-send__loading { display: inline-flex; }
    via display:none — certains bots ignorent les champs explicitement cachés. */
 .field-extra { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 
-.form-hint { margin: 11px 0 0; font-size: 12px; line-height: 1.55; color: #a59b88; text-align: center; }
+.form-hint { margin: 11px 0 0; font-size: 12px; line-height: 1.55; color: #726957; text-align: center; }
 
 .map { position: relative; height: 210px; border-radius: 14px; overflow: hidden; border: 1px solid var(--field-border); background: #e9f0f2; background-image: repeating-linear-gradient(135deg, rgba(87,134,160,.14) 0 11px, transparent 11px 22px); }
 .map__link { position: absolute; inset: 0; z-index: 1; }
@@ -349,7 +349,7 @@ form.is-submitting .btn-send__loading { display: inline-flex; }
 .legal-row__v { text-align: right; color: var(--text-strong); font-weight: 600; }
 .legal-hint { margin: 14px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--text-muted); }
 .legal-text { margin: 0; font-size: 14px; line-height: 1.65; color: var(--text-mid); }
-.legal-text a { color: var(--terracotta-link); }
+.legal-text a { color: var(--terracotta-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .legal-text strong { color: var(--text-strong); }
 .legal-med { display: flex; gap: 11px; align-items: flex-start; }
 .legal-med__title { margin: 0 0 6px; font-family: var(--font-title); font-weight: 800; font-size: 16px; letter-spacing: -.2px; color: var(--warm-strong); }
@@ -414,7 +414,7 @@ form.is-submitting .btn-send__loading { display: inline-flex; }
     font-size: 28px; animation: ckFloat 4s ease-in-out infinite; }
 .cookie-banner__eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
     font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 11px;
-    letter-spacing: 2px; text-transform: uppercase; color: #a08d72; }
+    letter-spacing: 2px; text-transform: uppercase; color: #786851; }
 .cookie-banner__eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%;
     background: #d3a273; }
 .cookie-banner__title { margin: 0; font-family: 'Bricolage Grotesque', sans-serif;
@@ -429,9 +429,9 @@ form.is-submitting .btn-send__loading { display: inline-flex; }
 .cookie-pref__emoji { font-size: 20px; flex-shrink: 0; }
 .cookie-pref__body { flex: 1; min-width: 0; }
 .cookie-pref__name { font-weight: 600; font-size: 14.5px; }
-.cookie-pref__desc { font-size: 12.5px; color: #8a8377; margin-top: 1px; }
+.cookie-pref__desc { font-size: 12.5px; color: #706a60; margin-top: 1px; }
 .cookie-pref__tag { flex-shrink: 0; font-size: 12px; font-weight: 700; letter-spacing: .5px;
-    text-transform: uppercase; color: #8a9a82; background: #eef2ea; border: 1px solid #d8e3d0;
+    text-transform: uppercase; color: #606e59; background: #eef2ea; border: 1px solid #d8e3d0;
     padding: 6px 11px; border-radius: 100px; }
 
 .ck-switch { flex-shrink: 0; width: 44px; height: 26px; border-radius: 100px;
@@ -454,7 +454,7 @@ form.is-submitting .btn-send__loading { display: inline-flex; }
 .cookie-btn--refuse:hover { background: #20262c; }
 .cookie-link { display: block; text-align: center; margin-top: 12px; cursor: pointer;
     background: none; border: none; font-family: 'DM Sans', sans-serif; font-size: 13.5px;
-    font-weight: 600; color: #8a8377; text-decoration: underline; text-underline-offset: 3px;
+    font-weight: 600; color: #706a60; text-decoration: underline; text-underline-offset: 3px;
     text-decoration-color: #d9cdb7; width: 100%; }
 
 .cookie-chip { display: inline-flex; align-items: center; gap: 9px; background: #fffdf8;
@@ -529,3 +529,7 @@ form.is-submitting .btn-send__loading { display: inline-flex; }
 .footer__links a, .footer__cookies, .footer__team, .crumbs a, .coord a, .featured__cta { position: relative; }
 .footer__links a::after, .footer__cookies::after, .footer__team::after, .crumbs a::after, .coord a::after, .featured__cta::after { content: ''; position: absolute; inset: -5px -2px; }
 
+/* Anneau de focus clavier, terracotta ; crème sur la carte sombre (audit a11y, validé 29/11). */
+:focus-visible { outline: 2px solid var(--terracotta-link); outline-offset: 2px; }
+.field__input:focus-visible { outline: 2px solid var(--terracotta-link); outline-offset: 2px; }
+.featured :focus-visible { outline-color: var(--cream); }
