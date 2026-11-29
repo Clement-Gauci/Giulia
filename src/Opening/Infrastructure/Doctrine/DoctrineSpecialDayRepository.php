@@ -2,6 +2,8 @@
 
 namespace App\Opening\Infrastructure\Doctrine;
 
+use App\Shared\Domain\CalendarDay;
+
 use App\Opening\Domain\SpecialDay;
 use App\Opening\Domain\SpecialDayCalendar;
 use App\Opening\Domain\SpecialDayRepositoryInterface;
@@ -68,7 +70,7 @@ final class DoctrineSpecialDayRepository implements SpecialDayRepositoryInterfac
         return $this->em->createQueryBuilder()
             ->delete(SpecialDayEntity::class, 'd')
             ->where('d.endsOn < :before')
-            ->setParameter('before', $before->format('Y-m-d'))
+            ->setParameter('before', CalendarDay::key($before))
             ->getQuery()
             ->execute();
     }

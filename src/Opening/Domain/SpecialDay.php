@@ -2,6 +2,8 @@
 
 namespace App\Opening\Domain;
 
+use App\Shared\Domain\CalendarDay;
+
 /**
  * Jour spécial : du `from` au `until` INCLUS, des horaires exceptionnels qui
  * REMPLACENT les horaires habituels de ces jours (un jour férié ouvert le
@@ -28,9 +30,9 @@ final readonly class SpecialDay
         \DateTimeImmutable $until,
         array $ranges,
     ) {
-        $this->from = $from->setTime(0, 0);
-        $this->until = $until->setTime(0, 0);
-        if ($this->from > $this->until) {
+        $this->from = CalendarDay::of($from);
+        $this->until = CalendarDay::of($until);
+        if (CalendarDay::key($this->from) > CalendarDay::key($this->until)) {
             throw new SpecialDayRejected('La fin du jour spécial doit suivre son début.');
         }
         if ($ranges === []) {
@@ -47,20 +49,20 @@ final readonly class SpecialDay
 
     public function covers(\DateTimeImmutable $date): bool
     {
-        $day = $date->format('Y-m-d');
+        $day = CalendarDay::key($date);
 
-        return $day >= $this->from->format('Y-m-d') && $day <= $this->until->format('Y-m-d');
+        return $day >= CalendarDay::key($this->from) && $day <= CalendarDay::key($this->until);
     }
 
     public function endsBefore(\DateTimeImmutable $day): bool
     {
-        return $this->until < $day->setTime(0, 0);
+        return CalendarDay::key($this->until) < CalendarDay::key($day);
     }
 
     /** Chevauchement de dates, avec un autre jour spécial ou une fermeture. */
     public function overlapsPeriod(\DateTimeImmutable $from, \DateTimeImmutable $until): bool
     {
-        return $this->from <= $until->setTime(0, 0) && $from->setTime(0, 0) <= $this->until;
+        return CalendarDay::key($this->from) <= CalendarDay::key($until) && CalendarDay::key($from) <= CalendarDay::key($this->until);
     }
 
     /** « du 25 décembre », « du 24 au 26 décembre »… (comme les fermetures) */

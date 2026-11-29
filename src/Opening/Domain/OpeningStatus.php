@@ -1,6 +1,7 @@
 <?php
 namespace App\Opening\Domain;
 
+use App\Shared\Domain\CalendarDay;
 use App\Shared\Domain\Month;
 use App\Shared\Domain\Weekday;
 
@@ -50,7 +51,7 @@ final readonly class OpeningStatus
         if ($next === null) {
             return new self(false, 'Fermé', '');
         }
-        $days = (int) $now->setTime(0, 0)->diff($next)->days;
+        $days = CalendarDay::daysBetween($now, $next);
         $when = match (true) {
             $days === 1 => 'demain',
             $days < 7 => strtolower(Weekday::fromDate($next)->label()),

@@ -2,6 +2,7 @@
 
 namespace App\Shared\Infrastructure;
 
+use App\Shared\Domain\CalendarDay;
 use App\Shared\Domain\Announcement;
 use App\Shared\Domain\Clock;
 use App\Shared\Domain\Establishment;
@@ -80,9 +81,9 @@ final class EstablishmentRepository implements EstablishmentRepositoryInterface,
             return new Announcement(false, '', '');
         }
 
-        $today = $this->clock->now()->format('Y-m-d');
-        $inWindow = ($a->startsOn === null || $a->startsOn->format('Y-m-d') <= $today)
-            && ($a->endsOn === null || $a->endsOn->format('Y-m-d') >= $today);
+        $today = CalendarDay::key($this->clock->now());
+        $inWindow = ($a->startsOn === null || CalendarDay::key($a->startsOn) <= $today)
+            && ($a->endsOn === null || CalendarDay::key($a->endsOn) >= $today);
 
         return new Announcement($a->active && $inWindow, $a->title, $a->text);
     }

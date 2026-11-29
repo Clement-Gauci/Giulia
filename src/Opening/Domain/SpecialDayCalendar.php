@@ -2,6 +2,8 @@
 
 namespace App\Opening\Domain;
 
+use App\Shared\Domain\CalendarDay;
+
 use App\Shared\Domain\Weekday;
 
 /**
@@ -51,7 +53,7 @@ final readonly class SpecialDayCalendar
     public function nextDays(\DateTimeImmutable $today, int $days = 14): array
     {
         $out = [];
-        $midnight = $today->setTime(0, 0);
+        $midnight = CalendarDay::of($today);
         for ($i = 0; $i < $days; ++$i) {
             $date = $midnight->modify("+{$i} day");
             $ranges = $this->rangesOn($date);

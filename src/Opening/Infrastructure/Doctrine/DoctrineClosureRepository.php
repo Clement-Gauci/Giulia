@@ -2,6 +2,8 @@
 
 namespace App\Opening\Infrastructure\Doctrine;
 
+use App\Shared\Domain\CalendarDay;
+
 use App\Opening\Domain\Closure;
 use App\Opening\Domain\ClosureCalendar;
 use App\Opening\Domain\ClosurePeriod;
@@ -73,7 +75,7 @@ final class DoctrineClosureRepository implements ClosureRepositoryInterface, Clo
         return $this->em->createQueryBuilder()
             ->delete(ClosureEntity::class, 'c')
             ->where('c.endsOn < :before')
-            ->setParameter('before', $before->format('Y-m-d'))
+            ->setParameter('before', CalendarDay::key($before))
             ->getQuery()
             ->execute();
     }

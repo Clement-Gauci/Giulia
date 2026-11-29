@@ -9,6 +9,7 @@ doctrine:
         # Paris ; SQLite ne garde pas le fuseau). Voir UtcDateTimeImmutableType.
         types:
             datetime_immutable: App\Shared\Infrastructure\Doctrine\UtcDateTimeImmutableType
+            date_immutable: App\Shared\Infrastructure\Doctrine\ParisDateImmutableType
     orm:
         validate_xml_mapping: true
         naming_strategy: doctrine.orm.naming_strategy.underscore

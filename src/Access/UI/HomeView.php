@@ -2,6 +2,7 @@
 
 namespace App\Access\UI;
 
+use App\Shared\Domain\CalendarDay;
 use App\Opening\Domain\SpecialDayCalendar;
 use App\Opening\Domain\SpecialDayRepositoryInterface;
 use App\Menu\Domain\MenuRepositoryInterface;
@@ -166,7 +167,7 @@ final readonly class HomeView
             return null;
         }
         $first = $specials->rangesFor($schedule, $day)[0];
-        $days = (int) $now->setTime(0, 0)->diff($day)->days;
+        $days = CalendarDay::daysBetween($now, $day);
         $when = match (true) {
             $fullDate => self::longDate($day),
             $days === 1 => 'demain',

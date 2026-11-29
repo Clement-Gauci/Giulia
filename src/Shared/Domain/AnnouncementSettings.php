@@ -27,8 +27,8 @@ final readonly class AnnouncementSettings
     ) {
         $this->title = trim($title);
         $this->text = trim($text);
-        $this->from = $from?->setTime(0, 0);
-        $this->until = $until?->setTime(0, 0);
+        $this->from = $from === null ? null : CalendarDay::of($from);
+        $this->until = $until === null ? null : CalendarDay::of($until);
 
         if (mb_strlen($this->title) > self::TITLE_MAX_LENGTH) {
             throw new AnnouncementRejected(sprintf('Le titre ne peut pas dépasser %d caractères.', self::TITLE_MAX_LENGTH));
@@ -40,7 +40,7 @@ final readonly class AnnouncementSettings
         if ($this->active && ($this->title === '' || $this->text === '')) {
             throw new AnnouncementRejected('Une annonce active a besoin d’un titre et d’un texte.');
         }
-        if ($this->from !== null && $this->until !== null && $this->until < $this->from) {
+        if ($this->from !== null && $this->until !== null && CalendarDay::key($this->until) < CalendarDay::key($this->from)) {
             throw new AnnouncementRejected('La date de fin doit être le même jour que la date de début, ou après.');
         }
     }
