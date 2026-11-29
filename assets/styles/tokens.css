@@ -5,12 +5,10 @@
    ========================================================================= */
 
 /* ---- Fonts (self-host AssetMapper) ------------------------------------- */
-@font-face { font-family: 'Bricolage Grotesque'; font-weight: 500; font-display: swap; src: url('../fonts/bricolage-500.woff2') format('woff2'); }
 @font-face { font-family: 'Bricolage Grotesque'; font-weight: 600; font-display: swap; src: url('../fonts/bricolage-600.woff2') format('woff2'); }
 @font-face { font-family: 'Bricolage Grotesque'; font-weight: 700; font-display: swap; src: url('../fonts/bricolage-700.woff2') format('woff2'); }
 @font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; font-display: swap; src: url('../fonts/bricolage-800.woff2') format('woff2'); }
 @font-face { font-family: 'DM Sans'; font-weight: 400; font-display: swap; src: url('../fonts/dmsans-400.woff2') format('woff2'); }
-@font-face { font-family: 'DM Sans'; font-weight: 500; font-display: swap; src: url('../fonts/dmsans-500.woff2') format('woff2'); }
 @font-face { font-family: 'DM Sans'; font-weight: 600; font-display: swap; src: url('../fonts/dmsans-600.woff2') format('woff2'); }
 @font-face { font-family: 'DM Sans'; font-weight: 700; font-display: swap; src: url('../fonts/dmsans-700.woff2') format('woff2'); }
 
