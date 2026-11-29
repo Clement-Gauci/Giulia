@@ -1460,6 +1460,61 @@ function setupPdfForm(form) {
 }
 document.querySelectorAll('[data-pdf-form]').forEach(setupPdfForm);
 
+// Catégories de la carte (tiroir) : ajouter (focus sur le titre, 8 au plus),
+// retirer une catégorie vide (case cochée : la ligne disparaît, « Annuler »
+// du tiroir la rend), corbeille atténuée d'une catégorie non vide : la note
+// dit quoi faire. Ordre : tri générique ([data-sortable]).
+const catForm = document.querySelector('[data-categories-form]');
+if (catForm) {
+    const rows = catForm.querySelector('[data-cat-rows]');
+    const add = catForm.querySelector('[data-cat-add]');
+    const help = catForm.querySelector('[data-cat-help]');
+    const template = catForm.querySelector('[data-cat-template]');
+    const max = Number(catForm.dataset.max);
+    let next = rows.children.length;
+    const refresh = () => {
+        const count = [...rows.querySelectorAll('[data-cat]')].filter((r) => !r.hidden).length;
+        add.hidden = false;
+        if (count >= max) add.setAttribute('aria-disabled', 'true'); else add.removeAttribute('aria-disabled');
+        help.textContent = count >= max
+            ? `${max} catégories sur ${max} : supprimez une catégorie vide pour en ajouter une autre.`
+            : `${count} ${count > 1 ? 'catégories' : 'catégorie'} sur ${max} au plus. Une catégorie ne peut être supprimée que si elle est vide.`;
+    };
+    add.addEventListener('click', () => {
+        if (add.getAttribute('aria-disabled') === 'true') return;
+        const row = template.content.firstElementChild.cloneNode(true);
+        const index = String(next++);
+        for (const el of row.querySelectorAll('[name]')) el.name = el.name.replace('__i__', index);
+        for (const el of row.querySelectorAll('[id], [aria-controls], [aria-describedby]')) {
+            for (const attr of ['id', 'aria-controls', 'aria-describedby']) if (el.hasAttribute(attr)) el.setAttribute(attr, el.getAttribute(attr).replace('__i__', index));
+        }
+        rows.append(row);
+        refresh();
+        row.querySelector('[data-cat-label]').focus();
+        catForm.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    rows.addEventListener('change', (event) => {
+        const box = event.target.closest('[data-cat-remove]');
+        if (!box) return;
+        const row = box.closest('[data-cat]');
+        row.hidden = box.checked;
+        refresh();
+        const visible = [...rows.querySelectorAll('[data-cat]')].filter((r) => !r.hidden);
+        (visible.find((r) => r.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_PRECEDING) ?? visible.at(-1))?.querySelector('[data-cat-label]')?.focus() ?? add.focus();
+    });
+    rows.addEventListener('click', (event) => {
+        const blocked = event.target.closest('[data-cat-blocked]');
+        if (!blocked) return;
+        const note = document.getElementById(blocked.getAttribute('aria-controls'));
+        if (note) note.hidden = false;
+    });
+    rows.addEventListener('input', (event) => {
+        const label = event.target.closest('[data-cat-label]');
+        if (label) label.closest('[data-cat]').dataset.name = label.value.trim();
+    });
+    refresh();
+}
+
 // Toasts : ils disparaissent seuls.
 for (const el of document.querySelectorAll('[data-toast]')) {
     setTimeout(() => el.remove(), 6000);

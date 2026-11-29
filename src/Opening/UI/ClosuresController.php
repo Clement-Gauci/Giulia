@@ -21,6 +21,7 @@ use App\Opening\Domain\SpecialDayNotFound;
 use App\Opening\Domain\SpecialDayRejected;
 use App\Opening\Domain\SpecialDayStoreInterface;
 use App\Opening\Domain\TimeRange;
+use App\Shared\Domain\CalendarDay;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -301,9 +302,9 @@ final class ClosuresController extends AbstractController
     {
         foreach ([...$this->closures->all(), ...$this->specialDays->all()] as $other) {
             $self = $form['id'] !== null && $other->id === $form['id'] && ($other instanceof SpecialDay ? 'special' : 'closed') === $form['origin'];
-            // Dates comparées en jours (Y-m-d) : une date relue en base peut
-            // porter un autre fuseau que la saisie (minuit UTC ≠ minuit Paris).
-            if (!$self && $other->from->format('Y-m-d') <= $until->format('Y-m-d') && $from->format('Y-m-d') <= $other->until->format('Y-m-d')) {
+            // Dates comparées en jours calendaires de Paris (CalendarDay) : une
+            // date relue en base peut porter un autre fuseau que la saisie.
+            if (!$self && CalendarDay::key($other->from) <= CalendarDay::key($until) && CalendarDay::key($from) <= CalendarDay::key($other->until)) {
                 return $other;
             }
         }

@@ -51,6 +51,7 @@ services:
     App\Shared\Domain\AnnouncementStoreInterface: '@App\Shared\Infrastructure\Doctrine\DoctrineAnnouncementStore'
     App\Menu\Domain\SpecialStoreInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineSpecialRepository'
     App\Menu\Domain\PizzaStoreInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineMenuRepository'
+    App\Menu\Domain\CategoryStoreInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineCategoryStore'
     App\Opening\Domain\ScheduleStoreInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineScheduleRepository'
     App\Shared\Domain\HoursNoteStoreInterface: '@App\Shared\Infrastructure\Doctrine\DoctrineHoursNoteStore'
     App\Menu\Domain\SupplementStoreInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineSupplementRepository'
@@ -116,6 +117,10 @@ when@test:
         App\Menu\Application\SaveMonthlySpecial: { public: true, autowire: true }
         App\Shared\Application\StorePhoto: { public: true, autowire: true }
         App\Menu\Application\SavePizza: { public: true, autowire: true }
+        App\Menu\Application\SaveCategories: { public: true, autowire: true }
+        App\Menu\Application\SaveCategory: { public: true, autowire: true }
+        App\Menu\Application\DeleteCategory: { public: true, autowire: true }
+        App\Menu\Application\ReorderCategories: { public: true, autowire: true }
         App\Menu\Application\TogglePizza: { public: true, autowire: true }
         App\Menu\Application\DeletePizza: { public: true, autowire: true }
         App\Menu\Application\ReorderPizzas: { public: true, autowire: true }

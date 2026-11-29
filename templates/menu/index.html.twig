@@ -34,8 +34,8 @@
         <div class="menu-cat">
             <div class="menu-cat__head">
                 <div>
-                    <div class="menu-cat__kicker">{{ category.kicker }}</div>
-                    <h2 class="menu-cat__label">{{ category.label }}</h2>
+{% if category.kicker %}                    <div class="menu-cat__kicker">{{ category.kicker }}</div>
+{% endif %}                    <h2 class="menu-cat__label">{{ category.label }}</h2>
                 </div>
                 <span class="menu-cat__line"></span>
             </div>

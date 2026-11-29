@@ -21,5 +21,9 @@ class CategoryEntity
         public string $label,
         #[ORM\Column]
         public int $position,
+        #[ORM\Column(nullable: true)]
+        public ?\DateTimeImmutable $updatedAt = null,
+        #[ORM\Column(length: 254, nullable: true)]
+        public ?string $updatedBy = null,
     ) {}
 }
