@@ -209,8 +209,22 @@ final class DoctrineMenuRepository implements MenuRepositoryInterface, PizzaStor
 
     public function delete(int $id): void
     {
-        $this->em->remove($this->entity($id));
+        $e = $this->entity($id);
+        if ($this->em->find(RetiredPizzaSlugEntity::class, $e->slug) === null) {
+            $this->em->persist(new RetiredPizzaSlugEntity($e->slug, new \DateTimeImmutable()));
+        }
+        $this->em->remove($e);
         $this->flush();
+    }
+
+    public function isRetiredSlug(string $slug): bool
+    {
+        $pizza = $this->em->getRepository(PizzaEntity::class)->findOneBy(['slug' => $slug]);
+        if ($pizza !== null) {
+            return !$pizza->active;
+        }
+
+        return $this->em->find(RetiredPizzaSlugEntity::class, $slug) !== null;
     }
 
     private function fill(PizzaEntity $e, PizzaDetails $d, \DateTimeImmutable $at, string $by): void
@@ -263,6 +277,7 @@ final class DoctrineMenuRepository implements MenuRepositoryInterface, PizzaStor
             $e->active,
             $e->photo,
             $e->position,
+            $e->updatedAt,
         );
     }
 }
