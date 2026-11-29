@@ -18,7 +18,7 @@ final class SeoExtension extends AbstractExtension
     {
         return json_encode(
             $this->builder->build($imageUrl),
-            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR,
+            JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_THROW_ON_ERROR,
         );
     }
 }

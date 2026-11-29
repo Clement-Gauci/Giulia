@@ -83,7 +83,7 @@
             <span class="ui-label-row"><span class="ui-label">Motif</span><span class="ui-help">Interne, jamais affiché</span></span>
             <input class="ui-input" id="motif" name="reason" type="text" value="{{ form.reason }}" maxlength="{{ constant('App\\Opening\\Domain\\Closure::REASON_MAX_LENGTH') }}" placeholder="Congés, jour férié, travaux…"{% if (invalid ?? '') == 'reason' %} aria-invalid="true" aria-describedby="f-error"{% endif %}>
         </label>
-        <div class="ui-preview"><span class="ui-preview-label">Sur le site pendant la fermeture</span><div class="ui-preview-box" data-preview aria-live="polite">{{ preview|replace({'En congés': '<b>En congés</b>'})|raw }}</div></div>
+        <div class="ui-preview"><span class="ui-preview-label">Sur le site pendant la fermeture</span><div class="ui-preview-box" data-preview aria-live="polite">{{ preview|e|replace({'En congés': '<b>En congés</b>'})|raw }}</div></div>
         <input type="hidden" name="id" value="{{ form.id }}">
         <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
         <div class="ui-dialog-actions">

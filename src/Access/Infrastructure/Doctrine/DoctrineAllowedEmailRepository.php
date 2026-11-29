@@ -37,6 +37,9 @@ final readonly class DoctrineAllowedEmailRepository implements AllowedEmailRepos
 
         $this->em->remove($entity);
         $this->em->flush();
+        // « Rester connecté » : ses jetons persistants disparaissent avec l'accès
+        // (sinon une adresse rajoutée plus tard retrouverait d'anciens cookies).
+        $this->em->getConnection()->executeStatement('DELETE FROM rememberme_token WHERE username = ?', [$email->value]);
 
         return true;
     }

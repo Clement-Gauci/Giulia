@@ -23,10 +23,15 @@ security:
                 lifetime: 7776000 # 90 jours
                 path: /admin
                 samesite: lax
-                # Le défaut (`password`) n'existe pas ici. La validité du cookie
-                # tient surtout à la liste : le provider relit l'adresse à chaque
-                # usage, et un retrait le rend aussitôt inopérant.
-                signature_properties: ['userIdentifier']
+                secure: true
+                httponly: true
+                # Jetons persistants (table rememberme_token) : la déconnexion
+                # supprime le jeton de l'appareil côté serveur (une copie volée du
+                # cookie ne sert plus à rien), le retrait d'un accès supprime tous
+                # ceux de l'adresse ; un jeton change à chaque usage. Le provider
+                # relit en plus la liste des adresses à chaque requête.
+                token_provider:
+                    doctrine: true
 
             logout:
                 path: admin_logout

@@ -24,6 +24,9 @@ ErrorDocument 503 /maintenance.html
     # Page de maintenance (déploiement) : revenir vite, ne jamais la garder en cache.
     Header always set Retry-After "15" "expr=%{REQUEST_STATUS} == 503"
     Header always set Cache-Control "no-store" "expr=%{REQUEST_STATUS} == 503"
+    # Pas de devinette de type : carte PDF, photos et pages (le dashboard
+    # ajoute ses propres en-têtes, voir AdminSecurityHeaders).
+    Header always set X-Content-Type-Options "nosniff"
     # Ne pas annoncer la version de PHP (expose_php ne se règle pas par site).
     Header always unset X-Powered-By
     Header unset X-Powered-By
