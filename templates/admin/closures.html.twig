@@ -73,7 +73,7 @@
     <form class="ui-dialog ui-dialog--form" role="dialog" aria-modal="true" aria-labelledby="f-title" method="post" action="{{ path('admin_closure_save') }}" data-dialog data-closure-form data-preview-url="{{ path('admin_closure_preview') }}" novalidate>
         <h2 id="f-title">{{ form.id ? 'Modifier la fermeture' : 'Nouvelle fermeture' }}</h2>
         {% if error is defined %}
-            <div class="ui-alert ui-alert--destructive" role="alert" id="f-error" data-error="closure">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">{{ error }}</div></div>
+            <div class="ui-alert ui-alert--destructive" role="alert" id="f-error" data-error="closure">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">{{ error }}</div>{% if errorDesc is defined %}<div class="ui-alert-desc">{{ errorDesc }}</div>{% endif %}</div>
         {% endif %}
         <div class="ui-grid-2">
             <label class="ui-field" for="du"><span class="ui-label">Du</span><input class="ui-input" id="du" name="from" type="date" value="{{ form.from }}" required autofocus{% if (invalid ?? '') == 'from' %} aria-invalid="true" aria-describedby="f-error"{% endif %}></label>

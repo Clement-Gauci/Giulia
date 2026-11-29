@@ -57,7 +57,8 @@ final class ClosuresPageTest extends AdminTestCase
         $this->add($client, '2030-12-25', '2030-12-28');
 
         self::assertResponseStatusCodeSame(422);
-        self::assertSelectorTextContains('[data-error="closure"]', 'Cette fermeture chevauche celle du 24 au 26 décembre.');
+        self::assertSelectorTextContains('[data-error="closure"] .ui-alert-title', 'Ces dates chevauchent une autre fermeture.');
+        self::assertSelectorTextContains('[data-error="closure"] .ui-alert-desc', 'Du mar. 24 au jeu. 26 décembre 2030 est déjà prévue. Modifiez-la plutôt.');
         self::assertSelectorExists('#au[aria-invalid="true"]');
         self::assertInputValueSame('from', '2030-12-25');
         self::assertCount(1, $this->store()->all());

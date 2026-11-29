@@ -2,13 +2,15 @@
     l'ouvre sur la photo choisie (ou la photo en place), au format du champ
     (data-photo-ratio : 1 carré, 1.3333 en 4:3). Souris, doigt, flèches pour
     déplacer, + et − pour zoomer ; « Appliquer » remplace la photo à envoyer
-    par la partie cadrée. Paramètres : open (recette), src. -#}
-<div class="ui-crop-layer" data-crop{% if not open %} hidden{% endif %}>
+    par la partie cadrée. Paramètres : open (recette : ouverte par le
+    serveur, image ajustée au cadre), src, ratio (1 par défaut). -#}
+{%- set ratio = ratio|default(1) -%}
+<div class="ui-crop-layer{% if open %} is-static{% endif %}" data-crop{% if not open %} hidden{% endif %}>
     <div class="ui-overlay ui-overlay--dialog"></div>
     <div class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title" aria-describedby="crop-desc">
         <h2 id="crop-title">Recadrer la photo</h2>
-        <p id="crop-desc" data-crop-desc>Faites glisser l’image pour la centrer dans le carré. Elle sera affichée ainsi sur la carte.</p>
-        <div class="ui-crop" tabindex="0" aria-label="Zone de recadrage : flèches pour déplacer, plus et moins pour zoomer" data-crop-area><img src="{{ src }}" alt="" data-crop-img draggable="false"><span class="ui-crop-frame" data-crop-frame></span></div>
+        <p id="crop-desc" data-crop-desc>{{ ratio == 1 ? 'Faites glisser l’image pour la centrer dans le carré. Elle sera affichée ainsi sur la carte.' : 'Faites glisser l’image pour la centrer dans le cadre. Elle sera affichée ainsi sur l’accueil du site.' }}</p>
+        <div class="ui-crop" style="aspect-ratio: {{ ratio }};" tabindex="0" aria-label="Zone de recadrage : flèches pour déplacer, plus et moins pour zoomer" data-crop-area><img src="{{ src }}" alt="" data-crop-img draggable="false"><span class="ui-crop-frame" data-crop-frame></span></div>
         <label class="ui-field" for="zoom"><span class="ui-label-row"><span class="ui-label">Zoom</span><span class="ui-help" data-crop-zoom-label>100 %</span></span><input class="ui-range" id="zoom" type="range" min="100" max="300" value="100" data-crop-zoom></label>
         <div class="ui-dialog-actions">
             <button class="ui-btn ui-btn--outline" type="button" data-crop-cancel>Annuler</button>

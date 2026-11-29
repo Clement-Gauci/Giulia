@@ -82,6 +82,16 @@ final class ClosuresController extends AbstractController
             $this->addFlash('toast', $e->getMessage());
 
             return $this->redirectToRoute('admin_closures');
+        } catch (ClosureOverlaps $e) {
+            // Deux niveaux : ce qui ne va pas, puis quoi faire (spec CNT-04).
+            $adjacent = str_contains($e->getMessage(), 'touche');
+
+            return $this->page($request, [
+                'form' => $form,
+                'error' => $adjacent ? 'Ces dates touchent une autre fermeture.' : 'Ces dates chevauchent une autre fermeture.',
+                'errorDesc' => sprintf('%s est déjà prévue. %s', $this->view->label($e->existing), $adjacent ? 'Prolongez-la plutôt.' : 'Modifiez-la plutôt.'),
+                'invalid' => 'until',
+            ], Response::HTTP_UNPROCESSABLE_ENTITY);
         } catch (ClosureRejected $e) {
             return $this->page($request, [
                 'form' => $form,

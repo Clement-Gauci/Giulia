@@ -8,7 +8,7 @@ html, body { margin: 0; }
 /* Frise de la journée du bloc « Aujourd'hui » (style en ligne de la planche ACC-02). */
 .ui-feature-timeline { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
 /* SYS-01 : styles en ligne de la planche (largeur, colonne des groupes, pied de l'encart). */
-.ui-content-narrow-sys { max-width: 1080px; display: flex; flex-direction: column; gap: inherit; }
+.ui-content-narrow-sys { max-width: 1080px; margin-inline: auto; display: flex; flex-direction: column; gap: inherit; }
 .sys-groups { display: flex; flex-direction: column; gap: 12px; }
 .sys-note { margin: 0; }
 .sys-backup { display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid var(--ui-border); }
@@ -23,7 +23,7 @@ html, body { margin: 0; }
   .ui-app.is-menu-open .ui-sidebar-foot { margin-top: auto; }
 }
 /* Écrans Contenus (CNT-*) : largeur de lecture et styles en ligne des planches. */
-.ui-content-narrow { max-width: 760px; display: flex; flex-direction: column; gap: inherit; }
+.ui-content-narrow { max-width: 760px; margin-inline: auto; display: flex; flex-direction: column; gap: inherit; }
 .ui-daterow-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .ui-list-none { margin: 0; padding: 12px 16px; }
 /* Fenêtres, voile et toasts : la planche les pose dans un cadre fixe ; ici,
@@ -61,8 +61,6 @@ input.ui-switch:focus-visible { outline: 2px solid var(--ui-ring); outline-offse
 [data-photo-current].is-removed .ui-photo-img, [data-photo-current].is-removed .ui-preview { opacity: .4; }
 .ui-tag-checks { display: flex; gap: 20px; flex-wrap: wrap; }
 .ui-check-title--regular { font-weight: 400; }
-[data-page="special"] .ui-site-preview { grid-template-columns: 128px minmax(0, 1fr); }
-[data-page="special"] .ui-site-preview img { width: 128px; height: 96px; }
 .ui-item.is-dragging { opacity: .6; }
 /* CNT-01 Pizzas : tiroir et voile fixés à l'écran, ligne cliquable. */
 .ui-app .ui-overlay, .ui-app .ui-sheet { position: fixed; }
@@ -86,7 +84,7 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 .ui-crop-layer[hidden] { display: none; }
 .ui-sheet h2[tabindex="-1"]:focus, .ui-dialog h2[tabindex="-1"]:focus { outline: none; }
 /* CNT-03 Horaires : largeur de la planche, frise interactive (admin.js). */
-.ui-content-wide { max-width: 1120px; display: flex; flex-direction: column; gap: inherit; }
+.ui-content-wide { max-width: 1120px; margin-inline: auto; display: flex; flex-direction: column; gap: inherit; }
 .ui-form--hours { gap: 16px; }
 .hx-row { position: relative; }
 .hx-edit[hidden] { display: none; }
@@ -113,3 +111,5 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 .ui-linkrow-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 /* L'attribut hidden gagne toujours sur le display des composants. */
 .ui-app [hidden] { display: none !important; }
+/* Recadrage ouvert par le serveur (recette) : image ajustée au cadre. */
+.ui-crop-layer.is-static .ui-crop img[data-crop-img] { inset: 0; width: 100%; height: 100%; object-fit: cover; transform: none; }
