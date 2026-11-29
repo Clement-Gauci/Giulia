@@ -3,7 +3,10 @@
 namespace App\Recette;
 
 use App\Menu\Application\SaveSupplements;
+use App\Menu\Domain\MenuPdfStoreInterface;
 use App\Menu\Domain\PizzaStoreInterface;
+use App\Shared\Domain\SiteSettings;
+use App\Shared\Domain\SiteSettingsStoreInterface;
 use App\Menu\Domain\SupplementStoreInterface;
 use App\Shared\Domain\Money;
 use App\Opening\Domain\ScheduleRules;
@@ -36,6 +39,8 @@ final class RecetteController extends AbstractController
         private readonly HoursView $hoursView,
         private readonly ScheduleStoreInterface $scheduleStore,
         private readonly SupplementStoreInterface $supplementStore,
+        private readonly SiteSettingsStoreInterface $siteSettingsStore,
+        private readonly MenuPdfStoreInterface $menuPdfStore,
     ) {}
 
     public function __invoke(string $ecran, string $etat): Response
@@ -54,6 +59,7 @@ final class RecetteController extends AbstractController
             'pizzas' => ['admin/pizzas.html.twig', $this->pizzas($etat)],
             'horaires' => ['admin/hours.html.twig', $this->hours($etat)],
             'supplements' => ['admin/supplements.html.twig', $this->supplements($etat)],
+            'liens' => ['admin/links.html.twig', $this->links($etat)],
             default => throw $this->createNotFoundException("Écran inconnu : $ecran"),
         };
 
@@ -344,6 +350,31 @@ final class RecetteController extends AbstractController
             'ajout' => ['added' => true, 'dirty' => true] + $base,
             'retrait' => ['rows' => array_values(array_filter($rows, static fn ($r, $i) => $i !== count($rows) - 1, ARRAY_FILTER_USE_BOTH)), 'removed' => end($rows)['name'] ?? '', 'dirty' => true] + $base,
             'enregistres' => $this->toast($base, 'Suppléments enregistrés.'),
+            default => throw $this->createNotFoundException("État inconnu : $etat"),
+        };
+    }
+
+    /** CNT-08, avec les vrais liens de la base de dev : tous (A), masque (B), erreur (C), enregistres (D), plus-de-commande (E). */
+    private function links(string $etat): array
+    {
+        $s = $this->siteSettingsStore->load();
+        $form = [
+            'phone' => $s->phone, 'phone_active' => $s->phoneActive, 'email' => $s->email, 'email_active' => $s->emailActive,
+            'director' => $s->publicationDirector, 'order_url' => $s->orderUrl, 'order_active' => $s->orderActive,
+            'directions_url' => $s->directionsUrl, 'directions_active' => $s->directionsActive,
+            'reviews_url' => $s->googleReviewsUrl, 'reviews_active' => $s->googleReviewsActive,
+            'whatsapp_url' => $s->whatsappUrl, 'whatsapp_active' => $s->whatsappActive, 'menu_pdf_active' => $s->menuPdfActive,
+            'social' => array_map(static fn ($l) => ['label' => $l->label, 'url' => $l->url, 'icon' => $l->icon, 'active' => $l->active], $s->socialLinks),
+        ];
+        $base = ['form' => $form, 'errors' => [], 'pdf' => $this->menuPdfStore->info(), 'directorMax' => SiteSettings::DIRECTOR_MAX_LENGTH];
+
+        return match ($etat) {
+            'tous' => $base,
+            'masque' => ['form' => ['order_active' => false, 'whatsapp_active' => false] + $form, 'dirty' => true] + $base,
+            'erreur' => ['form' => ['reviews_url' => 'https://www.exemple.fr/avis-giulia'] + $form, 'dirty' => true,
+                'errors' => ['reviews' => 'Avis Google : l’adresse doit mener à google.com ou google.fr ou g.page ou goo.gl ou app.goo.gl.']] + $base,
+            'enregistres' => $this->toast($base, 'Liens enregistrés.'),
+            'plus-de-commande' => ['form' => ['order_active' => false, 'phone_active' => false] + $form, 'dirty' => true] + $base,
             default => throw $this->createNotFoundException("État inconnu : $etat"),
         };
     }

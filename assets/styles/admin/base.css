@@ -106,3 +106,10 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 .ui-supp-error { grid-column: 2 / 4; }
 .ui-supp.is-grabbed, .ui-supp.is-dragging { position: relative; z-index: 2; background: var(--ui-background); box-shadow: var(--ui-shadow-lg); border-radius: var(--ui-radius-md); }
 .ui-supp[hidden] { display: none; }
+/* CNT-08 Liens : champ et « Tester » sur une ligne. */
+.ui-form--links { gap: 16px; }
+.ui-linkrow-input { display: flex; gap: 12px; align-items: center; }
+.ui-linkrow-input .ui-input { flex: 1; min-width: 0; }
+.ui-linkrow-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* L'attribut hidden gagne toujours sur le display des composants. */
+.ui-app [hidden] { display: none !important; }

@@ -1102,6 +1102,35 @@ if (suppForm) {
     refresh();
 }
 
+// Liens et coordonnées : lien masqué (ligne atténuée, pastille), « Tester »
+// sur l'adresse saisie, avertissement si plus aucun moyen de commander.
+const linksForm = document.querySelector('[data-links-form]');
+if (linksForm) {
+    const noOrder = document.querySelector('[data-no-order]');
+    const refresh = () => {
+        for (const row of linksForm.querySelectorAll('[data-linkrow]')) {
+            const sw = row.querySelector('[data-link-switch]');
+            if (sw) {
+                row.classList.toggle('is-off', !sw.checked);
+                row.querySelector('[data-off-badge]').hidden = sw.checked;
+            }
+            const source = row.querySelector('[data-test-source]');
+            const test = row.querySelector('[data-test-link]');
+            if (source && test) {
+                const ok = /^https:\/\/\S+$/.test(source.value.trim());
+                test.hidden = !ok;
+                if (ok) test.href = source.value.trim();
+            }
+        }
+        const order = linksForm.querySelector('[data-link-switch="order"]');
+        const phone = linksForm.querySelector('[data-link-switch="phone"]');
+        noOrder.hidden = order.checked || phone.checked;
+    };
+    linksForm.addEventListener('input', refresh);
+    linksForm.addEventListener('change', refresh);
+    refresh();
+}
+
 // Toasts : ils disparaissent seuls.
 for (const el of document.querySelectorAll('[data-toast]')) {
     setTimeout(() => el.remove(), 6000);
