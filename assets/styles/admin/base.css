@@ -32,3 +32,15 @@ html, body { margin: 0; }
 @media (min-width: 640px) {
   .ui-app .ui-toast { left: auto; right: 24px; bottom: 24px; max-width: 420px; }
 }
+/* CNT-05 : interrupteurs sur de vraies cases à cocher (envoyées sans
+   JavaScript) ; même dessin que le .ui-switch du design system. */
+input.ui-switch { appearance: none; -webkit-appearance: none; margin: 0; }
+input.ui-switch:checked { background: var(--ui-primary); }
+input.ui-switch:checked::after { transform: translateX(16px); }
+input.ui-switch:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-switch-row { cursor: pointer; }
+.ui-counter--end { align-self: flex-end; }
+/* Barre d'enregistrement fixée à l'écran ; place réservée sous le formulaire. */
+.ui-app .ui-savebar { position: fixed; }
+.ui-app .ui-savebar[hidden] { display: none; }
+[data-savebar] { padding-bottom: 72px; }

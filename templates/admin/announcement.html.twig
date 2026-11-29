@@ -1,0 +1,90 @@
+{#
+    CNT-05 Annonce (.claude/design-system/dashboard/contenus/CNT-05-annonce-v1.*).
+    Variables : form (active, title, text, from, until, scheduled), error,
+    state (badge, tone, help, preview).
+#}
+{% extends 'admin/_app.html.twig' %}
+
+{% block title 'Annonce' %}
+
+{% set current = 'announcement' %}
+
+{% block content %}
+{% from 'admin/_app.html.twig' import svg %}
+{% set titleMax = constant('App\\Shared\\Domain\\AnnouncementSettings::TITLE_MAX_LENGTH') %}
+{% set textMax = constant('App\\Shared\\Domain\\AnnouncementSettings::TEXT_MAX_LENGTH') %}
+{% set check = '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>' %}
+
+<div class="ui-content-narrow" data-page="announcement">
+<div class="ui-page-head" data-hue="a">
+    <div>
+        <h1><span class="ui-page-icon" aria-hidden="true">{{ svg(icons.announcement) }}</span>Annonce</h1>
+        <p>Un message affiché en haut de toutes les pages du site : nouveauté, événement, information pratique.</p>
+    </div>
+    <span class="ui-badge{% if state.tone %} ui-badge--{{ state.tone }}{% endif %}" data-badge>{{ state.badge }}</span>
+</div>
+
+<form class="ui-form ui-form--cards" method="post" action="{{ path('admin_announcement_save') }}" data-announcement-form data-savebar novalidate>
+    {% if error %}
+        <div class="ui-alert ui-alert--destructive" role="alert" id="a-error" data-error="announcement">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">{{ error }}</div></div>
+    {% endif %}
+
+    <section class="ui-form-card">
+        <label class="ui-switch-row" for="active">
+            <span class="ui-switch-text"><span class="ui-check-title">Afficher l’annonce</span><span class="ui-help" data-active-help>{{ state.help }}</span></span>
+            <input class="ui-switch" id="active" name="active" type="checkbox" role="switch" value="1"{% if form.active %} checked{% endif %} aria-label="Afficher l’annonce sur le site">
+        </label>
+    </section>
+
+    <section class="ui-form-card">
+        <h2>Message</h2>
+        <div class="ui-field">
+            <span class="ui-label-row"><label class="ui-label" for="titre">Titre</label><span class="ui-counter" id="titre-count" data-counter-for="titre" aria-live="polite">{{ form.title|length }}/{{ titleMax }}</span></span>
+            <input class="ui-input" id="titre" name="title" type="text" value="{{ form.title }}" maxlength="{{ titleMax }}" placeholder="Nouveau : la pizza du moment" aria-describedby="titre-count{% if error %} a-error{% endif %}">
+        </div>
+        <div class="ui-field">
+            <span class="ui-label-row"><label class="ui-label" for="texte">Texte</label></span>
+            <textarea class="ui-textarea" id="texte" name="text" rows="3" maxlength="{{ textMax }}" placeholder="Une ou deux phrases." aria-describedby="texte-count{% if error %} a-error{% endif %}">{{ form.text }}</textarea>
+            <span class="ui-counter ui-counter--end" id="texte-count" data-counter-for="texte" aria-live="polite">{{ form.text|length }}/{{ textMax }}</span>
+        </div>
+    </section>
+
+    <section class="ui-form-card">
+        <h2>Programmation</h2>
+        <p>Facultative : sans dates, l’annonce reste affichée tant qu’elle est activée.</p>
+        <label class="ui-switch-row" for="scheduled">
+            <span class="ui-switch-text"><span class="ui-check-title">Afficher seulement entre deux dates</span></span>
+            <input class="ui-switch" id="scheduled" name="scheduled" type="checkbox" role="switch" value="1"{% if form.scheduled %} checked{% endif %} aria-label="Programmer l’annonce" aria-controls="dates">
+        </label>
+        <div class="ui-grid-2" id="dates" data-dates{% if not form.scheduled %} hidden{% endif %}>
+            <label class="ui-field" for="du"><span class="ui-label">Du</span><input class="ui-input" id="du" name="from" type="date" value="{{ form.from }}"></label>
+            <label class="ui-field" for="au"><span class="ui-label">Au (inclus)</span><input class="ui-input" id="au" name="until" type="date" value="{{ form.until }}"></label>
+        </div>
+    </section>
+
+    <section class="ui-form-card">
+        <h2>Aperçu</h2>
+        <div class="ui-preview">
+            <span class="ui-preview-label" data-preview-label>{{ form.active and form.title ? state.preview : 'Aucune annonce' }}</span>
+            <div class="ui-preview-box{% if not (form.active and form.title) %} is-muted{% endif %}" data-preview data-empty="Aucune annonce : le haut du site reste vide." aria-live="polite">
+                {%- if form.active and form.title -%}<b>{{ form.title }}</b>{% if form.text %} · {{ form.text }}{% endif %}
+                {%- else -%}{{ state.preview }}{%- endif -%}
+            </div>
+        </div>
+    </section>
+
+    <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+    {# Barre d'enregistrement (choix 1A) : toujours là sans JavaScript ; admin.js
+       ne la montre qu'après un changement. #}
+    <div class="ui-savebar" role="region" aria-label="Modifications" data-savebar-bar>
+        <span>Modifications non enregistrées</span>
+        <a class="ui-btn ui-btn--ghost ui-btn--sm" href="{{ path('admin_announcement') }}">Annuler</a>
+        <button class="ui-btn ui-btn--primary ui-btn--sm" type="submit">Enregistrer</button>
+    </div>
+</form>
+</div>
+
+{% for message in app.flashes('toast') %}
+    <div class="ui-toast" role="status" data-toast>{{ svg(check) }}<span>{{ message }}</span></div>
+{% endfor %}
+{% endblock %}
