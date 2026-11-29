@@ -326,12 +326,15 @@ final class AdminLoginTest extends WebTestCase
     {
         $this->requestCode();
         $this->enterCode($this->receivedCode(), remember: true);
+        $setCookie = implode("\n", $this->client->getResponse()->headers->all('set-cookie'));
+        self::assertMatchesRegularExpression('/^REMEMBERME=[^\n]*; secure; httponly; samesite=lax$/mi', $setCookie);
         $this->client->followRedirect();
 
         $this->client->request('GET', '/admin/deconnexion');
         self::assertResponseStatusCodeSame(Response::HTTP_METHOD_NOT_ALLOWED);
 
         $this->client->request('GET', '/admin');
+        $copy = $this->client->getCookieJar()->get('REMEMBERME', '/admin');
         $this->client->submit($this->client->getCrawler()->filter('form[action="/admin/deconnexion"] button[aria-label="Se déconnecter"]')->form());
         self::assertResponseRedirects('/admin/connexion');
         self::assertBrowserNotHasCookie('REMEMBERME', '/admin');
@@ -341,6 +344,13 @@ final class AdminLoginTest extends WebTestCase
 
         $this->client->request('GET', '/admin');
         self::assertResponseRedirects('/admin/connexion');
+
+        // Une copie du cookie gardée (ou volée) avant la déconnexion ne sert plus.
+        $this->client->getCookieJar()->clear();
+        $this->client->getCookieJar()->set($copy);
+        $this->client->request('GET', '/admin');
+        self::assertResponseRedirects('/admin/connexion');
+        $this->client->getCookieJar()->clear();
     }
 
     public function test_logging_out_without_a_valid_token_does_nothing(): void
@@ -359,6 +369,8 @@ final class AdminLoginTest extends WebTestCase
         $remember = $this->client->getCookieJar()->get('REMEMBERME', '/admin');
 
         static::getContainer()->get(AllowedEmailRepositoryInterface::class)->remove(EmailAddress::fromString(self::ALLOWED));
+        $tokens = static::getContainer()->get('doctrine.dbal.default_connection')->fetchOne('SELECT COUNT(*) FROM rememberme_token WHERE username = ?', [self::ALLOWED]);
+        self::assertSame(0, (int) $tokens);
 
         $this->client->request('GET', '/admin');
         self::assertResponseRedirects('/admin/connexion');
