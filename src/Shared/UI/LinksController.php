@@ -83,7 +83,9 @@ final class LinksController extends AbstractController
                 $form['reviews_active'], $form['whatsapp_active'], $form['menu_pdf_active'], $form['social'],
             ), EmailAddress::fromString($this->getUser()->getUserIdentifier()));
         } catch (SiteSettingsRejected $e) {
-            return $this->page($form, [$this->field($e->getMessage(), $form) => $e->getMessage()], Response::HTTP_UNPROCESSABLE_ENTITY);
+            $field = $this->field($e->getMessage(), $form);
+
+            return $this->page($form, [$field => self::hint($field, $e->getMessage(), $form)], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
         $this->addFlash('toast', 'Liens enregistrés.');
@@ -101,6 +103,29 @@ final class LinksController extends AbstractController
             'form' => $form, 'errors' => $errors, 'pdf' => $this->menuPdf->info(),
             'directorMax' => SiteSettings::DIRECTOR_MAX_LENGTH,
         ], new Response(status: $status));
+    }
+
+    /**
+     * Mauvais domaine : dire quoi copier, et d'où (le message du métier ne
+     * nomme que les domaines permis).
+     *
+     * @param array<string, mixed> $form
+     */
+    private static function hint(string $field, string $message, array $form): string
+    {
+        if (!str_contains($message, 'doit mener à')) {
+            return $message;
+        }
+        $icon = str_starts_with($field, 'social_') ? ($form['social'][(int) substr($field, 7)]['icon'] ?? '') : '';
+
+        return match (true) {
+            $field === 'reviews' => 'Ce lien ne mène pas à Google. Copiez le lien « Partager le formulaire d’avis » depuis votre fiche Google.',
+            $field === 'directions' => 'Ce lien ne mène pas à Google Maps. Copiez le lien « Partager » de votre fiche dans Google Maps.',
+            $field === 'whatsapp' => 'Ce lien ne mène pas à un groupe WhatsApp. Copiez le lien d’invitation du groupe (chat.whatsapp.com/…).',
+            $icon === 'instagram' => 'Ce lien ne mène pas à Instagram. Copiez l’adresse de votre page Instagram depuis la barre d’adresse.',
+            $icon === 'facebook' => 'Ce lien ne mène pas à Facebook. Copiez l’adresse de votre page Facebook depuis la barre d’adresse.',
+            default => $message,
+        };
     }
 
     /** @param array<string, mixed> $form */

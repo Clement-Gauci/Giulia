@@ -90,6 +90,8 @@
 
 {% if form is defined %}
     {% set isNew = form.id is null %}
+    {# Fermer le tiroir rend le focus à la ligne de la pizza. #}
+    {% set back = back ~ (isNew ? '' : '#pizza-' ~ form.id) %}
     <a class="ui-overlay" href="{{ back }}" aria-label="Fermer" tabindex="-1" data-sheet-close></a>
     <section class="ui-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-dialog data-sheet>
         <div class="ui-sheet-head">

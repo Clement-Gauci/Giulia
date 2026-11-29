@@ -323,7 +323,11 @@ for (const input of document.querySelectorAll('[data-photo-input]')) {
         busy = true;
         if (submit) submit.disabled = true;
         if (title) title.textContent = 'Optimisation de la photo…';
+        const frame = current?.closest('.ui-photo-img');
+        frame?.classList.add('is-processing');
+        if (help) help.textContent = `Optimisation de la photo… ${file.name} · ${sizeLabel(file.size)}`;
         const ready = await shrink(file);
+        frame?.classList.remove('is-processing');
         busy = false;
         if (submit) submit.disabled = false;
         if (ready === null) {
@@ -655,6 +659,11 @@ if (pizzaLists && pizzaFilter) {
     };
     pizzaLists.addEventListener('pointerup', drop);
     pizzaLists.addEventListener('pointercancel', drop);
+
+    // Retour du tiroir (#pizza-12) : le focus revient sur la ligne.
+    const back = /^#pizza-\d+$/.test(window.location.hash) && !document.querySelector('[data-dialog]')
+        ? document.querySelector(`${window.location.hash} .ui-row-main`) : null;
+    back?.focus();
 }
 
 // Horaires (CNT-03) : frise par-dessus les champs d'heure, qui restent la

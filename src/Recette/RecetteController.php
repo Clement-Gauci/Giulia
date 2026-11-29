@@ -370,6 +370,7 @@ final class RecetteController extends AbstractController
             'note-longue' => $context($days, [
                 'note' => ['text' => $note['text'] . ' Pensez à les commander au moins une heure à l’avance par téléphone ou sur place ; certaines garnitures peuvent manquer en fin de service, et les week-ends de forte affluence le délai peut s’allonger.', 'active' => true],
                 'noteError' => 'Texte trop long : 334 caractères pour 300 au plus. Raccourcissez-le de 34 caractères.', 'dirty' => true,
+                'notePreview' => $note['text'],
             ]),
             default => throw $this->createNotFoundException("État inconnu : $etat"),
         };
@@ -410,7 +411,7 @@ final class RecetteController extends AbstractController
             'tous' => $base,
             'masque' => ['form' => ['order_active' => false, 'whatsapp_active' => false] + $form, 'dirty' => true] + $base,
             'erreur' => ['form' => ['reviews_url' => 'https://www.exemple.fr/avis-giulia'] + $form, 'dirty' => true,
-                'errors' => ['reviews' => 'Avis Google : l’adresse doit mener à google.com ou google.fr ou g.page ou goo.gl ou app.goo.gl.']] + $base,
+                'errors' => ['reviews' => 'Ce lien ne mène pas à Google. Copiez le lien « Partager le formulaire d’avis » depuis votre fiche Google.']] + $base,
             'enregistres' => $this->toast($base, 'Liens enregistrés.'),
             'plus-de-commande' => ['form' => ['order_active' => false, 'phone_active' => false] + $form, 'dirty' => true] + $base,
             default => throw $this->createNotFoundException("État inconnu : $etat"),

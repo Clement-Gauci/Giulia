@@ -128,6 +128,9 @@ final class HoursPageTest extends AdminTestCase
         self::assertResponseStatusCodeSame(422);
         self::assertSelectorTextContains('#note-err', 'Texte trop long : 334 caractères pour 300 au plus. Raccourcissez-le de 34 caractères.');
         self::assertSelectorTextContains('[data-error="hours"]', 'La note est à corriger.');
+        // L'aperçu garde la dernière version valide : celle enregistrée.
+        $saved = str_replace('**', '', static::getContainer()->get(HoursNoteStoreInterface::class)->load()->text);
+        self::assertSelectorTextSame('[data-note-preview-text]', $saved);
     }
 
     public function test_a_hidden_note_keeps_its_text(): void
