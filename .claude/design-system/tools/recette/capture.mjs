@@ -26,7 +26,7 @@ const profile = mkdtempSync(join(tmpdir(), 'recette-chrome-'));
 const chrome = spawn(cfg.chrome || 'google-chrome-stable', [
   '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
   '--force-color-profile=srgb', '--lang=fr-FR', '--ignore-certificate-errors', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank',
-], { stdio: 'ignore' });
+], { stdio: 'ignore', env: { ...process.env, LANG: 'fr_FR.UTF-8', LC_ALL: 'fr_FR.UTF-8', LANGUAGE: 'fr' } });
 
 async function devtoolsPort() {
   const file = join(profile, 'DevToolsActivePort');

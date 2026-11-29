@@ -50,7 +50,10 @@
         "390": "../../dashboard/lot3/etats/CNT04v2-D-ajout-special-375.webp",
         "1280": "../../dashboard/lot3/etats/CNT04v2-D-ajout-special-1280.webp"
       },
-      "hauteur": {}
+      "hauteur": {
+        "390": 1040,
+        "1280": 900
+      }
     },
     {
       "id": "E",
@@ -61,7 +64,10 @@
         "390": "../../dashboard/lot3/etats/CNT04v2-E-special-2-creneaux-375.webp",
         "1280": "../../dashboard/lot3/etats/CNT04v2-E-special-2-creneaux-1280.webp"
       },
-      "hauteur": {}
+      "hauteur": {
+        "390": 1040,
+        "1280": 900
+      }
     },
     {
       "id": "F",
@@ -72,7 +78,10 @@
         "390": "../../dashboard/lot3/etats/CNT04v2-F-erreur-creneau-375.webp",
         "1280": "../../dashboard/lot3/etats/CNT04v2-F-erreur-creneau-1280.webp"
       },
-      "hauteur": {}
+      "hauteur": {
+        "390": 1040,
+        "1280": 900
+      }
     },
     {
       "id": "G",
@@ -83,7 +92,10 @@
         "390": "../../dashboard/lot3/etats/CNT04v2-G-erreur-fermeture-375.webp",
         "1280": "../../dashboard/lot3/etats/CNT04v2-G-erreur-fermeture-1280.webp"
       },
-      "hauteur": {}
+      "hauteur": {
+        "390": 1040,
+        "1280": 900
+      }
     }
   ]
 }

@@ -38,7 +38,7 @@ final class RecetteController extends AbstractController
         'pizzas' => ['liste', 'recherche-vide', 'modifier', 'nouvelle-erreurs', 'photo-traitement', 'recadrage', 'suppression', 'masquee', 'reordonner', 'reordonner-mobile'],
         'pizza-du-moment' => ['affichee', 'masquee', 'modifiee', 'erreur', 'enregistree', 'photo-traitement', 'photo', 'recadrage'],
         'horaires' => ['base', 'selection', 'appliquer', 'erreur', 'enregistres', 'note-masquee', 'note-longue'],
-        'fermetures' => ['vide', 'liste', 'en-cours', 'ajout', 'erreur-dates', 'suppression', 'ajoutee'],
+        'fermetures' => ['vide', 'liste', 'en-cours', 'ajout', 'ajout-special', 'special-2-creneaux', 'erreur-creneau', 'erreur-dates', 'erreur-dates-special', 'suppression', 'ajoutee'],
         'annonce' => ['active', 'programmee', 'vide', 'modifiee', 'enregistree'],
         'carte-pdf' => ['base', 'envoi', 'erreur', 'trop-lourd', 'remplacee'],
         'supplements' => ['liste', 'deplie', 'ajout-element', 'prix-modifie', 'ajout', 'retrait', 'enregistres'],
@@ -200,34 +200,47 @@ final class RecetteController extends AbstractController
     /** CNT-04 : vide, liste, en-cours, ajout, erreur-dates, suppression, ajoutee. */
     private function closures(string $etat): array
     {
-        $row = static fn (int $id, string $day, string $month, string $title, string $desc, bool $past = false, bool $ongoing = false) => [
-            'id' => $id, 'day' => $day, 'month' => $month, 'title' => $title, 'desc' => $desc, 'period' => '', 'past' => $past, 'ongoing' => $ongoing,
+        $row = static fn (int $id, string $kind, string $day, string $month, string $title, string $desc, bool $past = false, bool $ongoing = false) => [
+            'id' => $id, 'kind' => $kind, 'day' => $day, 'month' => $month, 'title' => $title, 'desc' => $desc, 'period' => '', 'past' => $past, 'ongoing' => $ongoing,
         ];
+        // Données de la planche CNT-04 v2 (états A à G).
         $upcoming = [
-            $row(1, '24', 'déc.', 'Du jeu. 24 au sam. 26 décembre', '3 jours · réouverture le dimanche 27 décembre · Congés de Noël'),
-            $row(2, '1er', 'janv.', 'Ven. 1er janvier 2027', '1 jour · réouverture le samedi 2 janvier · Jour de l’an'),
+            $row(1, 'special', '24', 'déc.', 'Jeu. 24 décembre', '10:00 – 14:30 · Réveillon'),
+            $row(2, 'closed', '25', 'déc.', 'Du ven. 25 au sam. 26 décembre', '2 jours · réouverture le dimanche 27 décembre · Noël'),
+            $row(3, 'special', '1er', 'janv.', 'Ven. 1er janvier 2027', '18:00 – 22:00 · Jour de l’an'),
         ];
-        $past = [$row(3, '11', 'nov.', 'Mer. 11 novembre', '1 jour · Armistice', past: true)];
-        $lists = ['upcoming' => $upcoming, 'past' => $past, 'ongoing' => null];
-        $form = ['id' => null, 'from' => '2026-12-24', 'until' => '2026-12-26', 'reason' => 'Congés de Noël'];
-        $preview = 'En congés · réouverture le dimanche 27 décembre';
+        $past = [$row(4, 'closed', '11', 'nov.', 'Mer. 11 novembre', '1 jour · Armistice', past: true)];
+        $lists = ['upcoming' => $upcoming, 'past' => $past, 'ongoing' => null, 'maxSlots' => ScheduleRules::MAX_SLOTS_PER_DAY, 'specialReason' => true];
+        $closed = ['id' => null, 'origin' => null, 'kind' => 'closed', 'from' => '2026-12-25', 'until' => '2026-12-26', 'reason' => 'Noël', 'slots' => [['18:00', '22:00']]];
+        $special = ['id' => null, 'origin' => null, 'kind' => 'special', 'from' => '2026-12-24', 'until' => '2026-12-24', 'reason' => 'Réveillon', 'slots' => [['10:00', '14:30']]];
+        $block = static fn (string $a, string $b, bool $error = false) => ['left' => round(((int) substr($a, 0, 2) * 60 + (int) substr($a, 3)) / 14.4, 3), 'width' => round((((int) substr($b, 0, 2) * 60 + (int) substr($b, 3)) - ((int) substr($a, 0, 2) * 60 + (int) substr($a, 3))) / 14.4, 3), 'error' => $error];
+        $two = ['slots' => [['12:00', '14:00'], ['18:00', '22:00']]] + $special;
 
         return match ($etat) {
-            'vide' => ['upcoming' => [], 'past' => [], 'ongoing' => null],
+            'vide' => ['upcoming' => [], 'past' => []] + $lists,
             'liste' => $lists,
             'en-cours' => [
-                'upcoming' => [$row(4, '27', 'nov.', 'Du ven. 27 au lun. 30 novembre', 'En cours · réouverture le mardi 1er décembre · Travaux', ongoing: true), ...$upcoming],
-                'past' => $past,
+                'upcoming' => [$row(5, 'closed', '27', 'nov.', 'Du ven. 27 au lun. 30 novembre', 'En cours · réouverture le mardi 1er décembre · Travaux', ongoing: true), ...$upcoming],
                 'ongoing' => ['until' => 'lundi 30 novembre', 'reopening' => 'mardi 1er décembre à 11:30'],
+            ] + $lists,
+            'ajout' => $lists + ['form' => $closed, 'preview' => 'En congés · réouverture le dimanche 27 décembre', 'track' => []],
+            'ajout-special' => $lists + ['form' => $special, 'preview' => 'Horaires exceptionnels · jeu. 24 déc. : 10h – 14h30', 'track' => [$block('10:00', '14:30')]],
+            'special-2-creneaux' => $lists + ['form' => $two, 'preview' => 'Horaires exceptionnels · jeu. 24 déc. : 12h – 14h · 18h – 22h', 'track' => [$block('12:00', '14:00'), $block('18:00', '22:00')]],
+            'erreur-creneau' => $lists + [
+                'form' => ['slots' => [['12:00', '14:00'], ['13:30', '22:00']]] + $special, 'preview' => 'Horaires exceptionnels · jeu. 24 déc. : 12h – 14h',
+                'track' => [$block('12:00', '14:00'), $block('13:30', '22:00', true)],
+                'error' => '1 créneau à corriger.', 'errorDesc' => 'Le jour spécial n’est pas enregistré.', 'slotErrors' => [1 => 'Ce créneau chevauche le précédent (12:00 – 14:00).'],
             ],
-            'ajout' => $lists + ['form' => $form, 'preview' => $preview],
             'erreur-dates' => $lists + [
-                'form' => ['id' => null, 'from' => '2026-12-25', 'until' => '2026-12-28', 'reason' => ''],
-                'preview' => 'En congés · réouverture le mardi 29 décembre',
-                'error' => 'Ces dates chevauchent une autre fermeture.', 'errorDesc' => 'Du jeu. 24 au sam. 26 décembre est déjà prévue. Modifiez-la plutôt.', 'invalid' => 'until',
+                'form' => ['from' => '2026-12-25', 'until' => '2026-12-28', 'reason' => ''] + $closed, 'preview' => '', 'track' => [], 'hidePreview' => true,
+                'error' => 'Ces dates chevauchent une autre fermeture.', 'errorDesc' => 'Du ven. 25 au sam. 26 décembre est déjà prévue. Modifiez-la plutôt.', 'invalid' => 'dates',
             ],
-            'suppression' => $lists + ['delete' => ['id' => 1, 'period' => 'du 24 au 26 décembre']],
-            'ajoutee' => $this->toast($lists, 'Fermeture ajoutée : du 24 au 26 décembre.'),
+            'erreur-dates-special' => $lists + [
+                'form' => ['from' => '2026-12-25', 'until' => '2026-12-25'] + $special, 'preview' => '', 'track' => [$block('10:00', '14:30')], 'hidePreview' => true,
+                'error' => 'Ces dates chevauchent une fermeture.', 'errorDesc' => 'Du ven. 25 au sam. 26 décembre est déjà fermé. Modifiez cette fermeture, ou choisissez d’autres dates.', 'invalid' => 'dates',
+            ],
+            'suppression' => $lists + ['delete' => ['id' => 2, 'kind' => 'closed', 'period' => 'du 25 au 26 décembre']],
+            'ajoutee' => $this->toast($lists, 'Fermeture ajoutée : du 25 au 26 décembre.'),
             default => throw $this->createNotFoundException("État inconnu : $etat"),
         };
     }

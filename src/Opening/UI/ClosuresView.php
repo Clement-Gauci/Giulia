@@ -2,9 +2,11 @@
 
 namespace App\Opening\UI;
 
+use App\Opening\Domain\SpecialDay;
 use App\Shared\Domain\CalendarDay;
 use App\Opening\Domain\SpecialDayCalendar;
 use App\Opening\Domain\SpecialDayRepositoryInterface;
+use App\Opening\Domain\SpecialDayStoreInterface;
 use App\Opening\Domain\Closure;
 use App\Opening\Domain\ClosureRepositoryInterface;
 use App\Opening\Domain\ClosureStoreInterface;
@@ -30,6 +32,7 @@ final readonly class ClosuresView
         private ScheduleRepositoryInterface $schedules,
         private Clock $clock,
         private ?SpecialDayRepositoryInterface $specialDays = null,
+        private ?SpecialDayStoreInterface $specialStore = null,
     ) {}
 
     /**
@@ -41,11 +44,16 @@ final readonly class ClosuresView
         $upcoming = [];
         $past = [];
         $current = null;
-        $all = $this->closures->all();
-        usort($all, static fn (Closure $a, Closure $b) => $a->from <=> $b->from);
+        // Fermetures et jours spéciaux (CNT-04 v2) : une seule liste, par date.
+        $all = [...$this->closures->all(), ...($this->specialStore?->all() ?? [])];
+        usort($all, static fn (Closure|SpecialDay $a, Closure|SpecialDay $b) => $a->from <=> $b->from);
 
         foreach ($all as $closure) {
-            $row = $this->row($closure, $today);
+            $row = $closure instanceof SpecialDay ? $this->specialRow($closure, $today) : $this->row($closure, $today);
+            if ($closure instanceof SpecialDay) {
+                $row['past'] ? $past[] = $row : $upcoming[] = $row;
+                continue;
+            }
             if ($row['past']) {
                 $past[] = $row;
             } else {
@@ -82,9 +90,10 @@ final readonly class ClosuresView
 
         return [
             'id' => $closure->id,
-            'day' => $closure->from->format('j'),
+            'kind' => 'closed',
+            'day' => self::dayNumber($closure->from),
             'month' => self::MONTHS_SHORT[(int) $closure->from->format('n')],
-            'title' => $this->title($closure, $today),
+            'title' => $this->title($closure->from, $closure->until, $today),
             'desc' => implode(' · ', $desc),
             'period' => $closure->periodLabel(),
             'past' => $past,
@@ -92,15 +101,57 @@ final readonly class ClosuresView
         ];
     }
 
-    /** Titre d'une fermeture, comme dans la liste (« Du jeu. 24 au sam. 26 décembre »). */
-    public function label(Closure $closure): string
+    /** Ligne d'un jour spécial : « 10:00 – 14:30 · 18:00 – 22:00 · motif ». */
+    private function specialRow(SpecialDay $day, \DateTimeImmutable $today): array
     {
-        return $this->title($closure, CalendarDay::of($this->clock->now()));
+        $past = $day->endsBefore($today);
+        $ongoing = !$past && $day->from <= $today;
+        $slots = array_map(static fn (TimeRange $r) => sprintf('%s – %s', self::hm($r->openMinute()), self::hm($r->closeMinute())), $day->ranges);
+        $reason = property_exists($day, 'reason') ? $day->reason : null;
+
+        return [
+            'id' => $day->id,
+            'kind' => 'special',
+            'day' => self::dayNumber($day->from),
+            'month' => self::MONTHS_SHORT[(int) $day->from->format('n')],
+            'title' => $this->title($day->from, $day->until, $today),
+            'desc' => implode(' · ', array_filter([$ongoing ? 'En cours' : null, ...$slots, $reason])),
+            'period' => $day->periodLabel(),
+            'past' => $past,
+            'ongoing' => $ongoing,
+        ];
+    }
+
+    /**
+     * Aperçu d'un jour spécial, au format du site : « Horaires exceptionnels ·
+     * jeu. 24 déc. : 12h – 14h · 18h – 22h ».
+     *
+     * @param list<TimeRange> $ranges
+     */
+    public function specialPreview(\DateTimeImmutable $from, \DateTimeImmutable $until, array $ranges): string
+    {
+        $short = static fn (\DateTimeImmutable $d) => self::DAYS_SHORT[(int) $d->format('N')] . ' ' . self::dayNumber($d) . ' ' . self::MONTHS_SHORT[(int) $d->format('n')];
+        $when = $from->format('Y-m-d') === $until->format('Y-m-d') ? $short($from) : sprintf('du %s au %s', $short($from), $short($until));
+        $hours = implode(' · ', array_map(static fn (TimeRange $r) => $r->openLabel() . ' – ' . $r->closeLabel(), $ranges));
+
+        return sprintf('Horaires exceptionnels · %s : %s', $when, $hours);
+    }
+
+    private static function hm(int $minute): string
+    {
+        return sprintf('%02d:%02d', intdiv($minute % 1440, 60), $minute % 60);
+    }
+
+    /** Titre d'une fermeture, comme dans la liste (« Du jeu. 24 au sam. 26 décembre »). */
+    public function label(Closure|SpecialDay $closure): string
+    {
+        return $this->title($closure->from, $closure->until, CalendarDay::of($this->clock->now()));
     }
 
     /** « Du jeu. 24 au sam. 26 décembre », « Ven. 1er janvier 2027 ». */
-    private function title(Closure $c, \DateTimeImmutable $today): string
+    private function title(\DateTimeImmutable $from, \DateTimeImmutable $until, \DateTimeImmutable $today): string
     {
+        $c = (object) ['from' => $from, 'until' => $until];
         $year = $c->until->format('Y') !== $today->format('Y') || $c->from->format('Y') !== $today->format('Y');
         $short = static fn (\DateTimeImmutable $d) => self::DAYS_SHORT[(int) $d->format('N')] . ' ' . self::dayNumber($d);
         $month = static fn (\DateTimeImmutable $d) => Month::fromDate($d)->label() . ($year ? ' ' . $d->format('Y') : '');
