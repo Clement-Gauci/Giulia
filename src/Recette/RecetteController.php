@@ -5,14 +5,10 @@ namespace App\Recette;
 use App\Menu\Application\ReplaceMenuPdf;
 use App\Menu\Application\SaveSupplements;
 use App\Menu\Domain\MenuPdfInfo;
-use App\Menu\Domain\MenuPdfStoreInterface;
-use App\Menu\Domain\PizzaStoreInterface;
 use App\Shared\Domain\SiteSettings;
-use App\Shared\Domain\SiteSettingsStoreInterface;
-use App\Menu\Domain\SupplementStoreInterface;
+use App\Shared\Domain\Clock;
 use App\Shared\Domain\Money;
 use App\Opening\Domain\ScheduleRules;
-use App\Opening\Domain\ScheduleStoreInterface;
 use App\Opening\UI\HoursView;
 use App\Menu\Domain\Tag;
 use App\Menu\UI\PizzasView;
@@ -33,21 +29,34 @@ final class RecetteController extends AbstractController
 {
     private const EMAIL = 'marco@exemple.fr';
 
+    /** Écrans et états de la recette (adresse /admin/_recette/<écran>/<état>). */
+    public const SCREENS = [
+        'connexion' => ['a1', 'a1c', 'a2', 'a3', 'a4', 'b1', 'b1c', 'b2', 'b3', 'b3d', 'b4', 'c1'],
+        'accueil' => ['ouvert', 'signature', 'ferme', 'conges'],
+        'systeme' => ['ok', 'avertissement', 'erreur', 'plein'],
+        'acces' => ['base', 'erreur', 'retrait', 'seul', 'ajoutee'],
+        'pizzas' => ['liste', 'recherche-vide', 'modifier', 'nouvelle-erreurs', 'photo-traitement', 'recadrage', 'suppression', 'masquee', 'reordonner'],
+        'pizza-du-moment' => ['affichee', 'masquee', 'modifiee', 'erreur', 'enregistree', 'photo-traitement', 'photo', 'recadrage'],
+        'horaires' => ['base', 'selection', 'appliquer', 'erreur', 'enregistres', 'note-masquee', 'note-longue'],
+        'fermetures' => ['vide', 'liste', 'en-cours', 'ajout', 'erreur-dates', 'suppression', 'ajoutee'],
+        'annonce' => ['active', 'programmee', 'vide', 'modifiee', 'enregistree'],
+        'carte-pdf' => ['base', 'envoi', 'erreur', 'trop-lourd', 'remplacee'],
+        'supplements' => ['liste', 'prix-modifie', 'ajout', 'retrait', 'enregistres'],
+        'liens' => ['tous', 'masque', 'erreur', 'enregistres', 'plus-de-commande'],
+    ];
+
     public function __construct(
         #[Autowire('%kernel.environment%')]
         private readonly string $environment,
-        private readonly PizzasView $pizzasView,
-        private readonly PizzaStoreInterface $pizzaStore,
-        private readonly HoursView $hoursView,
-        private readonly ScheduleStoreInterface $scheduleStore,
-        private readonly SupplementStoreInterface $supplementStore,
-        private readonly SiteSettingsStoreInterface $siteSettingsStore,
-        private readonly MenuPdfStoreInterface $menuPdfStore,
+        // Données de démo sans base (contenus de reprise) : la recette marche
+        // aussi là où aucune base n'existe.
+        private readonly RecetteData $data,
+        private readonly Clock $clock,
     ) {}
 
     public function __invoke(string $ecran, string $etat): Response
     {
-        if ($this->environment !== 'dev') {
+        if (!in_array($this->environment, ['dev', 'test'], true)) {
             throw $this->createNotFoundException();
         }
 
@@ -264,6 +273,7 @@ final class RecetteController extends AbstractController
             'enregistree' => $this->toast($base, 'Pizza du moment enregistrée.'),
             'photo-traitement' => ['processing' => true, 'dirty' => true] + $base,
             'photo' => ['photo' => 'demo', 'demo_photo_src' => 'images/pizzas/pistacchio.webp'] + $base,
+            'recadrage' => ['photo' => 'demo', 'demo_photo_src' => 'images/pizzas/pistacchio.webp', 'crop' => true, 'dirty' => true] + $base,
             default => throw $this->createNotFoundException("État inconnu : $etat"),
         };
     }
@@ -277,20 +287,22 @@ final class RecetteController extends AbstractController
      */
     private function pizzas(string $etat): array
     {
-        $pizzas = $this->pizzaStore->pizzas();
+        $store = $this->data->pizzaStore();
+        $view = new PizzasView($store, $this->clock);
+        $pizzas = $store->pizzas();
         $first = $pizzas[0] ?? throw $this->createNotFoundException('Base de dev sans pizza : make db.');
         $withPhoto = array_values(array_filter($pizzas, static fn ($p) => $p->photo !== null))[0] ?? $first;
         $query = $etat === 'recherche-vide' ? 'burrata' : '';
-        $base = $this->pizzasView->lists($query) + [
+        $base = $view->lists($query) + [
             'query' => $query, 'filter' => 'toutes', 'errors' => [],
-            'sections_choice' => $this->pizzaStore->sections(), 'tags' => Tag::cases(), 'allergens' => PizzasView::ALLERGEN_LABELS,
+            'sections_choice' => $store->sections(), 'tags' => Tag::cases(), 'allergens' => PizzasView::ALLERGEN_LABELS,
         ];
-        $edit = fn ($p) => ['form' => ['sectionLabel' => $this->pizzasView->sectionLabel($p->details->sectionId)] + $this->pizzasView->form($p)];
+        $edit = static fn ($p) => ['form' => ['sectionLabel' => $view->sectionLabel($p->details->sectionId)] + $view->form($p)];
 
         return match ($etat) {
             'liste', 'recherche-vide' => $base,
             'modifier' => $edit($withPhoto) + $base,
-            'nouvelle-erreurs' => ['form' => ['name' => '', 'price' => '', 'ingredients' => [''], 'sectionLabel' => $this->pizzasView->sectionLabel($first->details->sectionId)] + $this->pizzasView->blank(),
+            'nouvelle-erreurs' => ['form' => ['name' => '', 'price' => '', 'ingredients' => [''], 'sectionLabel' => $view->sectionLabel($first->details->sectionId)] + $view->blank(),
                 'errors' => ['name' => 'Saisissez le nom de la pizza.', 'price' => 'Saisissez un prix, par exemple 14,50.']] + $base,
             'photo-traitement' => ['processing' => true] + $edit($withPhoto) + $base,
             'recadrage' => ['crop' => true] + $edit($withPhoto) + $base,
@@ -350,12 +362,14 @@ final class RecetteController extends AbstractController
      */
     private function hours(string $etat): array
     {
-        $days = $this->hoursView->days($this->scheduleStore->load());
+        $view = new HoursView($this->data->noClosures(), $this->clock);
+        $schedule = $this->data->schedule();
+        $days = $view->days($schedule);
         $note = ['text' => 'Nous proposons les **grandes pizzas à la demande**, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.', 'active' => true];
         $friday = array_values(array_filter($days, static fn ($d) => $d['value'] === 5))[0];
         $context = fn (array $days, array $extra = []) => $extra + [
-            'days' => $this->hoursView->withBlocks($days), 'note' => $note, 'errors' => [], 'noteError' => null,
-            'recap' => $this->hoursView->recap($this->scheduleStore->load()), 'maxSlots' => ScheduleRules::MAX_SLOTS_PER_DAY,
+            'days' => $view->withBlocks($days), 'note' => $note, 'errors' => [], 'noteError' => null,
+            'recap' => $view->recap($schedule), 'maxSlots' => ScheduleRules::MAX_SLOTS_PER_DAY,
         ];
         $last = max(0, count($friday['slots']) - 1);
 
@@ -380,7 +394,7 @@ final class RecetteController extends AbstractController
     /** CNT-07, avec les vrais suppléments de la base de dev : liste (A), prix-modifie (B), ajout (C), retrait (D), enregistres (E). */
     private function supplements(string $etat): array
     {
-        $rows = array_map(static fn ($l) => ['name' => $l->name, 'price' => Money::fromCents($l->priceCents)->amount(), 'detail' => (string) $l->detail], $this->supplementStore->lines());
+        $rows = array_map(static fn ($l) => ['name' => $l->name, 'price' => Money::fromCents($l->priceCents)->amount(), 'detail' => (string) $l->detail], $this->data->supplements());
         $base = ['rows' => $rows, 'errors' => [], 'general' => null, 'max' => SaveSupplements::MAX_SUPPLEMENTS];
         $changed = min(2, max(0, count($rows) - 1));
 
@@ -397,7 +411,7 @@ final class RecetteController extends AbstractController
     /** CNT-08, avec les vrais liens de la base de dev : tous (A), masque (B), erreur (C), enregistres (D), plus-de-commande (E). */
     private function links(string $etat): array
     {
-        $s = $this->siteSettingsStore->load();
+        $s = $this->data->siteSettings();
         $form = [
             'phone' => $s->phone, 'phone_active' => $s->phoneActive, 'email' => $s->email, 'email_active' => $s->emailActive,
             'director' => $s->publicationDirector, 'order_url' => $s->orderUrl, 'order_active' => $s->orderActive,
@@ -406,7 +420,7 @@ final class RecetteController extends AbstractController
             'whatsapp_url' => $s->whatsappUrl, 'whatsapp_active' => $s->whatsappActive, 'menu_pdf_active' => $s->menuPdfActive,
             'social' => array_map(static fn ($l) => ['label' => $l->label, 'url' => $l->url, 'icon' => $l->icon, 'active' => $l->active], $s->socialLinks),
         ];
-        $base = ['form' => $form, 'errors' => [], 'pdf' => $this->menuPdfStore->info(), 'directorMax' => SiteSettings::DIRECTOR_MAX_LENGTH];
+        $base = ['form' => $form, 'errors' => [], 'pdf' => new MenuPdfInfo(true, (int) (1.5 * 1048576), new \DateTimeImmutable('2026-07-22 12:00', new \DateTimeZone('Europe/Paris')), null), 'directorMax' => SiteSettings::DIRECTOR_MAX_LENGTH];
 
         return match ($etat) {
             'tous' => $base,

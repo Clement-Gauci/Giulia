@@ -113,3 +113,5 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 .ui-linkrow-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 /* L'attribut hidden gagne toujours sur le display des composants. */
 .ui-app [hidden] { display: none !important; }
+/* Recadrage ouvert par le serveur (recette) : image ajustée au cadre. */
+.ui-crop-layer.is-static .ui-crop img[data-crop-img] { inset: 0; width: 100%; height: 100%; object-fit: cover; transform: none; }
