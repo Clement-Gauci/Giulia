@@ -65,7 +65,7 @@ final class ReplaceMenuPdfTest extends DatabaseTestCase
             ($this->replace)($this->upload("\x89PNG\r\n faux pdf"), EmailAddress::fromString('gerant@example.test'));
             self::fail('Faux PDF accepté.');
         } catch (MenuPdfRejected $e) {
-            self::assertSame('Ce fichier n’est pas un PDF : exportez la carte au format PDF.', $e->getMessage());
+            self::assertSame('Ce fichier n’est pas un PDF. Il n’a pas été envoyé. Exportez la carte en PDF, puis renvoyez-la.', $e->getMessage());
         }
         self::assertSame("%PDF-1.4 ancienne carte", file_get_contents($this->dir . '/menu.pdf'));
     }
@@ -85,7 +85,7 @@ final class ReplaceMenuPdfTest extends DatabaseTestCase
         ftruncate($h, ReplaceMenuPdf::MAX_BYTES + 1);
         fclose($h);
         $this->expectException(MenuPdfRejected::class);
-        $this->expectExceptionMessage('Carte trop lourde (10.0 Mo) : 10 Mo au maximum.');
+        $this->expectExceptionMessage('Le PDF dépasse 10 Mo. Il fait 10,0 Mo. Réduisez-le (export « taille réduite ») puis renvoyez-le.');
         ($this->replace)($big, EmailAddress::fromString('gerant@example.test'));
     }
 }

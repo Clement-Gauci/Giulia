@@ -65,7 +65,7 @@ final class AccessActionsTest extends DatabaseTestCase
     public static function refusals(): iterable
     {
         yield 'adresse invalide' => [static fn (self $t) => $t->add('pas-une-adresse'), '« pas-une-adresse » n\'est pas une adresse e-mail valide.'];
-        yield 'déjà autorisée' => [static fn (self $t) => $t->add('Gerant@example.test'), 'gerant@example.test a déjà accès au dashboard.'];
+        yield 'déjà autorisée' => [static fn (self $t) => $t->add('Gerant@example.test'), 'Cette adresse a déjà accès.'];
         yield 'soi-même' => [static function (self $t) { $t->add('autre@example.test'); $t->remove('gerant@example.test'); }, 'Vous ne pouvez pas retirer votre propre accès : demandez-le à une autre personne autorisée.'];
         yield 'inconnue' => [static fn (self $t) => $t->remove('inconnue@example.test'), 'inconnue@example.test n’a déjà plus accès.'];
         yield 'plafond' => [static function (self $t) { for ($i = 1; $i < AddAccess::MAX_ACCESSES; ++$i) { $t->add("a$i@example.test"); } $t->add('une-de-trop@example.test'); }, '20 adresses au maximum : retirez-en une avant d’en ajouter une autre.'];

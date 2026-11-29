@@ -1135,3 +1135,42 @@ if (linksForm) {
 for (const el of document.querySelectorAll('[data-toast]')) {
     setTimeout(() => el.remove(), 6000);
 }
+
+// Carte PDF (CNT-06) : envoi dès le choix du fichier (ou le dépôt), avec barre
+// de progression et « Annuler ». Sans JavaScript, le bouton « Envoyer » suffit.
+for (const form of document.querySelectorAll('[data-pdf-form]')) {
+    const input = form.querySelector('input[type=file]');
+    const zone = form.querySelector('[data-dropzone]');
+    const card = form.querySelector('[data-pdf-progress]');
+    const bar = card.querySelector('.ui-progress');
+    const status = card.querySelector('[data-pdf-status]');
+    form.querySelector('[data-pdf-submit]').hidden = true;
+    let request = null;
+    const reset = () => { request = null; card.hidden = true; zone.hidden = false; input.value = ''; };
+    const send = (file) => {
+        if (!file) return;
+        const data = new FormData(form);
+        data.set('pdf', file, file.name);
+        card.querySelector('[data-pdf-name]').textContent = file.name;
+        zone.hidden = true;
+        card.hidden = false;
+        request = new XMLHttpRequest();
+        request.open('POST', form.action);
+        request.upload.addEventListener('progress', (event) => {
+            if (!event.lengthComputable) return;
+            const percent = Math.round(event.loaded / event.total * 100);
+            bar.setAttribute('aria-valuenow', String(percent));
+            bar.firstElementChild.style.width = `${percent}%`;
+            status.textContent = `${sizeLabel(file.size)} · envoi en cours, ${percent} %`;
+        });
+        // La réponse est la page finale (après redirection) : on l'affiche telle quelle.
+        request.addEventListener('load', () => { document.open(); document.write(request.responseText); document.close(); history.replaceState(null, '', request.responseURL); });
+        request.addEventListener('error', reset);
+        request.send(data);
+    };
+    input.addEventListener('change', () => send(input.files[0]));
+    form.querySelector('[data-pdf-cancel]').addEventListener('click', () => { request?.abort(); reset(); });
+    zone.addEventListener('dragover', (event) => { event.preventDefault(); zone.classList.add('is-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('is-over'));
+    zone.addEventListener('drop', (event) => { event.preventDefault(); zone.classList.remove('is-over'); send(event.dataTransfer.files[0]); });
+}

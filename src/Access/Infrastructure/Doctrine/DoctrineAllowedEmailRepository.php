@@ -56,7 +56,7 @@ final readonly class DoctrineAllowedEmailRepository implements AllowedEmailRepos
     public function entries(): array
     {
         return array_map(
-            static fn (AllowedEmailEntity $e) => new AccessEntry(EmailAddress::fromString($e->email), $e->addedAt, $e->addedBy),
+            static fn (AllowedEmailEntity $e) => new AccessEntry(EmailAddress::fromString($e->email), $e->addedAt, $e->addedBy, $e->lastLoginAt),
             $this->em->getRepository(AllowedEmailEntity::class)->findBy([], ['email' => 'ASC']),
         );
     }
@@ -75,5 +75,14 @@ final readonly class DoctrineAllowedEmailRepository implements AllowedEmailRepos
     public function revoke(EmailAddress $email): bool
     {
         return $this->remove($email);
+    }
+
+    public function recordLogin(EmailAddress $email, \DateTimeImmutable $at): void
+    {
+        $entity = $this->em->find(AllowedEmailEntity::class, $email->value);
+        if ($entity !== null) {
+            $entity->lastLoginAt = $at;
+            $this->em->flush();
+        }
     }
 }

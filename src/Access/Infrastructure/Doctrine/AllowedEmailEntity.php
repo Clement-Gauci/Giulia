@@ -18,5 +18,7 @@ class AllowedEmailEntity
         /** Qui l'a ajoutée depuis le dashboard (null : console ou adresse d'amorçage). */
         #[ORM\Column(length: 254, nullable: true)]
         public ?string $addedBy = null,
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+        public ?\DateTimeImmutable $lastLoginAt = null,
     ) {}
 }

@@ -123,6 +123,11 @@ when@test:
         App\Menu\Application\ReplaceMenuPdf: { public: true, autowire: true }
         App\Access\Application\AddAccess: { public: true, autowire: true }
         App\Access\Application\RemoveAccess: { public: true, autowire: true }
+        # La carte PDF des tests est une copie dans le cache : un test ne touche
+        # jamais public/menu.pdf (suivi par git).
+        App\Menu\Infrastructure\FilesystemMenuPdfStore:
+            autowire: true
+            arguments: { $file: '%kernel.cache_dir%/menu.pdf' }
 
         # Les tests fonctionnels antidatent le jeton du formulaire pour simuler
         # un visiteur qui prend le temps de le remplir.
