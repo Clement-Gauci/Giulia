@@ -15,6 +15,8 @@ final readonly class ReplaceMenuPdf
 {
     /** Une seule carte, 10 Mo au plus : sa place est réservée dans le budget disque (README). */
     public const MAX_BYTES = 10 * 1024 * 1024;
+    /** Repris tel quel par admin.js, qui refuse avant l'envoi (le serveur reste le garde-fou). */
+    public const TOO_BIG = 'Le PDF dépasse 10 Mo. %s fait %s Mo. Réduisez-le (export « taille réduite ») puis renvoyez-le.';
 
     public function __construct(
         private MenuPdfStoreInterface $pdfs,
@@ -33,7 +35,7 @@ final readonly class ReplaceMenuPdf
             throw new MenuPdfRejected('Le fichier est vide : renvoyez-le.');
         }
         if ($size > self::MAX_BYTES) {
-            throw new MenuPdfRejected(sprintf('Le PDF dépasse 10 Mo. %s fait %s Mo. Réduisez-le (export « taille réduite ») puis renvoyez-le.',
+            throw new MenuPdfRejected(sprintf(self::TOO_BIG,
                 self::named($originalName, 'Il'), number_format($size / 1048576, 1, ',', '')));
         }
         // Octets magiques : un vrai PDF commence par « %PDF- », quel que soit son nom.
