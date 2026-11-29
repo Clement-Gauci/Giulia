@@ -143,6 +143,14 @@ la base », bouton **Télécharger** (`/admin/systeme/sauvegarde`). Les autres s
 Une migration livrée après la date de la sauvegarde sera réappliquée toute
 seule à la visite suivante.
 
+**Colonne en sursis** : `supplement.detail` (ancien texte libre des
+suppléments, remplacé par la liste `supplement.items` le 29/11/2026) est gardée
+et tenue à jour par le code (éléments joints par « · »), pour qu'un retour à
+la version précédente du code ne casse rien sur OVH (les `down` n'y sont
+jamais rejoués). **À supprimer par une migration ultérieure, après
+stabilisation**, en même temps que son écriture dans
+`DoctrineSupplementRepository` et `YamlContentImporter`.
+
 ## 5. Accès au dashboard
 
 Connexion sans mot de passe, par code à 6 chiffres envoyé par e-mail (détail

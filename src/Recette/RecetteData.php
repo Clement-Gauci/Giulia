@@ -73,7 +73,7 @@ final readonly class RecetteData
     /** @return list<SupplementLine> */
     public function supplements(): array
     {
-        return array_map(static fn (array $l) => new SupplementLine($l['name'], $l['price'], $l['detail'] ?? null), $this->yaml('supplements.yaml'));
+        return array_map(static fn (array $l) => new SupplementLine($l['name'], $l['price'], $l['items'] ?? []), $this->yaml('supplements.yaml'));
     }
 
     public function siteSettings(): SiteSettings

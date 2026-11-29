@@ -19,7 +19,7 @@
                     <span class="supp-item__lead" aria-hidden="true"></span>
                     <span class="supp-item__price">+{{ s.price.amount }}&nbsp;€</span>
                 </div>
-                {% if s.detail %}<p class="supp-item__detail">{{ s.detail }}</p>{% endif %}
+                {% if s.items is not empty %}<p class="supp-item__detail">{{ s.items|join(' · ') }}</p>{% endif %}
             </li>
         {% endfor %}
     </ul>

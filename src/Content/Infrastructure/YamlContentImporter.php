@@ -128,7 +128,8 @@ final class YamlContentImporter
     private function importSupplements(array $supplements): int
     {
         foreach (array_values($supplements) as $i => $s) {
-            $this->em->persist(new SupplementEntity($s['name'], (int) $s['price'], $i, $s['detail'] ?? null));
+            $items = array_values(array_map('strval', $s['items'] ?? []));
+            $this->em->persist(new SupplementEntity($s['name'], (int) $s['price'], $i, $items, $items === [] ? null : implode(' · ', $items)));
         }
 
         return count($supplements);

@@ -10,7 +10,7 @@ final class SupplementsPageTest extends AdminTestCase
 {
     private function lines(): array
     {
-        return array_map(static fn ($l) => [$l->name, $l->priceCents, $l->detail], static::getContainer()->get(SupplementStoreInterface::class)->lines());
+        return array_map(static fn ($l) => [$l->name, $l->priceCents, $l->items], static::getContainer()->get(SupplementStoreInterface::class)->lines());
     }
 
     private function token(KernelBrowser $client): string
@@ -54,7 +54,7 @@ final class SupplementsPageTest extends AdminTestCase
         self::assertResponseRedirects('/admin/supplements');
         $client->followRedirect();
         self::assertSelectorTextContains('[data-toast]', 'Suppléments enregistrés.');
-        self::assertSame([['Burrata', 450, null], ['Œuf', 150, null], ['Truffe', 500, 'copeaux · crème']], $this->lines());
+        self::assertSame([['Burrata', 450, []], ['Œuf', 150, []], ['Truffe', 500, ['copeaux', 'crème']]], $this->lines());
     }
 
     public function test_missing_name_and_bad_price_are_refused_under_their_fields(): void

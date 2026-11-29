@@ -394,7 +394,7 @@ final class RecetteController extends AbstractController
     /** CNT-07, avec les vrais suppléments de la base de dev : liste (A), prix-modifie (B), ajout (C), retrait (D), enregistres (E). */
     private function supplements(string $etat): array
     {
-        $rows = array_map(static fn ($l) => ['name' => $l->name, 'price' => Money::fromCents($l->priceCents)->amount(), 'detail' => (string) $l->detail], $this->data->supplements());
+        $rows = array_map(static fn ($l) => ['name' => $l->name, 'price' => Money::fromCents($l->priceCents)->amount(), 'detail' => implode(' · ', $l->items)], $this->data->supplements());
         $base = ['rows' => $rows, 'errors' => [], 'general' => null, 'max' => SaveSupplements::MAX_SUPPLEMENTS];
         $changed = min(2, max(0, count($rows) - 1));
 
