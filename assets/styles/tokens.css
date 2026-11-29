@@ -27,16 +27,16 @@
   --text: #4a4339;
   --text-soft: #6b6459;
   --text-mid: #5f584d;
-  --text-muted: #8a8377;
+  --text-muted: #706a60;   /* contraste ≥ 4,6:1 (audit a11y, validé 29/11) */
   --text-strong: #3a4148;
   /* accents */
   --terracotta: #d3a273;
   --terracotta-soft: #c9a27a;
   --terracotta-link: #b3743f;
-  --sand: #a08d72;
+  --sand: #786851;
   --green: #5c8a49;
   --green-deep: #4a6a3f;
-  --green-kicker: #8a9a82;
+  --green-kicker: #606e59;
   --green-dot: #9aab93;
   --green-soft: #a9c39a;
   --blue: #5786a0;
