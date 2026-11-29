@@ -78,9 +78,63 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js">
 <script type="module" data-turbo-track="reload">import 'app';</script></head>
 <body>
+    <a href="#contenu" class="skip-link">Aller au contenu</a>
     <div class="page" data-controller="cookie-consent">
+                <div class="cookie-zone">
+        <div class="cookie-banner" data-cookie-consent-target="banner" hidden>
+        <div class="cookie-banner__ghost" aria-hidden="true">🍪</div>
+        <div class="cookie-banner__head">
+            <div class="cookie-banner__badge" aria-hidden="true">🍪</div>
+            <div class="cookie-banner__head-body">
+                <div class="cookie-banner__eyebrow">Chez Giulia, on aime les cookies</div>
+                <h2 class="cookie-banner__title">Un p'tit cookie avec ça&nbsp;?</h2>
+                <p class="cookie-banner__text">Comme à la maison, on utilise quelques cookies pour que le site tourne bien et pour savoir quelles pizzas vous font de l'œil. Rien de piquant, promis&nbsp;— c'est vous qui choisissez la garniture. <a href="/mentions-legales">En savoir plus</a></p>
+            </div>
+        </div>
+
+        <div class="cookie-prefs" data-cookie-consent-target="prefs" hidden>
+            <div class="cookie-pref cookie-pref--locked">
+                <span class="cookie-pref__emoji" aria-hidden="true">🧀</span>
+                <span class="cookie-pref__body">
+                    <span class="cookie-pref__name">La pâte de base</span>
+                    <span class="cookie-pref__desc">Indispensables au bon fonctionnement du site.</span>
+                </span>
+                <span class="cookie-pref__tag">Toujours actif</span>
+            </div>
+            <button type="button" class="cookie-pref" data-action="cookie-consent#toggleAnalytics">
+                <span class="cookie-pref__emoji" aria-hidden="true">📊</span>
+                <span class="cookie-pref__body">
+                    <span class="cookie-pref__name">La garniture (mesure d'audience)</span>
+                    <span class="cookie-pref__desc">Pour voir quelles pages vous régalent le plus.</span>
+                </span>
+                <span class="ck-switch" role="switch" aria-checked="false" data-cookie-consent-target="analyticsToggle"></span>
+            </button>
+            <button type="button" class="cookie-pref" data-action="cookie-consent#toggleMarketing">
+                <span class="cookie-pref__emoji" aria-hidden="true">🌶️</span>
+                <span class="cookie-pref__body">
+                    <span class="cookie-pref__name">Le supplément piquant (marketing)</span>
+                    <span class="cookie-pref__desc">Des offres et nouveautés qui vous ressemblent.</span>
+                </span>
+                <span class="ck-switch" role="switch" aria-checked="false" data-cookie-consent-target="marketingToggle"></span>
+            </button>
+        </div>
+
+        <div class="cookie-actions">
+            <button type="button" class="cookie-btn cookie-btn--accept" data-action="cookie-consent#acceptAll">Tout accepter, régalez-moi&nbsp;!</button>
+            <button type="button" class="cookie-btn cookie-btn--refuse" data-action="cookie-consent#refuseAll">Le strict nécessaire</button>
+        </div>
+        <button type="button" class="cookie-link" data-cookie-consent-target="prefsButton" data-action="cookie-consent#openPrefs">Composer ma recette</button>
+        <button type="button" class="cookie-link" data-cookie-consent-target="saveButton" data-action="cookie-consent#saveChoices" hidden>Enregistrer mes choix</button>
+    </div>
+
+        <button type="button" class="cookie-chip" data-cookie-consent-target="chip" data-action="cookie-consent#reopen" hidden>
+        <span class="cookie-chip__emoji" aria-hidden="true">🍪</span>
+        Gérer les cookies
+    </button>
+</div>
+
         <div class="container">
-            <div class="topbar">
+            <header class="topbar">
     <a href="/" class="brand">
         <img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia" class="brand__logo">
         <span class="brand__kicker">Pizzeria napolitaine · Gorges</span>
@@ -91,12 +145,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <span data-live-status-target="label">Ouvert</span>
 </div>
 
-</div>
-<nav class="nav">
+</header>
+<nav class="nav" aria-label="Navigation principale">
     <a href="/" aria-current="page">Accueil</a>
     <a href="/nos-pizzas">Carte</a>
     <a href="/contact">Contact</a>
 </nav>
+            <main id="contenu" tabindex="-1">
                         
         <div class="hero">
         <img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia — Pizzeria napolitaine à Gorges (Clisson, Nantes)" class="hero__logo">
@@ -129,7 +184,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                             <div class="ing"><span class="ing__b">◆</span>Cerneaux de noix</div>
                                             <div class="ing"><span class="ing__b">◆</span>Basilic frais</div>
                                     </div>
-                                    <a href="tel:+33285528742" class="featured__cta" data-ga-event="phone" data-ga-location="featured">Commander au 02 85 52 87 42<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                                    <a href="tel:+33285528742" class="featured__cta" data-ga-event="phone" data-ga-location="featured">Commander au 02 85 52 87 42<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
                             </div>
         </div>
     
@@ -141,8 +196,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                 <p class="slider__sub">33 cm de diamètre · pour 1 à 2 personnes · sauf Camembert Rôti (20 cm)</p>
             </div>
             <div class="slider__nav">
-                <button type="button" data-action="pizza-slider#prev" aria-label="Précédent" class="slider__btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5f584d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
-                <button type="button" data-action="pizza-slider#next" aria-label="Suivant" class="slider__btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5f584d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+                <button type="button" data-action="pizza-slider#prev" aria-label="Précédent" class="slider__btn"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5f584d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+                <button type="button" data-action="pizza-slider#next" aria-label="Suivant" class="slider__btn"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5f584d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
             </div>
         </div>
         <div class="slider__track" data-pizza-slider-target="scroller">
@@ -164,7 +219,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                     </div>
                 </a>
                             <a href="/nos-pizzas/regina" class="pizza-card pizza-card--empty" data-ga-event="pizza_view" data-ga-slug="regina">
-                                            <div class="pizza-card__photo tone--dark"><span class="ph-label">Photo à venir</span></div>
+                                            <div class="pizza-card__photo tone--dark"><span class="ph-label" aria-hidden="true">Photo à venir</span></div>
                                                                                 <div class="pizza-card__body glass-panel">
                         <div class="pizza-card__name">Regina</div>
                         <div class="pizza-card__desc">San Marzano · mozzarella fior di latte · champignons cuisinés · prosciutto cotto (jambon cuit) · olives taggiasche · basilic</div>
@@ -240,7 +295,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                     </div>
                 </a>
                             <a href="/nos-pizzas/calabrese" class="pizza-card pizza-card--empty" data-ga-event="pizza_view" data-ga-slug="calabrese">
-                                            <div class="pizza-card__photo tone--dark"><span class="ph-label">Photo à venir</span></div>
+                                            <div class="pizza-card__photo tone--dark"><span class="ph-label" aria-hidden="true">Photo à venir</span></div>
                                                                                 <div class="pizza-card__body glass-panel">
                         <div class="pizza-card__name">Calabrese</div>
                         <div class="pizza-card__desc">mozzarella fior di latte · spianata piquante · boulettes de bœuf cuisinées · scamorza fumée · oignons rouges confits · basilic</div>
@@ -265,7 +320,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                     </div>
                 </a>
                             <a href="/nos-pizzas/miele" class="pizza-card pizza-card--empty" data-ga-event="pizza_view" data-ga-slug="miele">
-                                            <div class="pizza-card__photo tone--dark"><span class="ph-label">Photo à venir</span></div>
+                                            <div class="pizza-card__photo tone--dark"><span class="ph-label" aria-hidden="true">Photo à venir</span></div>
                                                                                 <div class="pizza-card__body glass-panel">
                         <div class="pizza-card__name">Miele</div>
                         <div class="pizza-card__desc">mozzarella fior di latte · chèvre cendré · miel</div>
@@ -290,7 +345,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                     </div>
                 </a>
                             <a href="/nos-pizzas/montagna-originale" class="pizza-card pizza-card--empty" data-ga-event="pizza_view" data-ga-slug="montagna-originale">
-                                            <div class="pizza-card__photo tone--dark"><span class="ph-label">Photo à venir</span></div>
+                                            <div class="pizza-card__photo tone--dark"><span class="ph-label" aria-hidden="true">Photo à venir</span></div>
                                                                                 <div class="pizza-card__body glass-panel">
                         <div class="pizza-card__name">Montagna Originale</div>
                         <div class="pizza-card__desc">mozzarella fior di latte · pommes de terre cuisinées · oignons rouges confits · guanciale · taleggio</div>
@@ -315,7 +370,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                     </div>
                 </a>
                             <a href="/nos-pizzas/tartufo" class="pizza-card pizza-card--empty" data-ga-event="pizza_view" data-ga-slug="tartufo">
-                                            <div class="pizza-card__photo tone--dark"><span class="ph-label">Photo à venir</span></div>
+                                            <div class="pizza-card__photo tone--dark"><span class="ph-label" aria-hidden="true">Photo à venir</span></div>
                                                                                 <div class="pizza-card__body glass-panel">
                         <div class="pizza-card__name">Tartufo</div>
                         <div class="pizza-card__desc">crème de truffe · mozzarella fior di latte · prosciutto cotto (jambon cuit) · parmesan · copeaux de truffes</div>
@@ -357,19 +412,19 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                     </div>
                 </a>
                     </div>
-        <a href="/nos-pizzas" class="slider__more" data-ga-event="menu_index">Voir toute la carte des pizzas<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <a href="/nos-pizzas" class="slider__more" data-ga-event="menu_index">Voir toute la carte des pizzas<svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
 
         <a id="commander" href="tel:+33285528742" class="cta cta--home" data-ga-event="phone" data-ga-location="home">
     <div class="cta__row">
         <div class="cta__left">
-            <div class="cta__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a3138" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+            <div class="cta__icon"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a3138" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
             <div>
                 <div class="cta__title">Commander par téléphone</div>
                 <div class="cta__sub">02 85 52 87 42 · à retirer sur place</div>
             </div>
         </div>
-        <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        <svg aria-hidden="true" focusable="false" class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d3a273" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
     </div>
 </a>
 
@@ -377,54 +432,54 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <div class="divider"><span class="divider__label">Tout Giulia, en un clic</span><span class="divider__line"></span></div>
     <div class="link-list">
         <a href="/menu.pdf?v=MTIME" data-ga-event="menu_pdf" class="link-card">
-    <span class="link-card__icon ic-green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h4"></path></svg></span>
+    <span class="link-card__icon ic-green"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 13h6M9 17h4"></path></svg></span>
     <span class="link-card__text">
         <span class="link-card__title">Notre menu</span>
         <span class="link-card__sub">Toute la carte en PDF</span>
     </span>
-    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+    <svg aria-hidden="true" focusable="false" class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
 </a>
 
         <a href="https://www.google.com/maps/dir/?api=1&amp;destination=47.1002191,-1.3070557&amp;destination_place_id=ChIJd-roO5LfBUgRoVIyD1nEFPQ" target="_blank" rel="noopener" data-ga-event="directions" class="link-card">
-    <span class="link-card__icon ic-blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+    <span class="link-card__icon ic-blue"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
     <span class="link-card__text">
         <span class="link-card__title">Itinéraire</span>
         <span class="link-card__sub">1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges</span>
     </span>
-    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+    <svg aria-hidden="true" focusable="false" class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
 </a>
 
         <a href="tel:+33285528742" data-ga-event="phone" class="link-card">
-    <span class="link-card__icon ic-warm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+    <span class="link-card__icon ic-warm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
     <span class="link-card__text">
         <span class="link-card__title">Appeler le restaurant</span>
         <span class="link-card__sub">02 85 52 87 42</span>
     </span>
-    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+    <svg aria-hidden="true" focusable="false" class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
 </a>
 
         <a href="https://search.google.com/local/writereview?placeid=ChIJd-roO5LfBUgRoVIyD1nEFPQ" target="_blank" rel="noopener" data-ga-event="google_review" class="link-card">
-    <span class="link-card__icon ic-warm"><svg width="20" height="20" viewBox="0 0 24 24" fill="#d3a273" stroke="#d3a273" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.5 5.82 21 7 14.14l-5-4.87 7.1-1.01z"></path></svg></span>
+    <span class="link-card__icon ic-warm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="#d3a273" stroke="#d3a273" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.5 5.82 21 7 14.14l-5-4.87 7.1-1.01z"></path></svg></span>
     <span class="link-card__text">
         <span class="link-card__title">Laisser un avis Google</span>
         <span class="link-card__sub">Votre avis nous aide beaucoup</span>
     </span>
-    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+    <svg aria-hidden="true" focusable="false" class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
 </a>
 
         <a href="https://chat.whatsapp.com/FzecMAws5b81lwGz9Ce7Fa" target="_blank" rel="noopener" data-ga-event="whatsapp_antigaspi" class="link-card link-card--accent">
-    <span class="link-card__icon ic-wa"><svg width="20" height="20" viewBox="0 0 24 24" fill="#5c8a49"><path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.09-1.33A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.08-1.12l-.29-.17-3.02.79.81-2.94-.19-.3A8 8 0 1 1 12 20z"></path></svg></span>
+    <span class="link-card__icon ic-wa"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="#5c8a49"><path d="M12 2a10 10 0 0 0-8.6 15.06L2 22l5.09-1.33A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.08-1.12l-.29-.17-3.02.79.81-2.94-.19-.3A8 8 0 1 1 12 20z"></path></svg></span>
     <span class="link-card__text">
         <span class="link-card__title">Groupe WhatsApp anti-gaspi</span>
         <span class="link-card__sub">Nos invendus à prix mini, en direct</span>
     </span>
-    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+    <svg aria-hidden="true" focusable="false" class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
 </a>
 
                     <div class="social-grid">
                                     <a href="https://www.instagram.com/giulia_pizza_gorges/" target="_blank" rel="noopener" class="social" data-ga-event="social" data-ga-label="Instagram">
                         <span class="social__icon ic-warm">
-                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="#b3743f" stroke="none"></circle></svg>                        </span>
+                            <svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1.2" fill="#b3743f" stroke="none"></circle></svg>                        </span>
                         <span class="social__label">Instagram</span>
                     </a>
                             </div>
@@ -461,17 +516,18 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
             <span class="hours__val">18h – 21h30</span>
         </div>
         <div class="note note--tight">
-        <svg class="ico--t1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+        <svg aria-hidden="true" focusable="false" class="ico--t1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
         <p>Nous proposons les <strong>grandes pizzas à la demande</strong>, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.</p>
     </div>
     <div class="hours__coords">
-        <div class="coord coord--top"><svg class="ico--t2" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges</span></div>
-        <div class="coord"><svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a href="tel:+33285528742">02 85 52 87 42</a></div>
+        <div class="coord coord--top"><svg aria-hidden="true" focusable="false" class="ico--t2" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges</span></div>
+        <div class="coord"><svg aria-hidden="true" focusable="false" class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><a href="tel:+33285528742">02 85 52 87 42</a></div>
     </div>
 </div>
 
-            <div class="footer">
-    <div class="footer__links">
+            </main>
+            <footer class="footer">
+    <nav class="footer__links" aria-label="Pied de page">
         <a href="/nos-pizzas">Nos pizzas</a>
         <span class="footer__sep">·</span>
         <a href="/menu.pdf?v=MTIME">Carte</a>
@@ -481,63 +537,10 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <a href="/mentions-legales">Mentions légales</a>
         <span class="footer__sep">·</span>
         <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
-    </div>
+    </nav>
     <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges<span class="footer__team-sep"> · </span><a href="/admin" rel="nofollow" class="footer__team">Espace équipe</a></div>
-</div>
+</footer>
         </div>
-        <div class="cookie-zone">
-        <div class="cookie-banner" data-cookie-consent-target="banner" hidden>
-        <div class="cookie-banner__ghost" aria-hidden="true">🍪</div>
-        <div class="cookie-banner__head">
-            <div class="cookie-banner__badge" aria-hidden="true">🍪</div>
-            <div class="cookie-banner__head-body">
-                <div class="cookie-banner__eyebrow">Chez Giulia, on aime les cookies</div>
-                <h2 class="cookie-banner__title">Un p'tit cookie avec ça&nbsp;?</h2>
-                <p class="cookie-banner__text">Comme à la maison, on utilise quelques cookies pour que le site tourne bien et pour savoir quelles pizzas vous font de l'œil. Rien de piquant, promis&nbsp;— c'est vous qui choisissez la garniture. <a href="/mentions-legales">En savoir plus</a></p>
-            </div>
-        </div>
-
-        <div class="cookie-prefs" data-cookie-consent-target="prefs" hidden>
-            <div class="cookie-pref cookie-pref--locked">
-                <span class="cookie-pref__emoji" aria-hidden="true">🧀</span>
-                <span class="cookie-pref__body">
-                    <span class="cookie-pref__name">La pâte de base</span>
-                    <span class="cookie-pref__desc">Indispensables au bon fonctionnement du site.</span>
-                </span>
-                <span class="cookie-pref__tag">Toujours actif</span>
-            </div>
-            <button type="button" class="cookie-pref" data-action="cookie-consent#toggleAnalytics">
-                <span class="cookie-pref__emoji" aria-hidden="true">📊</span>
-                <span class="cookie-pref__body">
-                    <span class="cookie-pref__name">La garniture (mesure d'audience)</span>
-                    <span class="cookie-pref__desc">Pour voir quelles pages vous régalent le plus.</span>
-                </span>
-                <span class="ck-switch" role="switch" aria-checked="false" data-cookie-consent-target="analyticsToggle"></span>
-            </button>
-            <button type="button" class="cookie-pref" data-action="cookie-consent#toggleMarketing">
-                <span class="cookie-pref__emoji" aria-hidden="true">🌶️</span>
-                <span class="cookie-pref__body">
-                    <span class="cookie-pref__name">Le supplément piquant (marketing)</span>
-                    <span class="cookie-pref__desc">Des offres et nouveautés qui vous ressemblent.</span>
-                </span>
-                <span class="ck-switch" role="switch" aria-checked="false" data-cookie-consent-target="marketingToggle"></span>
-            </button>
-        </div>
-
-        <div class="cookie-actions">
-            <button type="button" class="cookie-btn cookie-btn--accept" data-action="cookie-consent#acceptAll">Tout accepter, régalez-moi&nbsp;!</button>
-            <button type="button" class="cookie-btn cookie-btn--refuse" data-action="cookie-consent#refuseAll">Le strict nécessaire</button>
-        </div>
-        <button type="button" class="cookie-link" data-cookie-consent-target="prefsButton" data-action="cookie-consent#openPrefs">Composer ma recette</button>
-        <button type="button" class="cookie-link" data-cookie-consent-target="saveButton" data-action="cookie-consent#saveChoices" hidden>Enregistrer mes choix</button>
-    </div>
-
-        <button type="button" class="cookie-chip" data-cookie-consent-target="chip" data-action="cookie-consent#reopen" hidden>
-        <span class="cookie-chip__emoji" aria-hidden="true">🍪</span>
-        Gérer les cookies
-    </button>
-</div>
-
     </div>
 </body>
 </html>

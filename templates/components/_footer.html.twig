@@ -1,7 +1,7 @@
 {% set e = establishment() %}
 {% set menu_pdf = menu_pdf_url() %}
-<div class="footer">
-    <div class="footer__links">
+<footer class="footer">
+    <nav class="footer__links" aria-label="Pied de page">
         <a href="{{ path('menu_index') }}">Nos pizzas</a>
         <span class="footer__sep">·</span>
         {% if menu_pdf %}<a href="{{ menu_pdf }}">Carte</a>
@@ -11,6 +11,6 @@
         <a href="{{ path('legal') }}">Mentions légales</a>
         <span class="footer__sep">·</span>
         <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
-    </div>
+    </nav>
     <div class="footer__copy">© {{ 'now'|date('Y') }} {{ e.name }} · Pizzeria napolitaine · Gorges<span class="footer__team-sep"> · </span><a href="{{ path('admin_home') }}" rel="nofollow" class="footer__team">Espace équipe</a></div>
-</div>
+</footer>

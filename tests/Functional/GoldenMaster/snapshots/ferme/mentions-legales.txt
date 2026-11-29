@@ -78,162 +78,9 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js">
 <script type="module" data-turbo-track="reload">import 'app';</script></head>
 <body>
+    <a href="#contenu" class="skip-link">Aller au contenu</a>
     <div class="page" data-controller="cookie-consent">
-        <div class="container">
-            <div class="topbar">
-    <a href="/" class="brand">
-        <img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia" class="brand__logo">
-        <span class="brand__kicker">Pizzeria napolitaine · Gorges</span>
-    </a>
-    <div class="badge badge--closed"
-     data-controller="live-status" data-live-status-url-value="/api/status">
-    <span class="badge__dot"></span>
-    <span data-live-status-target="label">Fermé</span>
-</div>
-
-</div>
-<nav class="nav">
-    <a href="/">Accueil</a>
-    <a href="/nos-pizzas">Carte</a>
-    <a href="/contact">Contact</a>
-</nav>
-                    
-        <div class="crumbs">
-        <a href="/">Accueil</a>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
-        <span class="crumbs__here">Mentions légales</span>
-    </div>
-
-        <div class="page-head">
-        <div class="eyebrow"><span class="eyebrow__dot"></span><span class="eyebrow__label">Informations légales</span></div>
-        <h1 class="page-title">Mentions légales</h1>
-    </div>
-
-    <div class="legal-list">
-                <section class="legal-section">
-            <div class="panel__head">
-                <span class="panel__icon ic-warm"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1"></path></svg></span>
-                <h2 class="panel__title">Éditeur du site</h2>
-            </div>
-            <div>
-                                                    <div class="legal-row">
-                        <span class="legal-row__k">Raison sociale</span>
-                        <span class="legal-row__v">GIULIA PIZZAS</span>
-                    </div>
-                                    <div class="legal-row">
-                        <span class="legal-row__k">Forme juridique</span>
-                        <span class="legal-row__v">SARL</span>
-                    </div>
-                                    <div class="legal-row">
-                        <span class="legal-row__k">Capital social</span>
-                        <span class="legal-row__v">10 000 €</span>
-                    </div>
-                                    <div class="legal-row">
-                        <span class="legal-row__k">Siège social</span>
-                        <span class="legal-row__v">1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges</span>
-                    </div>
-                                    <div class="legal-row">
-                        <span class="legal-row__k">SIRET</span>
-                        <span class="legal-row__v">918 159 211 00013</span>
-                    </div>
-                                    <div class="legal-row">
-                        <span class="legal-row__k">RCS</span>
-                        <span class="legal-row__v">Nantes 918 159 211</span>
-                    </div>
-                                    <div class="legal-row">
-                        <span class="legal-row__k">N° TVA intracom.</span>
-                        <span class="legal-row__v">FR73918159211</span>
-                    </div>
-                                    <div class="legal-row">
-                        <span class="legal-row__k">Code APE/NAF</span>
-                        <span class="legal-row__v">5610C — Restauration de type rapide</span>
-                    </div>
-                                    <div class="legal-row">
-                        <span class="legal-row__k">Téléphone</span>
-                        <span class="legal-row__v">02 85 52 87 42</span>
-                    </div>
-                                    <div class="legal-row">
-                        <span class="legal-row__k">Courriel</span>
-                        <span class="legal-row__v">hello@giulia-pizza-gorges.fr</span>
-                    </div>
-                            </div>
-        </section>
-
-                <section class="legal-section">
-            <div class="panel__head">
-                <span class="panel__icon ic-green"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
-                <h2 class="panel__title">Directeur de la publication</h2>
-            </div>
-            <p class="legal-text">Le directeur de la publication est <strong>Clément GAUCI</strong>, représentant légal de la pizzeria Giulia. Pour toute question relative au contenu du site, vous pouvez le contacter par courriel à <a href="mailto:hello@giulia-pizza-gorges.fr">hello@giulia-pizza-gorges.fr</a>.</p>
-        </section>
-
-                <section class="legal-section">
-            <div class="panel__head">
-                <span class="panel__icon ic-blue"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"></rect><rect x="2" y="13" width="20" height="8" rx="2"></rect><path d="M6 7h.01M6 17h.01"></path></svg></span>
-                <h2 class="panel__title">Hébergement</h2>
-            </div>
-            <p class="legal-text">Ce site est hébergé par <strong>OVH SAS</strong>, 2 rue Kellermann, 59100 Roubaix, France — téléphone : 1007. Serveurs hébergés en France (datacenter de Gravelines).</p>
-        </section>
-
-                <section class="legal-section">
-            <div class="panel__head">
-                <span class="panel__icon ic-warm"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.5 5.82 21 7 14.14l-5-4.87 7.1-1.01z"></path></svg></span>
-                <h2 class="panel__title">Propriété intellectuelle</h2>
-            </div>
-            <p class="legal-text">L’ensemble des éléments de ce site — textes, photographies, logo, identité visuelle, mise en page — est la propriété exclusive de la pizzeria Giulia, sauf mention contraire. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation écrite préalable est interdite et constituerait une contrefaçon au sens des articles L.335-2 et suivants du Code de la propriété intellectuelle.</p>
-        </section>
-
-                <section class="legal-section">
-            <div class="panel__head">
-                <span class="panel__icon ic-green"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
-                <h2 class="panel__title">Données personnelles</h2>
-            </div>
-            <p class="legal-text">Les informations recueillies via le formulaire de contact (nom, téléphone, courriel) sont utilisées uniquement pour répondre à votre demande et ne sont jamais cédées à des tiers. Conformément au Règlement général sur la protection des données (RGPD) et à la loi « Informatique et Libertés », vous disposez d’un droit d’accès, de rectification, d’opposition et de suppression de vos données. Pour l’exercer, écrivez-nous à <a href="mailto:hello@giulia-pizza-gorges.fr">hello@giulia-pizza-gorges.fr</a>.</p>
-        </section>
-
-                <section class="legal-section">
-            <div class="panel__head">
-                <span class="panel__icon ic-warm"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z"></path><path d="M8.5 8.5h.01M15 9h.01M9 15h.01M14 14h.01"></path></svg></span>
-                <h2 class="panel__title">Cookies</h2>
-            </div>
-            <p class="legal-text">Ce site utilise uniquement des cookies techniques nécessaires à son bon fonctionnement et, le cas échéant, à la mesure d’audience anonyme. Aucun cookie publicitaire ni de traçage tiers n’est déposé sans votre consentement. Vous pouvez à tout moment revoir vos choix ci-dessous ou configurer votre navigateur pour refuser les cookies.</p>
-            <button type="button" class="cookie-manage-btn" data-action="cookie-consent#reopen">
-                <span aria-hidden="true">🍪</span>
-                Gérer mes cookies
-            </button>
-        </section>
-
-                <section class="legal-section legal-section--warm">
-            <div class="legal-med">
-                <svg class="ico--t2" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
-                <div>
-                    <h2 class="legal-med__title">Médiation de la consommation</h2>
-                    <p class="legal-med__text">En cas de litige, vous pouvez recourir gratuitement au service de médiation de la consommation. La plateforme européenne de règlement en ligne des litiges est accessible à l’adresse <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>.</p>
-                </div>
-            </div>
-        </section>
-    </div>
-
-    <a href="/" class="back-cta">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
-        Retour à l’accueil
-    </a>
-            <div class="footer">
-    <div class="footer__links">
-        <a href="/nos-pizzas">Nos pizzas</a>
-        <span class="footer__sep">·</span>
-        <a href="/menu.pdf?v=MTIME">Carte</a>
-        <span class="footer__sep">·</span>
-        <a href="/contact">Contact</a>
-        <span class="footer__sep">·</span>
-        <a href="/mentions-legales">Mentions légales</a>
-        <span class="footer__sep">·</span>
-        <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
-    </div>
-    <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges<span class="footer__team-sep"> · </span><a href="/admin" rel="nofollow" class="footer__team">Espace équipe</a></div>
-</div>
-        </div>
-        <div class="cookie-zone">
+                <div class="cookie-zone">
         <div class="cookie-banner" data-cookie-consent-target="banner" hidden>
         <div class="cookie-banner__ghost" aria-hidden="true">🍪</div>
         <div class="cookie-banner__head">
@@ -286,6 +133,162 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     </button>
 </div>
 
+        <div class="container">
+            <header class="topbar">
+    <a href="/" class="brand">
+        <img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia" class="brand__logo">
+        <span class="brand__kicker">Pizzeria napolitaine · Gorges</span>
+    </a>
+    <div class="badge badge--closed"
+     data-controller="live-status" data-live-status-url-value="/api/status">
+    <span class="badge__dot"></span>
+    <span data-live-status-target="label">Fermé</span>
+</div>
+
+</header>
+<nav class="nav" aria-label="Navigation principale">
+    <a href="/">Accueil</a>
+    <a href="/nos-pizzas">Carte</a>
+    <a href="/contact">Contact</a>
+</nav>
+            <main id="contenu" tabindex="-1">
+                    
+        <div class="crumbs">
+        <a href="/">Accueil</a>
+        <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+        <span class="crumbs__here">Mentions légales</span>
+    </div>
+
+        <div class="page-head">
+        <div class="eyebrow"><span class="eyebrow__dot"></span><span class="eyebrow__label">Informations légales</span></div>
+        <h1 class="page-title">Mentions légales</h1>
+    </div>
+
+    <div class="legal-list">
+                <section class="legal-section">
+            <div class="panel__head">
+                <span class="panel__icon ic-warm"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1"></path></svg></span>
+                <h2 class="panel__title">Éditeur du site</h2>
+            </div>
+            <div>
+                                                    <div class="legal-row">
+                        <span class="legal-row__k">Raison sociale</span>
+                        <span class="legal-row__v">GIULIA PIZZAS</span>
+                    </div>
+                                    <div class="legal-row">
+                        <span class="legal-row__k">Forme juridique</span>
+                        <span class="legal-row__v">SARL</span>
+                    </div>
+                                    <div class="legal-row">
+                        <span class="legal-row__k">Capital social</span>
+                        <span class="legal-row__v">10 000 €</span>
+                    </div>
+                                    <div class="legal-row">
+                        <span class="legal-row__k">Siège social</span>
+                        <span class="legal-row__v">1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges</span>
+                    </div>
+                                    <div class="legal-row">
+                        <span class="legal-row__k">SIRET</span>
+                        <span class="legal-row__v">918 159 211 00013</span>
+                    </div>
+                                    <div class="legal-row">
+                        <span class="legal-row__k">RCS</span>
+                        <span class="legal-row__v">Nantes 918 159 211</span>
+                    </div>
+                                    <div class="legal-row">
+                        <span class="legal-row__k">N° TVA intracom.</span>
+                        <span class="legal-row__v">FR73918159211</span>
+                    </div>
+                                    <div class="legal-row">
+                        <span class="legal-row__k">Code APE/NAF</span>
+                        <span class="legal-row__v">5610C — Restauration de type rapide</span>
+                    </div>
+                                    <div class="legal-row">
+                        <span class="legal-row__k">Téléphone</span>
+                        <span class="legal-row__v">02 85 52 87 42</span>
+                    </div>
+                                    <div class="legal-row">
+                        <span class="legal-row__k">Courriel</span>
+                        <span class="legal-row__v">hello@giulia-pizza-gorges.fr</span>
+                    </div>
+                            </div>
+        </section>
+
+                <section class="legal-section">
+            <div class="panel__head">
+                <span class="panel__icon ic-green"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
+                <h2 class="panel__title">Directeur de la publication</h2>
+            </div>
+            <p class="legal-text">Le directeur de la publication est <strong>Clément GAUCI</strong>, représentant légal de la pizzeria Giulia. Pour toute question relative au contenu du site, vous pouvez le contacter par courriel à <a href="mailto:hello@giulia-pizza-gorges.fr">hello@giulia-pizza-gorges.fr</a>.</p>
+        </section>
+
+                <section class="legal-section">
+            <div class="panel__head">
+                <span class="panel__icon ic-blue"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5786a0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"></rect><rect x="2" y="13" width="20" height="8" rx="2"></rect><path d="M6 7h.01M6 17h.01"></path></svg></span>
+                <h2 class="panel__title">Hébergement</h2>
+            </div>
+            <p class="legal-text">Ce site est hébergé par <strong>OVH SAS</strong>, 2 rue Kellermann, 59100 Roubaix, France — téléphone : 1007. Serveurs hébergés en France (datacenter de Gravelines).</p>
+        </section>
+
+                <section class="legal-section">
+            <div class="panel__head">
+                <span class="panel__icon ic-warm"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.5 5.82 21 7 14.14l-5-4.87 7.1-1.01z"></path></svg></span>
+                <h2 class="panel__title">Propriété intellectuelle</h2>
+            </div>
+            <p class="legal-text">L’ensemble des éléments de ce site — textes, photographies, logo, identité visuelle, mise en page — est la propriété exclusive de la pizzeria Giulia, sauf mention contraire. Toute reproduction, représentation ou diffusion, totale ou partielle, sans autorisation écrite préalable est interdite et constituerait une contrefaçon au sens des articles L.335-2 et suivants du Code de la propriété intellectuelle.</p>
+        </section>
+
+                <section class="legal-section">
+            <div class="panel__head">
+                <span class="panel__icon ic-green"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5c8a49" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+                <h2 class="panel__title">Données personnelles</h2>
+            </div>
+            <p class="legal-text">Les informations recueillies via le formulaire de contact (nom, téléphone, courriel) sont utilisées uniquement pour répondre à votre demande et ne sont jamais cédées à des tiers. Conformément au Règlement général sur la protection des données (RGPD) et à la loi « Informatique et Libertés », vous disposez d’un droit d’accès, de rectification, d’opposition et de suppression de vos données. Pour l’exercer, écrivez-nous à <a href="mailto:hello@giulia-pizza-gorges.fr">hello@giulia-pizza-gorges.fr</a>.</p>
+        </section>
+
+                <section class="legal-section">
+            <div class="panel__head">
+                <span class="panel__icon ic-warm"><svg aria-hidden="true" focusable="false" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5z"></path><path d="M8.5 8.5h.01M15 9h.01M9 15h.01M14 14h.01"></path></svg></span>
+                <h2 class="panel__title">Cookies</h2>
+            </div>
+            <p class="legal-text">Ce site utilise uniquement des cookies techniques nécessaires à son bon fonctionnement et, le cas échéant, à la mesure d’audience anonyme. Aucun cookie publicitaire ni de traçage tiers n’est déposé sans votre consentement. Vous pouvez à tout moment revoir vos choix ci-dessous ou configurer votre navigateur pour refuser les cookies.</p>
+            <button type="button" class="cookie-manage-btn" data-action="cookie-consent#reopen">
+                <span aria-hidden="true">🍪</span>
+                Gérer mes cookies
+            </button>
+        </section>
+
+                <section class="legal-section legal-section--warm">
+            <div class="legal-med">
+                <svg aria-hidden="true" focusable="false" class="ico--t2" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+                <div>
+                    <h2 class="legal-med__title">Médiation de la consommation</h2>
+                    <p class="legal-med__text">En cas de litige, vous pouvez recourir gratuitement au service de médiation de la consommation. La plateforme européenne de règlement en ligne des litiges est accessible à l’adresse <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener">ec.europa.eu/consumers/odr</a>.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <a href="/" class="back-cta">
+        <svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+        Retour à l’accueil
+    </a>
+            </main>
+            <footer class="footer">
+    <nav class="footer__links" aria-label="Pied de page">
+        <a href="/nos-pizzas">Nos pizzas</a>
+        <span class="footer__sep">·</span>
+        <a href="/menu.pdf?v=MTIME">Carte</a>
+        <span class="footer__sep">·</span>
+        <a href="/contact">Contact</a>
+        <span class="footer__sep">·</span>
+        <a href="/mentions-legales">Mentions légales</a>
+        <span class="footer__sep">·</span>
+        <button type="button" class="footer__cookies" data-action="cookie-consent#reopen">Cookies</button>
+    </nav>
+    <div class="footer__copy">© ANNEE Giulia · Pizzeria napolitaine · Gorges<span class="footer__team-sep"> · </span><a href="/admin" rel="nofollow" class="footer__team">Espace équipe</a></div>
+</footer>
+        </div>
     </div>
 </body>
 </html>
