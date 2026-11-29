@@ -129,6 +129,9 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 .ui-empty-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
 .ui-slot[hidden] { display: none; }
 .ui-slot-add { justify-self: start; }
-/* Fenêtre plus haute que l'écran (jour spécial à 4 créneaux, téléphone) :
-   elle tient dans l'écran et défile à l'intérieur, titre toujours visible. */
-.ui-app .ui-dialog { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+/* CNT-01, catégories (lot 3) : boutons d'en-tête, erreurs et aide du tiroir. */
+.ui-page-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ui-cat-error { grid-column: 2 / -1; }
+.ui-cat-add { justify-self: start; margin-top: 4px; }
+.ui-cat-help { margin: 4px 0 0; }
+.ui-cat[hidden] { display: none; }

@@ -136,6 +136,17 @@ check(await evaluate(`document.querySelectorAll('[data-slot]:not([hidden])').len
 await tap('[data-kind-choice="closed"]');
 check(await evaluate(`document.querySelector('[data-slots-fieldset]').hidden && document.querySelector('[data-slots-fieldset]').disabled`), 'Jours : retour à « Fermé », créneaux masqués et non envoyés');
 
+// 9. Catégories (tiroir) : corbeille d'une catégorie non vide, ajout, retrait d'une vide.
+await open('/admin/_recette/pizzas/categories');
+await tap('[data-cat-rows] > [data-cat]:first-child [data-cat-blocked]');
+check(await evaluate(`!document.querySelector('[data-cat-rows] > [data-cat]:first-child .ui-inline-note').hidden`), 'Catégories : la corbeille d’une catégorie non vide explique quoi faire');
+await tap('[data-cat-add]');
+check(await evaluate(`document.querySelectorAll('[data-cat-rows] > [data-cat]:not([hidden])').length === 5 && document.activeElement.matches('[data-cat-label]')`), 'Catégories : « Ajouter une catégorie » ajoute une ligne, focus sur son titre');
+check(await evaluate(`document.querySelector('[data-cat-help]').textContent.startsWith('5 catégories sur 8')`), 'Catégories : l’aide compte les catégories');
+await evaluate(`[...document.querySelectorAll('[data-cat-remove]')].at(-1).closest('label').id = 'retirer-cat'`);
+await tap('#retirer-cat');
+check(await evaluate(`document.querySelectorAll('[data-cat-rows] > [data-cat]:not([hidden])').length === 4`), 'Catégories : la corbeille d’une catégorie vide la retire de la liste');
+
 ws.close();
 await new Promise((r) => { chrome.once('exit', r); chrome.kill(); });
 try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* profil temporaire : le système le videra */ }

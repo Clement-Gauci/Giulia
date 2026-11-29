@@ -325,4 +325,95 @@ final class PizzasPageTest extends AdminTestCase
 
         self::assertSame($before, $this->sectionOrder($section));
     }
+
+    /** @return array<string, mixed> la saisie du tiroir « Catégories » */
+    private function categoryForm(KernelBrowser $client): array
+    {
+        $client->request('GET', '/admin/pizzas/categories');
+
+        return $client->getCrawler()->filter('form[data-categories-form]')->form()->getPhpValues();
+    }
+
+    public function test_the_categories_drawer_lists_each_category_with_its_pizza_count(): void
+    {
+        $client = $this->loggedIn();
+        $client->request('GET', '/admin/pizzas');
+        self::assertSelectorExists('.ui-page-actions a[href="/admin/pizzas/categories"]');
+
+        $client->request('GET', '/admin/pizzas/categories');
+        self::assertSelectorTextContains('#cat-title', 'Catégories de la carte');
+        self::assertSelectorCount(3, '[data-cat-rows] > [data-cat]');
+        self::assertInputValueSame('cat[0][label]', 'Base sauce tomate');
+        self::assertSelectorTextContains('[data-cat-rows] > [data-cat]:first-child .ui-cat-meta', '7 pizzas');
+        self::assertSelectorExists('[data-cat-rows] > [data-cat]:first-child [data-cat-blocked][aria-disabled="true"]');
+        self::assertSelectorTextContains('[data-cat-help]', '3 catégories sur 8 au plus.');
+    }
+
+    public function test_renaming_reordering_and_adding_categories_reaches_the_menu_page(): void
+    {
+        $client = $this->loggedIn();
+        $post = $this->categoryForm($client);
+        $post['cat'] = [
+            ['id' => $post['cat'][2]['id'], 'label' => 'Nos créations', 'kicker' => 'Recettes de la maison'],
+            $post['cat'][0],
+            ['id' => $post['cat'][1]['id'], 'label' => 'Base crème fraîche', 'kicker' => ''],
+            ['id' => '', 'label' => 'Desserts', 'kicker' => ''],
+            ['id' => '', 'label' => '', 'kicker' => ''],
+        ];
+
+        $client->request('POST', '/admin/pizzas/categories', $post);
+
+        self::assertResponseRedirects('/admin/pizzas');
+        $client->followRedirect();
+        self::assertSelectorTextContains('[data-toast]', 'Catégories enregistrées.');
+        $client->request('GET', '/nos-pizzas');
+        $html = (string) $client->getResponse()->getContent();
+        self::assertLessThan(strpos($html, '>Base sauce tomate<'), strpos($html, '>Nos créations<'));
+        self::assertStringContainsString('Recettes de la maison', $html);
+        self::assertStringNotContainsString('>Desserts<', $html, 'Une catégorie sans pizza n’apparaît pas sur le site.');
+        $client->request('GET', '/admin/pizzas/nouvelle');
+        self::assertSelectorTextContains('#cat option:last-child', 'Desserts');
+    }
+
+    public function test_missing_title_duplicate_and_non_empty_removal_are_shown_on_their_line(): void
+    {
+        $client = $this->loggedIn();
+        $post = $this->categoryForm($client);
+        $post['cat'][0]['remove'] = '1';
+        $post['cat'][1]['label'] = '';
+        $post['cat'][] = ['id' => '', 'label' => 'base SPÉCIALE', 'kicker' => ''];
+
+        $client->request('POST', '/admin/pizzas/categories', $post);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('[data-error="categories"]', '3 catégories à corriger.');
+        self::assertSelectorNotExists('#cat-0-note[hidden]');
+        self::assertSelectorTextContains('#cat-0-note', 'Elle contient 7 pizzas : déplacez-les d’abord dans une autre catégorie');
+        self::assertSelectorTextContains('#cat-1-err', 'Saisissez le titre de la catégorie.');
+        self::assertSelectorTextContains('#cat-3-err', 'Une autre catégorie porte déjà ce titre.');
+        self::assertSelectorExists('input[name="cat[1][label]"][aria-invalid="true"]');
+        $client->request('GET', '/nos-pizzas');
+        self::assertStringContainsString('>Base sauce tomate<', (string) $client->getResponse()->getContent());
+    }
+
+    public function test_an_empty_category_can_be_removed_and_eight_is_the_limit(): void
+    {
+        $client = $this->loggedIn();
+        $post = $this->categoryForm($client);
+        foreach (range(1, 5) as $n) {
+            $post['cat'][] = ['id' => '', 'label' => "Vide $n", 'kicker' => ''];
+        }
+        $client->request('POST', '/admin/pizzas/categories', $post);
+        self::assertResponseRedirects('/admin/pizzas');
+
+        $client->request('GET', '/admin/pizzas/categories');
+        self::assertSelectorExists('[data-cat-add][aria-disabled="true"]');
+        self::assertSelectorTextContains('[data-cat-help]', '8 catégories sur 8 : supprimez une catégorie vide pour en ajouter une autre.');
+
+        $post = $this->categoryForm($client);
+        $post['cat'][7]['remove'] = '1';
+        $client->request('POST', '/admin/pizzas/categories', $post);
+        self::assertResponseRedirects('/admin/pizzas');
+        self::assertCount(7, static::getContainer()->get(\App\Menu\Domain\CategoryStoreInterface::class)->all());
+    }
 }

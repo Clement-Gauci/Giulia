@@ -22,6 +22,7 @@
 {% set cropIcon = '<path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path>' %}
 {% set bin = '<path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path>' %}
 {% set close = '<path d="M18 6 6 18M6 6l12 12"></path>' %}
+{% set listIcon = '<path d="M8 6h13M8 12h13M8 18h13"></path><path d="M3 6h.01M3 12h.01M3 18h.01"></path>' %}
 {% set sort = '<path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"></path>' %}
 {% set up = '<path d="m18 15-6-6-6 6"></path>' %}
 {% set down = '<path d="m6 9 6 6 6-6"></path>' %}
@@ -35,7 +36,10 @@
         <h1><span class="ui-page-icon" aria-hidden="true">{{ svg(icons.pizzas) }}</span>Pizzas</h1>
         <p>{{ total }} {{ total > 1 ? 'pizzas' : 'pizza' }} en {{ sections|length }} catégories. Glissez une pizza pour changer son ordre sur la carte.</p>
     </div>
-    <a class="ui-btn ui-btn--primary" href="{{ path('admin_pizza_new') }}">{{ svg(plus) }}Ajouter une pizza</a>
+    <div class="ui-page-actions">
+        <a class="ui-btn ui-btn--outline" href="{{ path('admin_pizza_categories') }}">{{ svg(listIcon) }}Catégories</a>
+        <a class="ui-btn ui-btn--primary" href="{{ path('admin_pizza_new') }}">{{ svg(plus) }}Ajouter une pizza</a>
+    </div>
 </div>
 
 {% if missingAllergens %}
@@ -211,6 +215,61 @@
             <span class="ui-spacer"></span>
             <a class="ui-btn ui-btn--outline" href="{{ back }}" data-sheet-cancel>Annuler</a>
             <button class="ui-btn ui-btn--primary" type="submit" form="pizza-form">{{ isNew ? 'Créer la pizza' : 'Enregistrer' }}</button>
+        </div>
+    </section>
+{% endif %}
+
+{% if catForm is defined %}
+    {% macro catRow(i, r, err, icons) %}
+        {% from 'admin/_app.html.twig' import svg %}
+        {% set label = r.label ?: 'la nouvelle catégorie' %}
+        <div class="ui-cat" data-sort-item data-name="{{ r.label }}" data-cat{% if r.remove %} hidden{% endif %}>
+            <button class="ui-handle" type="button" aria-label="Déplacer {{ label }}" aria-roledescription="poignée de tri" aria-describedby="cat-sort-help" data-sort-handle>{{ svg(icons.grip) }}</button>
+            <div class="ui-cat-fields">
+                <input class="ui-input" type="text" name="cat[{{ i }}][label]" value="{{ r.label }}" maxlength="{{ constant('App\\Menu\\Domain\\CategoryDetails::LABEL_MAX_LENGTH') }}" aria-label="Titre" placeholder="Titre de la catégorie"{% if err.label is defined %} aria-invalid="true" aria-describedby="cat-{{ i }}-err"{% endif %} data-cat-label>
+                <input class="ui-input" type="text" name="cat[{{ i }}][kicker]" value="{{ r.kicker }}" maxlength="{{ constant('App\\Menu\\Domain\\CategoryDetails::KICKER_MAX_LENGTH') }}" aria-label="Surtitre" placeholder="Surtitre (facultatif)">
+            </div>
+            <input type="hidden" name="cat[{{ i }}][id]" value="{{ r.id }}">
+            {% if r.pizzas > 0 %}
+                <button class="ui-icon-btn" type="button" aria-label="Supprimer {{ label }}" aria-disabled="true" aria-controls="cat-{{ i }}-note" data-cat-blocked>{{ svg(icons.bin) }}</button>
+            {% else %}
+                <label class="ui-icon-btn ui-btn-check" aria-label="Supprimer {{ label }}"><input type="checkbox" name="cat[{{ i }}][remove]" value="1"{% if r.remove %} checked{% endif %} data-cat-remove>{{ svg(icons.bin) }}</label>
+            {% endif %}
+            {% if err.label is defined %}<span class="ui-error ui-cat-error" id="cat-{{ i }}-err">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{{ err.label }}</span>{% endif %}
+            <span class="ui-cat-meta">{{ r.pizzas == 0 ? 'Aucune pizza' : r.pizzas ~ (r.pizzas > 1 ? ' pizzas' : ' pizza') }}</span>
+            {% if r.pizzas > 0 %}
+                <div class="ui-inline-note" role="status" id="cat-{{ i }}-note"{% if err.note is not defined %} hidden{% endif %}>{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<span>Elle contient {{ r.pizzas }} {{ r.pizzas > 1 ? 'pizzas' : 'pizza' }} : déplacez-les d’abord dans une autre catégorie (ouvrez chaque pizza, champ « Catégorie »), puis supprimez-la.</span></div>
+            {% endif %}
+        </div>
+    {% endmacro %}
+    {% from _self import catRow %}
+    {% set catIcons = {grip: grip, bin: bin} %}
+    {% set errs = catErrors ?? {} %}
+    {% set count = catForm|filter(r => not r.remove)|length %}
+    <a class="ui-overlay" href="{{ path('admin_pizzas') }}" aria-label="Fermer" tabindex="-1" data-sheet-close></a>
+    <section class="ui-sheet" role="dialog" aria-modal="true" aria-labelledby="cat-title" data-dialog data-sheet>
+        <div class="ui-sheet-head">
+            <div><h2 id="cat-title">Catégories de la carte</h2><p>Titre et surtitre affichés sur la page « Nos pizzas », dans cet ordre.</p></div>
+            <a class="ui-icon-btn" href="{{ path('admin_pizzas') }}" aria-label="Fermer" data-dialog-close>{{ svg(close) }}</a>
+        </div>
+        <form class="ui-sheet-body" id="categories-form" method="post" action="{{ path('admin_pizza_categories_save') }}" data-categories-form data-savebar-light data-max="{{ maxCategories }}" novalidate>
+            {% if errs|filter(e => e.note is not defined) is not empty or (catGeneral ?? null) %}
+                <div class="ui-alert ui-alert--destructive" role="alert" data-error="categories">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">{{ catGeneral ?? (errs|length ~ (errs|length > 1 ? ' catégories à corriger.' : ' catégorie à corriger.')) }}</div><div class="ui-alert-desc">Les catégories ne sont pas enregistrées.</div></div>
+            {% endif %}
+            <div data-sortable data-cat-rows>
+                {% for r in catForm %}{{ catRow(loop.index0, r, errs[loop.index0] ?? {}, catIcons) }}{% endfor %}
+            </div>
+            <template data-cat-template>{{ catRow('__i__', {id: null, label: '', kicker: '', pizzas: 0, remove: false}, {}, catIcons) }}</template>
+            <button class="ui-btn ui-btn--ghost ui-btn--sm ui-cat-add" type="button" data-cat-add hidden{% if count >= maxCategories %} aria-disabled="true"{% endif %}>{{ svg(plus) }}Ajouter une catégorie</button>
+            <p class="ui-help ui-cat-help" data-cat-help>{% if count >= maxCategories %}{{ maxCategories }} catégories sur {{ maxCategories }} : supprimez une catégorie vide pour en ajouter une autre.{% else %}{{ count }} {{ count > 1 ? 'catégories' : 'catégorie' }} sur {{ maxCategories }} au plus. Une catégorie ne peut être supprimée que si elle est vide.{% endif %}</p>
+            <p class="ui-sr-only" id="cat-sort-help">Espace pour saisir, flèches pour déplacer, Espace pour poser, Échap pour annuler.</p>
+            <div class="ui-sr-only" aria-live="assertive" data-sort-live></div>
+            <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+        </form>
+        <div class="ui-sheet-foot">
+            <span class="ui-spacer"></span>
+            <a class="ui-btn ui-btn--outline" href="{{ path('admin_pizzas') }}" data-sheet-cancel>Annuler</a>
+            <button class="ui-btn ui-btn--primary" type="submit" form="categories-form">Enregistrer</button>
         </div>
     </section>
 {% endif %}

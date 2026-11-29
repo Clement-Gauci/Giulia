@@ -3,13 +3,18 @@
 namespace App\Menu\UI;
 
 use App\Access\Domain\EmailAddress;
+use App\Menu\Application\CategoryInput;
 use App\Menu\Application\ChangePizzaPhoto;
 use App\Menu\Application\DeletePizza;
 use App\Menu\Application\PizzaInput;
 use App\Menu\Application\ReorderPizzas;
+use App\Menu\Application\SaveCategories;
 use App\Menu\Application\SavePizza;
 use App\Menu\Application\TogglePizza;
 use App\Menu\Domain\Allergen;
+use App\Menu\Domain\CategoryDetails;
+use App\Menu\Domain\CategoryRejected;
+use App\Menu\Domain\CategoryStoreInterface;
 use App\Menu\Domain\PizzaNotFound;
 use App\Menu\Domain\PizzaRejected;
 use App\Menu\Domain\PizzaStoreInterface;
@@ -241,6 +246,83 @@ final class PizzasController extends AbstractController
         return $back();
     }
 
+    /** Tiroir « Catégories de la carte » (lot 3, choix 4A). */
+    #[Route('/categories', name: 'admin_pizza_categories', methods: ['GET'])]
+    public function categories(Request $request, CategoryStoreInterface $categories): Response
+    {
+        $rows = array_map(static fn ($c) => ['id' => $c->id, 'label' => $c->label, 'kicker' => $c->kicker, 'remove' => false], $categories->all());
+
+        return $this->page($request, ['catForm' => $this->categoryRows($rows, $categories)]);
+    }
+
+    /** Toute la liste d'un coup : renommer, ajouter, réordonner, supprimer les vides. */
+    #[Route('/categories', name: 'admin_pizza_categories_save', methods: ['POST'])]
+    public function saveCategories(Request $request, CategoryStoreInterface $categories, SaveCategories $save): Response
+    {
+        if (!$this->isCsrfTokenValid('submit', $request->request->getString('_token'))) {
+            return $this->redirectToRoute('admin_pizzas');
+        }
+        $rows = [];
+        foreach ($request->request->all('cat') as $row) {
+            $row = [
+                'id' => ctype_digit((string) ($row['id'] ?? '')) ? (int) $row['id'] : null,
+                'label' => trim((string) ($row['label'] ?? '')), 'kicker' => trim((string) ($row['kicker'] ?? '')),
+                'remove' => (bool) ($row['remove'] ?? false),
+            ];
+            // Ligne ajoutée puis laissée vide, ou nouvelle ligne supprimée : ignorée.
+            if ($row['id'] === null && ($row['remove'] || ($row['label'] === '' && $row['kicker'] === ''))) {
+                continue;
+            }
+            $rows[] = $row;
+        }
+        $rows = $this->categoryRows($rows, $categories);
+
+        // Contrôles ligne par ligne, avec les messages de l'écran (le métier revérifie).
+        $errors = [];
+        $seen = [];
+        foreach ($rows as $i => $row) {
+            if ($row['remove']) {
+                if ($row['pizzas'] > 0) {
+                    $errors[$i] = ['note' => sprintf('Elle contient %d %s : déplacez-les d’abord dans une autre catégorie (ouvrez chaque pizza, champ « Catégorie »), puis supprimez-la.', $row['pizzas'], $row['pizzas'] > 1 ? 'pizzas' : 'pizza')];
+                }
+                continue;
+            }
+            if ($row['label'] === '') {
+                $errors[$i] = ['label' => 'Saisissez le titre de la catégorie.'];
+            } elseif (isset($seen[mb_strtolower($row['label'])])) {
+                $errors[$i] = ['label' => 'Une autre catégorie porte déjà ce titre.'];
+            }
+            $seen[mb_strtolower($row['label'])] = true;
+        }
+        $kept = array_values(array_filter($rows, static fn ($r) => !$r['remove']));
+        $general = null;
+        if ($errors === []) {
+            try {
+                $save(array_map(static fn ($r) => new CategoryInput($r['id'], $r['label'], $r['kicker']), $kept), $this->by());
+            } catch (CategoryRejected $e) {
+                $general = $e->getMessage();
+            }
+        }
+        if ($errors !== [] || $general !== null) {
+            return $this->page($request, ['catForm' => $rows, 'catErrors' => $errors, 'catGeneral' => $general], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+        $this->addFlash('toast', 'Catégories enregistrées.');
+
+        return $this->redirectToRoute('admin_pizzas');
+    }
+
+    /**
+     * Ajoute à chaque ligne son nombre de pizzas (0 pour une nouvelle).
+     *
+     * @param list<array<string, mixed>> $rows
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function categoryRows(array $rows, CategoryStoreInterface $categories): array
+    {
+        return array_map(static fn ($r) => $r + ['pizzas' => $r['id'] === null ? 0 : $categories->pizzaCount($r['id'])], $rows);
+    }
+
     #[Route('/{id<\d+>}/supprimer', name: 'admin_pizza_delete_confirm', methods: ['GET'])]
     public function confirmDelete(Request $request, int $id): Response
     {
@@ -288,6 +370,7 @@ final class PizzasController extends AbstractController
             'sections_choice' => $this->store->sections(),
             'tags' => Tag::cases(),
             'allergens' => PizzasView::ALLERGEN_LABELS,
+            'maxCategories' => CategoryDetails::MAX_CATEGORIES,
         ], new Response(status: $status));
     }
 

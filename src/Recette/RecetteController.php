@@ -35,7 +35,7 @@ final class RecetteController extends AbstractController
         'accueil' => ['ouvert', 'signature', 'ferme', 'conges'],
         'systeme' => ['ok', 'avertissement', 'erreur', 'plein'],
         'acces' => ['base', 'erreur', 'retrait', 'seul', 'ajoutee'],
-        'pizzas' => ['liste', 'recherche-vide', 'modifier', 'nouvelle-erreurs', 'photo-traitement', 'recadrage', 'suppression', 'masquee', 'reordonner', 'reordonner-mobile'],
+        'pizzas' => ['liste', 'recherche-vide', 'modifier', 'nouvelle-erreurs', 'photo-traitement', 'recadrage', 'suppression', 'masquee', 'reordonner', 'reordonner-mobile', 'categories', 'categories-non-vide', 'categories-erreur', 'categories-maximum'],
         'pizza-du-moment' => ['affichee', 'masquee', 'modifiee', 'erreur', 'enregistree', 'photo-traitement', 'photo', 'recadrage'],
         'horaires' => ['base', 'selection', 'appliquer', 'erreur', 'enregistres', 'note-masquee', 'note-longue'],
         'fermetures' => ['vide', 'liste', 'en-cours', 'ajout', 'ajout-special', 'special-2-creneaux', 'erreur-creneau', 'erreur-dates', 'erreur-dates-special', 'suppression', 'ajoutee'],
@@ -323,6 +323,7 @@ final class RecetteController extends AbstractController
             'masquee' => $this->undo($this->toast($base, sprintf('%s masquée sur le site.', $first->details->name)), $first->id),
             'reordonner' => ['grabbed' => $first->id] + $base,
             'reordonner-mobile' => ['reordering' => true] + $base,
+            'categories', 'categories-non-vide', 'categories-erreur', 'categories-maximum' => $this->categoriesDrawer($etat, $store) + $base,
             default => throw $this->createNotFoundException("État inconnu : $etat"),
         };
     }
@@ -447,6 +448,22 @@ final class RecetteController extends AbstractController
             'enregistres' => $this->toast($base, 'Liens enregistrés.'),
             'plus-de-commande' => ['form' => ['order_active' => false, 'phone_active' => false] + $form, 'dirty' => true] + $base,
             default => throw $this->createNotFoundException("État inconnu : $etat"),
+        };
+    }
+
+    /** Tiroir « Catégories » de la recette (lot 3, références CNT01-K-*). */
+    private function categoriesDrawer(string $etat, \App\Menu\Domain\PizzaStoreInterface $store): array
+    {
+        $counts = array_count_values(array_map(static fn ($p) => $p->details->sectionId, $store->pizzas()));
+        $rows = array_map(static fn ($s) => ['id' => $s->id, 'label' => $s->label, 'kicker' => $s->kicker, 'remove' => false, 'pizzas' => $counts[$s->id] ?? 0], $store->sections());
+        $rows[] = ['id' => 99, 'label' => 'Pizzas du chef', 'kicker' => '', 'remove' => false, 'pizzas' => 0];
+        $context = ['catForm' => $rows, 'maxCategories' => \App\Menu\Domain\CategoryDetails::MAX_CATEGORIES];
+
+        return match ($etat) {
+            'categories-non-vide' => ['catErrors' => [0 => ['note' => true]]] + $context,
+            'categories-erreur' => ['catForm' => [...$rows, ['id' => null, 'label' => '', 'kicker' => '', 'remove' => false, 'pizzas' => 0]], 'catErrors' => [count($rows) => ['label' => 'Saisissez le titre de la catégorie.']], 'dirty' => true] + $context,
+            'categories-maximum' => ['catForm' => [...$rows, ...array_map(static fn ($l, $i) => ['id' => 100 + $i, 'label' => $l, 'kicker' => '', 'remove' => false, 'pizzas' => 2], ['Pizzas blanches', 'Calzones', 'Focaccias', 'Desserts'], range(0, 3))]] + $context,
+            default => $context,
         };
     }
 
