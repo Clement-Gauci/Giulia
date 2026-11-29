@@ -45,10 +45,10 @@ final class SupplementsPageTest extends AdminTestCase
         $token = $this->token($client);
 
         $client->request('POST', '/admin/supplements', ['_token' => $token, 'supp' => [
-            ['name' => 'Burrata', 'price' => '4.5', 'detail' => ''],
-            ['name' => 'Œuf', 'price' => '1,50', 'detail' => ''],
-            ['name' => '', 'price' => '', 'detail' => ''],
-            ['name' => 'Truffe', 'price' => '5', 'detail' => 'copeaux · crème'],
+            ['name' => 'Burrata', 'price' => '4.5', 'items' => ['']],
+            ['name' => 'Œuf', 'price' => '1,50'],
+            ['name' => '', 'price' => '', 'items' => ['', '']],
+            ['name' => 'Truffe', 'price' => '5', 'items' => ['copeaux', ' ', 'crème']],
         ]]);
 
         self::assertResponseRedirects('/admin/supplements');
@@ -64,8 +64,8 @@ final class SupplementsPageTest extends AdminTestCase
         $token = $this->token($client);
 
         $client->request('POST', '/admin/supplements', ['_token' => $token, 'supp' => [
-            ['name' => 'Œuf', 'price' => 'gratuit', 'detail' => ''],
-            ['name' => '', 'price' => '2', 'detail' => 'sans nom'],
+            ['name' => 'Œuf', 'price' => 'gratuit'],
+            ['name' => '', 'price' => '2', 'items' => ['sans nom']],
         ]]);
 
         self::assertResponseStatusCodeSame(422);
@@ -83,8 +83,8 @@ final class SupplementsPageTest extends AdminTestCase
         $token = $this->token($client);
 
         $client->request('POST', '/admin/supplements', ['_token' => $token, 'supp' => [
-            ['name' => 'Œuf', 'price' => '1', 'detail' => ''],
-            ['name' => 'œuf', 'price' => '2', 'detail' => ''],
+            ['name' => 'Œuf', 'price' => '1'],
+            ['name' => 'œuf', 'price' => '2'],
         ]]);
 
         self::assertResponseStatusCodeSame(422);
@@ -111,5 +111,40 @@ final class SupplementsPageTest extends AdminTestCase
 
         self::assertResponseRedirects('/admin/supplements');
         self::assertSame($before, $this->lines());
+    }
+
+    public function test_each_supplement_shows_its_items_in_a_collapsible_list(): void
+    {
+        $client = $this->loggedIn();
+        $client->request('GET', '/admin/supplements');
+
+        $legumes = array_search('Légumes', array_column($this->lines(), 0), true);
+        self::assertNotFalse($legumes);
+        $toggle = "#s{$legumes}-items";
+        self::assertSelectorExists('[data-supp-toggle][aria-controls="s' . $legumes . '-items"][aria-expanded="false"]');
+        self::assertSelectorTextContains('[data-supp-toggle][aria-controls="s' . $legumes . '-items"] b', '4 éléments');
+        self::assertSelectorExists($toggle . ' input[name="supp[' . $legumes . '][items][]"][value="champignons"]');
+        self::assertSelectorTextContains('[data-supp-toggle][aria-controls="s0-items"]', 'Ajouter des éléments (facultatif)');
+    }
+
+    public function test_items_are_saved_in_order_and_capped_at_fifteen(): void
+    {
+        $client = $this->loggedIn();
+        $token = $this->token($client);
+
+        $client->request('POST', '/admin/supplements', ['_token' => $token, 'supp' => [
+            ['name' => 'Fromages', 'price' => '2,50', 'items' => ['taleggio', 'gorgonzola']],
+        ]]);
+        self::assertResponseRedirects('/admin/supplements');
+        self::assertSame([['Fromages', 250, ['taleggio', 'gorgonzola']]], $this->lines());
+
+        $client->request('POST', '/admin/supplements', ['_token' => $token, 'supp' => [
+            ['name' => 'Trop', 'price' => '1', 'items' => array_map(static fn ($n) => "élément $n", range(1, 16))],
+        ]]);
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('[data-error="supplements"]', '15 éléments au plus');
+        // Après un refus, tout est déplié et la saisie est gardée.
+        self::assertSelectorExists('[data-supp][data-open] input[name="supp[0][items][]"][value="élément 16"]');
+        self::assertSame([['Fromages', 250, ['taleggio', 'gorgonzola']]], $this->lines());
     }
 }

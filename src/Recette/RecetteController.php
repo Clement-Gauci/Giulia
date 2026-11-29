@@ -41,7 +41,7 @@ final class RecetteController extends AbstractController
         'fermetures' => ['vide', 'liste', 'en-cours', 'ajout', 'erreur-dates', 'suppression', 'ajoutee'],
         'annonce' => ['active', 'programmee', 'vide', 'modifiee', 'enregistree'],
         'carte-pdf' => ['base', 'envoi', 'erreur', 'trop-lourd', 'remplacee'],
-        'supplements' => ['liste', 'prix-modifie', 'ajout', 'retrait', 'enregistres'],
+        'supplements' => ['liste', 'deplie', 'ajout-element', 'prix-modifie', 'ajout', 'retrait', 'enregistres'],
         'liens' => ['tous', 'masque', 'erreur', 'enregistres', 'plus-de-commande'],
     ];
 
@@ -395,15 +395,18 @@ final class RecetteController extends AbstractController
     /** CNT-07, avec les vrais suppléments de la base de dev : liste (A), prix-modifie (B), ajout (C), retrait (D), enregistres (E). */
     private function supplements(string $etat): array
     {
-        $rows = array_map(static fn ($l) => ['name' => $l->name, 'price' => Money::fromCents($l->priceCents)->amount(), 'detail' => implode(' · ', $l->items)], $this->data->supplements());
+        $rows = array_map(static fn ($l) => ['name' => $l->name, 'price' => Money::fromCents($l->priceCents)->amount(), 'items' => $l->items, 'open' => false], $this->data->supplements());
+        $legumes = array_search('Légumes', array_column($rows, 'name'), true) ?: 1;
         $base = ['rows' => $rows, 'errors' => [], 'general' => null, 'max' => SaveSupplements::MAX_SUPPLEMENTS];
         $changed = min(2, max(0, count($rows) - 1));
 
         return match ($etat) {
             'liste' => $base,
-            'prix-modifie' => ['rows' => array_replace($rows, [$changed => ['price' => '2,80'] + ($rows[$changed] ?? ['name' => '', 'detail' => ''])]), 'changed' => $changed, 'dirty' => true] + $base,
+            'prix-modifie' => ['rows' => array_replace($rows, [$changed => ['price' => '2,80'] + ($rows[$changed] ?? ['name' => '', 'items' => [], 'open' => false])]), 'changed' => $changed, 'dirty' => true] + $base,
             'ajout' => ['added' => true, 'dirty' => true] + $base,
             'retrait' => ['rows' => array_values(array_filter($rows, static fn ($r, $i) => $i !== count($rows) - 1, ARRAY_FILTER_USE_BOTH)), 'removed' => end($rows)['name'] ?? '', 'dirty' => true] + $base,
+            'deplie' => ['rows' => array_replace($rows, [$legumes => ['open' => true] + $rows[$legumes]])] + $base,
+            'ajout-element' => ['rows' => array_replace($rows, [$legumes => ['open' => true, 'items' => [...$rows[$legumes]['items'], '']] + $rows[$legumes]]), 'dirty' => true] + $base,
             'enregistres' => $this->toast($base, 'Suppléments enregistrés.'),
             default => throw $this->createNotFoundException("État inconnu : $etat"),
         };

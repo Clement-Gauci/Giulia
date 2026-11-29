@@ -104,6 +104,22 @@ await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Es
 await sleep(200);
 check(await evaluate(`!document.querySelector('[data-pizza-lists]').classList.contains('is-reordering')`), 'Pizzas : Échap quitte le mode');
 
+// 7. Suppléments v2 : déplier au doigt, ajouter un élément, résumé à jour.
+await open('/admin/_recette/supplements/liste');
+const legumes = await evaluate(`[...document.querySelectorAll('[data-supp]')].findIndex((g) => g.dataset.name === 'Légumes')`);
+const sel = `[data-supp]:nth-child(${legumes + 1})`;
+check(await evaluate(`document.querySelector('${sel} [data-supp-items]').hidden && document.querySelector('${sel} [data-supp-toggle]').getAttribute('aria-expanded') === 'false'`), 'Suppléments : replié à l’ouverture');
+const tap = async (selector) => { await evaluate(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({ block: 'center' })`); await sleep(200); const [x, y] = await center(selector); await touch('touchStart', x, y); await sleep(60); await touch('touchEnd'); await sleep(300); };
+await tap(`${sel} [data-supp-toggle]`);
+check(await evaluate(`!document.querySelector('${sel} [data-supp-items]').hidden && document.querySelector('${sel} [data-supp-toggle]').getAttribute('aria-label').endsWith('développé')`), 'Suppléments : un toucher déplie « Légumes » (aria : développé)');
+await tap(`${sel} [data-item-add]`);
+const items = await evaluate(`document.querySelectorAll('${sel} [data-itemlist] input').length`);
+check(items === 5, `Suppléments : « Ajouter un élément » ajoute un champ (${items} champs)`);
+await evaluate(`(() => { const i = [...document.querySelectorAll('${sel} [data-itemlist] input')].at(-1); i.value = 'artichauts'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+await tap(`${sel} [data-supp-toggle]`);
+check(await evaluate(`document.querySelector('${sel} [data-supp-toggle] b').textContent === '5 éléments' && document.querySelector('${sel} [data-supp-toggle] span').textContent.endsWith('artichauts')`), 'Suppléments : replié, le résumé dit « 5 éléments … artichauts »');
+check(await evaluate(`!document.querySelector('[data-savebar-bar]').hidden`), 'Suppléments : la barre d’enregistrement apparaît');
+
 ws.close();
 await new Promise((r) => { chrome.once('exit', r); chrome.kill(); });
 try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* profil temporaire : le système le videra */ }

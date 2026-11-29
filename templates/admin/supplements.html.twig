@@ -1,7 +1,10 @@
 {#
-    CNT-07 Suppléments (.claude/design-system/dashboard/contenus/CNT-07-supplements-v1.*).
-    Variables : rows (name, price, detail), errors (ligne → champ → message),
+    CNT-07 Suppléments v2 (.claude/design-system/dashboard/lot3/CNT-07-supplements-v2.specs.md) :
+    lignes dépliables, chaque supplément avec 0 à 15 éléments.
+    Variables : rows (name, price, items, open), errors (ligne → champ → message),
     general, max ; recette : dirty, changed (index), added, removed (nom).
+    Sans JavaScript, les listes d'éléments sont dépliées (champs atteignables) ;
+    admin.js les replie à l'ouverture, sauf celles marquées ouvertes.
 #}
 {% extends 'admin/_app.html.twig' %}
 
@@ -16,27 +19,39 @@
 {% set grip = '<circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle>' %}
 {% set cross = '<path d="M18 6 6 18M6 6l12 12"></path>' %}
 {% set plus = '<path d="M12 5v14M5 12h14"></path>' %}
+{% set chev = '<path d="m6 9 6 6 6-6"></path>' %}
 {% set errorCount = errors|reduce((n, e) => n + e|length, 0) %}
 
-{% macro row(i, r, err, grip, cross, L, classes, fallback = false) %}
+{% macro row(i, r, err, icons, L, classes, fallback = false) %}
     {% from 'admin/_app.html.twig' import svg %}
     {% set label = r.name ?: 'nouveau supplément' %}
-    <div class="ui-supp{{ classes }}" data-sort-item data-name="{{ r.name }}"{% if fallback %} data-fallback{% endif %}>
-        <button class="ui-handle" type="button" aria-label="Déplacer {{ label }}" aria-roledescription="poignée de tri" aria-describedby="sort-help" data-sort-handle>{{ svg(grip) }}</button>
-        <input class="ui-input" type="text" name="supp[{{ i }}][name]" value="{{ r.name }}" maxlength="{{ constant(L ~ 'NAME_MAX_LENGTH') }}" aria-label="Nom" placeholder="Nom du supplément"{% if err.name is defined %} aria-invalid="true" aria-describedby="s{{ i }}-name-err"{% endif %} data-supp-name>
-        <span class="ui-affix"><input class="ui-input" type="text" inputmode="decimal" name="supp[{{ i }}][price]" value="{{ r.price }}" aria-label="Prix de {{ label }}" placeholder="0,00"{% if err.price is defined %} aria-invalid="true" aria-describedby="s{{ i }}-price-err"{% endif %} data-supp-price><span class="ui-affix-text">€</span></span>
-        <button class="ui-icon-btn" type="button" aria-label="Retirer {{ label }}" data-supp-remove hidden>{{ svg(cross) }}</button>
-        <span class="ui-supp-detail"><input class="ui-input" type="text" name="supp[{{ i }}][detail]" value="{{ r.detail }}" maxlength="{{ constant(L ~ 'MAX_ITEMS') * (constant(L ~ 'ITEM_MAX_LENGTH') + 3) }}" placeholder="Détail (facultatif)" aria-label="Détail de {{ label }}"></span>
-        {% for field, message in err %}<span class="ui-error ui-supp-error" id="s{{ i }}-{{ field }}-err">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{{ message }}</span>{% endfor %}
+    {% set n = r.items|length %}
+    <div class="ui-suppgroup{{ classes }}" data-sort-item data-name="{{ r.name }}" data-supp{% if fallback %} data-fallback{% endif %}{% if r.open ?? false %} data-open{% endif %}>
+        <div class="ui-suppgroup-row">
+            <button class="ui-handle" type="button" aria-label="Déplacer {{ label }}" aria-roledescription="poignée de tri" aria-describedby="sort-help" data-sort-handle>{{ svg(icons.grip) }}</button>
+            <input class="ui-input" type="text" name="supp[{{ i }}][name]" value="{{ r.name }}" maxlength="{{ constant(L ~ 'NAME_MAX_LENGTH') }}" aria-label="Nom" placeholder="Nom du supplément"{% if err.name is defined %} aria-invalid="true" aria-describedby="s{{ i }}-name-err"{% endif %} data-supp-name>
+            <span class="ui-affix"><input class="ui-input" type="text" inputmode="decimal" name="supp[{{ i }}][price]" value="{{ r.price }}" aria-label="Prix de {{ label }}" placeholder="0,00"{% if err.price is defined %} aria-invalid="true" aria-describedby="s{{ i }}-price-err"{% endif %} data-supp-price><span class="ui-affix-text">€</span></span>
+            <button class="ui-icon-btn" type="button" aria-label="Retirer {{ label }}" data-supp-remove hidden>{{ svg(icons.cross) }}</button>
+            <button class="ui-suppgroup-toggle{% if r.open ?? false %} is-open{% endif %}" type="button" aria-expanded="{{ (r.open ?? false) ? 'true' : 'false' }}" aria-controls="s{{ i }}-items" data-supp-toggle hidden>
+                {{- svg(n ? icons.chev : icons.plus) -}}
+                {%- if n %}<b>{{ n }} {{ n > 1 ? 'éléments' : 'élément' }}</b><span>{{ (r.open ?? false) ? '' : r.items|join(', ') }}</span>
+                {%- else %}<span>Ajouter des éléments (facultatif)</span>{% endif -%}
+            </button>
+            {% for field, message in err %}<span class="ui-error ui-supp-error" id="s{{ i }}-{{ field }}-err">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{{ message }}</span>{% endfor %}
+        </div>
+        <div class="ui-suppgroup-items" id="s{{ i }}-items" data-supp-items>
+            {{ include('admin/ui/_itemlist.html.twig', {name: 'supp[' ~ i ~ '][items]', values: r.items, max: constant(L ~ 'MAX_ITEMS'), maxlength: constant(L ~ 'ITEM_MAX_LENGTH'), label: 'Élément', add: 'Ajouter un élément'}) }}
+        </div>
     </div>
 {% endmacro %}
 {% from _self import row %}
+{% set icons_ = {grip: grip, cross: cross, plus: plus, chev: chev} %}
 
 <div class="ui-content-narrow" data-page="supplements">
 <div class="ui-page-head" data-hue="a">
     <div>
         <h1><span class="ui-page-icon" aria-hidden="true">{{ svg(icons.supplements) }}</span>Suppléments</h1>
-        <p>Une ligne par supplément : nom, prix, détail facultatif. Glissez pour changer l’ordre ; la croix retire la ligne.</p>
+        <p>Un supplément = un nom et un prix, avec, si besoin, la liste des choix possibles (légumes, fromages…). Glissez pour changer l’ordre.</p>
     </div>
 </div>
 
@@ -47,13 +62,13 @@
 
 <form class="ui-form" method="post" action="{{ path('admin_supplements_save') }}" data-supplements-form data-savebar{% if dirty ?? false %} data-dirty{% endif %} novalidate>
     <section class="ui-list" aria-labelledby="h-supp">
-        <div class="ui-list-head"><h2 id="h-supp">Suppléments</h2><span data-supp-count>{{ rows|length }} · communs à toutes les pizzas, dans l’ordre de la carte</span></div>
+        <div class="ui-list-head"><h2 id="h-supp">Suppléments</h2><span data-supp-count>{{ rows|length }} · communs à toutes les pizzas</span></div>
         <div data-sortable data-supp-rows data-max="{{ max }}">
-            {% for r in rows %}{{ row(loop.index0, r, errors[loop.index0] ?? {}, grip, cross, L, (changed ?? null) is same as(loop.index0) ? ' is-changed' : '') }}{% endfor %}
-            {% if added ?? false %}{{ row(rows|length, {name: '', price: '', detail: ''}, {}, grip, cross, L, ' is-new') }}{% endif %}
-            {% if rows|length < max and not (added ?? false) %}{{ row(rows|length, {name: '', price: '', detail: ''}, {}, grip, cross, L, ' is-new', true) }}{% endif %}
+            {% for r in rows %}{{ row(loop.index0, r, errors[loop.index0] ?? {}, icons_, L, (changed ?? null) is same as(loop.index0) ? ' is-changed' : '') }}{% endfor %}
+            {% if added ?? false %}{{ row(rows|length, {name: '', price: '', items: [], open: true}, {}, icons_, L, ' is-new') }}{% endif %}
+            {% if rows|length < max and not (added ?? false) %}{{ row(rows|length, {name: '', price: '', items: []}, {}, icons_, L, ' is-new', true) }}{% endif %}
         </div>
-        <template data-supp-template>{{ row('__i__', {name: '', price: '', detail: ''}, {}, grip, cross, L, ' is-new') }}</template>
+        <template data-supp-template>{{ row('__i__', {name: '', price: '', items: [], open: true}, {}, icons_, L, ' is-new') }}</template>
         <div class="ui-list-foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-supp-add hidden>{{ svg(plus) }}Ajouter un supplément</button></div>
     </section>
     <p class="ui-sr-only" id="sort-help">Espace pour saisir, flèches pour déplacer, Espace pour poser, Échap pour annuler.</p>

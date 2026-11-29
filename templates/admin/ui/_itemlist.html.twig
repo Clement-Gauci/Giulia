@@ -20,4 +20,5 @@
     {%- for value in values %}{{ item(value, loop.index, name, maxlength, label, grip, cross) }}{% else %}{{ item('', 1, name, maxlength, label, grip, cross) }}{% endfor -%}
 </ul>
 <template data-item-template>{{ item('', 0, name, maxlength, label, grip, cross) }}</template>
-<button class="ui-btn ui-btn--ghost ui-btn--sm ui-item-add" type="button" data-item-add>{{ svg(plus) }}{{ add }}</button>
+<button class="ui-btn ui-btn--ghost ui-btn--sm ui-item-add" type="button" data-item-add{% if values|length >= max %} hidden{% endif %}>{{ svg(plus) }}{{ add }}</button>
+<span class="ui-help" data-item-max-help{% if values|length < max %} hidden{% endif %}>{{ max }} {{ label|lower }}s au plus.</span>
