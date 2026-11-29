@@ -1142,7 +1142,8 @@ if (linksForm) {
 
 // Carte PDF (CNT-06) : envoi dès le choix du fichier (ou le dépôt), avec barre
 // de progression et « Annuler ». Sans JavaScript, le bouton « Envoyer » suffit.
-for (const form of document.querySelectorAll('[data-pdf-form]')) {
+function setupPdfForm(form) {
+    if (!form) return;
     const input = form.querySelector('input[type=file]');
     const zone = form.querySelector('[data-dropzone]');
     const card = form.querySelector('[data-pdf-progress]');
@@ -1151,8 +1152,24 @@ for (const form of document.querySelectorAll('[data-pdf-form]')) {
     form.querySelector('[data-pdf-submit]').hidden = true;
     let request = null;
     const reset = () => { request = null; card.hidden = true; zone.hidden = false; input.value = ''; };
+    // Plus de 10 Mo : refus immédiat, avec le message exact du serveur
+    // (« Titre. Détail » comme MenuPdfController), sans rien envoyer.
+    const tooBig = (file) => {
+        const [title, ...rest] = form.dataset.pdfTooBig
+            .replace('%s', file.name).replace('%s', (file.size / 1048576).toFixed(1).replace('.', ','))
+            .split('. ');
+        const alert = form.closest('[data-page="menu-pdf"]').querySelector('template[data-pdf-alert]').content.firstElementChild.cloneNode(true);
+        alert.dataset.error = 'menu-pdf';
+        alert.querySelector('.ui-alert-title').textContent = `${title}.`;
+        alert.querySelector('.ui-alert-desc').textContent = rest.join('. ');
+        document.querySelector('[data-error="menu-pdf"]')?.remove();
+        form.closest('[data-page="menu-pdf"]').querySelector('.ui-page-head').after(alert);
+        input.value = '';
+    };
     const send = (file) => {
         if (!file) return;
+        if (file.size > Number(form.dataset.pdfMax)) { tooBig(file); return; }
+        document.querySelector('[data-error="menu-pdf"]')?.remove();
         const data = new FormData(form);
         data.set('pdf', file, file.name);
         card.querySelector('[data-pdf-name]').textContent = file.name;
@@ -1167,8 +1184,23 @@ for (const form of document.querySelectorAll('[data-pdf-form]')) {
             bar.firstElementChild.style.width = `${percent}%`;
             status.textContent = `${sizeLabel(file.size)} · envoi en cours, ${percent} %`;
         });
-        // La réponse est la page finale (après redirection) : on l'affiche telle quelle.
-        request.addEventListener('load', () => { document.open(); document.write(request.responseText); document.close(); history.replaceState(null, '', request.responseURL); });
+        // La réponse est la page de l'écran (après redirection, ou refus en 422) :
+        // on remplace le contenu de l'écran, sans toucher à l'adresse (celle de
+        // l'envoi, POST seulement, donnerait une 405 au rechargement). Autre
+        // page (session expirée → connexion) : on y va.
+        request.addEventListener('load', () => {
+            const doc = new DOMParser().parseFromString(request.responseText, 'text/html');
+            const fresh = doc.querySelector('[data-page="menu-pdf"]');
+            const page = document.querySelector('[data-page="menu-pdf"]');
+            if (!fresh || !page) { location.href = request.responseURL; return; }
+            for (const old of document.querySelectorAll('[data-toast]')) old.remove();
+            page.replaceWith(fresh);
+            for (const toast of doc.querySelectorAll('[data-toast]')) {
+                fresh.after(toast);
+                setTimeout(() => toast.remove(), 6000);
+            }
+            setupPdfForm(fresh.querySelector('[data-pdf-form]'));
+        });
         request.addEventListener('error', reset);
         request.send(data);
     };
@@ -1178,6 +1210,7 @@ for (const form of document.querySelectorAll('[data-pdf-form]')) {
     zone.addEventListener('dragleave', () => zone.classList.remove('is-over'));
     zone.addEventListener('drop', (event) => { event.preventDefault(); zone.classList.remove('is-over'); send(event.dataTransfer.files[0]); });
 }
+document.querySelectorAll('[data-pdf-form]').forEach(setupPdfForm);
 
 // Toasts : ils disparaissent seuls.
 for (const el of document.querySelectorAll('[data-toast]')) {
