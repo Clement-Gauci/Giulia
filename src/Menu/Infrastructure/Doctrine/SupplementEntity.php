@@ -2,6 +2,7 @@
 
 namespace App\Menu\Infrastructure\Doctrine;
 
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /** Supplément commun à toutes les pizzas (« Burrata +4,00 € »). */
@@ -23,5 +24,10 @@ class SupplementEntity
         public int $position,
         #[ORM\Column(length: 200, nullable: true)]
         public ?string $detail = null,
+        /** Enregistrement de la liste depuis le dashboard (null : reprise initiale). */
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+        public ?\DateTimeImmutable $updatedAt = null,
+        #[ORM\Column(length: 254, nullable: true)]
+        public ?string $updatedBy = null,
     ) {}
 }

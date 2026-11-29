@@ -24,5 +24,10 @@ class OpeningSlotEntity
         public int $opensAt,
         #[ORM\Column(type: Types::SMALLINT)]
         public int $closesAt,
+        /** Enregistrement de la semaine depuis le dashboard (null : reprise initiale). */
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+        public ?\DateTimeImmutable $updatedAt = null,
+        #[ORM\Column(length: 254, nullable: true)]
+        public ?string $updatedBy = null,
     ) {}
 }

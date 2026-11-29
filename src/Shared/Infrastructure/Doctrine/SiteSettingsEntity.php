@@ -2,6 +2,7 @@
 
 namespace App\Shared\Infrastructure\Doctrine;
 
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -64,5 +65,15 @@ class SiteSettingsEntity
         /** Directeur de la publication (mentions légales, obligatoire) : le représentant légal. */
         #[ORM\Column(length: 120, options: ['default' => ''])]
         public string $publicationDirector = '',
+        /** Dernière modification depuis le dashboard (null : reprise initiale). */
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+        public ?\DateTimeImmutable $updatedAt = null,
+        #[ORM\Column(length: 254, nullable: true)]
+        public ?string $updatedBy = null,
+        /** Dernier remplacement de la carte PDF depuis le dashboard. */
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+        public ?\DateTimeImmutable $menuPdfUpdatedAt = null,
+        #[ORM\Column(length: 254, nullable: true)]
+        public ?string $menuPdfUpdatedBy = null,
     ) {}
 }
