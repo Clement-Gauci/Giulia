@@ -197,7 +197,6 @@
 .ui-btn--link { height: auto; min-height: 44px; padding: 0; background: none; color: var(--ui-foreground); text-decoration: underline; text-decoration-color: var(--ui-border); text-underline-offset: 4px; }
 @media (hover: hover) { .ui-btn--link:hover { text-decoration-color: currentColor; } }
 /* Cibles tactiles (29/11) : 40 à 44 px en mobile, tailles compactes rétablies à partir de 640 px. */
-@media (min-width: 640px) { .ui-btn--link, .ui-test { min-height: 0; } .ui-segmented button { height: 30px; } .ui-handle { width: 24px; height: 32px; } }
 .ui-btn--destructive { background: var(--ui-destructive); color: #ffffff; }
 .ui-btn--sm { height: 40px; padding: 0 12px; gap: 6px; }
 @media (min-width: 640px) { .ui-btn--sm { height: 32px; } }
@@ -627,6 +626,8 @@ a.ui-feature { text-decoration: none; transition: transform var(--ui-base) var(-
 .ui-linkrow.is-off .ui-linkrow-top b, .ui-linkrow.is-off .ui-tile-icon { opacity: .5; }
 .ui-linkrow.is-off .ui-input { background: var(--ui-canvas); color: var(--ui-muted-foreground); }
 .ui-test { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ui-foreground); text-underline-offset: 4px; text-decoration-color: var(--ui-border); white-space: nowrap; }
+/* Tailles compactes à partir de 640 px : après les définitions de base qu'elles remplacent (correctif de cascade du 29/11). */
+@media (min-width: 640px) { .ui-btn--link, .ui-test { min-height: 0; } .ui-segmented button { height: 30px; } .ui-handle { width: 24px; height: 32px; } }
 .ui-filecard { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); background: var(--ui-background); box-shadow: var(--ui-shadow-xs); flex-wrap: wrap; }
 .ui-fileicon { display: grid; place-items: center; width: 44px; height: 52px; border-radius: var(--ui-radius-md); background: var(--hue-t-bg, #fbeee3); color: var(--hue-t, #c2773f); font: 500 11px/1 var(--font-ui-mono); }
 .ui-filecard-main { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 2px; }
