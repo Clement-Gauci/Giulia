@@ -13,7 +13,7 @@
       "id": "A",
       "label": "Affichée",
       "how": "Parcours réel possible (connecté avec --cookie).",
-      "demo": "/admin/_recette/pizza-du-moment/active",
+      "demo": "/admin/_recette/pizza-du-moment/affichee",
       "path": "/admin/pizza-du-moment",
       "steps": []
     },
@@ -21,7 +21,7 @@
       "id": "B",
       "label": "Masquée",
       "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
-      "demo": "/admin/_recette/pizza-du-moment/inactive"
+      "demo": "/admin/_recette/pizza-du-moment/masquee"
     },
     {
       "id": "C",
@@ -46,6 +46,12 @@
       "label": "Photo en cours d’optimisation",
       "how": "Mode démonstration uniquement (état transitoire, temporel ou dépendant des données).",
       "demo": "/admin/_recette/pizza-du-moment/photo-traitement"
+    },
+    {
+      "id": "G",
+      "label": "Avec photo",
+      "how": "Mode démonstration.",
+      "demo": "/admin/_recette/pizza-du-moment/photo"
     }
   ]
 }
