@@ -194,9 +194,11 @@ if (announcement) {
     announcement.addEventListener('change', refresh);
 }
 
-// Liste éditable (ingrédients) : ajouter, retirer, déplacer à la souris
-// (poignée) ou au clavier (flèches haut et bas sur la poignée).
-for (const list of document.querySelectorAll('[data-itemlist]')) {
+// Liste éditable (ingrédients, éléments d'un supplément) : ajouter, retirer,
+// déplacer à la souris ou au doigt (poignée) ou au clavier (flèches haut et
+// bas sur la poignée). Fonction, pour câbler aussi les listes ajoutées par
+// le script (nouveau supplément).
+const initItemlist = (list) => {
     const field = list.parentElement;
     const template = field.querySelector('[data-item-template]');
     const add = field.querySelector('[data-item-add]');
@@ -209,7 +211,11 @@ for (const list of document.querySelectorAll('[data-itemlist]')) {
             li.querySelector('[data-item-move]').setAttribute('aria-label', `Déplacer ${name} (flèches haut et bas)`);
             li.querySelector('[data-item-remove]').setAttribute('aria-label', `Retirer ${name}`);
         });
-        add.disabled = list.children.length >= Number(list.dataset.max);
+        // À la limite, « Ajouter » disparaît et l'aide le dit (« 15 éléments au plus »).
+        const full = list.children.length >= Number(list.dataset.max);
+        add.hidden = full;
+        const help = field.querySelector('[data-item-max-help]');
+        if (help) help.hidden = !full;
     };
     add.addEventListener('click', () => {
         list.append(template.content.firstElementChild.cloneNode(true));
@@ -265,7 +271,8 @@ for (const list of document.querySelectorAll('[data-itemlist]')) {
     list.addEventListener('pointercancel', drop);
     list.addEventListener('input', renumber);
     renumber();
-}
+};
+document.querySelectorAll('[data-itemlist]').forEach(initItemlist);
 
 // Photo : réduite à 2000 px dans le navigateur avant l'envoi (une photo de
 // téléphone passe alors toujours sous les plafonds de l'hébergement) ; le
@@ -1174,19 +1181,67 @@ if (suppForm) {
     const refresh = () => {
         add.hidden = false;
         add.disabled = visible().length >= Number(rows.dataset.max);
-        for (const button of suppForm.querySelectorAll('[data-supp-remove]')) button.hidden = false;
+        for (const button of suppForm.querySelectorAll('[data-supp-remove], [data-supp-toggle]')) button.hidden = false;
+    };
+    // Lignes dépliables (v2) : résumé « 4 éléments · champignons, … » à jour,
+    // repliées à l'ouverture (dépliées sans JavaScript pour rester saisissables).
+    const svgIcon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const CHEV = svgIcon('<path d="m6 9 6 6 6-6"></path>');
+    const PLUS = svgIcon('<path d="M12 5v14M5 12h14"></path>');
+    const summarize = (group) => {
+        const toggle = group.querySelector('[data-supp-toggle]');
+        const items = group.querySelector('[data-supp-items]');
+        const values = [...items.querySelectorAll('[data-itemlist] input')].map((i) => i.value.trim()).filter(Boolean);
+        const open = !items.hidden;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.classList.toggle('is-open', open);
+        const name = group.querySelector('[data-supp-name]').value.trim() || 'Nouveau supplément';
+        if (values.length === 0 && !open) {
+            toggle.innerHTML = `${PLUS}<span>Ajouter des éléments (facultatif)</span>`;
+            toggle.setAttribute('aria-label', `${name} : ajouter des éléments (facultatif)`);
+            return;
+        }
+        const count = `${values.length} ${values.length > 1 ? 'éléments' : 'élément'}`;
+        toggle.innerHTML = `${CHEV}<b>${count}</b><span></span>`;
+        toggle.querySelector('span').textContent = open ? '' : values.join(', ');
+        toggle.setAttribute('aria-label', `${name}, ${count}, ${open ? 'développé' : 'réduit'}`);
+    };
+    const setOpen = (group, open) => {
+        group.querySelector('[data-supp-items]').hidden = !open;
+        summarize(group);
+    };
+    const wire = (group) => {
+        setOpen(group, group.hasAttribute('data-open'));
+        group.querySelector('[data-supp-toggle]').addEventListener('click', () => {
+            const items = group.querySelector('[data-supp-items]');
+            setOpen(group, items.hidden);
+            if (!items.hidden) items.querySelector('[data-itemlist] input')?.focus();
+        });
+        group.querySelector('[data-supp-items]').addEventListener('input', () => summarize(group));
+        group.querySelector('[data-supp-items]').addEventListener('click', () => setTimeout(() => summarize(group)));
+        group.querySelector('[data-supp-name]').addEventListener('input', () => summarize(group));
     };
     // La ligne vide de secours (sans JavaScript) laisse place au bouton.
     for (const row of rows.querySelectorAll('[data-fallback]')) if (![...row.querySelectorAll('input')].some((i) => i.value.trim())) row.remove();
     add.addEventListener('click', () => {
         const row = template.content.firstElementChild.cloneNode(true);
-        for (const input of row.querySelectorAll('[name]')) input.name = input.name.replace('__i__', String(next));
+        const index = String(next);
+        for (const el of row.querySelectorAll('[name]')) el.name = el.name.replace('__i__', index);
+        for (const el of row.querySelectorAll('[id], [aria-controls]')) {
+            if (el.id) el.id = el.id.replace('__i__', index);
+            if (el.hasAttribute('aria-controls')) el.setAttribute('aria-controls', el.getAttribute('aria-controls').replace('__i__', index));
+        }
+        // La liste d'éléments du gabarit cloné : son propre gabarit de ligne aussi.
+        for (const t of row.querySelectorAll('template')) for (const el of t.content.querySelectorAll('[name]')) el.name = el.name.replace('__i__', index);
         next += 1;
         rows.append(row);
+        row.querySelectorAll('[data-itemlist]').forEach(initItemlist);
+        wire(row);
         refresh();
         row.querySelector('[data-supp-name]').focus();
         suppForm.dispatchEvent(new Event('input', { bubbles: true }));
     });
+    rows.querySelectorAll('[data-supp]').forEach(wire);
     rows.addEventListener('click', (event) => {
         const button = event.target.closest('[data-supp-remove]');
         if (!button) return;

@@ -104,9 +104,9 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 .hx-day { cursor: pointer; }
 .hx-block.is-active { overflow: visible; }
 /* CNT-07 Suppléments : message sous la ligne, ligne saisie au clavier. */
-.ui-supp-error { grid-column: 2 / 4; }
-.ui-supp.is-grabbed, .ui-supp.is-dragging { position: relative; z-index: 2; background: var(--ui-background); box-shadow: var(--ui-shadow-lg); border-radius: var(--ui-radius-md); }
-.ui-supp[hidden] { display: none; }
+.ui-supp-error { grid-column: 2 / 5; }
+.ui-supp.is-grabbed, .ui-supp.is-dragging, .ui-suppgroup.is-grabbed, .ui-suppgroup.is-dragging { position: relative; z-index: 2; background: var(--ui-background); box-shadow: var(--ui-shadow-lg); border-radius: var(--ui-radius-md); }
+.ui-supp[hidden], .ui-suppgroup[hidden] { display: none; }
 /* CNT-08 Liens : champ et « Tester » sur une ligne. */
 .ui-form--links { gap: 16px; }
 .ui-linkrow-input { display: flex; gap: 12px; align-items: center; }

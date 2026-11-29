@@ -297,10 +297,19 @@ final class PizzasPageTest extends AdminTestCase
         self::assertSame(2, $json['position']);
         self::assertStringContainsString('déplacée en position 2 sur', $json['message']);
         self::assertSame([$b, $a], array_slice($this->sectionOrder($section), 0, 2));
+        // L'ordre est repris sur la carte du site.
+        $nameA = $this->store()->find($a)->details->name;
+        $nameB = $this->store()->find($b)->details->name;
+        $client->request('GET', '/nos-pizzas');
+        $html = (string) $client->getResponse()->getContent();
+        self::assertLessThan(strpos($html, '>' . $nameA . '<'), strpos($html, '>' . $nameB . '<'), "$nameB doit précéder $nameA sur /nos-pizzas");
 
         $client->request('POST', "/admin/pizzas/$a/deplacer", ['_token' => $token, 'direction' => 'haut']);
         self::assertResponseRedirects('/admin/pizzas?mode=reordonner#pizza-' . $a);
         self::assertSame([$a, $b], array_slice($this->sectionOrder($section), 0, 2));
+        $client->request('GET', '/nos-pizzas');
+        $html = (string) $client->getResponse()->getContent();
+        self::assertLessThan(strpos($html, '>' . $nameB . '<'), strpos($html, '>' . $nameA . '<'), "$nameA reprend sa place sur /nos-pizzas");
     }
 
     public function test_moving_past_the_edge_or_without_token_changes_nothing(): void

@@ -18,7 +18,7 @@ use Symfony\Component\Routing\Attribute\Route;
 /**
  * Suppléments (CNT-07) : liste éditable enregistrée d'un bloc. Sans
  * JavaScript, une ligne vide en bas sert à ajouter et vider une ligne la
- * retire ; admin.js ajoute « Ajouter un supplément », le retrait annulable
+ * retire ; chaque supplément porte ses éléments (supp[i][items][]) ; admin.js ajoute « Ajouter un supplément », le retrait annulable
  * et le tri (souris, doigt, clavier).
  */
 #[Route('/admin/supplements')]
@@ -30,7 +30,7 @@ final class SupplementsController extends AbstractController
     public function edit(): Response
     {
         $rows = array_map(static fn (SupplementLine $l) => [
-            'name' => $l->name, 'price' => Money::fromCents($l->priceCents)->amount(), 'detail' => implode(' · ', $l->items), // écran CNT-07 : texte « a · b » en attendant la saisie en liste
+            'name' => $l->name, 'price' => Money::fromCents($l->priceCents)->amount(), 'items' => $l->items, 'open' => false,
         ], $this->store->lines());
 
         return $this->page($rows);
@@ -44,8 +44,10 @@ final class SupplementsController extends AbstractController
         }
         $rows = [];
         foreach ($request->request->all('supp') as $row) {
-            $row = ['name' => trim((string) ($row['name'] ?? '')), 'price' => trim((string) ($row['price'] ?? '')), 'detail' => trim((string) ($row['detail'] ?? ''))];
-            if ($row['name'] !== '' || $row['price'] !== '' || $row['detail'] !== '') {
+            $items = array_values(array_filter(array_map(static fn ($i) => trim((string) $i), is_array($row['items'] ?? null) ? $row['items'] : []), static fn (string $i) => $i !== ''));
+            // Après un refus, toutes les lignes sont dépliées : rien n'est caché.
+            $row = ['name' => trim((string) ($row['name'] ?? '')), 'price' => trim((string) ($row['price'] ?? '')), 'items' => $items, 'open' => true];
+            if ($row['name'] !== '' || $row['price'] !== '' || $items !== []) {
                 $rows[] = $row; // une ligne entièrement vide est ignorée (ajout non rempli, retrait sans JavaScript)
             }
         }
@@ -61,8 +63,7 @@ final class SupplementsController extends AbstractController
                 $errors[$i]['price'] = 'Saisissez un prix, par exemple 2,50.';
             }
             if (!isset($errors[$i])) {
-                $items = array_values(array_filter(array_map('trim', explode('·', $row['detail'])), static fn (string $s): bool => $s !== ''));
-                $lines[] = new SupplementInput($row['name'], $cents, $items);
+                $lines[] = new SupplementInput($row['name'], $cents, $row['items']);
             }
         }
         $general = null;
@@ -83,7 +84,7 @@ final class SupplementsController extends AbstractController
     }
 
     /**
-     * @param list<array{name: string, price: string, detail: string}> $rows
+     * @param list<array{name: string, price: string, items: list<string>, open: bool}> $rows
      * @param array<int, array<string, string>>                       $errors
      */
     private function page(array $rows, array $errors = [], ?string $general = null, int $status = Response::HTTP_OK): Response
