@@ -115,7 +115,7 @@ final class AdminLoginTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('[data-user]', self::ALLOWED);
         self::assertSelectorTextContains('h1', 'Bonjour hello@giulia-pizza-gorges.fr');
-        self::assertSelectorCount(3, '.ui-tile[aria-disabled="true"]');
+        self::assertSelectorCount(2, '.ui-tile[aria-disabled="true"]');
         self::assertSelectorExists('form[action="/admin/deconnexion"][method="post"] input[name="_csrf_token"]');
     }
 
