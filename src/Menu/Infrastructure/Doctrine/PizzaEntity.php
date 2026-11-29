@@ -51,5 +51,10 @@ class PizzaEntity
         public int $diameterCm = Pizza::STANDARD_DIAMETER_CM,
         #[ORM\Column]
         public bool $active = true,
+        /** Dernière modification depuis le dashboard (null : reprise initiale). */
+        #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+        public ?\DateTimeImmutable $updatedAt = null,
+        #[ORM\Column(length: 254, nullable: true)]
+        public ?string $updatedBy = null,
     ) {}
 }
