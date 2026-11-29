@@ -24,7 +24,7 @@ Content-Type: text/html; charset=UTF-8
     <meta name="twitter:description" content="La carte complète des pizzas napolitaines de Giulia à Gorges : pâte maturée 48h, 33 cm, à emporter en click & collect.">
     <meta name="twitter:image" content="http://localhost/assets/images/giulia-EMPREINTE.png">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Giulia","url":"http://localhost","telephone":"+33285528742","servesCuisine":"Pizza napolitaine","priceRange":"€€","acceptsReservations":false,"image":"http://localhost/assets/images/giulia-EMPREINTE.png","hasMenu":"http://localhost/nos-pizzas","address":{"@type":"PostalAddress","addressCountry":"FR","streetAddress":"1 rue de la Cité des Sports, Route de Saint-Fiacre","postalCode":"44190","addressLocality":"Gorges"},"geo":{"@type":"GeoCoordinates","latitude":47.1002191,"longitude":-1.3070557},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"18:00","closes":"21:30"}],"sameAs":["https://www.instagram.com/giulia_pizza_gorges/"]}</script>
-        
+    <link rel="preload" as="image" href="/assets/images/pizzas/margherita-EMPREINTE.webp" fetchpriority="high">    
 <link rel="stylesheet" href="/assets/styles/app-EMPREINTE.css">
 <script type="importmap" data-turbo-track="reload">
 {
@@ -180,7 +180,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <div class="pizza-photo__shade"></div>
     <img src="/assets/images/pizzas/margherita-EMPREINTE.webp"
          width="380" height="380"
-         loading="lazy"
+         loading="eager" fetchpriority="high"
          decoding="async"
          alt="Pizza Margherita — San Marzano, mozzarella fior di latte, basilic">
 </div>

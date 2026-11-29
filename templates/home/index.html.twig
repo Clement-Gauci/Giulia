@@ -95,7 +95,7 @@
             {% for pizza in allPizzas %}
                 <a href="{{ path('menu_show', { slug: pizza.slug }) }}" class="pizza-card pizza-card--{{ pizza.hasPhoto ? 'photo' : 'empty' }}" data-ga-event="pizza_view" data-ga-slug="{{ pizza.slug }}">
                     {% if pizza.hasPhoto %}
-                        {{ include('components/_pizza_photo.html.twig', { pizza: pizza, eager: loop.index <= 2 }) }}
+                        {{ include('components/_pizza_photo.html.twig', { pizza: pizza, eager: loop.index <= 2, defer: loop.index > 2 }) }}
                     {% else %}
                         <div class="pizza-card__photo tone--dark"><span class="ph-label" aria-hidden="true">Photo à venir</span></div>
                     {% endif %}

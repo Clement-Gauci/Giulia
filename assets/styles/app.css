@@ -136,7 +136,10 @@ strong { color: var(--text-mid); }
 .slider__nav { display: flex; gap: 7px; flex-shrink: 0; }
 .slider__btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-soft); background: var(--card); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .15s ease; }
 .slider__btn:hover { background: #f2e8d7; }
-.slider__track { display: flex; gap: 12px; overflow-x: auto; overflow-anchor: none; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 2px 2px 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+/* Pas de scroll-behavior: smooth ici : avec le scroll-snap, l'aimantation de la
+   1re carte au chargement devenait un défilement animé de 2 px, et Chrome abandonnait
+   alors le LCP de l'accueil. Le contrôleur demande déjà behavior: 'smooth'. */
+.slider__track { display: flex; gap: 12px; overflow-x: auto; overflow-anchor: none; scroll-snap-type: x mandatory; padding: 2px 2px 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .slider__track::-webkit-scrollbar { display: none; }
 .slider__more { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; padding: 14px; border-radius: var(--r-sm); border: 1.5px dashed #cdbfa4; background: transparent; font-family: var(--font-title); font-weight: 700; font-size: 15px; color: var(--text-mid); transition: background .15s ease, border-color .15s ease; }
 .slider__more:hover { background: var(--card-alt); border-color: #b9a883; }
