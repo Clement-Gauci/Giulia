@@ -723,7 +723,13 @@ if (hoursForm) {
                 b.setAttribute('aria-valuetext', `${hm(slot.from)} à ${hm(slot.to)}`);
                 b.style.left = `${(slot.from / DAY) * 100}%`;
                 b.style.width = `${((slot.to - slot.from) / DAY) * 100}%`;
-                b.textContent = `${hm(slot.from)}–${hm(slot.to)}`;
+                // Étiquette masquée par le design system sous 74 px (@container) ;
+                // l'heure reste au survol et dans l'aria-label.
+                const text = document.createElement('span');
+                text.className = 'hx-block-label';
+                text.textContent = `${hm(slot.from)}–${hm(slot.to)}`;
+                b.title = text.textContent;
+                b.append(text);
                 for (const side of ['start', 'end']) { const g = document.createElement('span'); g.className = `hx-grip hx-grip--${side}`; g.dataset.grip = side; b.append(g); }
                 if (active && tip) {
                     const t = document.createElement('span');
@@ -801,34 +807,63 @@ if (hoursForm) {
             changed(row, `${row.dataset.label} : créneau retiré.`);
         });
 
-        // Souris et doigt.
+        // Souris : glisser ou étirer tout de suite. Doigt : la page défile
+        // normalement (touch-action: pan-y) ; un toucher sélectionne le
+        // créneau ; un appui long (300 ms sans bouger) le saisit, il se
+        // soulève et vibre, puis suit le doigt. Ajouter un créneau : un clic
+        // ou un toucher dans le vide (jamais au début d'un défilement).
+        const LONG_PRESS = 300;
         let gesture = null;
-        track.addEventListener('pointerdown', (event) => {
-            if (!row.querySelector('[data-day-open]').checked) return;
-            const block = event.target.closest('.hx-block');
+        let pending = null;
+        const begin = (index, mode, x, touch) => {
+            const slot = slotsOf(row)[index];
+            gesture = { index, mode, x, from: slot.from, to: slot.to, width: track.getBoundingClientRect().width, moved: false, touch };
+            select(row, index, true);
+            row.querySelector(`.hx-block[data-index="${index}"]`)?.classList.add('is-dragging');
+        };
+        track.addEventListener('click', (event) => {
+            if (event.target.closest('.hx-block') || !row.querySelector('[data-day-open]').checked) return;
+            const slots = slotsOf(row);
+            if (slots.filter(Boolean).length >= maxSlots) return;
             const rect = track.getBoundingClientRect();
             const at = ((event.clientX - rect.left) / rect.width) * DAY;
-            if (!block) {
-                const slots = slotsOf(row);
-                if (slots.filter(Boolean).length >= maxSlots) return;
-                const from = Math.max(0, Math.min(DAY - 60, snap(at - 30)));
-                const index = slots.findIndex((s) => s === null);
-                slots[index] = { from, to: from + 60 };
-                const kept = write(row, slots);
-                select(row, kept.findIndex((s) => s.from === from), true);
-                focusBlock(row, selected.index);
-                changed(row, `${row.dataset.label} : créneau ajouté, ${hm(from)} à ${hm(from + 60)}.`);
+            const from = Math.max(0, Math.min(DAY - 60, snap(at - 30)));
+            slots[slots.findIndex((s) => s === null)] = { from, to: from + 60 };
+            const kept = write(row, slots);
+            select(row, kept.findIndex((s) => s.from === from), true);
+            focusBlock(row, selected.index);
+            changed(row, `${row.dataset.label} : créneau ajouté, ${hm(from)} à ${hm(from + 60)}.`);
+        });
+        track.addEventListener('pointerdown', (event) => {
+            const block = event.target.closest('.hx-block');
+            if (!block || !row.querySelector('[data-day-open]').checked) return;
+            const index = Number(block.dataset.index);
+            const mode = event.target.dataset.grip ?? 'move';
+            if (event.pointerType !== 'touch') {
+                event.preventDefault();
+                track.setPointerCapture(event.pointerId);
+                begin(index, mode, event.clientX, false);
                 return;
             }
-            event.preventDefault();
-            const index = Number(block.dataset.index);
-            const slot = slotsOf(row)[index];
-            gesture = { index, mode: event.target.dataset.grip ?? 'move', x: event.clientX, from: slot.from, to: slot.to, width: rect.width, moved: false };
-            track.setPointerCapture(event.pointerId);
-            select(row, index, true);
-            if (navigator.vibrate && event.pointerType === 'touch') navigator.vibrate(10);
+            const { pointerId, clientX, clientY } = event;
+            pending = {
+                index, x: clientX, y: clientY,
+                timer: setTimeout(() => {
+                    pending = null;
+                    try { track.setPointerCapture(pointerId); } catch { /* doigt déjà levé */ }
+                    begin(index, mode, clientX, true);
+                    if (navigator.vibrate) navigator.vibrate(15);
+                    live.textContent = `${row.dataset.label}, créneau ${index + 1} saisi : glissez pour le déplacer.`;
+                }, LONG_PRESS),
+            };
         });
+        // Créneau saisi au doigt : la page ne défile plus jusqu'au lâcher.
+        track.addEventListener('touchmove', (event) => { if (gesture?.touch) event.preventDefault(); }, { passive: false });
         track.addEventListener('pointermove', (event) => {
+            if (pending && Math.hypot(event.clientX - pending.x, event.clientY - pending.y) > 8) {
+                clearTimeout(pending.timer); // le doigt bouge : c'est un défilement
+                pending = null;
+            }
             if (!gesture) return;
             const delta = ((event.clientX - gesture.x) / gesture.width) * DAY;
             if (Math.abs(delta) < 3) return;
@@ -848,7 +883,15 @@ if (hoursForm) {
             render(row, true);
             row.querySelector(`.hx-block[data-index="${gesture.index}"]`)?.classList.add('is-dragging');
         });
-        const end = () => {
+        const end = (event) => {
+            if (pending) {
+                // Toucher bref : sélection, champs d'heure disponibles.
+                clearTimeout(pending.timer);
+                const { index } = pending;
+                pending = null;
+                if (event.type === 'pointerup') { select(row, index); focusBlock(row, index); }
+                return;
+            }
             if (!gesture) return;
             const { index, moved } = gesture;
             gesture = null;

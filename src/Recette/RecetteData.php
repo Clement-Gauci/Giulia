@@ -41,7 +41,7 @@ final readonly class RecetteData
             $sections[] = new MenuSection($s + 1, $category['kicker'], $category['label']);
             foreach ($category['pizzas'] as $position => $p) {
                 $details = new PizzaDetails($s + 1, $p['name'], $p['price'], $p['ingredients'], $p['tags'] ?? [], $p['allergens'] ?? [], $p['signature'] ?? false, $p['diameter_cm'] ?? null);
-                $records[] = new PizzaRecord(++$id, self::slug($p['name']), $details, true, $p['photo'] ?? null, $position);
+                $records[] = new PizzaRecord(++$id, self::slug($p['name']), $details, true, $p['photo'] ?? null, $position, new \DateTimeImmutable('2026-11-12 10:00', new \DateTimeZone('Europe/Paris')));
             }
         }
 
