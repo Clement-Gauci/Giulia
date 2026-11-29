@@ -177,7 +177,7 @@ strong { color: var(--text-mid); }
 .link-card__text { flex: 1; min-width: 0; }
 .link-card__title { display: block; font-weight: 600; font-size: 15.5px; }
 .link-card__sub { display: block; font-size: 12.5px; color: var(--text-muted); margin-top: 1px; }
-.link-card--accent .link-card__sub { color: var(--green); }
+.link-card--accent .link-card__sub { color: var(--green-text); }
 /* fonds d'icône nommés (liens, panneaux, sections légales) */
 .ic-green { background: #eef2ea; }
 .ic-blue  { background: #eaf1f4; }
@@ -265,7 +265,7 @@ strong { color: var(--text-mid); }
 .supp-item__line { display: flex; align-items: baseline; }
 .supp-item__name { font-family: var(--font-title); font-weight: 700; font-size: 16.5px; color: var(--text-strong); }
 .supp-item__lead { flex: 1; min-width: 18px; margin: 0 8px; border-bottom: 2px dotted #d7c8ad; transform: translateY(-4px); }
-.supp-item__price { font-family: var(--font-title); font-weight: 700; font-size: 16.5px; color: var(--green); white-space: nowrap; }
+.supp-item__price { font-family: var(--font-title); font-weight: 700; font-size: 16.5px; color: var(--green-text); white-space: nowrap; }
 .supp-item__detail { margin: 5px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
 
 .back-cta { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; padding: 14px; border-radius: var(--r-sm); border: 1.5px dashed #cdbfa4; background: transparent; font-family: var(--font-title); font-weight: 700; font-size: 15px; color: var(--text-mid); transition: background .15s ease, border-color .15s ease; }
@@ -309,7 +309,7 @@ strong { color: var(--text-mid); }
 .field--mt { margin-top: 11px; }
 .field__label { font-size: 12.5px; font-weight: 600; color: var(--text-soft); }
 .field__label--row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.field__opt { color: #b0a894; font-weight: 400; }
+.field__opt { color: #726954; font-weight: 400; } /* 5,4:1 sur la crème (#b0a894 : 2,3:1) */
 .field__count { font-size: 12px; font-weight: 600; color: #726957; }
 .field__input { padding: 11px 13px; border-radius: 11px; border: 1px solid var(--field-border); background: var(--field-bg); font-size: 14.5px; color: var(--ink); width: 100%; box-sizing: border-box; font-family: inherit; }
 .field__input::placeholder { color: #b0a894; }
