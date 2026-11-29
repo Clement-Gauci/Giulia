@@ -1,12 +1,14 @@
 <?php
 namespace App\Access\Infrastructure\Doctrine;
 
+use App\Access\Domain\AccessEntry;
+use App\Access\Domain\AccessStoreInterface;
 use App\Access\Domain\AllowedEmailRepositoryInterface;
 use App\Access\Domain\EmailAddress;
 use App\Shared\Domain\Clock;
 use Doctrine\ORM\EntityManagerInterface;
 
-final readonly class DoctrineAllowedEmailRepository implements AllowedEmailRepositoryInterface
+final readonly class DoctrineAllowedEmailRepository implements AllowedEmailRepositoryInterface, AccessStoreInterface
 {
     public function __construct(
         private EntityManagerInterface $em,
@@ -49,5 +51,29 @@ final readonly class DoctrineAllowedEmailRepository implements AllowedEmailRepos
         $entities = $this->em->getRepository(AllowedEmailEntity::class)->findBy([], ['email' => 'ASC']);
 
         return array_map(static fn (AllowedEmailEntity $e) => EmailAddress::fromString($e->email), $entities);
+    }
+
+    public function entries(): array
+    {
+        return array_map(
+            static fn (AllowedEmailEntity $e) => new AccessEntry(EmailAddress::fromString($e->email), $e->addedAt, $e->addedBy),
+            $this->em->getRepository(AllowedEmailEntity::class)->findBy([], ['email' => 'ASC']),
+        );
+    }
+
+    public function grant(EmailAddress $email, \DateTimeImmutable $at, string $by): bool
+    {
+        if ($this->contains($email)) {
+            return false;
+        }
+        $this->em->persist(new AllowedEmailEntity($email->value, $at, $by));
+        $this->em->flush();
+
+        return true;
+    }
+
+    public function revoke(EmailAddress $email): bool
+    {
+        return $this->remove($email);
     }
 }

@@ -54,6 +54,8 @@ services:
     App\Menu\Domain\SupplementStoreInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineSupplementRepository'
     App\Shared\Domain\SiteSettingsStoreInterface: '@App\Shared\Infrastructure\Doctrine\DoctrineSiteSettingsStore'
     App\Menu\Domain\MenuPdfStoreInterface: '@App\Menu\Infrastructure\FilesystemMenuPdfStore'
+    # Écran Accès : directement sur la base (l'adresse d'amorçage ne sert qu'à la connexion).
+    App\Access\Domain\AccessStoreInterface: '@App\Access\Infrastructure\BootstrapAllowedEmailRepository.inner'
     App\Shared\Domain\Photo\ImageProcessorInterface: '@App\Shared\Infrastructure\Photo\GdImageProcessor'
     App\Shared\Domain\Photo\PhotoStorageInterface: '@App\Shared\Infrastructure\Photo\FilesystemPhotoStorage'
     App\Menu\Domain\MenuRepositoryInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineMenuRepository'
@@ -119,6 +121,8 @@ when@test:
         App\Menu\Application\SaveSupplements: { public: true, autowire: true }
         App\Shared\Application\SaveSiteSettings: { public: true, autowire: true }
         App\Menu\Application\ReplaceMenuPdf: { public: true, autowire: true }
+        App\Access\Application\AddAccess: { public: true, autowire: true }
+        App\Access\Application\RemoveAccess: { public: true, autowire: true }
 
         # Les tests fonctionnels antidatent le jeton du formulaire pour simuler
         # un visiteur qui prend le temps de le remplir.
