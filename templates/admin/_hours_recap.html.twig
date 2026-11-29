@@ -1,0 +1,8 @@
+{#- Récapitulatif « tel qu'affiché sur le site » (CNT-03) ; aussi rendu seul
+    par admin_hours_preview pendant la saisie. Variable : recap. -#}
+<span class="hx-recap-label">Tel qu’affiché sur le site</span>
+<span class="hx-recap-now"><span class="ui-x-dot{% if not recap.open %} is-off{% endif %}" aria-hidden="true"></span>{{ recap.now }}</span>
+<dl>
+    {%- for g in recap.groups %}<dt{% if g.off %} class="hx-off"{% endif %}>{{ g.days }}</dt><dd{% if g.off %} class="hx-off"{% endif %}>{{ g.hours }}</dd>{% endfor -%}
+</dl>
+<small>{{ recap.tomorrow }}</small>
