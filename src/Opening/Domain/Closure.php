@@ -64,16 +64,6 @@ final readonly class Closure
     /** « du 24 au 26 décembre », « du 28 décembre 2026 au 3 janvier 2027 », « du 24 décembre ». */
     public function periodLabel(): string
     {
-        $day = static fn (\DateTimeImmutable $d, bool $year) => $d->format('j') . ' ' . Month::fromDate($d)->label() . ($year ? ' ' . $d->format('Y') : '');
-
-        if ($this->from == $this->until) {
-            return 'du ' . $day($this->from, false);
-        }
-        $sameYear = $this->from->format('Y') === $this->until->format('Y');
-        if ($sameYear && $this->from->format('n') === $this->until->format('n')) {
-            return sprintf('du %s au %s', $this->from->format('j'), $day($this->until, false));
-        }
-
-        return sprintf('du %s au %s', $day($this->from, !$sameYear), $day($this->until, !$sameYear));
+        return PeriodLabel::of($this->from, $this->until);
     }
 }

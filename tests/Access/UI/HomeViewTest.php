@@ -12,6 +12,9 @@ use App\Opening\Domain\ClosureCalendar;
 use App\Opening\Domain\ClosurePeriod;
 use App\Opening\Domain\ClosureRepositoryInterface;
 use App\Opening\Domain\ScheduleRepositoryInterface;
+use App\Opening\Domain\SpecialDay;
+use App\Opening\Domain\SpecialDayCalendar;
+use App\Opening\Domain\SpecialDayRepositoryInterface;
 use App\Opening\Domain\TimeRange;
 use App\Opening\Domain\WeeklySchedule;
 use App\Shared\Domain\Money;
@@ -21,7 +24,8 @@ use PHPUnit\Framework\TestCase;
 
 final class HomeViewTest extends TestCase
 {
-    private function view(string $now, array $closures = [], ?MonthlySpecial $special = null): HomeView
+    /** @param list<SpecialDay> $specialDays */
+    private function view(string $now, array $closures = [], ?MonthlySpecial $special = null, array $specialDays = []): HomeView
     {
         $schedule = new class implements ScheduleRepositoryInterface {
             public function schedule(): WeeklySchedule
@@ -60,7 +64,13 @@ final class HomeViewTest extends TestCase
             public function signature(): ?Pizza { return $this->giulia; }
         };
 
-        return new HomeView($schedule, $calendar, $specials, $menu, new FrozenClock(new \DateTimeImmutable($now, new \DateTimeZone('Europe/Paris'))));
+        $days = new class(new SpecialDayCalendar($specialDays)) implements SpecialDayRepositoryInterface {
+            public function __construct(private SpecialDayCalendar $c) {}
+
+            public function specialDays(): SpecialDayCalendar { return $this->c; }
+        };
+
+        return new HomeView($schedule, $calendar, $specials, $menu, new FrozenClock(new \DateTimeImmutable($now, new \DateTimeZone('Europe/Paris'))), $days);
     }
 
     private static function d(string $date): \DateTimeImmutable
@@ -108,6 +118,18 @@ final class HomeViewTest extends TestCase
 
         self::assertSame('closed', $today['state']);
         self::assertSame('Fermé · réouverture demain à 10:00', $today['title']);
+    }
+
+    public function test_a_special_day_replaces_today_s_hours_and_the_reopening(): void
+    {
+        // Lundi 30 novembre, fermé d'habitude : jour spécial 18:00 – 22:00.
+        $monday = [new SpecialDay(null, self::d('2026-11-30'), self::d('2026-11-30'), [TimeRange::fromMinutes(1080, 1320)])];
+
+        self::assertCount(1, $this->view('2026-11-30 12:00', specialDays: $monday)->today()['slots']);
+        self::assertSame('closed', $this->view('2026-11-30 12:00', specialDays: $monday)->today()['state']);
+        self::assertSame('open', $this->view('2026-11-30 19:00', specialDays: $monday)->today()['state']);
+        // Dimanche soir : la réouverture du lendemain est celle du jour spécial.
+        self::assertSame('Fermé · réouverture demain à 18:00', $this->view('2026-11-29 23:10', specialDays: $monday)->today()['title']);
     }
 
     public function test_a_weekly_closed_day(): void

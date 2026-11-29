@@ -40,15 +40,16 @@ final readonly class ClosureCalendar
 
     /**
      * Premier jour qui suit `$after`, hors fermeture, où l'établissement a au
-     * moins un créneau ; null si aucun dans l'horizon (horaires vides ou
-     * fermeture sans fin prévue).
+     * moins un créneau (celui d'un jour spécial s'il y en a un) ; null si aucun
+     * dans l'horizon (horaires vides ou fermeture sans fin prévue).
      */
-    public function nextOpeningDay(WeeklySchedule $schedule, \DateTimeImmutable $after, int $horizonDays = 366): ?\DateTimeImmutable
+    public function nextOpeningDay(WeeklySchedule $schedule, \DateTimeImmutable $after, int $horizonDays = 366, ?SpecialDayCalendar $specials = null): ?\DateTimeImmutable
     {
+        $specials ??= new SpecialDayCalendar();
         $midnight = $after->setTime(0, 0);
         for ($i = 1; $i <= $horizonDays; $i++) {
             $day = $midnight->modify("+{$i} day");
-            if ($schedule->rangesFor(Weekday::fromDate($day)) !== [] && $this->activeOn($day) === null) {
+            if ($specials->rangesFor($schedule, $day) !== [] && $this->activeOn($day) === null) {
                 return $day;
             }
         }

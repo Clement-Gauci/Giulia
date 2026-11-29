@@ -37,32 +37,53 @@ final class ScheduleRules
                 throw new ScheduleRejected(sprintf('%s : %d créneaux au maximum.', $label, self::MAX_SLOTS_PER_DAY));
             }
 
-            $dayRanges = [];
-            foreach ($slots as [$opens, $closes]) {
-                $open = self::minutes($opens, $label);
-                $close = self::minutes($closes, $label);
-                if ($close === 0) {
-                    $close = 1440; // « 00:00 » en fin de créneau : minuit
-                }
-                if ($close <= $open) {
-                    throw new ScheduleRejected(sprintf('%s : le créneau %s – %s doit finir après son début, avant minuit.', $label, $opens, $closes));
-                }
-                if ($close - $open < self::MIN_SLOT_MINUTES) {
-                    throw new ScheduleRejected(sprintf('%s : le créneau %s – %s dure moins de %d minutes.', $label, $opens, $closes, self::MIN_SLOT_MINUTES));
-                }
-                $dayRanges[] = TimeRange::fromMinutes($open, $close);
-            }
-            usort($dayRanges, static fn (TimeRange $a, TimeRange $b) => $a->openMinute() <=> $b->openMinute());
-            for ($i = 1; $i < count($dayRanges); ++$i) {
-                if ($dayRanges[$i]->openMinute() < $dayRanges[$i - 1]->closeMinute()) {
-                    throw new ScheduleRejected(sprintf('%s : les créneaux %s – %s et %s – %s se chevauchent.', $label,
-                        $dayRanges[$i - 1]->openLabel(), $dayRanges[$i - 1]->closeLabel(), $dayRanges[$i]->openLabel(), $dayRanges[$i]->closeLabel()));
-                }
-            }
-            $ranges[$day->value] = $dayRanges;
+            $ranges[$day->value] = self::ranges($slots, $label);
         }
 
         return new WeeklySchedule($ranges);
+    }
+
+    /**
+     * Créneaux d'un jour (1 à 4, ≥ 30 min, sans chevauchement, « 00:00 » en fin = minuit).
+     *
+     * @param list<array{string, string}> $slots créneaux « HH:MM »
+     *
+     * @return list<TimeRange> triés
+     *
+     * @throws ScheduleRejected
+     */
+    public static function ranges(array $slots, string $label): array
+    {
+        if ($slots === []) {
+            throw new ScheduleRejected(sprintf('%s : ajoutez au moins un créneau.', $label));
+        }
+        if (count($slots) > self::MAX_SLOTS_PER_DAY) {
+            throw new ScheduleRejected(sprintf('%s : %d créneaux au maximum.', $label, self::MAX_SLOTS_PER_DAY));
+        }
+        $dayRanges = [];
+        foreach ($slots as [$opens, $closes]) {
+            $open = self::minutes($opens, $label);
+            $close = self::minutes($closes, $label);
+            if ($close === 0) {
+                $close = 1440; // « 00:00 » en fin de créneau : minuit
+            }
+            if ($close <= $open) {
+                throw new ScheduleRejected(sprintf('%s : le créneau %s – %s doit finir après son début, avant minuit.', $label, $opens, $closes));
+            }
+            if ($close - $open < self::MIN_SLOT_MINUTES) {
+                throw new ScheduleRejected(sprintf('%s : le créneau %s – %s dure moins de %d minutes.', $label, $opens, $closes, self::MIN_SLOT_MINUTES));
+            }
+            $dayRanges[] = TimeRange::fromMinutes($open, $close);
+        }
+        usort($dayRanges, static fn (TimeRange $a, TimeRange $b) => $a->openMinute() <=> $b->openMinute());
+        for ($i = 1; $i < count($dayRanges); ++$i) {
+            if ($dayRanges[$i]->openMinute() < $dayRanges[$i - 1]->closeMinute()) {
+                throw new ScheduleRejected(sprintf('%s : les créneaux %s – %s et %s – %s se chevauchent.', $label,
+                    $dayRanges[$i - 1]->openLabel(), $dayRanges[$i - 1]->closeLabel(), $dayRanges[$i]->openLabel(), $dayRanges[$i]->closeLabel()));
+            }
+        }
+
+        return $dayRanges;
     }
 
     private static function minutes(string $time, string $day): int

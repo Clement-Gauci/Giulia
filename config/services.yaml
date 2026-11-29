@@ -46,6 +46,8 @@ services:
     App\Opening\Domain\ScheduleRepositoryInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineScheduleRepository'
     App\Opening\Domain\ClosureRepositoryInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineClosureRepository'
     App\Opening\Domain\ClosureStoreInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineClosureRepository'
+    App\Opening\Domain\SpecialDayRepositoryInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineSpecialDayRepository'
+    App\Opening\Domain\SpecialDayStoreInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineSpecialDayRepository'
     App\Shared\Domain\AnnouncementStoreInterface: '@App\Shared\Infrastructure\Doctrine\DoctrineAnnouncementStore'
     App\Menu\Domain\SpecialStoreInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineSpecialRepository'
     App\Menu\Domain\PizzaStoreInterface: '@App\Menu\Infrastructure\Doctrine\DoctrineMenuRepository'
@@ -108,6 +110,8 @@ when@test:
         # vérifier leur câblage avant que les écrans ne les utilisent.
         App\Opening\Application\SaveClosure: { public: true, autowire: true }
         App\Opening\Application\DeleteClosure: { public: true, autowire: true }
+        App\Opening\Application\SaveSpecialDay: { public: true, autowire: true }
+        App\Opening\Application\DeleteSpecialDay: { public: true, autowire: true }
         App\Shared\Application\SaveAnnouncement: { public: true, autowire: true }
         App\Menu\Application\SaveMonthlySpecial: { public: true, autowire: true }
         App\Shared\Application\StorePhoto: { public: true, autowire: true }

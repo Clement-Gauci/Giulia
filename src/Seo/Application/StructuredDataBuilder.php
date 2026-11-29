@@ -2,6 +2,8 @@
 namespace App\Seo\Application;
 
 use App\Opening\Domain\ScheduleRepositoryInterface;
+use App\Opening\Domain\SpecialDayRepositoryInterface;
+use App\Shared\Domain\Clock;
 use App\Shared\Domain\EstablishmentRepositoryInterface;
 use App\Shared\Domain\SocialLink;
 use App\Shared\Domain\Weekday;
@@ -12,6 +14,8 @@ final readonly class StructuredDataBuilder
         private EstablishmentRepositoryInterface $establishments,
         private ScheduleRepositoryInterface $schedule,
         private string $siteUrl,
+        private ?SpecialDayRepositoryInterface $specialDays = null,
+        private ?Clock $clock = null,
     ) {}
 
     /** @return array<string, mixed> */
@@ -39,6 +43,8 @@ final readonly class StructuredDataBuilder
                 'longitude' => $e->longitude(),
             ],
             'openingHoursSpecification' => $this->openingHours(),
+            // Jours spéciaux à venir : leurs horaires remplacent l'habituel ces jours-là.
+            'specialOpeningHoursSpecification' => $this->specialOpeningHours(),
             'sameAs' => array_values(array_map(
                 static fn (SocialLink $l) => $l->url(),
                 $e->socialLinks(),
@@ -76,6 +82,32 @@ final readonly class StructuredDataBuilder
                 $specs[] = [
                     '@type' => 'OpeningHoursSpecification',
                     'dayOfWeek' => $day->name,
+                    'opens' => $this->hm($range->openMinute()),
+                    'closes' => $this->hm($range->closeMinute()),
+                ];
+            }
+        }
+
+        return $specs;
+    }
+
+    /** @return list<array<string, string>> */
+    private function specialOpeningHours(): array
+    {
+        if ($this->specialDays === null || $this->clock === null) {
+            return [];
+        }
+        $now = $this->clock->now();
+        $specs = [];
+        foreach ($this->specialDays->specialDays()->all() as $day) {
+            if ($day->endsBefore($now)) {
+                continue;
+            }
+            foreach ($day->ranges as $range) {
+                $specs[] = [
+                    '@type' => 'OpeningHoursSpecification',
+                    'validFrom' => $day->from->format('Y-m-d'),
+                    'validThrough' => $day->until->format('Y-m-d'),
                     'opens' => $this->hm($range->openMinute()),
                     'closes' => $this->hm($range->closeMinute()),
                 ];

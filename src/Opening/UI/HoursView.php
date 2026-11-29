@@ -2,6 +2,8 @@
 
 namespace App\Opening\UI;
 
+use App\Opening\Domain\SpecialDayCalendar;
+use App\Opening\Domain\SpecialDayRepositoryInterface;
 use App\Opening\Domain\ClosureRepositoryInterface;
 use App\Opening\Domain\OpeningStatus;
 use App\Opening\Domain\ScheduleRules;
@@ -23,6 +25,7 @@ final readonly class HoursView
     public function __construct(
         private ClosureRepositoryInterface $closures,
         private Clock $clock,
+        private ?SpecialDayRepositoryInterface $specialDays = null,
     ) {}
 
     /** @return list<array{value: int, label: string, open: bool, slots: list<array{string, string}>}> */
@@ -168,10 +171,11 @@ final readonly class HoursView
     public function recap(WeeklySchedule $schedule): array
     {
         $now = $this->clock->now();
-        $status = OpeningStatus::compute($schedule, $now, $this->closures->closures());
+        $specials = $this->specialDays?->specialDays() ?? new SpecialDayCalendar();
+        $status = OpeningStatus::compute($schedule, $now, $this->closures->closures(), $specials);
         $current = null;
         $minute = (int) $now->format('G') * 60 + (int) $now->format('i');
-        foreach ($schedule->rangesFor(Weekday::fromDate($now)) as $range) {
+        foreach ($specials->rangesFor($schedule, $now) as $range) {
             if ($range->contains($minute)) {
                 $current = $range;
             }
@@ -205,7 +209,7 @@ final readonly class HoursView
         }
 
         $tomorrowDay = Weekday::fromDate($now->modify('+1 day'));
-        $ranges = $schedule->rangesFor($tomorrowDay);
+        $ranges = $specials->rangesFor($schedule, $now->modify('+1 day'));
         $tomorrow = sprintf('Demain %s : %s.', mb_strtolower($tomorrowDay->label()), $ranges === [] ? 'fermé' : 'ouvre à ' . $ranges[0]->openLabel());
 
         return ['now' => $headline, 'open' => $status->isOpen(), 'groups' => $groups, 'tomorrow' => $tomorrow];
