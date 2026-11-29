@@ -2,7 +2,10 @@
 
 namespace App\Recette;
 
+use App\Menu\Application\SaveSupplements;
 use App\Menu\Domain\PizzaStoreInterface;
+use App\Menu\Domain\SupplementStoreInterface;
+use App\Shared\Domain\Money;
 use App\Opening\Domain\ScheduleRules;
 use App\Opening\Domain\ScheduleStoreInterface;
 use App\Opening\UI\HoursView;
@@ -32,6 +35,7 @@ final class RecetteController extends AbstractController
         private readonly PizzaStoreInterface $pizzaStore,
         private readonly HoursView $hoursView,
         private readonly ScheduleStoreInterface $scheduleStore,
+        private readonly SupplementStoreInterface $supplementStore,
     ) {}
 
     public function __invoke(string $ecran, string $etat): Response
@@ -49,6 +53,7 @@ final class RecetteController extends AbstractController
             'pizza-du-moment' => ['admin/special.html.twig', $this->special($etat)],
             'pizzas' => ['admin/pizzas.html.twig', $this->pizzas($etat)],
             'horaires' => ['admin/hours.html.twig', $this->hours($etat)],
+            'supplements' => ['admin/supplements.html.twig', $this->supplements($etat)],
             default => throw $this->createNotFoundException("Écran inconnu : $ecran"),
         };
 
@@ -322,6 +327,23 @@ final class RecetteController extends AbstractController
                 'note' => ['text' => $note['text'] . ' Pensez à les commander au moins une heure à l’avance par téléphone ou sur place ; certaines garnitures peuvent manquer en fin de service, et les week-ends de forte affluence le délai peut s’allonger.', 'active' => true],
                 'noteError' => 'Texte trop long : 334 caractères pour 300 au plus. Raccourcissez-le de 34 caractères.', 'dirty' => true,
             ]),
+            default => throw $this->createNotFoundException("État inconnu : $etat"),
+        };
+    }
+
+    /** CNT-07, avec les vrais suppléments de la base de dev : liste (A), prix-modifie (B), ajout (C), retrait (D), enregistres (E). */
+    private function supplements(string $etat): array
+    {
+        $rows = array_map(static fn ($l) => ['name' => $l->name, 'price' => Money::fromCents($l->priceCents)->amount(), 'detail' => (string) $l->detail], $this->supplementStore->lines());
+        $base = ['rows' => $rows, 'errors' => [], 'general' => null, 'max' => SaveSupplements::MAX_SUPPLEMENTS];
+        $changed = min(2, max(0, count($rows) - 1));
+
+        return match ($etat) {
+            'liste' => $base,
+            'prix-modifie' => ['rows' => array_replace($rows, [$changed => ['price' => '2,80'] + ($rows[$changed] ?? ['name' => '', 'detail' => ''])]), 'changed' => $changed, 'dirty' => true] + $base,
+            'ajout' => ['added' => true, 'dirty' => true] + $base,
+            'retrait' => ['rows' => array_values(array_filter($rows, static fn ($r, $i) => $i !== count($rows) - 1, ARRAY_FILTER_USE_BOTH)), 'removed' => end($rows)['name'] ?? '', 'dirty' => true] + $base,
+            'enregistres' => $this->toast($base, 'Suppléments enregistrés.'),
             default => throw $this->createNotFoundException("État inconnu : $etat"),
         };
     }
