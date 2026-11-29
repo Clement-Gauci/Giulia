@@ -693,6 +693,11 @@ a.ui-feature:hover { transform: translateY(-2px); }
 .hx-track.is-closed { background: repeating-linear-gradient(-45deg, var(--ui-muted) 0 6px, var(--ui-canvas) 6px 12px); }
 .hx-track.is-closed::after { content: "Fermé"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 12px; font-weight: 500; color: var(--ui-muted-foreground); }
 .hx-block { position: absolute; top: 3px; bottom: 3px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: linear-gradient(180deg, #5e8c51, var(--ui-hue-sauge)); color: #ffffff; font: 500 11px/16px var(--font-ui-mono); white-space: nowrap; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 2px 6px -2px rgba(63, 106, 50, .5); cursor: grab; }
+/* Étiquette d'un créneau : masquée quand le créneau est trop étroit pour l'afficher en entier (29/11).
+   L'aria-label du créneau reste complet ; title au survol côté code. */
+.hx-block { container: hxblock / inline-size; }
+@container hxblock (max-width: 74px) { .hx-block-label { display: none; } }
+
 .hx-block.is-active { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
 .hx-block.is-active::before, .hx-block.is-active::after { content: ""; position: absolute; top: 6px; bottom: 6px; width: 4px; border-radius: 2px; background: rgba(255, 255, 255, .9); cursor: ew-resize; }
 .hx-block.is-active::before { left: 3px; } .hx-block.is-active::after { right: 3px; }
