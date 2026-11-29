@@ -3,7 +3,7 @@
     <h2 class="hours__title">Horaires d’ouverture · {{ e.name }} · Gorges</h2>
     {% for row in weekly_hours() %}
         <div class="hours__row">
-            <span class="hours__day">{{ row.day }}{{ row.today ? ' (aujourd’hui)' : '' }}</span>
+            <span class="hours__day">{{ row.day }}{{ row.today ? ' (aujourd’hui)' : '' }}{% if row.exceptional %}<span class="hours__exception">exceptionnel</span>{% endif %}</span>
             <span class="hours__val">{{ row.hours }}</span>
         </div>
     {% endfor %}

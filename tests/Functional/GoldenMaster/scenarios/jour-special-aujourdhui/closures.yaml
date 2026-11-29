@@ -1,0 +1,3 @@
+# Une fermeture dans les 14 jours (25–26/12), une au-delà (février) : seule la première s'affiche.
+- { from: "2026-12-25", until: "2026-12-26", reason: "Noël" }
+- { from: "2027-02-08", until: "2027-02-14", reason: "Congés d'hiver" }

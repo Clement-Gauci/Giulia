@@ -267,8 +267,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
             <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
         </div>
             <div class="hours__row">
-            <span class="hours__day">Jeudi (aujourd’hui)</span>
-            <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
+            <span class="hours__day">Jeudi (aujourd’hui)<span class="hours__exception">exceptionnel</span></span>
+            <span class="hours__val">Fermé</span>
         </div>
             <div class="hours__row">
             <span class="hours__day">Vendredi</span>

@@ -51,6 +51,9 @@ final class PublicSiteGoldenMasterTest extends WebTestCase
         // Encadré « Horaires exceptionnels » : jour spécial le 24/12 et fermeture les 25–26/12,
         // vus le dimanche 20/12 (14 jours) ; la fermeture de février reste hors de l'encadré.
         'horaires-exceptionnels' => ['2026-12-20 12:00', ['/', '/contact', '/api/status']],
+        // Jour spécial aujourd'hui (jeudi 24/12, 10h–14h30) : la ligne « (aujourd’hui) » du tableau
+        // donne ces horaires, marqués « exceptionnel » ; fermeture des 25–26/12 dans l'encadré.
+        'jour-special-aujourdhui' => ['2026-12-24 12:00', ['/', '/contact', '/api/status']],
     ];
 
     /** @return iterable<string, array{string, string}> */

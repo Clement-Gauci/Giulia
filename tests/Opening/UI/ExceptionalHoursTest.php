@@ -50,7 +50,7 @@ final class ExceptionalHoursTest extends TestCase
 
         self::assertSame('Du lun. 21 au mer. 23 déc.', $rows[0]['day']);
         self::assertSame('10h – 14h30 · 18h – 24h', $rows[0]['value']);
-        self::assertSame('Du lun. 28 déc. au sam. 2 janv.', $rows[1]['day'], 'rognée au 14e jour (2 janvier)');
+        self::assertSame('Du lun. 28 déc. au dim. 3 janv.', $rows[1]['day'], 'vraie fin, même au-delà des 14 jours');
     }
 
     public function test_two_days_across_months_and_the_first_of_the_month(): void
@@ -61,7 +61,9 @@ final class ExceptionalHoursTest extends TestCase
 
     public function test_an_ongoing_closure_starts_today(): void
     {
-        self::assertSame([['day' => 'Du jeu. 24 au dim. 27 déc.', 'value' => 'Fermé']], self::rows('2026-12-24 19:00', [['2026-12-20', '2026-12-27']]));
+        self::assertSame([['day' => 'Jusqu’au dim. 27 déc.', 'value' => 'Fermé']], self::rows('2026-12-24 19:00', [['2026-12-20', '2026-12-27']]));
+        self::assertSame('Jusqu’au ven. 15 janv.', self::rows('2026-12-24 19:00', [['2026-12-20', '2027-01-15']])[0]['day'], 'vraie fin, au-delà des 14 jours');
+        self::assertSame('Jeu. 24 déc.', self::rows('2026-12-24 19:00', [['2026-12-20', '2026-12-24']])[0]['day'], 'finit aujourd’hui : un seul jour');
     }
 
     public function test_chronological_and_at_most_six_rows(): void

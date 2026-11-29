@@ -519,8 +519,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
             <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
         </div>
             <div class="hours__row">
-            <span class="hours__day">Jeudi (aujourd’hui)</span>
-            <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
+            <span class="hours__day">Jeudi (aujourd’hui)<span class="hours__exception">exceptionnel</span></span>
+            <span class="hours__val">Fermé</span>
         </div>
             <div class="hours__row">
             <span class="hours__day">Vendredi</span>
@@ -536,7 +536,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         </div>
         <div class="hours__special" role="group" aria-labelledby="hx-title">
         <p class="hours__special-title" id="hx-title"><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Horaires exceptionnels</p>
-        <div class="hours__special-row"><span class="hours__special-day">Du jeu. 24 au dim. 27 déc.</span><span class="hours__special-val">Fermé</span></div>
+        <div class="hours__special-row"><span class="hours__special-day">Jusqu’au dim. 27 déc.</span><span class="hours__special-val">Fermé</span></div>
     </div>
         <div class="note note--tight">
         <svg aria-hidden="true" focusable="false" class="ico--t1" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3743f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
