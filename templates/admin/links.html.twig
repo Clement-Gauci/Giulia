@@ -1,0 +1,108 @@
+{#
+    CNT-08 Liens et coordonnées (.claude/design-system/dashboard/contenus/CNT-08-liens-v1.*).
+    Variables : form (champs, *_active, social), errors (champ → message),
+    pdf (MenuPdfInfo), directorMax ; recette : dirty.
+#}
+{% extends 'admin/_app.html.twig' %}
+
+{% block title 'Liens et coordonnées' %}
+
+{% set current = 'links' %}
+
+{% block content %}
+{% from 'admin/_app.html.twig' import svg %}
+{% set check = '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>' %}
+{% set ico = {
+    instagram: '<rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle>',
+    facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>',
+    autre: icons.links,
+    order: '<circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>',
+    reviews: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path>',
+    whatsapp: '<path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path>',
+    directions: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>',
+    phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path>',
+    email: '<rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path>',
+    pdf: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path><path d="M8 13h8M8 17h5"></path>',
+    director: '<circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path>',
+} %}
+{% set nbErrors = errors|length %}
+
+{% macro linkrow(o) %}
+    {% from 'admin/_app.html.twig' import svg %}
+    {% set err = o.errors[o.key] ?? null %}
+    <div class="ui-linkrow{% if o.switch is defined and not o.active %} is-off{% endif %}" data-hue="{{ o.hue }}" data-linkrow>
+        <span class="ui-tile-icon">{{ svg(o.icon) }}</span>
+        <span class="ui-linkrow-top"><b id="l-{{ o.key }}">{{ o.title }}</b>{% if o.switch is defined %}<span class="ui-badge" data-off-badge{% if o.active %} hidden{% endif %}>Masqué sur le site</span>{% endif %}</span>
+        {% if o.switch is defined %}<input class="ui-switch" type="checkbox" role="switch" name="{{ o.switch }}" value="1"{% if o.active %} checked{% endif %} aria-label="Afficher {{ o.title }} sur le site" data-link-switch="{{ o.key }}">{% else %}<span></span>{% endif %}
+        <div class="ui-linkrow-field">
+            {% if o.name is defined %}
+                <span class="ui-linkrow-input"><input class="ui-input" type="{{ o.type }}" name="{{ o.name }}" value="{{ o.value }}" aria-labelledby="l-{{ o.key }}"{% if o.maxlength is defined %} maxlength="{{ o.maxlength }}"{% endif %}{% if o.required ?? false %} required{% endif %} aria-describedby="{% if err %}{{ o.key }}-err {% endif %}{{ o.key }}-help"{% if err %} aria-invalid="true"{% endif %}{% if o.type == 'url' %} data-test-source{% endif %}>
+                {%- if o.type == 'url' %}<a class="ui-test" href="{{ o.value ?: '#' }}" target="_blank" rel="noopener" data-test-link{% if not o.value %} hidden{% endif %}>Tester ↗<span class="ui-sr-only"> (nouvel onglet)</span></a>{% endif %}</span>
+            {% endif %}
+            {% if err %}<span class="ui-error" id="{{ o.key }}-err">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{{ err }}</span>{% endif %}
+            <span class="ui-help" id="{{ o.key }}-help">{{ o.help|raw }}</span>
+        </div>
+    </div>
+{% endmacro %}
+{% from _self import linkrow %}
+
+<div class="ui-content-narrow" data-page="links">
+<div class="ui-page-head" data-hue="e">
+    <div>
+        <h1><span class="ui-page-icon" aria-hidden="true">{{ svg(icons.links) }}</span>Liens et coordonnées</h1>
+        <p>Les boutons et liens affichés sur le site. Désactivé, un lien est masqué du site mais garde son adresse ici.</p>
+    </div>
+</div>
+
+<div class="ui-alert ui-alert--warning" role="status" data-no-order{% if form.order_active or form.phone_active %} hidden{% endif %}>{{ include('admin/ui/_icon.html.twig', {name: 'alert-triangle'}) }}<div class="ui-alert-title">Plus aucun moyen de commander n’apparaîtra sur le site.</div><div class="ui-alert-desc">Le lien de commande et le téléphone sont tous deux désactivés. Vous pouvez enregistrer quand même.</div></div>
+{% if nbErrors %}
+    <div class="ui-alert ui-alert--destructive" role="alert" data-error="links">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">{% if errors.form is defined %}{{ errors.form }}{% else %}1 {{ errors|keys|first in ['phone', 'email', 'director'] ? 'champ' : 'lien' }} à corriger.{% endif %}</div><div class="ui-alert-desc">Les modifications ne sont pas enregistrées.</div></div>
+{% endif %}
+
+<form class="ui-form ui-form--links" method="post" action="{{ path('admin_links_save') }}" data-links-form data-savebar{% if dirty ?? false %} data-dirty{% endif %} novalidate>
+    <section class="ui-list" aria-labelledby="h-social">
+        <div class="ui-list-head"><h2 id="h-social">Réseaux sociaux</h2></div>
+        {% for l in form.social %}
+            {% set hosts = {instagram: 'instagram.com', facebook: 'facebook.com'} %}
+            {{ linkrow({key: 'social_' ~ loop.index0, title: l.label, hue: 'e', icon: ico[l.icon] ?? ico.autre, switch: 'social[' ~ loop.index0 ~ '][active]', active: l.active, name: 'social[' ~ loop.index0 ~ '][url]', type: 'url', value: l.url, errors: errors,
+                help: hosts[l.icon] is defined ? 'Adresse en https, domaine attendu : ' ~ hosts[l.icon] ~ '.' : 'Adresse en https.'}) }}
+            <input type="hidden" name="social[{{ loop.index0 }}][label]" value="{{ l.label }}"><input type="hidden" name="social[{{ loop.index0 }}][icon]" value="{{ l.icon }}">
+        {% else %}
+            <p class="ui-help ui-list-none">Aucun réseau social.</p>
+        {% endfor %}
+    </section>
+
+    <section class="ui-list" aria-labelledby="h-order">
+        <div class="ui-list-head"><h2 id="h-order">Commande et avis</h2></div>
+        {{ linkrow({key: 'order', title: 'Lien de commande', hue: 't', icon: ico.order, switch: 'order_active', active: form.order_active, name: 'order_url', type: 'url', value: form.order_url, errors: errors, help: 'Adresse en https de votre page de commande en ligne (foxorders.com).'}) }}
+        {{ linkrow({key: 'reviews', title: 'Avis Google', hue: 'a', icon: ico.reviews, switch: 'reviews_active', active: form.reviews_active, name: 'reviews_url', type: 'url', value: form.reviews_url, errors: errors, help: 'Adresse en https, domaine attendu : g.page ou google.com.'}) }}
+        {{ linkrow({key: 'whatsapp', title: 'Groupe WhatsApp anti-gaspi', hue: 's', icon: ico.whatsapp, switch: 'whatsapp_active', active: form.whatsapp_active, name: 'whatsapp_url', type: 'url', value: form.whatsapp_url, errors: errors, help: 'Adresse en https, domaine attendu : chat.whatsapp.com.'}) }}
+    </section>
+
+    <section class="ui-list" aria-labelledby="h-contact">
+        <div class="ui-list-head"><h2 id="h-contact">Venir et nous joindre</h2></div>
+        {{ linkrow({key: 'directions', title: 'Itinéraire', hue: 'p', icon: ico.directions, switch: 'directions_active', active: form.directions_active, name: 'directions_url', type: 'url', value: form.directions_url, errors: errors, help: 'Adresse en https, domaine attendu : google.com. Désactivé, le site propose un lien Maps calculé depuis l’adresse officielle.'}) }}
+        {{ linkrow({key: 'phone', title: 'Téléphone', hue: 'n', icon: ico.phone, switch: 'phone_active', active: form.phone_active, name: 'phone', type: 'tel', value: form.phone, required: true, errors: errors, help: 'Obligatoire (mentions légales) : il peut être masqué des boutons du site, jamais vidé.'}) }}
+        {{ linkrow({key: 'email', title: 'E-mail de contact', hue: 'n', icon: ico.email, switch: 'email_active', active: form.email_active, name: 'email', type: 'email', value: form.email, required: true, errors: errors, help: 'Obligatoire (mentions légales) : il peut être masqué des boutons du site, jamais vidé.'}) }}
+        {% set pdfHelp = pdf.exists ? 'Menu actuel (' ~ (pdf.bytes / 1048576)|number_format(1, ',', ' ') ~ ' Mo' ~ (pdf.updatedAt ? ', ' ~ pdf.updatedAt|date('d/m/Y', 'Europe/Paris') : '') ~ ')' ~ (menu_pdf_url() ? ' · <a class="ui-test" href="' ~ menu_pdf_url()|e('html_attr') ~ '" target="_blank" rel="noopener">Voir</a>' : '') ~ '. Le fichier se remplace dans Carte PDF ; ici, on choisit seulement de l’afficher.' : 'Aucune carte PDF pour l’instant : elle s’ajoute dans Carte PDF.' %}
+        {{ linkrow({key: 'pdf', title: 'Carte PDF', hue: 't', icon: ico.pdf, switch: 'menu_pdf_active', active: form.menu_pdf_active, errors: errors, help: pdfHelp}) }}
+    </section>
+
+    <section class="ui-list" aria-labelledby="h-legal">
+        <div class="ui-list-head"><h2 id="h-legal">Mentions légales</h2></div>
+        {{ linkrow({key: 'director', title: 'Directeur de la publication', hue: 'n', icon: ico.director, name: 'director', type: 'text', value: form.director, maxlength: directorMax, required: true, errors: errors, help: 'Obligatoire : la personne responsable du contenu du site, affichée dans les mentions légales.'}) }}
+    </section>
+
+    <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+    <div class="ui-savebar" role="region" aria-label="Modifications" data-savebar-bar>
+        <span>Modifications non enregistrées</span>
+        <a class="ui-btn ui-btn--ghost ui-btn--sm" href="{{ path('admin_links') }}">Annuler</a>
+        <button class="ui-btn ui-btn--primary ui-btn--sm" type="submit">Enregistrer</button>
+    </div>
+</form>
+</div>
+
+{% for message in app.flashes('toast') %}
+    <div class="ui-toast" role="status" data-toast>{{ svg(check) }}<span>{{ message }}</span></div>
+{% endfor %}
+{% endblock %}
