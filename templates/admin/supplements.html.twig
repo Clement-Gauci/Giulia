@@ -1,0 +1,74 @@
+{#
+    CNT-07 Suppléments (.claude/design-system/dashboard/contenus/CNT-07-supplements-v1.*).
+    Variables : rows (name, price, detail), errors (ligne → champ → message),
+    general, max ; recette : dirty, changed (index), added, removed (nom).
+#}
+{% extends 'admin/_app.html.twig' %}
+
+{% block title 'Suppléments' %}
+
+{% set current = 'supplements' %}
+
+{% block content %}
+{% from 'admin/_app.html.twig' import svg %}
+{% set L = 'App\\Menu\\Domain\\SupplementLine::' %}
+{% set check = '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>' %}
+{% set grip = '<circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle>' %}
+{% set cross = '<path d="M18 6 6 18M6 6l12 12"></path>' %}
+{% set plus = '<path d="M12 5v14M5 12h14"></path>' %}
+{% set errorCount = errors|reduce((n, e) => n + e|length, 0) %}
+
+{% macro row(i, r, err, grip, cross, L, classes, fallback = false) %}
+    {% from 'admin/_app.html.twig' import svg %}
+    {% set label = r.name ?: 'nouveau supplément' %}
+    <div class="ui-supp{{ classes }}" data-sort-item data-name="{{ r.name }}"{% if fallback %} data-fallback{% endif %}>
+        <button class="ui-handle" type="button" aria-label="Déplacer {{ label }}" aria-roledescription="poignée de tri" aria-describedby="sort-help" data-sort-handle>{{ svg(grip) }}</button>
+        <input class="ui-input" type="text" name="supp[{{ i }}][name]" value="{{ r.name }}" maxlength="{{ constant(L ~ 'NAME_MAX_LENGTH') }}" aria-label="Nom" placeholder="Nom du supplément"{% if err.name is defined %} aria-invalid="true" aria-describedby="s{{ i }}-name-err"{% endif %} data-supp-name>
+        <span class="ui-affix"><input class="ui-input" type="text" inputmode="decimal" name="supp[{{ i }}][price]" value="{{ r.price }}" aria-label="Prix de {{ label }}" placeholder="0,00"{% if err.price is defined %} aria-invalid="true" aria-describedby="s{{ i }}-price-err"{% endif %} data-supp-price><span class="ui-affix-text">€</span></span>
+        <button class="ui-icon-btn" type="button" aria-label="Retirer {{ label }}" data-supp-remove hidden>{{ svg(cross) }}</button>
+        <span class="ui-supp-detail"><input class="ui-input" type="text" name="supp[{{ i }}][detail]" value="{{ r.detail }}" maxlength="{{ constant(L ~ 'DETAIL_MAX_LENGTH') }}" placeholder="Détail facultatif (choix possibles…)" aria-label="Détail de {{ label }}"></span>
+        {% for field, message in err %}<span class="ui-error ui-supp-error" id="s{{ i }}-{{ field }}-err">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{{ message }}</span>{% endfor %}
+    </div>
+{% endmacro %}
+{% from _self import row %}
+
+<div class="ui-content-narrow" data-page="supplements">
+<div class="ui-page-head" data-hue="a">
+    <div>
+        <h1><span class="ui-page-icon" aria-hidden="true">{{ svg(icons.supplements) }}</span>Suppléments</h1>
+        <p>Une ligne par supplément : nom, prix, détail facultatif. Glissez pour changer l’ordre ; la croix retire la ligne.</p>
+    </div>
+</div>
+
+{% if errorCount or general %}
+    <div class="ui-alert ui-alert--destructive" role="alert" data-error="supplements">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">{{ general ?: errorCount ~ (errorCount > 1 ? ' champs à corriger.' : ' champ à corriger.') }}</div><div class="ui-alert-desc">Les suppléments ne sont pas enregistrés.</div></div>
+{% endif %}
+<div class="ui-alert ui-alert--warning" role="status" data-removed{% if not (removed ?? null) %} hidden{% endif %}>{{ include('admin/ui/_icon.html.twig', {name: 'alert-triangle'}) }}<div class="ui-alert-title" data-removed-text>{% if removed ?? null %}{{ removed }} sera retiré à l’enregistrement.{% endif %}</div><div class="ui-alert-desc"><button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-removed-undo>Annuler le retrait</button></div></div>
+
+<form class="ui-form" method="post" action="{{ path('admin_supplements_save') }}" data-supplements-form data-savebar{% if dirty ?? false %} data-dirty{% endif %} novalidate>
+    <section class="ui-list" aria-labelledby="h-supp">
+        <div class="ui-list-head"><h2 id="h-supp">Suppléments</h2><span data-supp-count>{{ rows|length }} · communs à toutes les pizzas, dans l’ordre de la carte</span></div>
+        <div data-sortable data-supp-rows data-max="{{ max }}">
+            {% for r in rows %}{{ row(loop.index0, r, errors[loop.index0] ?? {}, grip, cross, L, (changed ?? null) is same as(loop.index0) ? ' is-changed' : '') }}{% endfor %}
+            {% if added ?? false %}{{ row(rows|length, {name: '', price: '', detail: ''}, {}, grip, cross, L, ' is-new') }}{% endif %}
+            {% if rows|length < max and not (added ?? false) %}{{ row(rows|length, {name: '', price: '', detail: ''}, {}, grip, cross, L, ' is-new', true) }}{% endif %}
+        </div>
+        <template data-supp-template>{{ row('__i__', {name: '', price: '', detail: ''}, {}, grip, cross, L, ' is-new') }}</template>
+        <div class="ui-list-foot"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-supp-add hidden>{{ svg(plus) }}Ajouter un supplément</button></div>
+    </section>
+    <p class="ui-sr-only" id="sort-help">Espace pour saisir, flèches pour déplacer, Espace pour poser, Échap pour annuler.</p>
+    <div class="ui-sr-only" aria-live="assertive" data-sort-live></div>
+
+    <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+    <div class="ui-savebar" role="region" aria-label="Modifications" data-savebar-bar>
+        <span>Modifications non enregistrées</span>
+        <a class="ui-btn ui-btn--ghost ui-btn--sm" href="{{ path('admin_supplements') }}">Annuler</a>
+        <button class="ui-btn ui-btn--primary ui-btn--sm" type="submit">Enregistrer</button>
+    </div>
+</form>
+</div>
+
+{% for message in app.flashes('toast') %}
+    <div class="ui-toast" role="status" data-toast>{{ svg(check) }}<span>{{ message }}</span></div>
+{% endfor %}
+{% endblock %}

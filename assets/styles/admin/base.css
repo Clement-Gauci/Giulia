@@ -86,3 +86,24 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 .ui-crop-layer[hidden] { display: none; }
 .ui-app [data-pdf-form] [hidden] { display: none; }
 .ui-sheet h2[tabindex="-1"]:focus, .ui-dialog h2[tabindex="-1"]:focus { outline: none; }
+/* CNT-03 Horaires : largeur de la planche, frise interactive (admin.js). */
+.ui-content-wide { max-width: 1120px; display: flex; flex-direction: column; gap: inherit; }
+.ui-form--hours { gap: 16px; }
+.hx-row { position: relative; }
+.hx-edit[hidden] { display: none; }
+.hx-pop-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.hx-track { cursor: copy; touch-action: pan-y; }
+.hx-track.is-closed, .hx-track.is-full { cursor: default; }
+.hx-block { cursor: grab; touch-action: none; user-select: none; }
+.hx-block:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.hx-block.is-dragging { cursor: grabbing; }
+/* Cibles d'étirement de 44 px au doigt : marge invisible autour des bords. */
+.hx-block .hx-grip { position: absolute; top: -6px; bottom: -6px; width: 22px; cursor: ew-resize; }
+.hx-block .hx-grip--start { left: -11px; } .hx-block .hx-grip--end { right: -11px; }
+@media (pointer: coarse) { .hx-block .hx-grip { width: 44px; } .hx-block .hx-grip--start { left: -22px; } .hx-block .hx-grip--end { right: -22px; } }
+.hx-day { cursor: pointer; }
+.hx-block.is-active { overflow: visible; }
+/* CNT-07 Suppléments : message sous la ligne, ligne saisie au clavier. */
+.ui-supp-error { grid-column: 2 / 4; }
+.ui-supp.is-grabbed, .ui-supp.is-dragging { position: relative; z-index: 2; background: var(--ui-background); box-shadow: var(--ui-shadow-lg); border-radius: var(--ui-radius-md); }
+.ui-supp[hidden] { display: none; }

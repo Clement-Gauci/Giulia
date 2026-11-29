@@ -657,6 +657,451 @@ if (pizzaLists && pizzaFilter) {
     pizzaLists.addEventListener('pointercancel', drop);
 }
 
+// Horaires (CNT-03) : frise par-dessus les champs d'heure, qui restent la
+// source de vérité (envoyés tels quels, et seuls sans JavaScript).
+// Souris ou doigt : glisser un créneau, étirer ses bords, cliquer dans le
+// vide pour en ajouter un ; aimant au quart d'heure. Clavier : flèches
+// (déplacer), Maj + flèches (fin), Alt + Maj + flèches (début), Suppr,
+// Entrée (champs d'heure). Récapitulatif recalculé par le serveur.
+const hoursForm = document.querySelector('[data-hours-form]');
+if (hoursForm) {
+    const DAY = 1440; const STEP = 15; const MIN = 30;
+    const maxSlots = Number(hoursForm.dataset.maxSlots || 4);
+    const live = document.querySelector('[data-hours-live]');
+    const hm = (m) => `${String(Math.floor((m % DAY) / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    const parse = (v) => { const m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return m ? Number(m[1]) * 60 + Number(m[2]) : null; };
+    const snap = (m) => Math.round(m / STEP) * STEP;
+    const duration = (a, b) => `${String((b - a) / 60).replace('.', ',')} h`;
+    let selected = null; // { row, index }
+
+    const slotsOf = (row) => [...row.querySelectorAll('[data-slot]')].map((edit) => {
+        const from = parse(edit.querySelector('[data-from]').value);
+        let to = parse(edit.querySelector('[data-to]').value);
+        if (to === 0) to = DAY;
+        return from === null || to === null ? null : { from, to };
+    });
+    const write = (row, slots) => {
+        const kept = slots.filter(Boolean).sort((a, b) => a.from - b.from);
+        row.querySelectorAll('[data-slot]').forEach((edit, i) => {
+            edit.querySelector('[data-from]').value = kept[i] ? hm(kept[i].from) : '';
+            edit.querySelector('[data-to]').value = kept[i] ? hm(kept[i].to) : '';
+        });
+        return kept;
+    };
+    const overlaps = (slots, i) => slots.some((o, j) => o && j !== i && slots[i] && slots[i].from < o.to && o.from < slots[i].to);
+    const render = (row, tip = false) => {
+        const open = row.querySelector('[data-day-open]').checked;
+        const track = row.querySelector('[data-track]');
+        const slots = slotsOf(row);
+        const label = row.dataset.label;
+        track.classList.toggle('is-closed', !open);
+        track.classList.toggle('is-full', slots.filter(Boolean).length >= maxSlots);
+        track.replaceChildren();
+        if (open) {
+            slots.forEach((slot, i) => {
+                if (!slot || slot.to <= slot.from) return;
+                const b = document.createElement('span');
+                const active = selected && selected.row === row && selected.index === i;
+                const invalid = overlaps(slots, i) || (row.dataset.invalidSlot === String(i));
+                b.className = `hx-block${active ? ' is-active' : ''}${invalid ? ' is-error' : ''}`;
+                if (invalid) { b.setAttribute('aria-invalid', 'true'); if (row.querySelector('.ui-error')) b.setAttribute('aria-describedby', row.querySelector('.ui-error').id); }
+                b.setAttribute('role', 'slider');
+                b.tabIndex = 0;
+                b.dataset.index = String(i);
+                b.setAttribute('aria-label', `${label}, créneau ${i + 1} : ${hm(slot.from)} à ${hm(slot.to)}`);
+                b.setAttribute('aria-valuemin', '0'); b.setAttribute('aria-valuemax', String(DAY));
+                b.setAttribute('aria-valuenow', String(slot.from));
+                b.setAttribute('aria-valuetext', `${hm(slot.from)} à ${hm(slot.to)}`);
+                b.style.left = `${(slot.from / DAY) * 100}%`;
+                b.style.width = `${((slot.to - slot.from) / DAY) * 100}%`;
+                b.textContent = `${hm(slot.from)}–${hm(slot.to)}`;
+                for (const side of ['start', 'end']) { const g = document.createElement('span'); g.className = `hx-grip hx-grip--${side}`; g.dataset.grip = side; b.append(g); }
+                if (active && tip) {
+                    const t = document.createElement('span');
+                    t.className = 'hx-tip'; t.style.left = '50%';
+                    t.textContent = `${hm(slot.from)} → ${hm(slot.to)} · ${duration(slot.from, slot.to)}`;
+                    b.append(t);
+                }
+                track.append(b);
+            });
+        }
+        // Champs d'heure : seulement ceux du créneau sélectionné.
+        row.querySelectorAll('[data-slot]').forEach((edit, i) => {
+            edit.hidden = !(open && selected && selected.row === row && selected.index === i);
+            edit.querySelector('[data-slot-remove]').hidden = false;
+        });
+    };
+    const changed = (row, message) => {
+        delete row.dataset.invalidSlot; // l'erreur du serveur porte sur l'ancienne saisie
+        hoursForm.dispatchEvent(new Event('input', { bubbles: true }));
+        if (message) live.textContent = message;
+        refreshRecap();
+    };
+    let recapTimer = null;
+    const refreshRecap = () => {
+        clearTimeout(recapTimer);
+        recapTimer = setTimeout(async () => {
+            try {
+                const response = await fetch(hoursForm.dataset.previewUrl, { method: 'POST', body: new FormData(hoursForm), headers: { Accept: 'application/json' } });
+                const { html } = await response.json();
+                if (html) hoursForm.querySelector('[data-recap]').innerHTML = html;
+            } catch { /* le récapitulatif n'est qu'une aide */ }
+        }, 300);
+    };
+    const focusBlock = (row, index) => row.querySelector(`.hx-block[data-index="${index}"]`)?.focus();
+    const select = (row, index, tip = false) => {
+        const previous = selected?.row;
+        selected = index === null ? null : { row, index };
+        if (previous && previous !== row) render(previous);
+        render(row, tip);
+    };
+    // Met à jour un créneau (aimant, bornes, durée minimale) ; renvoie son nouvel index.
+    const update = (row, index, from, to) => {
+        const slots = slotsOf(row);
+        const len = to - from;
+        from = Math.max(0, Math.min(DAY - MIN, snap(from)));
+        to = Math.max(from + MIN, Math.min(DAY, snap(to)));
+        if (len === to - from) { /* déplacement : la durée reste */ }
+        slots[index] = { from, to };
+        const target = slots[index];
+        const kept = write(row, slots);
+        return kept.indexOf(kept.find((s) => s.from === target.from && s.to === target.to));
+    };
+
+    const serverActive = hoursForm.querySelector('.hx-block.is-active');
+    const initialActive = serverActive ? { row: serverActive.closest('[data-day]'), index: [...serverActive.parentElement.querySelectorAll('.hx-block')].indexOf(serverActive) } : null;
+    for (const row of hoursForm.querySelectorAll('[data-day]')) {
+        const track = row.querySelector('[data-track]');
+        render(row);
+        row.querySelector('[data-day-open]').addEventListener('change', (event) => {
+            if (event.target.checked && !slotsOf(row).some(Boolean)) write(row, [{ from: 18 * 60, to: 22 * 60 }]);
+            selected = null;
+            render(row);
+            changed(row, `${row.dataset.label} : ${event.target.checked ? 'ouvert' : 'fermé'}.`);
+        });
+        for (const input of row.querySelectorAll('[data-from], [data-to]')) {
+            input.addEventListener('change', () => { render(row); changed(row); });
+        }
+        row.addEventListener('click', (event) => {
+            const remove = event.target.closest('[data-slot-remove]');
+            if (!remove) return;
+            const index = Number(remove.closest('[data-slot]').dataset.slot);
+            const slots = slotsOf(row); slots[index] = null; write(row, slots);
+            selected = null; render(row);
+            row.querySelector('[data-day-open]').focus();
+            changed(row, `${row.dataset.label} : créneau retiré.`);
+        });
+
+        // Souris et doigt.
+        let gesture = null;
+        track.addEventListener('pointerdown', (event) => {
+            if (!row.querySelector('[data-day-open]').checked) return;
+            const block = event.target.closest('.hx-block');
+            const rect = track.getBoundingClientRect();
+            const at = ((event.clientX - rect.left) / rect.width) * DAY;
+            if (!block) {
+                const slots = slotsOf(row);
+                if (slots.filter(Boolean).length >= maxSlots) return;
+                const from = Math.max(0, Math.min(DAY - 60, snap(at - 30)));
+                const index = slots.findIndex((s) => s === null);
+                slots[index] = { from, to: from + 60 };
+                const kept = write(row, slots);
+                select(row, kept.findIndex((s) => s.from === from), true);
+                focusBlock(row, selected.index);
+                changed(row, `${row.dataset.label} : créneau ajouté, ${hm(from)} à ${hm(from + 60)}.`);
+                return;
+            }
+            event.preventDefault();
+            const index = Number(block.dataset.index);
+            const slot = slotsOf(row)[index];
+            gesture = { index, mode: event.target.dataset.grip ?? 'move', x: event.clientX, from: slot.from, to: slot.to, width: rect.width, moved: false };
+            track.setPointerCapture(event.pointerId);
+            select(row, index, true);
+            if (navigator.vibrate && event.pointerType === 'touch') navigator.vibrate(10);
+        });
+        track.addEventListener('pointermove', (event) => {
+            if (!gesture) return;
+            const delta = ((event.clientX - gesture.x) / gesture.width) * DAY;
+            if (Math.abs(delta) < 3) return;
+            gesture.moved = true;
+            let { from, to } = gesture;
+            if (gesture.mode === 'move') {
+                const len = to - from;
+                from = Math.max(0, Math.min(DAY - len, snap(from + delta)));
+                to = from + len;
+            } else if (gesture.mode === 'start') {
+                from = Math.min(to - MIN, Math.max(0, snap(from + delta)));
+            } else {
+                to = Math.max(from + MIN, Math.min(DAY, snap(to + delta)));
+            }
+            gesture.index = update(row, gesture.index, from, to);
+            selected = { row, index: gesture.index };
+            render(row, true);
+            row.querySelector(`.hx-block[data-index="${gesture.index}"]`)?.classList.add('is-dragging');
+        });
+        const end = () => {
+            if (!gesture) return;
+            const { index, moved } = gesture;
+            gesture = null;
+            render(row, false);
+            focusBlock(row, index);
+            if (moved) { const s = slotsOf(row)[index]; changed(row, `${row.dataset.label}, créneau ${index + 1} : ${hm(s.from)} à ${hm(s.to)}.`); }
+        };
+        track.addEventListener('pointerup', end);
+        track.addEventListener('pointercancel', end);
+
+        // Clavier.
+        track.addEventListener('keydown', (event) => {
+            const block = event.target.closest('.hx-block');
+            if (!block) return;
+            const index = Number(block.dataset.index);
+            const slot = slotsOf(row)[index];
+            const sign = { ArrowLeft: -1, ArrowRight: 1, ArrowDown: -1, ArrowUp: 1 }[event.key];
+            if (sign) {
+                event.preventDefault();
+                let { from, to } = slot;
+                if (event.shiftKey && event.altKey) from = Math.min(to - MIN, Math.max(0, from + sign * STEP));
+                else if (event.shiftKey) to = Math.max(from + MIN, Math.min(DAY, to + sign * STEP));
+                else { const len = to - from; from = Math.max(0, Math.min(DAY - len, from + sign * STEP)); to = from + len; }
+                const next = update(row, index, from, to);
+                select(row, next, true);
+                focusBlock(row, next);
+                changed(row, `${hm(from)} à ${hm(to)}`);
+            } else if (event.key === 'Delete' || event.key === 'Backspace') {
+                event.preventDefault();
+                const slots = slotsOf(row); slots[index] = null; write(row, slots);
+                selected = null; render(row);
+                row.querySelector('[data-day-open]').focus();
+                changed(row, `${row.dataset.label} : créneau retiré.`);
+            } else if (event.key === 'Enter') {
+                event.preventDefault();
+                select(row, index);
+                row.querySelector(`[data-slot="${index}"] [data-from]`)?.focus();
+            }
+        });
+        track.addEventListener('focusin', (event) => {
+            const block = event.target.closest('.hx-block');
+            if (block && !(selected && selected.row === row && selected.index === Number(block.dataset.index))) {
+                select(row, Number(block.dataset.index));
+                focusBlock(row, Number(block.dataset.index));
+            }
+        });
+
+        // « Appliquer à… » (et ajout d'un créneau au clavier).
+        const menu = row.querySelector('[data-day-menu]');
+        menu.addEventListener('click', () => {
+            const existing = row.querySelector('[data-pop]');
+            if (existing) { existing.remove(); menu.setAttribute('aria-expanded', 'false'); return; }
+            hoursForm.querySelectorAll('[data-pop]').forEach((p) => p.remove());
+            const pop = document.querySelector('[data-pop-template]').content.firstElementChild.cloneNode(true);
+            const title = `Appliquer les horaires du ${row.dataset.label.toLowerCase()} à…`;
+            pop.querySelector('[data-pop-title]').textContent = title;
+            pop.setAttribute('aria-label', title);
+            pop.style.right = '12px'; pop.style.top = '52px';
+            const days = pop.querySelector('[data-pop-days]');
+            for (const other of hoursForm.querySelectorAll('[data-day]')) {
+                if (other === row) continue;
+                const l = document.createElement('label'); l.className = 'ui-check';
+                l.innerHTML = '<input type="checkbox"><span class="ui-check-title ui-check-title--regular"></span>';
+                l.querySelector('input').value = other.dataset.day;
+                l.querySelector('span').textContent = other.dataset.label;
+                days.append(l);
+            }
+            if (slotsOf(row).filter(Boolean).length < maxSlots && row.querySelector('[data-day-open]').checked) {
+                const add = document.createElement('button');
+                add.type = 'button'; add.className = 'ui-btn ui-btn--ghost ui-btn--sm';
+                add.textContent = 'Ajouter un créneau à ce jour';
+                add.addEventListener('click', () => {
+                    const slots = slotsOf(row);
+                    const last = slots.filter(Boolean).reduce((m, s) => Math.max(m, s.to), 0);
+                    const from = Math.min(DAY - 60, last === 0 ? 18 * 60 : last + 60);
+                    slots[slots.findIndex((s) => s === null)] = { from, to: from + 60 };
+                    const kept = write(row, slots);
+                    pop.remove(); menu.setAttribute('aria-expanded', 'false');
+                    select(row, kept.findIndex((s) => s.from === from));
+                    row.querySelector(`[data-slot="${selected.index}"] [data-from]`)?.focus();
+                    changed(row, `${row.dataset.label} : créneau ajouté.`);
+                });
+                pop.insertBefore(add, pop.querySelector('.hx-pop-actions'));
+            }
+            const close = () => { pop.remove(); menu.setAttribute('aria-expanded', 'false'); menu.focus(); };
+            pop.querySelector('[data-pop-cancel]').addEventListener('click', close);
+            pop.addEventListener('keydown', (event) => { if (event.key === 'Escape') { event.stopPropagation(); close(); } });
+            pop.querySelector('[data-pop-apply]').addEventListener('click', () => {
+                const open = row.querySelector('[data-day-open]').checked;
+                const source = slotsOf(row);
+                const targets = [...days.querySelectorAll('input:checked')].map((i) => hoursForm.querySelector(`[data-day="${i.value}"]`));
+                for (const target of targets) {
+                    target.querySelector('[data-day-open]').checked = open;
+                    write(target, source.map((s) => s && { ...s }));
+                    render(target);
+                }
+                close();
+                changed(row, targets.length ? `Horaires du ${row.dataset.label.toLowerCase()} appliqués à ${targets.map((t) => t.dataset.label.toLowerCase()).join(', ')}.` : '');
+            });
+            row.append(pop);
+            menu.setAttribute('aria-expanded', 'true');
+            pop.querySelector('input, button')?.focus();
+        });
+    }
+    // Un clic ailleurs désélectionne.
+    document.addEventListener('pointerdown', (event) => {
+        if (selected && !event.target.closest('[data-day]')) { const row = selected.row; selected = null; render(row); }
+    });
+    // Recette : état « créneau sélectionné » demandé par le serveur.
+    if (initialActive) select(initialActive.row, initialActive.index, true);
+
+    // Note sous les horaires : compteur, gras, aperçu, interrupteur.
+    const note = hoursForm.querySelector('[data-note]');
+    const noteActive = hoursForm.querySelector('#note-active');
+    const max = 300;
+    const gras = (text) => text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c])).replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
+    const refreshNote = () => {
+        const length = note.value.trim().length;
+        const count = hoursForm.querySelector('[data-note-count]');
+        count.textContent = `${length}/${max}`;
+        count.classList.toggle('is-over', length > max);
+        const error = hoursForm.querySelector('[data-note-error]');
+        error.hidden = length <= max;
+        if (length > max) hoursForm.querySelector('[data-note-error-text]').textContent = `Texte trop long : ${length} caractères pour ${max} au plus. Raccourcissez-le de ${length - max} caractères.`;
+        note.toggleAttribute('aria-invalid', length > max);
+        // Trop long : l'aperçu garde la dernière version valide.
+        if (length <= max) hoursForm.querySelector('[data-note-preview-text]').innerHTML = gras(note.value.trim());
+        hoursForm.querySelector('[data-note-preview]').hidden = !noteActive.checked;
+        hoursForm.querySelector('[data-note-hidden]').hidden = noteActive.checked;
+        hoursForm.querySelector('[data-note-help]').textContent = noteActive.checked ? 'Affichée sur le site, sous les horaires.' : 'Masquée : le texte reste enregistré ici.';
+    };
+    note.addEventListener('input', refreshNote);
+    noteActive.addEventListener('change', refreshNote);
+    hoursForm.querySelector('[data-bold]').addEventListener('click', () => {
+        const { selectionStart: a, selectionEnd: b, value } = note;
+        const inner = value.slice(a, b) || 'texte en gras';
+        note.value = `${value.slice(0, a)}**${inner}**${value.slice(b)}`;
+        note.focus();
+        note.setSelectionRange(a + 2, a + 2 + inner.length);
+        note.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+}
+
+// Tri générique ([data-sortable] > [data-sort-item], poignée [data-sort-handle]) :
+// souris ou doigt ; au clavier, Espace pour saisir, flèches, Espace pour
+// poser, Échap pour annuler. Le formulaire reçoit « input » à chaque dépôt.
+for (const list of document.querySelectorAll('[data-sortable]')) {
+    const live = list.closest('form')?.querySelector('[data-sort-live]');
+    const nameOf = (item) => item.dataset.name || item.querySelector('input')?.value || 'La ligne';
+    const say = (text) => { if (live) live.textContent = text; };
+    const position = (item) => { const items = [...list.querySelectorAll(':scope > [data-sort-item]:not([hidden])')]; return `${items.indexOf(item) + 1} sur ${items.length}`; };
+    const dropped = () => list.closest('form')?.dispatchEvent(new Event('input', { bubbles: true }));
+    let grabbed = null; let originNext = null;
+    list.addEventListener('keydown', (event) => {
+        const handle = event.target.closest('[data-sort-handle]');
+        if (!handle) return;
+        const item = handle.closest('[data-sort-item]');
+        if (event.key === ' ' || event.key === 'Enter') {
+            event.preventDefault();
+            if (grabbed === item) { item.classList.remove('is-grabbed'); grabbed = null; say(`${nameOf(item)} posé en position ${position(item)}.`); dropped(); }
+            else { grabbed = item; originNext = item.nextElementSibling; item.classList.add('is-grabbed'); say(`${nameOf(item)} saisi. Flèches pour déplacer, Espace pour poser, Échap pour annuler.`); }
+        } else if (grabbed === item && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+            event.preventDefault();
+            let sibling = event.key === 'ArrowUp' ? item.previousElementSibling : item.nextElementSibling;
+            while (sibling && sibling.hidden) sibling = event.key === 'ArrowUp' ? sibling.previousElementSibling : sibling.nextElementSibling;
+            if (sibling?.matches('[data-sort-item]')) { event.key === 'ArrowUp' ? sibling.before(item) : sibling.after(item); }
+            handle.focus();
+            say(`${nameOf(item)} : position ${position(item)}.`);
+        } else if (grabbed === item && event.key === 'Escape') {
+            event.preventDefault(); event.stopPropagation();
+            list.insertBefore(item, originNext);
+            item.classList.remove('is-grabbed'); grabbed = null;
+            handle.focus();
+            say('Déplacement annulé.');
+        }
+    });
+    let dragged = null; let start = null;
+    list.addEventListener('pointerdown', (event) => {
+        const handle = event.target.closest('[data-sort-handle]');
+        if (!handle) return;
+        dragged = handle.closest('[data-sort-item]');
+        start = dragged.nextElementSibling;
+        dragged.classList.add('is-dragging');
+        handle.setPointerCapture(event.pointerId);
+    });
+    list.addEventListener('pointermove', (event) => {
+        if (!dragged) return;
+        const over = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-sort-item]');
+        if (!over || over === dragged || over.parentElement !== list) return;
+        const r = over.getBoundingClientRect();
+        if (event.clientY < r.top + r.height / 2) over.before(dragged); else over.after(dragged);
+    });
+    const drop = () => {
+        if (!dragged) return;
+        dragged.classList.remove('is-dragging');
+        if (dragged.nextElementSibling !== start) { say(`${nameOf(dragged)} déplacé en position ${position(dragged)}.`); dropped(); }
+        dragged = null;
+    };
+    list.addEventListener('pointerup', drop);
+    list.addEventListener('pointercancel', drop);
+}
+
+// Suppléments : ajouter une ligne (focus sur le nom), retirer sans
+// confirmation mais annulable jusqu'à l'enregistrement.
+const suppForm = document.querySelector('[data-supplements-form]');
+if (suppForm) {
+    const rows = suppForm.querySelector('[data-supp-rows]');
+    const add = suppForm.querySelector('[data-supp-add]');
+    const template = suppForm.querySelector('[data-supp-template]');
+    const notice = document.querySelector('[data-removed]');
+    let next = rows.children.length;
+    let lastRemoved = null;
+    const visible = () => [...rows.children].filter((r) => !r.hidden);
+    const refresh = () => {
+        add.hidden = false;
+        add.disabled = visible().length >= Number(rows.dataset.max);
+        for (const button of suppForm.querySelectorAll('[data-supp-remove]')) button.hidden = false;
+    };
+    // La ligne vide de secours (sans JavaScript) laisse place au bouton.
+    for (const row of rows.querySelectorAll('[data-fallback]')) if (![...row.querySelectorAll('input')].some((i) => i.value.trim())) row.remove();
+    add.addEventListener('click', () => {
+        const row = template.content.firstElementChild.cloneNode(true);
+        for (const input of row.querySelectorAll('[name]')) input.name = input.name.replace('__i__', String(next));
+        next += 1;
+        rows.append(row);
+        refresh();
+        row.querySelector('[data-supp-name]').focus();
+        suppForm.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    rows.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-supp-remove]');
+        if (!button) return;
+        const row = button.closest('[data-sort-item]');
+        row.hidden = true;
+        for (const input of row.querySelectorAll('input')) input.disabled = true;
+        lastRemoved = row;
+        const name = row.querySelector('[data-supp-name]').value.trim() || 'Le nouveau supplément';
+        notice.querySelector('[data-removed-text]').textContent = `${name} sera retiré à l’enregistrement.`;
+        notice.hidden = false;
+        refresh();
+        const neighbour = visible()[0] ? (row.nextElementSibling?.hidden === false ? row.nextElementSibling : visible().at(-1)) : null;
+        (neighbour?.querySelector('[data-supp-name]') ?? add).focus();
+        suppForm.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    notice.querySelector('[data-removed-undo]').addEventListener('click', () => {
+        if (!lastRemoved) return;
+        lastRemoved.hidden = false;
+        for (const input of lastRemoved.querySelectorAll('input')) input.disabled = false;
+        lastRemoved.querySelector('[data-supp-name]').focus();
+        lastRemoved = null;
+        notice.hidden = true;
+        refresh();
+        suppForm.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    // Prix modifié : repère discret sur la ligne.
+    rows.addEventListener('input', (event) => {
+        const price = event.target.closest('[data-supp-price]');
+        if (price) price.closest('[data-sort-item]').classList.toggle('is-changed', price.value !== price.defaultValue);
+    });
+    refresh();
+}
+
 // Toasts : ils disparaissent seuls.
 for (const el of document.querySelectorAll('[data-toast]')) {
     setTimeout(() => el.remove(), 6000);

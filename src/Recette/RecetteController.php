@@ -3,8 +3,14 @@
 namespace App\Recette;
 
 use App\Menu\Application\ReplaceMenuPdf;
+use App\Menu\Application\SaveSupplements;
 use App\Menu\Domain\MenuPdfInfo;
 use App\Menu\Domain\PizzaStoreInterface;
+use App\Menu\Domain\SupplementStoreInterface;
+use App\Shared\Domain\Money;
+use App\Opening\Domain\ScheduleRules;
+use App\Opening\Domain\ScheduleStoreInterface;
+use App\Opening\UI\HoursView;
 use App\Menu\Domain\Tag;
 use App\Menu\UI\PizzasView;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -29,6 +35,9 @@ final class RecetteController extends AbstractController
         private readonly string $environment,
         private readonly PizzasView $pizzasView,
         private readonly PizzaStoreInterface $pizzaStore,
+        private readonly HoursView $hoursView,
+        private readonly ScheduleStoreInterface $scheduleStore,
+        private readonly SupplementStoreInterface $supplementStore,
     ) {}
 
     public function __invoke(string $ecran, string $etat): Response
@@ -47,6 +56,8 @@ final class RecetteController extends AbstractController
             'pizzas' => ['admin/pizzas.html.twig', $this->pizzas($etat)],
             'acces' => ['admin/access.html.twig', $this->access($etat)],
             'carte-pdf' => ['admin/menu_pdf.html.twig', $this->menuPdf($etat)],
+            'horaires' => ['admin/hours.html.twig', $this->hours($etat)],
+            'supplements' => ['admin/supplements.html.twig', $this->supplements($etat)],
             default => throw $this->createNotFoundException("Écran inconnu : $ecran"),
         };
 
@@ -323,6 +334,56 @@ final class RecetteController extends AbstractController
         $this->addFlash('undo', ['id' => $id, 'active' => true]);
 
         return $context;
+    }
+
+    /**
+     * CNT-03, avec les vrais horaires de la base de dev : base (A),
+     * selection (B), appliquer (C), erreur (D), enregistres (E),
+     * note-masquee (F), note-longue (G).
+     */
+    private function hours(string $etat): array
+    {
+        $days = $this->hoursView->days($this->scheduleStore->load());
+        $note = ['text' => 'Nous proposons les **grandes pizzas à la demande**, de 11h30 à 14h00 et de 18h00 jusqu’à la fermeture.', 'active' => true];
+        $friday = array_values(array_filter($days, static fn ($d) => $d['value'] === 5))[0];
+        $context = fn (array $days, array $extra = []) => $extra + [
+            'days' => $this->hoursView->withBlocks($days), 'note' => $note, 'errors' => [], 'noteError' => null,
+            'recap' => $this->hoursView->recap($this->scheduleStore->load()), 'maxSlots' => ScheduleRules::MAX_SLOTS_PER_DAY,
+        ];
+        $last = max(0, count($friday['slots']) - 1);
+
+        return match ($etat) {
+            'base' => $context($days),
+            'selection' => $context($days, ['selected' => [5, $last], 'dirty' => true]),
+            'appliquer' => $context($days, ['apply' => 5, 'dirty' => true]),
+            'erreur' => $context(array_map(static fn ($d) => $d['value'] === 5 ? ['open' => true, 'slots' => [$d['slots'][0] ?? ['10:00', '14:30'], ['14:00', '22:00']]] + $d : $d, $days), [
+                'errors' => [5 => ['message' => sprintf('Ce créneau chevauche celui de %s – %s. Décalez son début après %2$s.', ...($friday['slots'][0] ?? ['10:00', '14:30'])), 'slot' => 1]], 'dirty' => true,
+            ]),
+            'enregistres' => $this->toast($context($days), 'Horaires enregistrés. Le site est à jour.'),
+            'note-masquee' => $context($days, ['note' => ['active' => false] + $note, 'dirty' => true]),
+            'note-longue' => $context($days, [
+                'note' => ['text' => $note['text'] . ' Pensez à les commander au moins une heure à l’avance par téléphone ou sur place ; certaines garnitures peuvent manquer en fin de service, et les week-ends de forte affluence le délai peut s’allonger.', 'active' => true],
+                'noteError' => 'Texte trop long : 334 caractères pour 300 au plus. Raccourcissez-le de 34 caractères.', 'dirty' => true,
+            ]),
+            default => throw $this->createNotFoundException("État inconnu : $etat"),
+        };
+    }
+
+    /** CNT-07, avec les vrais suppléments de la base de dev : liste (A), prix-modifie (B), ajout (C), retrait (D), enregistres (E). */
+    private function supplements(string $etat): array
+    {
+        $rows = array_map(static fn ($l) => ['name' => $l->name, 'price' => Money::fromCents($l->priceCents)->amount(), 'detail' => (string) $l->detail], $this->supplementStore->lines());
+        $base = ['rows' => $rows, 'errors' => [], 'general' => null, 'max' => SaveSupplements::MAX_SUPPLEMENTS];
+        $changed = min(2, max(0, count($rows) - 1));
+
+        return match ($etat) {
+            'liste' => $base,
+            'prix-modifie' => ['rows' => array_replace($rows, [$changed => ['price' => '2,80'] + ($rows[$changed] ?? ['name' => '', 'detail' => ''])]), 'changed' => $changed, 'dirty' => true] + $base,
+            'ajout' => ['added' => true, 'dirty' => true] + $base,
+            'retrait' => ['rows' => array_values(array_filter($rows, static fn ($r, $i) => $i !== count($rows) - 1, ARRAY_FILTER_USE_BOTH)), 'removed' => end($rows)['name'] ?? '', 'dirty' => true] + $base,
+            'enregistres' => $this->toast($base, 'Suppléments enregistrés.'),
+            default => throw $this->createNotFoundException("État inconnu : $etat"),
+        };
     }
 
     /**

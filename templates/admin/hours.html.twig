@@ -1,0 +1,103 @@
+{#
+    CNT-03 Horaires v2 (.claude/design-system/dashboard/contenus/CNT-03-horaires-v2.*).
+    Variables : days (value, label, open, slots [[de, à]]), note (text, active),
+    errors (jour → message, slot), noteError, recap, maxSlots ; recette :
+    dirty, selected ([jour, créneau]), apply (jour).
+#}
+{% extends 'admin/_app.html.twig' %}
+
+{% block title 'Horaires' %}
+
+{% set current = 'hours' %}
+
+{% block content %}
+{% from 'admin/_app.html.twig' import svg %}
+{% set check = '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>' %}
+{% set dots = '<circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle>' %}
+{% set info = '<circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path>' %}
+{% set selected = selected ?? null %}
+{% set errorCount = errors|length + (noteError ? 1 : 0) %}
+
+<div class="ui-content-wide" data-page="hours">
+<div class="ui-page-head" data-hue="s">
+    <div>
+        <h1><span class="ui-page-icon" aria-hidden="true">{{ svg(icons.hours) }}</span>Horaires</h1>
+        <p>Les horaires d’ouverture de la semaine, heure de Paris. Jusqu’à {{ maxSlots }} créneaux par jour ; jours fériés et congés : voir <a href="{{ path('admin_closures') }}">Fermetures</a>.</p>
+    </div>
+</div>
+
+{% if errorCount %}
+    <div class="ui-alert ui-alert--destructive" role="alert" data-error="hours">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">{% if errors|length %}{{ errors|length }} {{ errors|length > 1 ? 'jours à corriger' : (errors|first).slot is null ? 'jour à corriger' : 'créneau à corriger' }}{% if noteError %}, et la note{% endif %}.{% else %}La note est à corriger.{% endif %}</div><div class="ui-alert-desc">Les horaires ne sont pas enregistrés.</div></div>
+{% endif %}
+
+<form class="ui-form ui-form--hours" method="post" action="{{ path('admin_hours_save') }}" data-hours-form data-savebar data-preview-url="{{ path('admin_hours_preview') }}" data-max-slots="{{ maxSlots }}"{% if dirty ?? false %} data-dirty{% endif %} novalidate>
+<div class="hx-layout">
+    <section class="hx-days" aria-label="Semaine type">
+        <div class="hx-axis"><span class="ui-help hx-axis-label">Jour</span><div class="hx-ticks" aria-hidden="true">{% for h in 0..8 %}<span style="left: {{ (h * 12.5)|number_format(3, '.', '') }}%;">{{ h * 3 }}h</span>{% endfor %}</div><span></span></div>
+        {% for day in days %}
+            {% set err = errors[day.value] ?? null %}
+            <div class="hx-row" data-day="{{ day.value }}" data-label="{{ day.label }}"{% if err %} data-invalid-slot="{{ err.slot }}"{% endif %}>
+                <label class="hx-day"><input class="ui-switch" type="checkbox" role="switch" name="days[{{ day.value }}][open]" value="1"{% if day.open %} checked{% endif %} aria-label="{{ day.label }} : ouvert" data-day-open>{{ day.label }}</label>
+                <div class="hx-track{% if not day.open %} is-closed{% endif %}" data-track>
+                    {%- if day.open %}{% for b in day.blocks %}
+                        {%- set active = selected and selected[0] == day.value and selected[1] == b.index -%}
+                        <span class="hx-block{% if err and err.slot == b.index %} is-error{% endif %}{% if active %} is-active{% endif %}" role="slider" tabindex="0" aria-label="{{ day.label }}, créneau {{ b.index + 1 }} : {{ b.from }} à {{ b.to }}"{% if err and err.slot == b.index %} aria-invalid="true" aria-describedby="err-{{ day.value }}"{% endif %} style="left: {{ b.left }}%; width: {{ b.width }}%;">{{ b.from }}–{{ b.to }}{% if active %}<span class="hx-tip" style="left: 50%;">{{ b.from }} → {{ b.to }} · {{ b.duration }} h</span>{% endif %}</span>
+                    {%- endfor %}{% endif -%}
+                </div>
+                <button class="ui-icon-btn hx-menu" type="button" aria-label="Actions pour le {{ day.label|lower }} : copier, ajouter un créneau" aria-haspopup="true" aria-expanded="{{ (apply ?? null) == day.value ? 'true' : 'false' }}" data-day-menu>{{ svg(dots) }}</button>
+                {% if (apply ?? null) == day.value %}
+                    <div class="hx-pop" style="right: 12px; top: 52px;" data-pop><b>Appliquer les horaires du {{ day.label|lower }} à…</b><div class="hx-pop-days">{% for other in days|filter(o => o.value != day.value) %}<label class="ui-check"><input type="checkbox"{% if other.value == 6 %} checked{% endif %}><span class="ui-check-title ui-check-title--regular">{{ other.label }}</span></label>{% endfor %}</div><div class="hx-pop-actions"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button">Annuler</button><button class="ui-btn ui-btn--primary ui-btn--sm" type="button">Appliquer</button></div></div>
+                {% endif %}
+                {% for i in 0..(maxSlots - 1) %}
+                    {% set slot = day.slots[i] ?? null %}
+                    {% set shown = slot or i == day.slots|length %}
+                    <div class="hx-edit{% if not slot %} hx-edit--new{% endif %}" data-slot="{{ i }}"{% if not shown and not (selected and selected[0] == day.value and selected[1] == i) %} hidden{% endif %}{% if selected and not (selected[0] == day.value and selected[1] == i) %} data-js-hidden{% endif %}>
+                        <span class="ui-help">Créneau {{ i + 1 }} du {{ day.label|lower }}</span>
+                        <input class="ui-input" type="time" step="900" name="days[{{ day.value }}][slots][{{ i }}][from]" value="{{ slot[0] ?? '' }}" aria-label="{{ day.label }}, créneau {{ i + 1 }}, ouverture"{% if err and err.slot == i %} aria-invalid="true" aria-describedby="err-{{ day.value }}"{% endif %} data-from>
+                        <span class="ui-slot-sep">–</span>
+                        <input class="ui-input" type="time" step="900" name="days[{{ day.value }}][slots][{{ i }}][to]" value="{{ slot[1] ?? '' }}" aria-label="{{ day.label }}, créneau {{ i + 1 }}, fermeture"{% if err and err.slot == i %} aria-invalid="true" aria-describedby="err-{{ day.value }}"{% endif %} data-to>
+                        <button class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--danger-text" type="button" data-slot-remove hidden>Retirer</button>
+                    </div>
+                {% endfor %}
+                {% if err %}<span class="ui-error" id="err-{{ day.value }}">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{{ err.message }}</span>{% endif %}
+            </div>
+        {% endfor %}
+    </section>
+    <aside class="hx-recap" aria-label="Tel qu’affiché sur le site" aria-live="polite" data-recap>{{ include('admin/_hours_recap.html.twig') }}</aside>
+</div>
+<p class="ui-help">Étirez un créneau par ses bords, déplacez-le en le faisant glisser (aimant au quart d’heure). Cliquez dans une zone vide pour ajouter un créneau ({{ maxSlots }} par jour au plus). Au clavier : Tab sur un créneau, flèches pour le déplacer, Maj + flèches pour l’étirer, Entrée pour les champs d’heure, Suppr pour le retirer.</p>
+<div class="ui-sr-only" aria-live="polite" data-hours-live></div>
+
+<section class="ui-form-card" aria-labelledby="note-t">
+    <h2 id="note-t">Note affichée sous les horaires</h2>
+    <p>Une petite phrase sous les horaires sur le site. Seul formatage possible : le gras.</p>
+    <label class="ui-switch-row" for="note-active">
+        <span class="ui-switch-text"><span class="ui-check-title">Afficher la note</span><span class="ui-help" data-note-help>{{ note.active ? 'Affichée sur le site, sous les horaires.' : 'Masquée : le texte reste enregistré ici.' }}</span></span>
+        <input class="ui-switch" id="note-active" name="note_active" type="checkbox" role="switch" value="1"{% if note.active %} checked{% endif %} aria-label="Afficher la note sous les horaires">
+    </label>
+    <div class="ui-field">
+        <span class="ui-label-row"><label class="ui-label" for="note">Texte</label><span class="ui-note-tools"><button class="ui-btn ui-btn--outline ui-btn--sm" type="button" aria-label="Mettre la sélection en gras" title="Gras : entoure la sélection de **" data-bold>G</button><span class="ui-counter{% if note.text|length > 300 %} is-over{% endif %}" id="note-count" data-note-count>{{ note.text|length }}/300</span></span></span>
+        <textarea class="ui-textarea" id="note" name="note" rows="3" aria-describedby="note-count{% if noteError %} note-err{% endif %}"{% if noteError %} aria-invalid="true"{% endif %} data-note>{{ note.text }}</textarea>
+        <span class="ui-error" id="note-err" data-note-error{% if not noteError %} hidden{% endif %}>{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<span data-note-error-text>{{ noteError }}</span></span>
+    </div>
+    <div class="ui-preview"><span class="ui-preview-label">Aperçu sur le site, sous les horaires</span>
+        <div class="ui-site-note" data-note-preview{% if not note.active %} hidden{% endif %}>{{ svg(info) }}<span data-note-preview-text>{{ (note.text|length <= 300 ? note.text : '')|gras }}</span></div>
+        <div class="ui-site-note is-hidden" data-note-hidden{% if note.active %} hidden{% endif %}>Note masquée : rien ne s’affiche sous les horaires.</div>
+    </div>
+</section>
+
+<input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+<div class="ui-savebar" role="region" aria-label="Modifications" data-savebar-bar>
+    <span>Modifications non enregistrées</span>
+    <a class="ui-btn ui-btn--ghost ui-btn--sm" href="{{ path('admin_hours') }}">Annuler</a>
+    <button class="ui-btn ui-btn--primary ui-btn--sm" type="submit">Enregistrer</button>
+</div>
+</form>
+</div>
+
+<template data-pop-template><div class="hx-pop" data-pop role="dialog" aria-label=""><b data-pop-title></b><div class="hx-pop-days" data-pop-days></div><div class="hx-pop-actions"><button class="ui-btn ui-btn--ghost ui-btn--sm" type="button" data-pop-cancel>Annuler</button><button class="ui-btn ui-btn--primary ui-btn--sm" type="button" data-pop-apply>Appliquer</button></div></div></template>
+
+{% for message in app.flashes('toast') %}
+    <div class="ui-toast" role="status" data-toast>{{ svg(check) }}<span>{{ message }}</span></div>
+{% endfor %}
+{% endblock %}
