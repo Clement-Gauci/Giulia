@@ -2,6 +2,10 @@
 namespace App\Tests\Seo\Application;
 
 use App\Opening\Domain\ScheduleRepositoryInterface;
+use App\Opening\Domain\SpecialDay;
+use App\Opening\Domain\SpecialDayCalendar;
+use App\Opening\Domain\SpecialDayRepositoryInterface;
+use App\Tests\Support\FrozenClock;
 use App\Opening\Domain\TimeRange;
 use App\Opening\Domain\WeeklySchedule;
 use App\Seo\Application\StructuredDataBuilder;
@@ -11,7 +15,7 @@ use PHPUnit\Framework\TestCase;
 
 final class StructuredDataBuilderTest extends TestCase
 {
-    private function builder(string $fixture = 'establishment.yaml'): StructuredDataBuilder
+    private function builder(string $fixture = 'establishment.yaml', mixed ...$extra): StructuredDataBuilder
     {
         $establishments = new FixtureEstablishments(__DIR__ . '/fixtures/' . $fixture);
 
@@ -30,7 +34,28 @@ final class StructuredDataBuilderTest extends TestCase
             }
         };
 
-        return new StructuredDataBuilder($establishments, $schedule, 'https://giulia-pizza-gorges.fr');
+        return new StructuredDataBuilder($establishments, $schedule, 'https://giulia-pizza-gorges.fr', ...$extra);
+    }
+
+    public function test_upcoming_special_days_are_published_as_special_opening_hours(): void
+    {
+        $days = new class implements SpecialDayRepositoryInterface {
+            public function specialDays(): SpecialDayCalendar
+            {
+                $d = static fn (string $s) => new \DateTimeImmutable($s, new \DateTimeZone('Europe/Paris'));
+
+                return new SpecialDayCalendar([
+                    new SpecialDay(null, $d('2026-11-01'), $d('2026-11-01'), [TimeRange::fromMinutes(1080, 1320)]), // passé
+                    new SpecialDay(null, $d('2026-12-24'), $d('2026-12-26'), [TimeRange::fromMinutes(1080, 1440)]),
+                ]);
+            }
+        };
+        $builder = $this->builder('establishment.yaml', $days, new FrozenClock(new \DateTimeImmutable('2026-11-25 12:00')));
+
+        self::assertSame([[
+            '@type' => 'OpeningHoursSpecification', 'validFrom' => '2026-12-24', 'validThrough' => '2026-12-26', 'opens' => '18:00', 'closes' => '24:00',
+        ]], $builder->build('https://giulia-pizza-gorges.fr/img.png')['specialOpeningHoursSpecification']);
+        self::assertArrayNotHasKey('specialOpeningHoursSpecification', $this->builder()->build('https://giulia-pizza-gorges.fr/img.png'), 'aucun jour spécial : pas de clé');
     }
 
     public function test_it_builds_a_restaurant_with_nap_and_geo(): void

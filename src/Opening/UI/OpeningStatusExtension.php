@@ -1,6 +1,7 @@
 <?php
 namespace App\Opening\UI;
 
+use App\Opening\Domain\SpecialDayRepositoryInterface;
 use App\Shared\Domain\Clock;
 use App\Opening\Domain\ClosureRepositoryInterface;
 use App\Opening\Domain\OpeningStatus;
@@ -15,6 +16,7 @@ final class OpeningStatusExtension extends AbstractExtension
         private ScheduleRepositoryInterface $schedule,
         private Clock $clock,
         private ClosureRepositoryInterface $closures,
+        private ?SpecialDayRepositoryInterface $specialDays = null,
     ) {}
 
     public function getFunctions(): array
@@ -27,7 +29,7 @@ final class OpeningStatusExtension extends AbstractExtension
 
     public function status(): OpeningStatus
     {
-        return OpeningStatus::compute($this->schedule->schedule(), $this->clock->now(), $this->closures->closures());
+        return OpeningStatus::compute($this->schedule->schedule(), $this->clock->now(), $this->closures->closures(), $this->specialDays?->specialDays());
     }
 
     /** @return array<int, array{day: string, hours: string, today: bool}> */

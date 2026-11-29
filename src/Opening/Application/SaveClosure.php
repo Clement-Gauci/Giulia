@@ -6,9 +6,11 @@ use App\Opening\Domain\Closure;
 use App\Opening\Domain\ClosureInThePast;
 use App\Opening\Domain\ClosureNotFound;
 use App\Opening\Domain\ClosureOverlaps;
+use App\Opening\Domain\ClosurePeriodHasSpecialDay;
 use App\Opening\Domain\ClosureStoreInterface;
 use App\Opening\Domain\InvalidClosurePeriod;
 use App\Opening\Domain\InvalidClosureReason;
+use App\Opening\Domain\SpecialDayStoreInterface;
 use App\Opening\Domain\TooManyClosures;
 use App\Shared\Domain\Clock;
 
@@ -25,6 +27,7 @@ final readonly class SaveClosure
     public function __construct(
         private ClosureStoreInterface $closures,
         private Clock $clock,
+        private ?SpecialDayStoreInterface $specialDays = null,
     ) {}
 
     /**
@@ -33,6 +36,7 @@ final readonly class SaveClosure
      * @throws ClosureInThePast
      * @throws ClosureNotFound      modification d'une fermeture supprimée entre-temps
      * @throws ClosureOverlaps
+     * @throws ClosurePeriodHasSpecialDay
      * @throws TooManyClosures
      */
     public function __invoke(ClosureInput $input, EmailAddress $by): int
@@ -57,6 +61,11 @@ final readonly class SaveClosure
             }
             if (!$other->endsBefore($now)) {
                 ++$upcoming;
+            }
+        }
+        foreach ($this->specialDays?->all() ?? [] as $special) {
+            if ($special->overlapsPeriod($closure->from, $closure->until)) {
+                throw new ClosurePeriodHasSpecialDay($special);
             }
         }
         if ($upcoming >= Closure::MAX_UPCOMING) {

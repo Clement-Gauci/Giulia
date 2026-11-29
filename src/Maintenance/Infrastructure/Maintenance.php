@@ -3,6 +3,7 @@
 namespace App\Maintenance\Infrastructure;
 
 use App\Opening\Infrastructure\Doctrine\DoctrineClosureRepository;
+use App\Opening\Infrastructure\Doctrine\DoctrineSpecialDayRepository;
 use App\Shared\Domain\Clock;
 use App\Shared\Infrastructure\Photo\OrphanPhotoPurger;
 use Doctrine\DBAL\Connection;
@@ -36,13 +37,16 @@ final readonly class Maintenance
         private CacheItemPoolInterface $cache,
         #[Autowire('%kernel.project_dir%/var')]
         private string $varDir,
+        private ?DoctrineSpecialDayRepository $specialDays = null,
     ) {}
 
     /** Entretien complet ; renvoie une ligne de compte rendu. */
     public function daily(): string
     {
         $summary = $this->backupWithinBudget();
-        $purged = $this->closures->purgeEndedBefore($this->clock->now()->modify(sprintf('-%d days', self::CLOSURE_RETENTION_DAYS)));
+        $limit = $this->clock->now()->modify(sprintf('-%d days', self::CLOSURE_RETENTION_DAYS));
+        $purged = $this->closures->purgeEndedBefore($limit);
+        $specials = $this->specialDays?->purgeEndedBefore($limit) ?? 0;
         $pruned = $this->pruneCache();
         $photos = $this->photos->purge($this->clock->now());
         $tokens = $this->purgeRememberMeTokens();
@@ -53,8 +57,8 @@ final readonly class Maintenance
         @file_put_contents($this->varDir . '/entretien.last', (string) time());
 
         return sprintf(
-            '%s, %d fermeture(s) purgée(s), %d photo(s) orpheline(s) supprimée(s), %d jeton(s) « Rester connecté » expiré(s) supprimé(s), cache %s, journal WAL vidé, site : %.1f Mo.',
-            $summary, $purged, $photos, $tokens, $pruned ? 'nettoyé' : 'non nettoyable', $size / 1048576,
+            '%s, %d fermeture(s) et %d jour(s) spécial(aux) purgé(s), %d photo(s) orpheline(s) supprimée(s), %d jeton(s) « Rester connecté » expiré(s) supprimé(s), cache %s, journal WAL vidé, site : %.1f Mo.',
+            $summary, $purged, $specials, $photos, $tokens, $pruned ? 'nettoyé' : 'non nettoyable', $size / 1048576,
         );
     }
 

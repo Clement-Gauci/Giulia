@@ -2,6 +2,8 @@
 
 namespace App\Access\UI;
 
+use App\Opening\Domain\SpecialDayCalendar;
+use App\Opening\Domain\SpecialDayRepositoryInterface;
 use App\Menu\Domain\MenuRepositoryInterface;
 use App\Menu\Domain\SpecialRepositoryInterface;
 use App\Opening\Domain\ClosureCalendar;
@@ -32,6 +34,7 @@ final readonly class HomeView
         private SpecialRepositoryInterface $specials,
         private MenuRepositoryInterface $menu,
         private Clock $clock,
+        private ?SpecialDayRepositoryInterface $specialDays = null,
     ) {}
 
     /**
@@ -43,12 +46,13 @@ final readonly class HomeView
         $now = $this->clock->now();
         $schedule = $this->schedules->schedule();
         $calendar = $this->closures->closures();
-        $ranges = $schedule->rangesFor(Weekday::fromDate($now));
+        $specials = $this->specialDays?->specialDays() ?? new SpecialDayCalendar();
+        $ranges = $specials->rangesFor($schedule, $now);
         $minute = (int) $now->format('G') * 60 + (int) $now->format('i');
 
         $closure = $calendar->activeOn($now);
         if ($closure !== null) {
-            $reopening = $this->reopening($calendar, $schedule, $now, fullDate: true);
+            $reopening = $this->reopening($calendar, $schedule, $now, fullDate: true, specials: $specials);
 
             return [
                 'state' => 'conges',
@@ -63,7 +67,7 @@ final readonly class HomeView
         }
 
         $label = 'Aujourd’hui · ' . self::longDate($now);
-        $reopening = $this->reopening($calendar, $schedule, $now);
+        $reopening = $this->reopening($calendar, $schedule, $now, specials: $specials);
 
         if ($ranges === []) {
             return [
@@ -88,7 +92,7 @@ final readonly class HomeView
         $last = end($ranges);
 
         // Ouvert ou fermé : même verdict que le site public et /api/status.
-        if (OpeningStatus::compute($schedule, $now, $calendar)->isOpen()) {
+        if (OpeningStatus::compute($schedule, $now, $calendar, $specials)->isOpen()) {
             $current = $last;
             foreach ($ranges as $range) {
                 if ($range->contains($minute)) {
@@ -154,13 +158,14 @@ final readonly class HomeView
     }
 
     /** « samedi à 10:00 », « mardi 29 décembre à 10:00 » au-delà d'une semaine. */
-    private function reopening(ClosureCalendar $calendar, WeeklySchedule $schedule, \DateTimeImmutable $now, bool $fullDate = false): ?string
+    private function reopening(ClosureCalendar $calendar, WeeklySchedule $schedule, \DateTimeImmutable $now, bool $fullDate = false, ?SpecialDayCalendar $specials = null): ?string
     {
-        $day = $calendar->nextOpeningDay($schedule, $now);
+        $specials ??= new SpecialDayCalendar();
+        $day = $calendar->nextOpeningDay($schedule, $now, specials: $specials);
         if ($day === null) {
             return null;
         }
-        $first = $schedule->rangesFor(Weekday::fromDate($day))[0];
+        $first = $specials->rangesFor($schedule, $day)[0];
         $days = (int) $now->setTime(0, 0)->diff($day)->days;
         $when = match (true) {
             $fullDate => self::longDate($day),

@@ -2,6 +2,8 @@
 
 namespace App\Opening\UI;
 
+use App\Opening\Domain\SpecialDayCalendar;
+use App\Opening\Domain\SpecialDayRepositoryInterface;
 use App\Opening\Domain\Closure;
 use App\Opening\Domain\ClosureRepositoryInterface;
 use App\Opening\Domain\ClosureStoreInterface;
@@ -26,6 +28,7 @@ final readonly class ClosuresView
         private ClosureRepositoryInterface $calendar,
         private ScheduleRepositoryInterface $schedules,
         private Clock $clock,
+        private ?SpecialDayRepositoryInterface $specialDays = null,
     ) {}
 
     /**
@@ -115,14 +118,15 @@ final readonly class ClosuresView
     private function reopening(\DateTimeImmutable $lastClosedDay, bool $withTime = false): ?string
     {
         $schedule = $this->schedules->schedule();
-        $day = $this->calendar->closures()->nextOpeningDay($schedule, $lastClosedDay);
+        $specials = $this->specialDays?->specialDays() ?? new SpecialDayCalendar();
+        $day = $this->calendar->closures()->nextOpeningDay($schedule, $lastClosedDay, specials: $specials);
         if ($day === null) {
             return null;
         }
         $label = self::longDate($day);
         if ($withTime) {
             /** @var TimeRange $first */
-            $first = $schedule->rangesFor(Weekday::fromDate($day))[0];
+            $first = $specials->rangesFor($schedule, $day)[0];
             $label .= sprintf(' à %02d:%02d', intdiv($first->openMinute(), 60), $first->openMinute() % 60);
         }
 
