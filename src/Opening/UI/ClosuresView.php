@@ -1,0 +1,136 @@
+<?php
+
+namespace App\Opening\UI;
+
+use App\Opening\Domain\Closure;
+use App\Opening\Domain\ClosureRepositoryInterface;
+use App\Opening\Domain\ClosureStoreInterface;
+use App\Opening\Domain\ScheduleRepositoryInterface;
+use App\Opening\Domain\TimeRange;
+use App\Shared\Domain\Clock;
+use App\Shared\Domain\Month;
+use App\Shared\Domain\Weekday;
+
+/**
+ * Mise en forme de l'écran Fermetures (CNT-04) : lignes « À venir » (la
+ * fermeture en cours en tête) et « Passées », alerte de la fermeture en cours,
+ * aperçu « En congés · réouverture le … ».
+ */
+final readonly class ClosuresView
+{
+    private const MONTHS_SHORT = [1 => 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+    private const DAYS_SHORT = [1 => 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
+
+    public function __construct(
+        private ClosureStoreInterface $closures,
+        private ClosureRepositoryInterface $calendar,
+        private ScheduleRepositoryInterface $schedules,
+        private Clock $clock,
+    ) {}
+
+    /**
+     * @return array{upcoming: list<array<string, mixed>>, past: list<array<string, mixed>>, ongoing: ?array{until: string, reopening: ?string}}
+     */
+    public function lists(): array
+    {
+        $today = $this->clock->now()->setTime(0, 0);
+        $upcoming = [];
+        $past = [];
+        $current = null;
+        $all = $this->closures->all();
+        usort($all, static fn (Closure $a, Closure $b) => $a->from <=> $b->from);
+
+        foreach ($all as $closure) {
+            $row = $this->row($closure, $today);
+            if ($row['past']) {
+                $past[] = $row;
+            } else {
+                $upcoming[] = $row;
+            }
+            if ($row['ongoing']) {
+                $current = ['until' => self::longDate($closure->until), 'reopening' => $this->reopening($closure->until, withTime: true)];
+            }
+        }
+
+        return ['upcoming' => $upcoming, 'past' => array_reverse($past), 'ongoing' => $current];
+    }
+
+    /** « En congés · réouverture le dimanche 27 décembre » pour l'aperçu du formulaire. */
+    public function preview(\DateTimeImmutable $until): string
+    {
+        $reopening = $this->reopening($until->setTime(0, 0));
+
+        return $reopening === null ? 'En congés' : 'En congés · réouverture le ' . $reopening;
+    }
+
+    /** @return array<string, mixed> */
+    private function row(Closure $closure, \DateTimeImmutable $today): array
+    {
+        $past = $closure->endsBefore($today);
+        $ongoing = !$past && $closure->from <= $today;
+        $days = (int) $closure->from->diff($closure->until)->days + 1;
+        $reopening = $past ? null : $this->reopening($closure->until);
+        $desc = array_filter([
+            $ongoing ? 'En cours' : sprintf('%d %s', $days, $days > 1 ? 'jours' : 'jour'),
+            $reopening === null ? null : 'réouverture le ' . $reopening,
+            $closure->reason,
+        ]);
+
+        return [
+            'id' => $closure->id,
+            'day' => $closure->from->format('j'),
+            'month' => self::MONTHS_SHORT[(int) $closure->from->format('n')],
+            'title' => $this->title($closure, $today),
+            'desc' => implode(' · ', $desc),
+            'period' => $closure->periodLabel(),
+            'past' => $past,
+            'ongoing' => $ongoing,
+        ];
+    }
+
+    /** « Du jeu. 24 au sam. 26 décembre », « Ven. 1er janvier 2027 ». */
+    private function title(Closure $c, \DateTimeImmutable $today): string
+    {
+        $year = $c->until->format('Y') !== $today->format('Y') || $c->from->format('Y') !== $today->format('Y');
+        $short = static fn (\DateTimeImmutable $d) => self::DAYS_SHORT[(int) $d->format('N')] . ' ' . self::dayNumber($d);
+        $month = static fn (\DateTimeImmutable $d) => Month::fromDate($d)->label() . ($year ? ' ' . $d->format('Y') : '');
+
+        if ($c->from == $c->until) {
+            return ucfirst($short($c->from) . ' ' . $month($c->from));
+        }
+        if ($c->from->format('Y-m') === $c->until->format('Y-m')) {
+            return sprintf('Du %s au %s %s', $short($c->from), $short($c->until), $month($c->until));
+        }
+
+        return sprintf('Du %s %s au %s %s', $short($c->from), $month($c->from), $short($c->until), $month($c->until));
+    }
+
+    /** Premier jour réellement ouvert après `$lastClosedDay` : « dimanche 27 décembre » (+ « à 18:00 »). */
+    private function reopening(\DateTimeImmutable $lastClosedDay, bool $withTime = false): ?string
+    {
+        $schedule = $this->schedules->schedule();
+        $day = $this->calendar->closures()->nextOpeningDay($schedule, $lastClosedDay);
+        if ($day === null) {
+            return null;
+        }
+        $label = self::longDate($day);
+        if ($withTime) {
+            /** @var TimeRange $first */
+            $first = $schedule->rangesFor(Weekday::fromDate($day))[0];
+            $label .= sprintf(' à %02d:%02d', intdiv($first->openMinute(), 60), $first->openMinute() % 60);
+        }
+
+        return $label;
+    }
+
+    /** « mardi 1er décembre » */
+    private static function longDate(\DateTimeImmutable $d): string
+    {
+        return mb_strtolower(Weekday::fromDate($d)->label()) . ' ' . self::dayNumber($d) . ' ' . Month::fromDate($d)->label();
+    }
+
+    private static function dayNumber(\DateTimeImmutable $d): string
+    {
+        return $d->format('j') === '1' ? '1er' : $d->format('j');
+    }
+}

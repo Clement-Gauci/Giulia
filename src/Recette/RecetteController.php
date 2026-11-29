@@ -34,6 +34,8 @@ final class RecetteController extends AbstractController
             'connexion' => ['access/login.html.twig', $this->login($etat)],
             'accueil' => ['access/home.html.twig', $this->home($etat)],
             'systeme' => ['access/system.html.twig', $this->system($etat)],
+            'fermetures' => ['admin/closures.html.twig', $this->closures($etat)],
+            'annonce' => ['admin/announcement.html.twig', $this->announcement($etat)],
             default => throw $this->createNotFoundException("Écran inconnu : $ecran"),
         };
 
@@ -155,5 +157,74 @@ final class RecetteController extends AbstractController
         }
 
         return ['today' => $today, 'special' => $special];
+    }
+
+    /** CNT-04 : vide, liste, en-cours, ajout, erreur-dates, suppression, ajoutee. */
+    private function closures(string $etat): array
+    {
+        $row = static fn (int $id, string $day, string $month, string $title, string $desc, bool $past = false, bool $ongoing = false) => [
+            'id' => $id, 'day' => $day, 'month' => $month, 'title' => $title, 'desc' => $desc, 'period' => '', 'past' => $past, 'ongoing' => $ongoing,
+        ];
+        $upcoming = [
+            $row(1, '24', 'déc.', 'Du jeu. 24 au sam. 26 décembre', '3 jours · réouverture le dimanche 27 décembre · Congés de Noël'),
+            $row(2, '1er', 'janv.', 'Ven. 1er janvier 2027', '1 jour · réouverture le samedi 2 janvier · Jour de l’an'),
+        ];
+        $past = [$row(3, '11', 'nov.', 'Mer. 11 novembre', '1 jour · Armistice', past: true)];
+        $lists = ['upcoming' => $upcoming, 'past' => $past, 'ongoing' => null];
+        $form = ['id' => null, 'from' => '2026-12-24', 'until' => '2026-12-26', 'reason' => 'Congés de Noël'];
+        $preview = 'En congés · réouverture le dimanche 27 décembre';
+
+        return match ($etat) {
+            'vide' => ['upcoming' => [], 'past' => [], 'ongoing' => null],
+            'liste' => $lists,
+            'en-cours' => [
+                'upcoming' => [$row(4, '27', 'nov.', 'Du ven. 27 au lun. 30 novembre', 'En cours · réouverture le mardi 1er décembre · Travaux', ongoing: true), ...$upcoming],
+                'past' => $past,
+                'ongoing' => ['until' => 'lundi 30 novembre', 'reopening' => 'mardi 1er décembre à 11:30'],
+            ],
+            'ajout' => $lists + ['form' => $form, 'preview' => $preview],
+            'erreur-dates' => $lists + [
+                'form' => ['id' => null, 'from' => '2026-12-25', 'until' => '2026-12-28', 'reason' => ''],
+                'preview' => 'En congés · réouverture le mardi 29 décembre',
+                'error' => 'Cette fermeture chevauche celle du 24 au 26 décembre.', 'invalid' => 'until',
+            ],
+            'suppression' => $lists + ['delete' => ['id' => 1, 'period' => 'du 24 au 26 décembre']],
+            'ajoutee' => $this->toast($lists, 'Fermeture ajoutée : du 24 au 26 décembre.'),
+            default => throw $this->createNotFoundException("État inconnu : $etat"),
+        };
+    }
+
+    /** CNT-05 : active, programmee, vide, modifiee, enregistree. */
+    private function announcement(string $etat): array
+    {
+        $form = ['active' => true, 'title' => 'Nouveau : la pizza du moment', 'text' => 'Ce mois-ci, la Tartufata : crème de truffe, champignons, fior di latte.', 'from' => '', 'until' => '', 'scheduled' => false];
+        $online = ['badge' => 'En ligne', 'tone' => 'success', 'help' => 'Activée : elle est affichée sur le site.', 'preview' => 'En haut de toutes les pages du site'];
+        $base = ['form' => $form, 'error' => null, 'state' => $online];
+
+        return match ($etat) {
+            'active' => $base,
+            'programmee' => ['form' => ['title' => 'Fêtes de fin d’année', 'text' => 'Ouvert le 24 décembre midi, fermé du 25 au 26.', 'from' => '2026-12-01', 'until' => '2026-12-31', 'scheduled' => true] + $form, 'error' => null, 'state' => [
+                'badge' => 'Programmée · 1er – 31 déc.', 'tone' => 'brand',
+                'help' => 'Activée : elle s’affichera du mardi 1er au jeudi 31 décembre.', 'preview' => 'En haut du site, du mardi 1er au jeudi 31 décembre',
+            ]],
+            'vide' => ['form' => ['active' => false, 'title' => '', 'text' => ''] + $form, 'error' => null, 'state' => [
+                'badge' => 'Inactive', 'tone' => '', 'help' => 'Désactivée : rien ne s’affiche en haut du site.', 'preview' => 'Aucune annonce : le haut du site reste vide.',
+            ]],
+            'modifiee' => ['dirty' => true] + $base,
+            'enregistree' => $this->toast($base, 'Annonce enregistrée.'),
+            default => throw $this->createNotFoundException("État inconnu : $etat"),
+        };
+    }
+
+    /**
+     * @param array<string, mixed> $context
+     *
+     * @return array<string, mixed>
+     */
+    private function toast(array $context, string $message): array
+    {
+        $this->addFlash('toast', $message);
+
+        return $context;
     }
 }

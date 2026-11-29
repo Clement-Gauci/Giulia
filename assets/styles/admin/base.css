@@ -22,3 +22,25 @@ html, body { margin: 0; }
   .ui-app.is-menu-open .ui-sidebar-body { min-height: 0; }
   .ui-app.is-menu-open .ui-sidebar-foot { margin-top: auto; }
 }
+/* Écrans Contenus (CNT-*) : largeur de lecture et styles en ligne des planches. */
+.ui-content-narrow { max-width: 760px; display: flex; flex-direction: column; gap: inherit; }
+.ui-daterow-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ui-list-none { margin: 0; padding: 12px 16px; }
+/* Fenêtres, voile et toasts : la planche les pose dans un cadre fixe ; ici,
+   la page défile, ils restent donc fixés à l'écran. */
+.ui-app .ui-overlay--dialog, .ui-app .ui-dialog, .ui-app .ui-toast { position: fixed; }
+@media (min-width: 640px) {
+  .ui-app .ui-toast { left: auto; right: 24px; bottom: 24px; max-width: 420px; }
+}
+/* CNT-05 : interrupteurs sur de vraies cases à cocher (envoyées sans
+   JavaScript) ; même dessin que le .ui-switch du design system. */
+input.ui-switch { appearance: none; -webkit-appearance: none; margin: 0; }
+input.ui-switch:checked { background: var(--ui-primary); }
+input.ui-switch:checked::after { transform: translateX(16px); }
+input.ui-switch:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-switch-row { cursor: pointer; }
+.ui-counter--end { align-self: flex-end; }
+/* Barre d'enregistrement fixée à l'écran ; place réservée sous le formulaire. */
+.ui-app .ui-savebar { position: fixed; }
+.ui-app .ui-savebar[hidden] { display: none; }
+[data-savebar] { padding-bottom: 72px; }

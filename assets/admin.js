@@ -88,3 +88,103 @@ if (app) {
         if (event.key === 'Escape' && app.classList.contains('is-menu-open')) setOpen(false);
     });
 }
+
+// Fenêtres (ajout, modification, confirmation) : Échap revient à la liste,
+// comme « Annuler » ; le focus reste dans la fenêtre.
+const dialog = document.querySelector('[data-dialog]');
+if (dialog) {
+    const close = dialog.querySelector('[data-dialog-close]');
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && close) window.location.assign(close.href);
+        if (event.key !== 'Tab') return;
+        const focusables = [...dialog.querySelectorAll('a[href], button, input, select, textarea')].filter((el) => !el.disabled);
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+}
+
+// Fermetures : aperçu « En congés · réouverture le … » recalculé par le serveur
+// (horaires et autres fermetures) à chaque changement de la date de fin.
+const closureForm = document.querySelector('[data-closure-form]');
+if (closureForm) {
+    const preview = closureForm.querySelector('[data-preview]');
+    const until = closureForm.querySelector('input[name=until]');
+    const from = closureForm.querySelector('input[name=from]');
+    const refresh = async () => {
+        if (!until.value) return;
+        try {
+            const response = await fetch(`${closureForm.dataset.previewUrl}?au=${encodeURIComponent(until.value)}`, { headers: { Accept: 'application/json' } });
+            const { label } = await response.json();
+            preview.innerHTML = label.replace('En congés', '<b>En congés</b>');
+        } catch { /* l'aperçu n'est qu'une aide */ }
+    };
+    until.addEventListener('change', refresh);
+    // Une fermeture d'un jour : « au » suit « du » tant qu'il est vide ou avant.
+    from.addEventListener('change', () => {
+        if (!until.value || until.value < from.value) { until.value = from.value; refresh(); }
+    });
+}
+
+// Barre « Modifications non enregistrées » : visible sans JavaScript ; ici,
+// cachée jusqu'au premier changement, avec confirmation avant de quitter.
+for (const form of document.querySelectorAll('[data-savebar]')) {
+    const bar = form.querySelector('[data-savebar-bar]');
+    const initial = new URLSearchParams(new FormData(form)).toString();
+    let dirty = false;
+    let submitting = false;
+    const update = () => {
+        dirty = form.hasAttribute('data-dirty') || form.querySelector('[data-error]') !== null || new URLSearchParams(new FormData(form)).toString() !== initial;
+        bar.hidden = !dirty;
+    };
+    update();
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('submit', () => { submitting = true; });
+    window.addEventListener('beforeunload', (event) => {
+        if (dirty && !submitting) event.preventDefault();
+    });
+    bar.querySelector('a')?.addEventListener('click', () => { submitting = true; });
+}
+
+// Annonce : compteurs, aperçu du bandeau, dates de programmation.
+const announcement = document.querySelector('[data-announcement-form]');
+if (announcement) {
+    const title = announcement.querySelector('#titre');
+    const text = announcement.querySelector('#texte');
+    const active = announcement.querySelector('#active');
+    const scheduled = announcement.querySelector('#scheduled');
+    const dates = announcement.querySelector('[data-dates]');
+    const preview = announcement.querySelector('[data-preview]');
+    const label = announcement.querySelector('[data-preview-label]');
+    const labelOn = active.checked && title.value ? label.textContent : 'En haut de toutes les pages du site';
+    const counters = [...announcement.querySelectorAll('[data-counter-for]')];
+    const refresh = () => {
+        for (const counter of counters) {
+            const field = announcement.querySelector(`#${counter.dataset.counterFor}`);
+            const max = field.maxLength;
+            counter.textContent = `${field.value.length}/${max}`;
+            counter.classList.toggle('is-over', field.value.length >= max);
+        }
+        const shown = active.checked && title.value.trim() !== '';
+        preview.classList.toggle('is-muted', !shown);
+        label.textContent = shown ? labelOn : 'Aucune annonce';
+        preview.replaceChildren();
+        if (shown) {
+            const b = document.createElement('b');
+            b.textContent = title.value;
+            preview.append(b, text.value ? ` · ${text.value}` : '');
+        } else {
+            preview.textContent = preview.dataset.empty;
+        }
+        dates.hidden = !scheduled.checked;
+    };
+    announcement.addEventListener('input', refresh);
+    announcement.addEventListener('change', refresh);
+}
+
+// Toasts : ils disparaissent seuls.
+for (const toast of document.querySelectorAll('[data-toast]')) {
+    setTimeout(() => toast.remove(), 6000);
+}
