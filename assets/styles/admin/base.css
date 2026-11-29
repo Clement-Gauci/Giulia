@@ -64,3 +64,24 @@ input.ui-switch:focus-visible { outline: 2px solid var(--ui-ring); outline-offse
 [data-page="special"] .ui-site-preview { grid-template-columns: 128px minmax(0, 1fr); }
 [data-page="special"] .ui-site-preview img { width: 128px; height: 96px; }
 .ui-item.is-dragging { opacity: .6; }
+/* CNT-01 Pizzas : tiroir et voile fixés à l'écran, ligne cliquable. */
+.ui-app .ui-overlay, .ui-app .ui-sheet { position: fixed; }
+.ui-lists { display: flex; flex-direction: column; gap: 24px; }
+a.ui-row-main { color: inherit; text-decoration: none; }
+a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 4px; border-radius: var(--ui-radius-sm); }
+.ui-row-switch { margin: 0; display: flex; }
+.ui-row.is-grabbed { position: relative; z-index: 2; background: var(--ui-background); box-shadow: var(--ui-shadow-lg); border-radius: var(--ui-radius-md); }
+.ui-row-main, .ui-handle { touch-action: none; }
+.ui-thumb--fill { width: 100%; height: 100%; }
+.ui-btn--danger-text { color: var(--ui-destructive); }
+.ui-crop-after { align-self: flex-start; }
+.ui-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Recadrage : l'image suit le déplacement et le zoom (admin.js). */
+.ui-crop { touch-action: none; cursor: grab; user-select: none; }
+.ui-crop:active { cursor: grabbing; }
+.ui-crop:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-crop img[data-crop-img] { inset: auto; left: 0; top: 0; width: auto; height: auto; max-width: none; object-fit: fill; transform-origin: 0 0; }
+.ui-app .ui-crop-layer .ui-overlay--dialog, .ui-app .ui-crop-layer .ui-dialog { z-index: 50; }
+.ui-app .ui-crop-layer .ui-overlay--dialog { z-index: 49; }
+.ui-crop-layer[hidden] { display: none; }
+.ui-sheet h2[tabindex="-1"]:focus, .ui-dialog h2[tabindex="-1"]:focus { outline: none; }

@@ -16,23 +16,11 @@
 {% set check = '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>' %}
 {% set upload = '<path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path>' %}
 {% set bin = '<path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path>' %}
-{% set grip = '<circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle>' %}
-{% set cross = '<path d="M18 6 6 18M6 6l12 12"></path>' %}
-{% set plus = '<path d="M12 5v14M5 12h14"></path>' %}
 {% set image = '<rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path>' %}
 {% set err = include('admin/ui/_icon.html.twig', {name: 'alert'}) %}
 {% macro error(errors, field) %}{% if errors[field] is defined %}<span class="ui-error" id="{{ field }}-err">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{{ errors[field] }}</span>{% endif %}{% endmacro %}
 {% from _self import error %}
 
-{% macro item(value, n, grip, cross) %}
-    {% from 'admin/_app.html.twig' import svg %}
-    <li class="ui-item" data-item>
-        <button class="ui-handle" type="button" aria-label="Déplacer {{ value ?: 'l’ingrédient ' ~ n }} (flèches haut et bas)" data-item-move>{{ svg(grip) }}</button>
-        <input class="ui-input" type="text" name="ingredients[]" value="{{ value }}" maxlength="{{ constant('App\\Menu\\Domain\\SpecialSettings::INGREDIENT_MAX_LENGTH') }}" aria-label="Ingrédient {{ n }}">
-        <button class="ui-icon-btn" type="button" aria-label="Retirer {{ value ?: 'l’ingrédient ' ~ n }}" data-item-remove>{{ svg(cross) }}</button>
-    </li>
-{% endmacro %}
-{% from _self import item %}
 
 <div class="ui-content-narrow" data-page="special">
 <div class="ui-page-head" data-hue="p">
@@ -58,7 +46,7 @@
     <section class="ui-form-card" aria-labelledby="h-photo">
         <h2 id="h-photo">Photo</h2>
         <p>Facultative, mais conseillée : c’est l’image du bloc « pizza du moment » de l’accueil du site. Sans photo, il affiche le nom et la présentation seuls.</p>
-        <input class="ui-file-input" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" data-photo-input aria-describedby="photo-help">
+        <input class="ui-file-input" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" data-photo-input data-photo-ratio="1.3333" aria-describedby="photo-help">
         {% if processing ?? false %}
             <div class="ui-photo" data-photo-processing><div class="ui-photo-img ui-photo-img--43 is-processing"><span class="ui-thumb">{{ svg(image) }}</span></div><div class="ui-photo-side ui-photo-side--grow"><span class="ui-photo-status">{{ include('admin/ui/_icon.html.twig', {name: 'spinner', class: 'ui-spinner'}) }}Optimisation de la photo…</span><div class="ui-progress" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" aria-label="Optimisation"><span style="width: 35%;"></span></div><span class="ui-help">IMG_5012.JPG · 5,2 Mo</span></div></div>
         {% elseif photo %}
@@ -70,6 +58,7 @@
                         <span class="ui-help" id="photo-help" data-photo-help>Format 4:3, 1000 × 750 px, optimisée automatiquement.</span>
                         <div class="ui-photo-actions">
                             <label class="ui-btn ui-btn--outline ui-btn--sm" for="photo">{{ svg(upload) }}Remplacer</label>
+                            <button class="ui-btn ui-btn--outline ui-btn--sm" type="button" data-crop-open hidden>{{ svg('<path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path>') }}Recadrer</button>
                             <label class="ui-btn ui-btn--ghost ui-btn--sm ui-btn-check"><input type="checkbox" name="remove_photo" value="1" data-photo-remove>{{ svg(bin) }}Supprimer</label>
                         </div>
                     </div>
@@ -89,6 +78,7 @@
             </div>
         {% else %}
             <label class="ui-dropzone" for="photo" data-dropzone>{{ svg(upload) }}<b data-dropzone-title>Ajouter une photo</b><span id="photo-help">Glissez une photo ou choisissez-la dans la galerie. JPEG, PNG ou WebP, de toute taille : elle sera recadrée en 4:3 et optimisée.</span></label>
+            <button class="ui-btn ui-btn--outline ui-btn--sm ui-crop-after" type="button" data-crop-open hidden>{{ svg('<path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path>') }}Recadrer</button>
         {% endif %}
     </section>
 
@@ -119,11 +109,7 @@
         </div>
         <div class="ui-field" role="group" aria-labelledby="ingredients-label">
             <span class="ui-label" id="ingredients-label">Ingrédients</span>
-            <ul class="ui-itemlist" aria-label="Ingrédients, dans l’ordre d’affichage" data-itemlist data-max="{{ constant(S ~ 'MAX_INGREDIENTS') }}"{% if errors.ingredients is defined %} aria-describedby="ingredients-err"{% endif %}>
-                {% for value in form.ingredients %}{{ item(value, loop.index, grip, cross) }}{% else %}{{ item('', 1, grip, cross) }}{% endfor %}
-            </ul>
-            <template data-item-template>{{ item('', 0, grip, cross) }}</template>
-            <button class="ui-btn ui-btn--ghost ui-btn--sm ui-item-add" type="button" data-item-add>{{ svg(plus) }}Ajouter un ingrédient</button>
+            {{ include('admin/ui/_itemlist.html.twig', {name: 'ingredients', values: form.ingredients, max: constant(S ~ 'MAX_INGREDIENTS'), maxlength: constant(S ~ 'INGREDIENT_MAX_LENGTH'), label: 'Ingrédient', add: 'Ajouter un ingrédient', describedby: errors.ingredients is defined ? 'ingredients-err' : ''}) }}
             {{ error(errors, 'ingredients') }}
         </div>
         <div class="ui-tag-checks">
@@ -142,6 +128,8 @@
     </div>
 </form>
 </div>
+
+{{ include('admin/ui/_crop.html.twig', {open: false, src: ''}) }}
 
 {% for message in app.flashes('toast') %}
     <div class="ui-toast" role="status" data-toast>{{ svg(check) }}<span>{{ message }}</span><a class="ui-btn ui-btn--link ui-btn--sm" href="{{ path('home') }}">Voir sur le site</a></div>

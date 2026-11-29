@@ -1,0 +1,220 @@
+{#
+    CNT-01 Pizzas (.claude/design-system/dashboard/contenus/CNT-01-pizzas-v1.*).
+    Variables : sections (lignes), counts, total, missingAllergens, signature,
+    signatureId, query, filter ; form (tiroir), errors ; delete (confirmation) ;
+    sections_choice, tags, allergens ; recette : processing, crop, dirty.
+#}
+{% extends 'admin/_app.html.twig' %}
+
+{% block title 'Pizzas' %}
+
+{% set current = 'pizzas' %}
+
+{% block content %}
+{% from 'admin/_app.html.twig' import svg %}
+{% set P = 'App\\Menu\\Domain\\PizzaDetails::' %}
+{% set check = '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>' %}
+{% set plus = '<path d="M12 5v14M5 12h14"></path>' %}
+{% set grip = '<circle cx="9" cy="6" r="1"></circle><circle cx="15" cy="6" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="18" r="1"></circle><circle cx="15" cy="18" r="1"></circle>' %}
+{% set image = '<rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-5-5L5 21"></path>' %}
+{% set search = '<circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>' %}
+{% set upload = '<path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path>' %}
+{% set cropIcon = '<path d="M6 2v14a2 2 0 0 0 2 2h14"></path><path d="M18 22V8a2 2 0 0 0-2-2H2"></path>' %}
+{% set bin = '<path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path>' %}
+{% set close = '<path d="M18 6 6 18M6 6l12 12"></path>' %}
+{% macro error(errors, field) %}{% if errors[field] is defined %}<span class="ui-error" id="{{ field }}-err">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{{ errors[field] }}</span>{% endif %}{% endmacro %}
+{% from _self import error %}
+{% set back = path('admin_pizzas', {q: query ?: null, filtre: filter != 'toutes' ? filter : null}) %}
+
+<div class="ui-page-head" data-hue="t">
+    <div>
+        <h1><span class="ui-page-icon" aria-hidden="true">{{ svg(icons.pizzas) }}</span>Pizzas</h1>
+        <p>{{ total }} {{ total > 1 ? 'pizzas' : 'pizza' }} en {{ sections|length }} catégories. Glissez une pizza pour changer son ordre sur la carte.</p>
+    </div>
+    <a class="ui-btn ui-btn--primary" href="{{ path('admin_pizza_new') }}">{{ svg(plus) }}Ajouter une pizza</a>
+</div>
+
+{% if missingAllergens %}
+    <div class="ui-alert ui-alert--warning" role="status">{{ include('admin/ui/_icon.html.twig', {name: 'alert-triangle'}) }}<div class="ui-alert-title">Allergènes à renseigner pour {{ missingAllergens == total ? (total > 1 ? 'les ' ~ total ~ ' pizzas' : 'la pizza') : missingAllergens ~ (missingAllergens > 1 ? ' pizzas' : ' pizza') }}.</div><div class="ui-alert-desc">Ils sont obligatoires sur la carte (règlement INCO). Ouvrez chaque pizza pour les cocher.</div></div>
+{% endif %}
+
+<form class="ui-toolbar" method="get" action="{{ path('admin_pizzas') }}" role="search" data-pizza-filter>
+    <label class="ui-search">{{ svg(search) }}<input class="ui-input" type="search" name="q" value="{{ query }}" aria-label="Rechercher une pizza" placeholder="Rechercher une pizza ou un ingrédient" data-filter-query></label>
+    <div class="ui-segmented" role="group" aria-label="Filtrer">
+        {% for key, label in {'toutes': 'Toutes', 'en-ligne': 'En ligne', 'masquees': 'Masquées'} %}
+            <button type="submit" name="filtre" value="{{ key }}" aria-pressed="{{ filter == key ? 'true' : 'false' }}" data-filter="{{ key }}">{{ label }}<span class="ui-count" data-count="{{ key }}">{{ counts[key] }}</span></button>
+        {% endfor %}
+    </div>
+</form>
+
+{% set visible = sections|reduce((n, s) => n + s.rows|filter(r => not r.hidden)|length, 0) %}
+<div class="ui-lists" data-pizza-lists data-reorder-url="{{ path('admin_pizza_reorder') }}" data-token="{{ csrf_token('submit') }}">
+    {% for section in sections %}
+        <section class="ui-list" aria-labelledby="h-section-{{ section.id }}" data-section="{{ section.id }}"{% if section.rows|filter(r => not r.hidden) is empty %} hidden{% endif %}>
+            <div class="ui-list-head"><h2 id="h-section-{{ section.id }}">{{ section.label }}</h2><span>{{ section.kicker }} · {{ section.rows|length }} {{ section.rows|length > 1 ? 'pizzas' : 'pizza' }}</span></div>
+            <div class="ui-list-body" data-rows>
+                {% for row in section.rows %}
+                    <div class="ui-row{% if not row.active %} is-off{% endif %}{% if (form.id ?? null) == row.id %} is-selected{% endif %}{% if (grabbed ?? null) == row.id %} is-grabbed{% endif %}" id="pizza-{{ row.id }}" data-row="{{ row.id }}" data-name="{{ row.name }}" data-search="{{ row.search }}" data-active="{{ row.active ? '1' : '0' }}"{% if row.hidden %} hidden{% endif %}>
+                        <button class="ui-handle" type="button" aria-label="Déplacer {{ row.name }}" aria-roledescription="poignée de tri" aria-describedby="reorder-help" data-row-move>{{ svg(grip) }}</button>
+                        {% if row.photo %}<img class="ui-thumb" src="{{ photo_url('pizzas', row.photo, 'sm') }}" alt="" loading="lazy">{% else %}<span class="ui-thumb">{{ svg(image) }}</span>{% endif %}
+                        <a class="ui-row-main" href="{{ path('admin_pizza_edit', {id: row.id}) }}">
+                            <span class="ui-row-title">{{ row.name }}{% for b in row.badges %}<span class="{{ b.class }}">{{ b.label }}</span>{% endfor %}</span>
+                            <span class="ui-row-desc">{{ row.desc }}</span>
+                            <span class="ui-row-meta">{{ row.price }}</span>
+                        </a>
+                        <span class="ui-row-price">{{ row.price }}</span>
+                        <form method="post" action="{{ path('admin_pizza_toggle', {id: row.id}) }}" class="ui-row-switch" data-toggle-form>
+                            <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+                            <input type="hidden" name="active" value="{{ row.active ? '0' : '1' }}">
+                            <button class="ui-switch" type="submit" role="switch" aria-checked="{{ row.active ? 'true' : 'false' }}" aria-label="{{ row.name }} en ligne sur le site"></button>
+                        </form>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    {% endfor %}
+    <section class="ui-list" data-filter-empty{% if visible > 0 or total == 0 %} hidden{% endif %}>
+        <div class="ui-empty">
+            <span class="ui-empty-icon">{{ svg(search) }}</span>
+            <h3 data-filter-empty-title>{{ query ? 'Aucune pizza ne correspond à « ' ~ query ~ ' »' : 'Aucune pizza dans ce filtre' }}</h3>
+            <p>Essayez un autre nom ou un ingrédient, par exemple « mozzarella ».</p>
+            <a class="ui-btn ui-btn--outline" href="{{ path('admin_pizzas') }}" data-filter-clear>Effacer la recherche</a>
+        </div>
+    </section>
+    {% if total == 0 %}
+        <section class="ui-list"><div class="ui-empty"><span class="ui-empty-icon">{{ svg(icons.pizzas) }}</span><h3>Aucune pizza sur la carte</h3><p>Ajoutez votre première pizza : elle apparaîtra aussitôt sur le site.</p><a class="ui-btn ui-btn--outline" href="{{ path('admin_pizza_new') }}">{{ svg(plus) }}Ajouter une pizza</a></div></section>
+    {% endif %}
+</div>
+<p class="ui-sr-only" id="reorder-help">Espace pour saisir, flèches pour déplacer, Espace pour poser, Échap pour annuler.</p>
+<div class="ui-sr-only" aria-live="assertive" data-reorder-live></div>
+
+{% if form is defined %}
+    {% set isNew = form.id is null %}
+    <a class="ui-overlay" href="{{ back }}" aria-label="Fermer" tabindex="-1" data-sheet-close></a>
+    <section class="ui-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-dialog data-sheet>
+        <div class="ui-sheet-head">
+            <div><h2 id="sheet-title">{{ isNew ? 'Nouvelle pizza' : form.name }}</h2><p>{{ form.sectionLabel }}{% if form.updated %} · {{ form.updated }}{% endif %}</p></div>
+            <a class="ui-icon-btn" href="{{ back }}" aria-label="Fermer" data-dialog-close>{{ svg(close) }}</a>
+        </div>
+        <form class="ui-sheet-body" id="pizza-form" method="post" action="{{ path('admin_pizza_save') }}" enctype="multipart/form-data" data-pizza-form data-savebar-light{% if dirty ?? false %} data-dirty{% endif %} novalidate>
+            {% if errors is not empty %}
+                <div class="ui-alert ui-alert--destructive" role="alert" data-error="pizza">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<div class="ui-alert-title">{% if errors.form is defined %}{{ errors.form }}{% else %}{{ errors|length }} {{ errors|length > 1 ? 'champs à corriger' : 'champ à corriger' }}.{% endif %}</div><div class="ui-alert-desc">La pizza n’est pas enregistrée.</div></div>
+            {% endif %}
+
+            <fieldset class="ui-fieldset"><legend>Photo</legend>
+                <input class="ui-file-input" id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" data-photo-input data-photo-ratio="1" aria-describedby="photo-help">
+                {% if processing ?? false %}
+                    <div class="ui-photo"><div class="ui-photo-img is-processing">{% if form.photo %}<img src="{{ photo_url('pizzas', form.photo) }}" alt="">{% else %}<span class="ui-thumb ui-thumb--fill">{{ svg(image) }}</span>{% endif %}</div><div class="ui-photo-side ui-photo-side--grow"><span class="ui-photo-status">{{ include('admin/ui/_icon.html.twig', {name: 'spinner', class: 'ui-spinner'}) }}Optimisation de la photo…</span><div class="ui-progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Optimisation"><span style="width: 60%;"></span></div><span class="ui-help">IMG_4127.JPG · 4,8 Mo → environ 90 Ko</span></div></div>
+                {% elseif form.photo %}
+                    <div class="ui-photo" data-photo-current>
+                        <div class="ui-photo-img"><img src="{{ photo_url('pizzas', form.photo) }}" alt="{{ form.name }}" data-photo-img></div>
+                        <div class="ui-photo-side">
+                            <span class="ui-help" id="photo-help" data-photo-help>Carrée, 760 × 760 px, optimisée automatiquement.</span>
+                            <div class="ui-photo-actions">
+                                <label class="ui-btn ui-btn--outline ui-btn--sm" for="photo">{{ svg(upload) }}Remplacer</label>
+                                <button class="ui-btn ui-btn--outline ui-btn--sm" type="button" data-crop-open hidden>{{ svg(cropIcon) }}Recadrer</button>
+                                <label class="ui-btn ui-btn--ghost ui-btn--sm ui-btn-check"><input type="checkbox" name="remove_photo" value="1" data-photo-remove>{{ svg(bin) }}Supprimer</label>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <label class="ui-dropzone" for="photo" data-dropzone>{{ svg(upload) }}<b data-dropzone-title>Ajouter une photo</b><span id="photo-help">Glissez une photo ou choisissez-la dans la galerie. JPEG, PNG ou WebP, de toute taille : elle sera recadrée en carré et optimisée.</span></label>
+                    <button class="ui-btn ui-btn--outline ui-btn--sm ui-crop-after" type="button" data-crop-open hidden>{{ svg(cropIcon) }}Recadrer</button>
+                {% endif %}
+            </fieldset>
+
+            <fieldset class="ui-fieldset"><legend>Informations</legend>
+                <div class="ui-field">
+                    <label class="ui-label" for="nom">Nom</label>
+                    <input class="ui-input" id="nom" name="name" type="text" value="{{ form.name }}" maxlength="{{ constant(P ~ 'NAME_MAX_LENGTH') }}" required{% if errors.name is defined %} aria-invalid="true" aria-describedby="name-err"{% endif %}{% if isNew and errors is empty %} autofocus{% endif %}>
+                    {{ error(errors, 'name') }}
+                </div>
+                <div class="ui-grid-2">
+                    <div class="ui-field">
+                        <label class="ui-label" for="cat">Catégorie</label>
+                        <select class="ui-select" id="cat" name="section"{% if errors.section is defined %} aria-invalid="true" aria-describedby="section-err"{% endif %}>
+                            {% for s in sections_choice %}<option value="{{ s.id }}"{% if s.id == form.section %} selected{% endif %}>{{ s.label }}</option>{% endfor %}
+                        </select>
+                        {{ error(errors, 'section') }}
+                    </div>
+                    <div class="ui-field">
+                        <label class="ui-label" for="prix">Prix</label>
+                        <span class="ui-affix"><input class="ui-input" id="prix" name="price" type="text" inputmode="decimal" value="{{ form.price }}" required{% if errors.price is defined %} aria-invalid="true" aria-describedby="price-err"{% endif %}><span class="ui-affix-text">€</span></span>
+                        {{ error(errors, 'price') }}
+                    </div>
+                </div>
+                <div class="ui-field">
+                    <span class="ui-label-row"><label class="ui-label" for="diam">Diamètre</label><span class="ui-help">Facultatif</span></span>
+                    <span class="ui-affix"><input class="ui-input" id="diam" name="diameter" type="text" inputmode="numeric" placeholder="33" value="{{ form.diameter }}" aria-describedby="{% if errors.diameter is defined %}diameter-err {% endif %}diam-help"{% if errors.diameter is defined %} aria-invalid="true"{% endif %}><span class="ui-affix-text">cm</span></span>
+                    <span class="ui-help" id="diam-help">Laissé vide, la pizza fait 33 cm.</span>
+                    {{ error(errors, 'diameter') }}
+                </div>
+            </fieldset>
+
+            <fieldset class="ui-fieldset"><legend>Ingrédients</legend>
+                {{ include('admin/ui/_itemlist.html.twig', {name: 'ingredients', values: form.ingredients, max: constant(P ~ 'MAX_INGREDIENTS'), maxlength: constant(P ~ 'INGREDIENT_MAX_LENGTH'), label: 'Ingrédient', add: 'Ajouter un ingrédient', describedby: errors.ingredients is defined ? 'ingredients-err' : ''}) }}
+                {{ error(errors, 'ingredients') }}
+                <div class="ui-tag-checks">
+                    {% for tag in tags %}
+                        <label class="ui-check"><input type="checkbox" name="tags[]" value="{{ tag.value }}"{% if tag.value in form.tags %} checked{% endif %}><span class="ui-check-title ui-check-title--regular">{{ tag.label }}</span></label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+
+            <fieldset class="ui-fieldset"><legend>Allergènes</legend>
+                {% if form.allergens is empty %}
+                    <div class="ui-alert ui-alert--warning" role="status">{{ include('admin/ui/_icon.html.twig', {name: 'alert-triangle'}) }}<div class="ui-alert-title">Allergènes à renseigner.</div><div class="ui-alert-desc">Cochez les allergènes présents : ils s’affichent sur la fiche de la pizza (règlement INCO).</div></div>
+                {% endif %}
+                <div class="ui-checks">
+                    {% for value, label in allergens %}
+                        <label class="ui-check"><input type="checkbox" name="allergens[]" value="{{ value }}"{% if value in form.allergens %} checked{% endif %}><span class="ui-check-title ui-check-title--regular">{{ label }}</span></label>
+                    {% endfor %}
+                </div>
+            </fieldset>
+
+            <fieldset class="ui-fieldset"><legend>Affichage</legend>
+                <label class="ui-switch-row" for="en-ligne">
+                    <span class="ui-switch-text"><span class="ui-check-title">En ligne sur le site</span><span class="ui-help">Désactivée, la pizza est masquée de la carte mais reste ici.</span></span>
+                    <input class="ui-switch" id="en-ligne" name="active" type="checkbox" role="switch" value="1"{% if form.active %} checked{% endif %} aria-label="En ligne sur le site">
+                </label>
+                <label class="ui-switch-row" for="signature">
+                    <span class="ui-switch-text"><span class="ui-check-title">Pizza signature</span><span class="ui-help">{% if signature and signatureId != form.id %}Une seule à la fois : l’activer ici la retire de la {{ signature }}.{% else %}Une seule à la fois : mise en avant sur l’accueil du site.{% endif %}</span></span>
+                    <input class="ui-switch" id="signature" name="signature" type="checkbox" role="switch" value="1"{% if form.signature %} checked{% endif %} aria-label="Pizza signature">
+                </label>
+            </fieldset>
+
+            <input type="hidden" name="id" value="{{ form.id }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+        </form>
+        <div class="ui-sheet-foot">
+            {% if not isNew %}<a class="ui-btn ui-btn--ghost ui-btn--danger-text" href="{{ path('admin_pizza_delete_confirm', {id: form.id}) }}">{{ svg(bin) }}Supprimer</a>{% endif %}
+            <span class="ui-spacer"></span>
+            <a class="ui-btn ui-btn--outline" href="{{ back }}" data-sheet-cancel>Annuler</a>
+            <button class="ui-btn ui-btn--primary" type="submit" form="pizza-form">{{ isNew ? 'Créer la pizza' : 'Enregistrer' }}</button>
+        </div>
+    </section>
+{% endif %}
+
+{% if delete is defined %}
+    <a class="ui-overlay ui-overlay--dialog" href="{{ path('admin_pizza_edit', {id: delete.id}) }}" aria-label="Fermer" tabindex="-1"></a>
+    <form class="ui-dialog" role="alertdialog" aria-modal="true" aria-labelledby="d-title" aria-describedby="d-desc" method="post" action="{{ path('admin_pizza_delete', {id: delete.id}) }}" data-dialog data-dialog-top>
+        <h2 id="d-title">Supprimer la {{ delete.name }} ?</h2>
+        <p id="d-desc">Elle disparaîtra de la carte du site, avec sa photo. Cette action est définitive. Pour la retirer temporairement, désactivez-la plutôt.</p>
+        <input type="hidden" name="_token" value="{{ csrf_token('submit') }}">
+        <div class="ui-dialog-actions">
+            <a class="ui-btn ui-btn--outline" href="{{ path('admin_pizza_edit', {id: delete.id}) }}" data-dialog-close autofocus>Annuler</a>
+            <button class="ui-btn ui-btn--destructive" type="submit">Supprimer la pizza</button>
+        </div>
+    </form>
+{% endif %}
+
+{{ include('admin/ui/_crop.html.twig', {open: crop ?? false, src: (crop ?? false) and form.photo ? photo_url('pizzas', form.photo) : ''}) }}
+
+{% set undo = app.flashes('undo')|first %}
+{% for message in app.flashes('toast') %}
+    <div class="ui-toast" role="status" data-toast>{{ svg(check) }}<span>{{ message }}</span>
+        {%- if undo and loop.first %}<form method="post" action="{{ path('admin_pizza_toggle', {id: undo.id}) }}"><input type="hidden" name="_token" value="{{ csrf_token('submit') }}"><input type="hidden" name="active" value="{{ undo.active ? '1' : '0' }}"><button class="ui-btn ui-btn--link ui-btn--sm" type="submit">Annuler</button></form>{% endif -%}
+    </div>
+{% endfor %}
+<template data-toast-template><div class="ui-toast" role="status" data-toast>{{ svg(check) }}<span data-toast-text></span><button class="ui-btn ui-btn--link ui-btn--sm" type="button" data-toast-undo hidden>Annuler</button></div></template>
+{% endblock %}

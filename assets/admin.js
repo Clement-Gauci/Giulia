@@ -89,15 +89,20 @@ if (app) {
     });
 }
 
-// Fenêtres (ajout, modification, confirmation) : Échap revient à la liste,
-// comme « Annuler » ; le focus reste dans la fenêtre.
-const dialog = document.querySelector('[data-dialog]');
+// Fenêtres et tiroir (ajout, modification, confirmation) : Échap revient à
+// la liste, comme « Annuler » ; le focus reste dans la fenêtre du dessus (la
+// confirmation passe avant le tiroir) et va au premier champ en erreur.
+const dialog = document.querySelector('[data-dialog-top]') ?? document.querySelector('[data-dialog]');
 if (dialog) {
     const close = dialog.querySelector('[data-dialog-close]');
+    const invalid = dialog.querySelector('[aria-invalid="true"]');
+    if (invalid) invalid.focus();
+    else if (!dialog.querySelector('[autofocus]') && !dialog.contains(document.activeElement)) dialog.querySelector('h2')?.setAttribute('tabindex', '-1'), dialog.querySelector('h2')?.focus();
     document.addEventListener('keydown', (event) => {
+        if (document.querySelector('[data-crop]:not([hidden])')) return; // le recadrage gère ses touches
         if (event.key === 'Escape' && close) window.location.assign(close.href);
         if (event.key !== 'Tab') return;
-        const focusables = [...dialog.querySelectorAll('a[href], button, input, select, textarea')].filter((el) => !el.disabled);
+        const focusables = [...dialog.querySelectorAll('a[href], button, input, select, textarea, [tabindex="0"]')].filter((el) => !el.disabled && !el.hidden && el.offsetParent !== null);
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
@@ -128,8 +133,9 @@ if (closureForm) {
 }
 
 // Barre « Modifications non enregistrées » : visible sans JavaScript ; ici,
-// cachée jusqu'au premier changement, avec confirmation avant de quitter.
-for (const form of document.querySelectorAll('[data-savebar]')) {
+// cachée jusqu'au premier changement, avec confirmation avant de quitter. Un
+// formulaire sans barre (tiroir des pizzas) garde la confirmation.
+for (const form of document.querySelectorAll('[data-savebar], [data-savebar-light]')) {
     const bar = form.querySelector('[data-savebar-bar]');
     const snapshot = () => [...new FormData(form)].map(([k, v]) => `${k}=${v instanceof File ? `${v.name}:${v.size}` : v}`).join('&');
     const initial = snapshot();
@@ -137,7 +143,7 @@ for (const form of document.querySelectorAll('[data-savebar]')) {
     let submitting = false;
     const update = () => {
         dirty = form.hasAttribute('data-dirty') || form.querySelector('[data-error]') !== null || snapshot() !== initial;
-        bar.hidden = !dirty;
+        if (bar) bar.hidden = !dirty;
     };
     update();
     form.addEventListener('input', update);
@@ -146,7 +152,7 @@ for (const form of document.querySelectorAll('[data-savebar]')) {
     window.addEventListener('beforeunload', (event) => {
         if (dirty && !submitting) event.preventDefault();
     });
-    bar.querySelector('a')?.addEventListener('click', () => { submitting = true; });
+    bar?.querySelector('a')?.addEventListener('click', () => { submitting = true; });
 }
 
 // Compteurs de caractères « 16/40 » sous les champs limités.
@@ -198,8 +204,8 @@ for (const list of document.querySelectorAll('[data-itemlist]')) {
     const renumber = () => {
         [...list.children].forEach((li, i) => {
             const input = li.querySelector('input');
-            const name = input.value.trim() || `l’ingrédient ${i + 1}`;
-            input.setAttribute('aria-label', `Ingrédient ${i + 1}`);
+            const name = input.value.trim() || `la ligne ${i + 1}`;
+            input.setAttribute('aria-label', `${list.dataset.label} ${i + 1}`);
             li.querySelector('[data-item-move]').setAttribute('aria-label', `Déplacer ${name} (flèches haut et bas)`);
             li.querySelector('[data-item-remove]').setAttribute('aria-label', `Retirer ${name}`);
         });
@@ -263,48 +269,71 @@ for (const list of document.querySelectorAll('[data-itemlist]')) {
 
 // Photo : réduite à 2000 px dans le navigateur avant l'envoi (une photo de
 // téléphone passe alors toujours sous les plafonds de l'hébergement) ; le
-// serveur la recadre et l'optimise ensuite. Glisser-déposer sur la zone.
+// serveur la recadre et l'optimise ensuite. Glisser-déposer sur la zone ;
+// « Recadrer » choisit la partie gardée (carré ou 4:3, data-photo-ratio).
 const MAX_PHOTO_SIDE = 2000;
+const UNSUPPORTED = 'Format non pris en charge. Exportez la photo en JPEG.';
+const toJpeg = (canvas, name) => new Promise((resolve) => canvas.toBlob(
+    (blob) => resolve(blob ? new File([blob], name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : null), 'image/jpeg', 0.9));
 const shrink = async (file) => {
+    let bitmap;
     try {
-        const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
-        const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(bitmap.width, bitmap.height));
-        if (scale === 1 && file.size <= 3 * 1024 * 1024) return file;
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(bitmap.width * scale);
-        canvas.height = Math.round(bitmap.height * scale);
-        canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.9));
-        return blob ? new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : file;
+        bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
     } catch {
-        return file; // format que le navigateur ne lit pas : le serveur tranchera
+        // Le navigateur ne lit pas l'image : JPEG, PNG, WebP partent tels quels
+        // (le serveur tranchera), le reste (HEIC…) n'a aucune chance.
+        return ['image/jpeg', 'image/png', 'image/webp'].includes(file.type) ? file : null;
     }
+    const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(bitmap.width, bitmap.height));
+    if (scale === 1 && file.size <= 3 * 1024 * 1024 && ['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return file;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    return (await toJpeg(canvas, file.name)) ?? file;
 };
+const sizeLabel = (bytes) => bytes >= 1048576 ? `${(bytes / 1048576).toFixed(1).replace('.', ',')} Mo` : `${Math.max(1, Math.round(bytes / 1024))} Ko`;
 for (const input of document.querySelectorAll('[data-photo-input]')) {
     const form = input.form;
+    const ratio = Number(input.dataset.photoRatio || '1');
+    const shape = ratio === 1 ? 'en carré' : 'en 4:3';
     const zone = form.querySelector('[data-dropzone]');
     const title = form.querySelector('[data-dropzone-title]');
     const help = form.querySelector('[data-photo-help]');
-    const submit = form.querySelector('[data-savebar-bar] button[type=submit]');
+    const submit = form.querySelector('[data-savebar-bar] button[type=submit]') ?? (form.id ? document.querySelector(`button[type=submit][form="${form.id}"]`) : null);
+    const cropButtons = form.querySelectorAll('[data-crop-open]');
+    const current = form.querySelector('[data-photo-img]');
     let busy = false;
+    let source = null; // fichier choisi, avant recadrage
+    const set = (file, label) => {
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        input.files = transfer.files;
+        const url = URL.createObjectURL(file);
+        for (const img of form.querySelectorAll('[data-photo-img]')) img.src = url;
+        if (title) title.textContent = label;
+        if (help) help.textContent = `${label} : elle sera ${ratio === 1 ? 'recadrée en carré' : 'recadrée en 4:3'} et optimisée à l’enregistrement.`;
+        const remove = form.querySelector('[data-photo-remove]');
+        if (remove) { remove.checked = false; remove.dispatchEvent(new Event('change', { bubbles: true })); }
+        for (const b of cropButtons) b.hidden = false;
+        form.dispatchEvent(new Event('change', { bubbles: true }));
+    };
     const use = async (file) => {
         if (!file || busy) return;
         busy = true;
         if (submit) submit.disabled = true;
         if (title) title.textContent = 'Optimisation de la photo…';
         const ready = await shrink(file);
-        const transfer = new DataTransfer();
-        transfer.items.add(ready);
-        input.files = transfer.files;
-        const url = URL.createObjectURL(ready);
-        for (const img of form.querySelectorAll('[data-photo-img]')) img.src = url;
-        if (title) title.textContent = `${file.name} · prête à l’envoi`;
-        if (help) help.textContent = `${file.name} : elle sera recadrée en 4:3 et optimisée à l’enregistrement.`;
-        const remove = form.querySelector('[data-photo-remove]');
-        if (remove) { remove.checked = false; remove.dispatchEvent(new Event('change', { bubbles: true })); }
         busy = false;
         if (submit) submit.disabled = false;
-        form.dispatchEvent(new Event('change', { bubbles: true }));
+        if (ready === null) {
+            input.value = '';
+            if (title) title.textContent = UNSUPPORTED;
+            if (help) help.textContent = UNSUPPORTED;
+            return;
+        }
+        source = ready;
+        set(ready, `${file.name} · ${sizeLabel(file.size)}`);
     };
     // Remplacer input.files par le code ne déclenche pas « change » : pas de boucle.
     input.addEventListener('change', () => use(input.files[0]));
@@ -318,7 +347,113 @@ for (const input of document.querySelectorAll('[data-photo-input]')) {
     form.querySelector('[data-photo-remove]')?.addEventListener('change', (event) => {
         form.querySelector('[data-photo-current]')?.classList.toggle('is-removed', event.target.checked);
     });
+    // Recadrer : sur la photo choisie, sinon sur la photo en place.
+    if (current) for (const b of cropButtons) b.hidden = false;
+    for (const b of cropButtons) {
+        b.addEventListener('click', async () => {
+            let file = source;
+            if (!file && current) {
+                const blob = await (await fetch(current.src)).blob();
+                file = new File([blob], 'photo.webp', { type: blob.type });
+            }
+            if (!file) return;
+            const cropped = await openCrop(file, ratio, b);
+            if (cropped) set(cropped, `Photo recadrée ${shape}`);
+        });
+    }
 }
+
+// Fenêtre de recadrage : image déplaçable (souris, doigt, flèches) et zoom
+// 100 à 300 % (curseur, + et −) sous un cadre fixe ; « Appliquer » rend la
+// partie cadrée en JPEG (2000 px au plus).
+const cropLayer = document.querySelector('[data-crop]');
+const openCrop = (file, ratio, opener) => new Promise((resolve) => {
+    if (!cropLayer) { resolve(null); return; }
+    const area = cropLayer.querySelector('[data-crop-area]');
+    const img = cropLayer.querySelector('[data-crop-img]');
+    const frame = cropLayer.querySelector('[data-crop-frame]');
+    const zoom = cropLayer.querySelector('[data-crop-zoom]');
+    const zoomLabel = cropLayer.querySelector('[data-crop-zoom-label]');
+    cropLayer.querySelector('[data-crop-desc]').textContent = ratio === 1
+        ? 'Faites glisser l’image pour la centrer dans le carré. Elle sera affichée ainsi sur la carte.'
+        : 'Faites glisser l’image pour la centrer dans le cadre. Elle sera affichée ainsi sur l’accueil du site.';
+    area.style.aspectRatio = String(ratio);
+    const url = URL.createObjectURL(file);
+    let base = 1; let z = 1; let x = 0; let y = 0; let w = 0; let h = 0;
+    const box = () => ({ area: area.getBoundingClientRect(), frame: frame.getBoundingClientRect() });
+    const clamp = () => {
+        const { area: a, frame: f } = box();
+        const s = base * z;
+        const fx = f.left - a.left; const fy = f.top - a.top;
+        x = Math.min(fx, Math.max(fx + f.width - w * s, x));
+        y = Math.min(fy, Math.max(fy + f.height - h * s, y));
+    };
+    const draw = () => { clamp(); img.style.transform = `translate(${x}px, ${y}px) scale(${base * z})`; zoomLabel.textContent = `${Math.round(z * 100)} %`; };
+    const setZoom = (value) => {
+        const { area: a, frame: f } = box();
+        const cx = f.left - a.left + f.width / 2; const cy = f.top - a.top + f.height / 2;
+        const before = base * z;
+        z = Math.min(3, Math.max(1, value));
+        const after = base * z;
+        x = cx - (cx - x) * after / before; y = cy - (cy - y) * after / before;
+        zoom.value = String(Math.round(z * 100));
+        draw();
+    };
+    const onKey = (event) => {
+        const step = event.shiftKey ? 40 : 10;
+        const moves = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+        if (moves[event.key] && document.activeElement === area) { event.preventDefault(); x += moves[event.key][0]; y += moves[event.key][1]; draw(); }
+        else if (event.key === '+' || event.key === '=') { event.preventDefault(); setZoom(z + 0.1); }
+        else if (event.key === '-') { event.preventDefault(); setZoom(z - 0.1); }
+        else if (event.key === 'Escape') { event.preventDefault(); done(null); }
+    };
+    let drag = null;
+    const down = (event) => { drag = { px: event.clientX, py: event.clientY, x, y }; area.setPointerCapture(event.pointerId); };
+    const move = (event) => { if (!drag) return; x = drag.x + event.clientX - drag.px; y = drag.y + event.clientY - drag.py; draw(); };
+    const up = () => { drag = null; };
+    const onZoom = () => setZoom(Number(zoom.value) / 100);
+    const apply = async () => {
+        const { area: a, frame: f } = box();
+        const s = base * z;
+        const sx = (f.left - a.left - x) / s; const sy = (f.top - a.top - y) / s;
+        const sw = f.width / s; const sh = f.height / s;
+        const out = Math.min(MAX_PHOTO_SIDE, Math.round(sw));
+        const canvas = document.createElement('canvas');
+        canvas.width = out; canvas.height = Math.round(out / ratio);
+        canvas.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+        done(await toJpeg(canvas, file.name || 'photo'));
+    };
+    const cancelBtn = cropLayer.querySelector('[data-crop-cancel]');
+    const applyBtn = cropLayer.querySelector('[data-crop-apply]');
+    const onCancel = () => done(null);
+    const done = (result) => {
+        cropLayer.hidden = true;
+        document.removeEventListener('keydown', onKey, true);
+        area.removeEventListener('pointerdown', down); area.removeEventListener('pointermove', move);
+        area.removeEventListener('pointerup', up); area.removeEventListener('pointercancel', up);
+        zoom.removeEventListener('input', onZoom);
+        cancelBtn.removeEventListener('click', onCancel); applyBtn.removeEventListener('click', apply);
+        URL.revokeObjectURL(url);
+        opener?.focus();
+        resolve(result);
+    };
+    img.onload = () => {
+        cropLayer.hidden = false;
+        w = img.naturalWidth; h = img.naturalHeight;
+        const { area: a, frame: f } = box();
+        base = Math.max(f.width / w, f.height / h);
+        z = 1; zoom.value = '100';
+        x = f.left - a.left + (f.width - w * base) / 2; y = f.top - a.top + (f.height - h * base) / 2;
+        draw();
+        area.focus();
+    };
+    img.src = url;
+    document.addEventListener('keydown', onKey, true);
+    area.addEventListener('pointerdown', down); area.addEventListener('pointermove', move);
+    area.addEventListener('pointerup', up); area.addEventListener('pointercancel', up);
+    zoom.addEventListener('input', onZoom);
+    cancelBtn.addEventListener('click', onCancel); applyBtn.addEventListener('click', apply);
+});
 
 // Pizza du moment : aide de l'interrupteur et aperçu du bloc de l'accueil.
 const special = document.querySelector('[data-special-form]');
@@ -343,7 +478,186 @@ if (special) {
     special.addEventListener('change', refresh);
 }
 
+// Toast créé par le script (interrupteur, tri) ; « Annuler » facultatif.
+const toast = (text, undo = null) => {
+    const template = document.querySelector('[data-toast-template]');
+    if (!template) return;
+    document.querySelectorAll('[data-toast]').forEach((t) => t.remove());
+    const el = template.content.firstElementChild.cloneNode(true);
+    el.querySelector('[data-toast-text]').textContent = text;
+    const button = el.querySelector('[data-toast-undo]');
+    if (undo) { button.hidden = false; button.addEventListener('click', () => { el.remove(); undo(); }); }
+    (document.querySelector('[data-app]') ?? document.body).append(el);
+    setTimeout(() => el.remove(), undo ? 5000 : 3000);
+};
+
+// Pizzas : recherche (nom et ingrédients, sans accents ni casse) et filtre
+// Toutes / En ligne / Masquées, en direct ; sans JavaScript, formulaire GET.
+const normalize = (text) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const pizzaLists = document.querySelector('[data-pizza-lists]');
+const pizzaFilter = document.querySelector('[data-pizza-filter]');
+if (pizzaLists && pizzaFilter) {
+    const query = pizzaFilter.querySelector('[data-filter-query]');
+    const buttons = [...pizzaFilter.querySelectorAll('[data-filter]')];
+    let filter = buttons.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.filter ?? 'toutes';
+    const empty = pizzaLists.querySelector('[data-filter-empty]');
+    const emptyTitle = pizzaLists.querySelector('[data-filter-empty-title]');
+    const apply = () => {
+        const needle = normalize(query.value);
+        let visible = 0;
+        for (const section of pizzaLists.querySelectorAll('[data-section]')) {
+            let shown = 0;
+            for (const row of section.querySelectorAll('[data-row]')) {
+                const on = row.dataset.active === '1';
+                row.hidden = (needle !== '' && !row.dataset.search.includes(needle)) || (filter === 'en-ligne' && !on) || (filter === 'masquees' && on);
+                if (!row.hidden) shown += 1;
+            }
+            section.hidden = shown === 0;
+            visible += shown;
+        }
+        const total = pizzaLists.querySelectorAll('[data-row]').length;
+        empty.hidden = visible > 0 || total === 0;
+        emptyTitle.textContent = query.value.trim() ? `Aucune pizza ne correspond à « ${query.value.trim()} »` : 'Aucune pizza dans ce filtre';
+        const url = new URL(window.location.href);
+        url.searchParams.delete('q'); url.searchParams.delete('filtre');
+        if (query.value.trim()) url.searchParams.set('q', query.value.trim());
+        if (filter !== 'toutes') url.searchParams.set('filtre', filter);
+        history.replaceState(null, '', url);
+    };
+    const counts = () => {
+        const rows = [...pizzaLists.querySelectorAll('[data-row]')];
+        const on = rows.filter((r) => r.dataset.active === '1').length;
+        const values = { toutes: rows.length, 'en-ligne': on, masquees: rows.length - on };
+        for (const [key, n] of Object.entries(values)) pizzaFilter.querySelector(`[data-count="${key}"]`).textContent = String(n);
+    };
+    pizzaFilter.addEventListener('submit', (event) => event.preventDefault());
+    query.addEventListener('input', apply);
+    for (const b of buttons) {
+        b.addEventListener('click', (event) => {
+            event.preventDefault();
+            filter = b.dataset.filter;
+            for (const other of buttons) other.setAttribute('aria-pressed', String(other === b));
+            apply();
+        });
+    }
+    pizzaLists.querySelector('[data-filter-clear]')?.addEventListener('click', (event) => {
+        event.preventDefault();
+        query.value = '';
+        filter = 'toutes';
+        for (const other of buttons) other.setAttribute('aria-pressed', String(other.dataset.filter === 'toutes'));
+        apply();
+        query.focus();
+    });
+
+    // Interrupteur « en ligne » : enregistré tout de suite, « Annuler » 5 s.
+    const setActive = async (form, active) => {
+        const row = form.closest('[data-row]');
+        const button = form.querySelector('[role=switch]');
+        const data = new FormData(form);
+        data.set('active', active ? '1' : '0');
+        try {
+            const response = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+            const result = await response.json();
+            if (!response.ok) { toast(result.error ?? 'Enregistrement impossible : rechargez la page.'); return; }
+            row.dataset.active = active ? '1' : '0';
+            row.classList.toggle('is-off', !active);
+            button.setAttribute('aria-checked', String(active));
+            form.querySelector('input[name=active]').value = active ? '0' : '1';
+            counts();
+            apply();
+            return result.message;
+        } catch {
+            toast('Connexion impossible : la pizza n’a pas changé.');
+        }
+        return null;
+    };
+    pizzaLists.addEventListener('submit', async (event) => {
+        const form = event.target.closest('[data-toggle-form]');
+        if (!form) return;
+        event.preventDefault();
+        const active = form.querySelector('input[name=active]').value === '1';
+        const message = await setActive(form, active);
+        if (message) toast(message, () => setActive(form, !active).then((m) => m && toast(m)));
+    });
+
+    // Réordonner dans une catégorie : poignée à la souris ou au doigt ; au
+    // clavier, Espace pour saisir, flèches, Espace pour poser, Échap annule.
+    const live = document.querySelector('[data-reorder-live]');
+    const save = async (body) => {
+        const rows = [...body.querySelectorAll('[data-row]')];
+        const data = new FormData();
+        data.set('_token', pizzaLists.dataset.token);
+        data.set('section', body.closest('[data-section]').dataset.section);
+        for (const r of rows) data.append('ids[]', r.dataset.row);
+        try {
+            const response = await fetch(pizzaLists.dataset.reorderUrl, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+            const result = await response.json();
+            toast(response.ok ? result.message : result.error);
+        } catch {
+            toast('Connexion impossible : l’ordre n’est pas enregistré.');
+        }
+    };
+    const announce = (row) => {
+        const rows = [...row.parentElement.querySelectorAll('[data-row]')];
+        live.textContent = `${row.dataset.name} déplacée en position ${rows.indexOf(row) + 1} sur ${rows.length}`;
+    };
+    let grabbed = null; let origin = null; let originNext = null;
+    pizzaLists.addEventListener('keydown', (event) => {
+        const handle = event.target.closest('[data-row-move]');
+        if (!handle) return;
+        const row = handle.closest('[data-row]');
+        if (event.key === ' ' || event.key === 'Enter') {
+            event.preventDefault();
+            if (grabbed === row) {
+                row.classList.remove('is-grabbed'); grabbed = null;
+                live.textContent = `${row.dataset.name} posée.`;
+                if (origin !== [...row.parentElement.children].indexOf(row)) save(row.parentElement);
+            } else {
+                grabbed = row; origin = [...row.parentElement.children].indexOf(row); originNext = row.nextElementSibling;
+                row.classList.add('is-grabbed');
+                live.textContent = `${row.dataset.name} saisie. Flèches pour déplacer, Espace pour poser, Échap pour annuler.`;
+            }
+        } else if (grabbed === row && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+            event.preventDefault();
+            const sibling = event.key === 'ArrowUp' ? row.previousElementSibling : row.nextElementSibling;
+            if (sibling) { event.key === 'ArrowUp' ? sibling.before(row) : sibling.after(row); }
+            handle.focus();
+            announce(row);
+        } else if (grabbed === row && event.key === 'Escape') {
+            event.preventDefault(); event.stopPropagation();
+            row.parentElement.insertBefore(row, originNext);
+            row.classList.remove('is-grabbed'); grabbed = null;
+            handle.focus();
+            live.textContent = 'Déplacement annulé.';
+        }
+    });
+    let dragged = null; let start = 0;
+    pizzaLists.addEventListener('pointerdown', (event) => {
+        const handle = event.target.closest('[data-row-move]');
+        if (!handle) return;
+        dragged = handle.closest('[data-row]');
+        start = [...dragged.parentElement.children].indexOf(dragged);
+        dragged.classList.add('is-dragging');
+        handle.setPointerCapture(event.pointerId);
+    });
+    pizzaLists.addEventListener('pointermove', (event) => {
+        if (!dragged) return;
+        const over = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-row]');
+        if (!over || over === dragged || over.parentElement !== dragged.parentElement) return;
+        const r = over.getBoundingClientRect();
+        if (event.clientY < r.top + r.height / 2) over.before(dragged); else over.after(dragged);
+    });
+    const drop = () => {
+        if (!dragged) return;
+        dragged.classList.remove('is-dragging');
+        if (start !== [...dragged.parentElement.children].indexOf(dragged)) { announce(dragged); save(dragged.parentElement); }
+        dragged = null;
+    };
+    pizzaLists.addEventListener('pointerup', drop);
+    pizzaLists.addEventListener('pointercancel', drop);
+}
+
 // Toasts : ils disparaissent seuls.
-for (const toast of document.querySelectorAll('[data-toast]')) {
-    setTimeout(() => toast.remove(), 6000);
+for (const el of document.querySelectorAll('[data-toast]')) {
+    setTimeout(() => el.remove(), 6000);
 }

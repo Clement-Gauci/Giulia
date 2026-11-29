@@ -2,6 +2,9 @@
 
 namespace App\Recette;
 
+use App\Menu\Domain\PizzaStoreInterface;
+use App\Menu\Domain\Tag;
+use App\Menu\UI\PizzasView;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,6 +25,8 @@ final class RecetteController extends AbstractController
     public function __construct(
         #[Autowire('%kernel.environment%')]
         private readonly string $environment,
+        private readonly PizzasView $pizzasView,
+        private readonly PizzaStoreInterface $pizzaStore,
     ) {}
 
     public function __invoke(string $ecran, string $etat): Response
@@ -37,6 +42,7 @@ final class RecetteController extends AbstractController
             'fermetures' => ['admin/closures.html.twig', $this->closures($etat)],
             'annonce' => ['admin/announcement.html.twig', $this->announcement($etat)],
             'pizza-du-moment' => ['admin/special.html.twig', $this->special($etat)],
+            'pizzas' => ['admin/pizzas.html.twig', $this->pizzas($etat)],
             default => throw $this->createNotFoundException("Écran inconnu : $ecran"),
         };
 
@@ -238,6 +244,47 @@ final class RecetteController extends AbstractController
             'photo' => ['photo' => 'demo', 'demo_photo_src' => 'images/pizzas/pistacchio.webp'] + $base,
             default => throw $this->createNotFoundException("État inconnu : $etat"),
         };
+    }
+
+    /**
+     * CNT-01, avec les vraies pizzas de la base de dev : liste (L1),
+     * recherche-vide (C3), modifier (E1), nouvelle-erreurs (E2),
+     * photo-traitement (P1), recadrage (P2), suppression (S1), masquee (T1),
+     * reordonner (R1). C1 et C2 (chargement, erreur de chargement) n'existent
+     * pas : la liste est rendue par le serveur avec la page.
+     */
+    private function pizzas(string $etat): array
+    {
+        $pizzas = $this->pizzaStore->pizzas();
+        $first = $pizzas[0] ?? throw $this->createNotFoundException('Base de dev sans pizza : make db.');
+        $withPhoto = array_values(array_filter($pizzas, static fn ($p) => $p->photo !== null))[0] ?? $first;
+        $query = $etat === 'recherche-vide' ? 'burrata' : '';
+        $base = $this->pizzasView->lists($query) + [
+            'query' => $query, 'filter' => 'toutes', 'errors' => [],
+            'sections_choice' => $this->pizzaStore->sections(), 'tags' => Tag::cases(), 'allergens' => PizzasView::ALLERGEN_LABELS,
+        ];
+        $edit = fn ($p) => ['form' => ['sectionLabel' => $this->pizzasView->sectionLabel($p->details->sectionId)] + $this->pizzasView->form($p)];
+
+        return match ($etat) {
+            'liste', 'recherche-vide' => $base,
+            'modifier' => $edit($withPhoto) + $base,
+            'nouvelle-erreurs' => ['form' => ['name' => '', 'price' => '', 'ingredients' => [''], 'sectionLabel' => $this->pizzasView->sectionLabel($first->details->sectionId)] + $this->pizzasView->blank(),
+                'errors' => ['name' => 'Saisissez le nom de la pizza.', 'price' => 'Saisissez un prix, par exemple 14,50.']] + $base,
+            'photo-traitement' => ['processing' => true] + $edit($withPhoto) + $base,
+            'recadrage' => ['crop' => true] + $edit($withPhoto) + $base,
+            'suppression' => $edit($withPhoto) + ['delete' => ['id' => $withPhoto->id, 'name' => $withPhoto->details->name]] + $base,
+            'masquee' => $this->undo($this->toast($base, sprintf('%s masquée sur le site.', $first->details->name)), $first->id),
+            'reordonner' => ['grabbed' => $first->id] + $base,
+            default => throw $this->createNotFoundException("État inconnu : $etat"),
+        };
+    }
+
+    /** @param array<string, mixed> $context */
+    private function undo(array $context, int $id): array
+    {
+        $this->addFlash('undo', ['id' => $id, 'active' => true]);
+
+        return $context;
     }
 
     /**
