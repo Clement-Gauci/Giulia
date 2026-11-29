@@ -22,3 +22,6 @@
 ###> claude worktrees ###
 /.claude/worktrees/
 ###< claude worktrees ###
+
+# Photos envoyées depuis le dashboard (écrites à l’exécution, jamais déployées)
+/public/media/

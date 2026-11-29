@@ -12,4 +12,10 @@ interface SpecialStoreInterface
 
     /** Enregistre la pizza du moment ; sa photo n'est pas modifiée. */
     public function save(SpecialSettings $special, \DateTimeImmutable $at, string $by): void;
+
+    /** Clé de la photo de la pizza du moment, null sans photo (ou sans pizza du moment). */
+    public function photo(): ?string;
+
+    /** Change ou retire (null) la photo ; sans effet tant qu'aucune pizza du moment n'est enregistrée. */
+    public function setPhoto(?string $photo, \DateTimeImmutable $at, string $by): void;
 }

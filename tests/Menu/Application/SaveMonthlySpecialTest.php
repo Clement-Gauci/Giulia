@@ -58,6 +58,13 @@ final class SaveMonthlySpecialTest extends TestCase
         self::assertNull($this->store->saved->pitch);
     }
 
+    public function test_an_accroche_of_40_characters_is_accepted(): void
+    {
+        ($this->save)($this->input(['period' => str_repeat('é', 40)]), $this->by());
+
+        self::assertSame(40, mb_strlen($this->store->saved->period));
+    }
+
     public function test_an_inactive_draft_may_have_no_ingredient(): void
     {
         ($this->save)($this->input(['active' => false, 'ingredients' => []]), $this->by());
@@ -70,7 +77,8 @@ final class SaveMonthlySpecialTest extends TestCase
     {
         yield 'nom vide' => [['name' => '  '], 'Le nom de la pizza est obligatoire.'];
         yield 'nom trop long' => [['name' => str_repeat('a', 61)], 'Le nom ne peut pas dépasser 60 caractères.'];
-        yield 'période trop longue' => [['period' => str_repeat('a', 61)], 'La période ne peut pas dépasser 60 caractères.'];
+        // 40 : elle tient au-dessus du nom dans la carte vedette de l'accueil.
+        yield 'accroche trop longue' => [['period' => str_repeat('a', 41)], 'L’accroche ne peut pas dépasser 40 caractères.'];
         yield 'présentation trop longue' => [['pitch' => str_repeat('é', 401)], 'La présentation ne peut pas dépasser 400 caractères.'];
         yield 'prix nul' => [['priceCents' => 0], 'Le prix doit être compris entre 0,01 € et 999,99 €.'];
         yield 'prix aberrant' => [['priceCents' => 100000], 'Le prix doit être compris entre 0,01 € et 999,99 €.'];
