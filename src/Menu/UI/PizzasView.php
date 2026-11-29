@@ -79,7 +79,7 @@ final readonly class PizzasView
             'active' => $p->active,
             'signature' => $d->signature,
             'photo' => $p->photo,
-            'updated' => $p->updatedAt === null ? null : 'modifiée le ' . $this->shortDate($p->updatedAt),
+            'updated' => $p->updatedAt === null ? null : 'modifiée le ' . $p->updatedAt->setTimezone(new \DateTimeZone('Europe/Paris'))->format('d/m/Y'),
         ];
     }
 
@@ -137,15 +137,5 @@ final readonly class PizzasView
             'badges' => $badges,
             'search' => self::normalize($d->name . ' ' . implode(' ', $d->ingredients)),
         ];
-    }
-
-    /** « 29 nov. » (l'année si ce n'est pas l'année en cours) */
-    private function shortDate(\DateTimeImmutable $d): string
-    {
-        $d = $d->setTimezone(new \DateTimeZone('Europe/Paris'));
-        $months = [1 => 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-        $year = $d->format('Y') === $this->clock->now()->format('Y') ? '' : ' ' . $d->format('Y');
-
-        return ($d->format('j') === '1' ? '1er' : $d->format('j')) . ' ' . $months[(int) $d->format('n')] . $year;
     }
 }

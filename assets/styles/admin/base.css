@@ -69,7 +69,8 @@ a.ui-row-main { color: inherit; text-decoration: none; }
 a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 4px; border-radius: var(--ui-radius-sm); }
 .ui-row-switch { margin: 0; display: flex; }
 .ui-row.is-grabbed { position: relative; z-index: 2; background: var(--ui-background); box-shadow: var(--ui-shadow-lg); border-radius: var(--ui-radius-md); }
-.ui-row-main, .ui-handle { touch-action: none; }
+/* Seule la poignée bloque le défilement au doigt : la ligne laisse défiler. */
+.ui-handle { touch-action: none; }
 .ui-thumb--fill { width: 100%; height: 100%; }
 .ui-btn--danger-text { color: var(--ui-destructive); }
 .ui-crop-after { align-self: flex-start; }
@@ -91,7 +92,9 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 .hx-pop-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .hx-track { cursor: copy; touch-action: pan-y; }
 .hx-track.is-closed, .hx-track.is-full { cursor: default; }
-.hx-block { cursor: grab; touch-action: none; user-select: none; }
+.hx-block { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* Créneau saisi (souris, ou appui long au doigt) : il se soulève. */
+.hx-block.is-dragging { transform: translateY(-2px); box-shadow: var(--ui-shadow-lg); z-index: 2; }
 .hx-block:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
 .hx-block.is-dragging { cursor: grabbing; }
 /* Cibles d'étirement de 44 px au doigt : marge invisible autour des bords. */
@@ -113,3 +116,5 @@ a.ui-row-main:focus-visible { outline: 2px solid var(--ui-ring); outline-offset:
 .ui-app [hidden] { display: none !important; }
 /* Recadrage ouvert par le serveur (recette) : image ajustée au cadre. */
 .ui-crop-layer.is-static .ui-crop img[data-crop-img] { inset: 0; width: 100%; height: 100%; object-fit: cover; transform: none; }
+/* Liens dans un texte (description d'en-tête, aides) : couleur de marque. */
+.ui-page-head p a, .ui-help a:not(.ui-btn):not(.ui-test) { color: var(--ui-brand-text); text-underline-offset: 3px; }

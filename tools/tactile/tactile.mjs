@@ -1,0 +1,99 @@
+// Test tactile réel du dashboard (recette, base vide) : Chrome sans interface,
+// émulation tactile et vrais événements touch par le protocole DevTools.
+// Usage : node tools/tactile/tactile.mjs http://127.0.0.1:8799 [port-devtools]
+// Code de sortie 1 si une vérification échoue.
+import { spawn } from 'node:child_process';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const base = process.argv[2] ?? 'http://127.0.0.1:8799';
+const port = Number(process.argv[3] ?? 9333);
+const profile = mkdtempSync(join(tmpdir(), 'giulia-tactile-'));
+const chrome = spawn('google-chrome-stable', ['--headless=new', '--disable-gpu', '--no-sandbox', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let failures = 0;
+const check = (ok, label) => { console.log(`${ok ? '✔' : '✖'} ${label}`); if (!ok) failures += 1; };
+
+let target;
+for (let i = 0; i < 50 && !target; i++) {
+    try { target = (await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find((t) => t.type === 'page'); } catch { await sleep(200); }
+}
+const ws = new WebSocket(target.webSocketDebuggerUrl);
+await new Promise((r) => ws.addEventListener('open', r));
+let seq = 0; const waiting = new Map();
+ws.addEventListener('message', (m) => {
+    const d = JSON.parse(m.data);
+    if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); }
+    // « Quitter la page ? » (formulaire modifié par un test précédent) : accepté.
+    if (d.method === 'Page.javascriptDialogOpening') ws.send(JSON.stringify({ id: ++seq, method: 'Page.handleJavaScriptDialog', params: { accept: true } }));
+});
+const send = (method, params = {}) => new Promise((r) => { const id = ++seq; waiting.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
+const evaluate = async (expression) => (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result?.result?.value;
+const touch = (type, x, y) => send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+// Geste : appui en (x0,y0), attente `hold` ms, puis déplacement vers (x1,y1) en `steps` étapes.
+const swipe = async (x0, y0, x1, y1, hold = 0, steps = 12) => {
+    await touch('touchStart', x0, y0);
+    if (hold) await sleep(hold);
+    for (let i = 1; i <= steps; i++) { await touch('touchMove', x0 + ((x1 - x0) * i) / steps, y0 + ((y1 - y0) * i) / steps); await sleep(16); }
+    await touch('touchEnd');
+    await sleep(400);
+};
+const open = async (path) => {
+    await send('Page.enable');
+    await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 800, deviceScaleFactor: 2, mobile: true });
+    await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+    await send('Page.navigate', { url: base + path });
+    await sleep(1500);
+};
+const center = (selector) => evaluate(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+
+// 1. Pizzas : un balayage vertical sur une ligne fait défiler la page, sans rien déplacer.
+await open('/admin/_recette/pizzas/liste');
+const order = () => evaluate(`[...document.querySelectorAll('[data-row]')].map((r) => r.dataset.row).join(',')`);
+const before = await order();
+const [rx, ry] = await center('[data-row] .ui-row-main');
+await evaluate('window.scrollTo(0, 0)');
+await swipe(rx, ry + 200, rx, ry - 150);
+check((await evaluate('window.scrollY')) > 100, `Pizzas : la page défile quand le doigt part d'une ligne (scrollY ${await evaluate('Math.round(window.scrollY)')})`);
+check((await order()) === before, 'Pizzas : l’ordre des pizzas est inchangé');
+
+// 2. Horaires : balayage (même en diagonale) sur un créneau = défilement, créneau intact.
+await open('/admin/_recette/horaires/base');
+const slot = () => evaluate(`(() => { const r = document.querySelector('[data-day="2"]'); return r.querySelector('[data-slot="1"] [data-from]').value + '-' + r.querySelector('[data-slot="1"] [data-to]').value; })()`);
+const initial = await slot();
+await evaluate(`document.querySelector('[data-day="2"]').scrollIntoView({ block: 'center' }); window.scrollBy(0, 0)`);
+await sleep(300);
+let [bx, by] = await center('[data-day="2"] .hx-block[data-index="1"]');
+const y0 = await evaluate('window.scrollY');
+await swipe(bx, by, bx + 60, by - 200);
+check((await evaluate('window.scrollY')) > y0 + 50, `Horaires : un balayage en diagonale sur un créneau fait défiler la page`);
+check((await slot()) === initial, `Horaires : le créneau n'a pas bougé (${initial} → ${await slot()})`);
+
+// 3. Horaires : appui long (400 ms) puis glisser = le créneau se déplace, la page ne défile pas.
+await evaluate(`document.querySelector('[data-day="2"]').scrollIntoView({ block: 'center' })`);
+await sleep(300);
+[bx, by] = await center('[data-day="2"] .hx-block[data-index="1"]');
+const y1 = await evaluate('window.scrollY');
+await swipe(bx, by, bx - 40, by, 400);
+const moved = await slot();
+check(moved !== initial, `Horaires : après un appui long, le créneau suit le doigt (${initial} → ${moved})`);
+check(Math.abs((await evaluate('window.scrollY')) - y1) < 5, 'Horaires : pendant la saisie, la page ne défile pas');
+
+// 4. Horaires : un toucher bref sélectionne le créneau (champs d'heure visibles).
+await open('/admin/_recette/horaires/base');
+await evaluate(`document.querySelector('[data-day="3"]').scrollIntoView({ block: 'center' })`);
+await sleep(300);
+[bx, by] = await center('[data-day="3"] .hx-block[data-index="0"]');
+await touch('touchStart', bx, by); await sleep(60); await touch('touchEnd'); await sleep(400);
+check(await evaluate(`!document.querySelector('[data-day="3"] [data-slot="0"]').hidden`), 'Horaires : un toucher bref ouvre les champs d’heure du créneau');
+
+// 5. Horaires en mobile : l'étiquette d'un créneau trop étroit est masquée, jamais coupée.
+const tight = await evaluate(`[...document.querySelectorAll('.hx-block')].filter((b) => b.getBoundingClientRect().width < 74).map((b) => [getComputedStyle(b.querySelector('.hx-block-label')).display, b.title])`);
+check(tight.length > 0 && tight.every(([display, title]) => display === 'none' && title !== ''), `Horaires : ${tight.length} créneau(x) étroit(s), étiquette masquée, heure en title`);
+
+ws.close();
+chrome.kill();
+rmSync(profile, { recursive: true, force: true });
+console.log(failures === 0 ? 'Tout est conforme.' : `${failures} échec(s).`);
+process.exit(failures === 0 ? 0 : 1);

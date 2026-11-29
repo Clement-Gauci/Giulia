@@ -26,7 +26,7 @@
         <input class="ui-input" type="text" name="supp[{{ i }}][name]" value="{{ r.name }}" maxlength="{{ constant(L ~ 'NAME_MAX_LENGTH') }}" aria-label="Nom" placeholder="Nom du supplément"{% if err.name is defined %} aria-invalid="true" aria-describedby="s{{ i }}-name-err"{% endif %} data-supp-name>
         <span class="ui-affix"><input class="ui-input" type="text" inputmode="decimal" name="supp[{{ i }}][price]" value="{{ r.price }}" aria-label="Prix de {{ label }}" placeholder="0,00"{% if err.price is defined %} aria-invalid="true" aria-describedby="s{{ i }}-price-err"{% endif %} data-supp-price><span class="ui-affix-text">€</span></span>
         <button class="ui-icon-btn" type="button" aria-label="Retirer {{ label }}" data-supp-remove hidden>{{ svg(cross) }}</button>
-        <span class="ui-supp-detail"><input class="ui-input" type="text" name="supp[{{ i }}][detail]" value="{{ r.detail }}" maxlength="{{ constant(L ~ 'DETAIL_MAX_LENGTH') }}" placeholder="Détail facultatif (choix possibles…)" aria-label="Détail de {{ label }}"></span>
+        <span class="ui-supp-detail"><input class="ui-input" type="text" name="supp[{{ i }}][detail]" value="{{ r.detail }}" maxlength="{{ constant(L ~ 'DETAIL_MAX_LENGTH') }}" placeholder="Détail (facultatif)" aria-label="Détail de {{ label }}"></span>
         {% for field, message in err %}<span class="ui-error ui-supp-error" id="s{{ i }}-{{ field }}-err">{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}{{ message }}</span>{% endfor %}
     </div>
 {% endmacro %}
