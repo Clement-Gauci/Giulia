@@ -5,6 +5,7 @@ namespace App\Maintenance\UI;
 use App\Access\Infrastructure\SymfonyLoginCodeMailer;
 use App\Maintenance\Infrastructure\DiskBudget;
 use App\Maintenance\Infrastructure\Maintenance;
+use App\Maintenance\Infrastructure\OpcacheStatus;
 use App\Maintenance\Infrastructure\SchemaUpgrader;
 use App\Maintenance\Infrastructure\SqliteBackup;
 use App\Shared\Domain\Clock;
@@ -101,6 +102,7 @@ final class SiteHealthView
     private function server(): array
     {
         $webp = function_exists('imagewebp') && (gd_info()['WebP Support'] ?? false);
+        $opcache = OpcacheStatus::probe();
 
         return [
             self::check('Version de PHP', version_compare(PHP_VERSION, '8.4.0', '>=') ? 'ok' : 'error', PHP_VERSION,
@@ -111,6 +113,9 @@ final class SiteHealthView
                 'Pour redimensionner et optimiser vos photos.', 'Les photos ne pourront pas être optimisées.'),
             self::check('Orientation des photos (exif)', extension_loaded('exif') ? 'ok' : 'warn', extension_loaded('exif') ? 'activée' : 'absente',
                 'Pour remettre droites les photos prises au téléphone.', 'Les photos prises de travers ne seront pas redressées.'),
+            self::check('Accélération PHP (OPcache)', $opcache['enabled'] ? 'ok' : 'warn', $opcache['value'],
+                'Le site garde son code prêt en mémoire : les pages s’affichent plus vite.',
+                'Le site fonctionne, mais chaque page est un peu plus lente à s’afficher. Activable chez l’hébergeur (environnement « production » dans .ovhconfig).'),
         ];
     }
 

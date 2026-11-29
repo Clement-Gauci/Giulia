@@ -102,6 +102,7 @@ final class RecetteController extends AbstractController
             $ok('Base de données (pdo_sqlite)', 'activée', 'Nécessaire pour enregistrer vos contenus.'),
             $ok('Images (gd avec WebP)', 'activée', 'Pour redimensionner et optimiser vos photos.'),
             $ok('Orientation des photos (exif)', 'activée', 'Pour remettre droites les photos prises au téléphone.'),
+            $ok('Accélération PHP (OPcache)', 'actif · 14,2 Mo utilisés · 99 % de succès', 'Le site garde son code prêt en mémoire : les pages s’affichent plus vite.'),
         ];
         $config = [
             $ok('Base SQLite', 'var/data_prod.db · 92 Ko', 'Vos pizzas, horaires et réglages y sont enregistrés.'),
@@ -114,7 +115,7 @@ final class RecetteController extends AbstractController
             $ok('Dernière mise à jour de la base', '27/11, 22:14 · réussie', 'Appliquée automatiquement à la dernière mise en ligne.'),
         ];
         $parts = ['code' => 38 * 1048576, 'photos' => 9 * 1048576, 'pdf' => (int) (1.5 * 1048576), 'sauvegardes' => 12 * 1048576, 'journaux' => 2 * 1048576];
-        [$status, $title, $summary] = ['ok', 'Tout va bien', '10 contrôles au vert · vérifié aujourd’hui à 18:42.'];
+        [$status, $title, $summary] = ['ok', 'Tout va bien', '11 contrôles au vert · vérifié aujourd’hui à 18:42.'];
 
         switch ($etat) {
             case 'ok':
