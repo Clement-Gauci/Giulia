@@ -11,6 +11,7 @@ use App\Menu\Domain\PizzaDetails;
 use App\Menu\Domain\PizzaRecord;
 use App\Menu\Domain\PizzaStoreInterface;
 use App\Menu\Domain\Tag;
+use App\Shared\Domain\Clock;
 use App\Shared\Domain\Money;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Contracts\Service\ResetInterface;
@@ -24,7 +25,10 @@ final class DoctrineMenuRepository implements MenuRepositoryInterface, PizzaStor
     /** @var Category[]|null */
     private ?array $categories = null;
 
-    public function __construct(private EntityManagerInterface $em) {}
+    public function __construct(
+        private EntityManagerInterface $em,
+        private ?Clock $clock = null,
+    ) {}
 
     public function categories(): array
     {
@@ -211,7 +215,7 @@ final class DoctrineMenuRepository implements MenuRepositoryInterface, PizzaStor
     {
         $e = $this->entity($id);
         if ($this->em->find(RetiredPizzaSlugEntity::class, $e->slug) === null) {
-            $this->em->persist(new RetiredPizzaSlugEntity($e->slug, new \DateTimeImmutable()));
+            $this->em->persist(new RetiredPizzaSlugEntity($e->slug, $this->clock?->now() ?? new \DateTimeImmutable('now', new \DateTimeZone('Europe/Paris'))));
         }
         $this->em->remove($e);
         $this->flush();
