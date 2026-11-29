@@ -63,7 +63,7 @@
             </div>
         {% endfor %}
     </section>
-    <aside class="hx-recap" aria-label="Tel qu’affiché sur le site" aria-live="polite" data-recap>{{ include('admin/_hours_recap.html.twig') }}</aside>
+    <aside class="hx-recap" aria-label="Tel qu’affiché sur le site" data-recap>{{ include('admin/_hours_recap.html.twig') }}</aside>
 </div>
 <p class="ui-help">Étirez un créneau par ses bords, déplacez-le en le faisant glisser (aimant au quart d’heure). Cliquez dans une zone vide pour ajouter un créneau ({{ maxSlots }} par jour au plus). Au clavier : Tab sur un créneau, flèches pour le déplacer, Maj + flèches pour l’étirer, Entrée pour les champs d’heure, Suppr pour le retirer.</p>
 <div class="ui-sr-only" aria-live="polite" data-hours-live></div>
@@ -81,7 +81,7 @@
         <span class="ui-error" id="note-err" data-note-error{% if not noteError %} hidden{% endif %}>{{ include('admin/ui/_icon.html.twig', {name: 'alert'}) }}<span data-note-error-text>{{ noteError }}</span></span>
     </div>
     <div class="ui-preview"><span class="ui-preview-label">Aperçu sur le site, sous les horaires</span>
-        <div class="ui-site-note" data-note-preview{% if not note.active %} hidden{% endif %}>{{ svg(info) }}<span data-note-preview-text>{{ (note.text|length <= 300 ? note.text : '')|gras }}</span></div>
+        <div class="ui-site-note" data-note-preview{% if not note.active %} hidden{% endif %}>{{ svg(info) }}<span data-note-preview-text>{{ (note.text|length <= 300 ? note.text : (notePreview ?? ''))|gras }}</span></div>
         <div class="ui-site-note is-hidden" data-note-hidden{% if note.active %} hidden{% endif %}>Note masquée : rien ne s’affiche sous les horaires.</div>
     </div>
 </section>

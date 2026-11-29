@@ -72,7 +72,7 @@ final class LinksPageTest extends AdminTestCase
 
         self::assertResponseStatusCodeSame(422);
         self::assertSelectorTextContains('[data-error="links"]', '1 lien à corriger.');
-        self::assertSelectorTextContains('#reviews-err', 'Avis Google : l’adresse doit mener à');
+        self::assertSelectorTextContains('#reviews-err', 'Ce lien ne mène pas à Google. Copiez le lien « Partager le formulaire d’avis » depuis votre fiche Google.');
         self::assertSelectorExists('input[name="reviews_url"][aria-invalid="true"]');
         self::assertSame($before, $this->settings()->googleReviewsUrl);
     }

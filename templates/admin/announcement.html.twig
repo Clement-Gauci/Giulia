@@ -39,13 +39,13 @@
     <section class="ui-form-card">
         <h2>Message</h2>
         <div class="ui-field">
-            <span class="ui-label-row"><label class="ui-label" for="titre">Titre</label><span class="ui-counter" id="titre-count" data-counter-for="titre" aria-live="polite">{{ form.title|length }}/{{ titleMax }}</span></span>
+            <span class="ui-label-row"><label class="ui-label" for="titre">Titre</label><span class="ui-counter" id="titre-count" data-counter-for="titre">{{ form.title|length }}/{{ titleMax }}</span></span>
             <input class="ui-input" id="titre" name="title" type="text" value="{{ form.title }}" maxlength="{{ titleMax }}" placeholder="Nouveau : la pizza du moment" aria-describedby="titre-count{% if error %} a-error{% endif %}">
         </div>
         <div class="ui-field">
             <span class="ui-label-row"><label class="ui-label" for="texte">Texte</label></span>
             <textarea class="ui-textarea" id="texte" name="text" rows="3" maxlength="{{ textMax }}" placeholder="Une ou deux phrases." aria-describedby="texte-count{% if error %} a-error{% endif %}">{{ form.text }}</textarea>
-            <span class="ui-counter ui-counter--end" id="texte-count" data-counter-for="texte" aria-live="polite">{{ form.text|length }}/{{ textMax }}</span>
+            <span class="ui-counter ui-counter--end" id="texte-count" data-counter-for="texte">{{ form.text|length }}/{{ textMax }}</span>
         </div>
     </section>
 
@@ -66,7 +66,7 @@
         <h2>Aperçu</h2>
         <div class="ui-preview">
             <span class="ui-preview-label" data-preview-label>{{ form.active and form.title ? state.preview : 'Aucune annonce' }}</span>
-            <div class="ui-preview-box{% if not (form.active and form.title) %} is-muted{% endif %}" data-preview data-empty="Aucune annonce : le haut du site reste vide." aria-live="polite">
+            <div class="ui-preview-box{% if not (form.active and form.title) %} is-muted{% endif %}" data-preview data-empty="Aucune annonce : le haut du site reste vide.">
                 {%- if form.active and form.title -%}<b>{{ form.title }}</b>{% if form.text %} · {{ form.text }}{% endif %}
                 {%- else -%}{{ state.preview }}{%- endif -%}
             </div>

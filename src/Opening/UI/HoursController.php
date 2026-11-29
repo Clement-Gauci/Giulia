@@ -110,6 +110,7 @@ final class HoursController extends AbstractController
             'note' => $note,
             'errors' => $errors,
             'noteError' => $noteError,
+            'notePreview' => $this->notes->load()->text,
             'recap' => $recap,
             'maxSlots' => ScheduleRules::MAX_SLOTS_PER_DAY,
         ], new Response(status: $status));
