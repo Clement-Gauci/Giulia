@@ -80,7 +80,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <body>
     <a href="#contenu" class="skip-link">Aller au contenu</a>
     <div class="page" data-controller="cookie-consent">
-                <div class="cookie-zone">
+                <aside class="cookie-zone" aria-label="Cookies">
         <div class="cookie-banner" data-cookie-consent-target="banner" hidden>
         <div class="cookie-banner__ghost" aria-hidden="true">🍪</div>
         <div class="cookie-banner__head">
@@ -131,7 +131,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
         <span class="cookie-chip__emoji" aria-hidden="true">🍪</span>
         Gérer les cookies
     </button>
-</div>
+</aside>
 
         <div class="container">
             <header class="topbar">

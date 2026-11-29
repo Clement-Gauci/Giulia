@@ -34,6 +34,7 @@
   --sand: #786851;
   --green: #5c8a49;
   --green-deep: #4a6a3f;
+  --green-text: #4d733d; /* vert des petits textes : 4,9:1 sur #eef4ea, 5,4:1 sur la crème (--green n'y fait que 3,6 et 4,0) */
   --green-kicker: #606e59;
   --green-dot: #9aab93;
   --green-soft: #a9c39a;
