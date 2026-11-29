@@ -14,7 +14,7 @@ Planche : https://claude.ai/artifact/DN9yTGtNazqxmGef8ZTFTH. Références : `eta
 ## Contenu du tiroir
 
 - Une ligne `.ui-cat` par catégorie, dans l'ordre de la carte : poignée (réordonner, souris, doigt via la poignée seule,
-  clavier comme les ingrédients) · **Titre** (obligatoire, 60 caractères) · **Surtitre** (facultatif, 80 caractères,
+  clavier comme les ingrédients) · **Titre** (obligatoire, 60 caractères) · **Surtitre** (facultatif, **60 caractères**,
   placeholder « Surtitre (facultatif) ») · corbeille · sous les champs « 7 pizzas » / « Aucune pizza ».
   Mobile : titre et surtitre l'un sous l'autre ; ordinateur : côte à côte.
 - **« Ajouter une catégorie »** : nouvelle ligne en dernier, focus sur son titre.
@@ -31,6 +31,9 @@ Planche : https://claude.ai/artifact/DN9yTGtNazqxmGef8ZTFTH. Références : `eta
   « Elle contient 7 pizzas : déplacez-les d'abord dans une autre catégorie (ouvrez chaque pizza, champ « Catégorie »),
   puis supprimez-la. » (état `non-vide`). Supprimer une catégorie vide la retire de la liste (Annuler possible tant que
   rien n'est enregistré).
+- Longueurs (arbitrage du 29/11, taille des colonnes) : titre obligatoire, 60 caractères ; surtitre facultatif,
+  60 caractères. Compteur « n/60 » sous chaque champ quand il approche de la limite. Sur le site, un surtitre vide
+  masque sa ligne au-dessus du titre.
 - Titre vide : « Saisissez le titre de la catégorie. » sous le champ, `aria-invalid` (état `nouvelle-erreur`).
   Titre en double : « Une autre catégorie porte déjà ce titre. »
 - Le champ « Catégorie » du tiroir d'une pizza liste les catégories dans cet ordre. Une catégorie sans pizza en ligne
