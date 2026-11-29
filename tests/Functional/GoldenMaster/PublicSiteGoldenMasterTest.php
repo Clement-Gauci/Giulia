@@ -48,6 +48,9 @@ final class PublicSiteGoldenMasterTest extends WebTestCase
         'sans-supplement' => ['2026-11-25 12:00', ['/nos-pizzas/margherita']],
         // Phrase sous les horaires désactivée : le bloc disparaît sans laisser de trou.
         'note-desactivee' => ['2026-11-25 12:00', ['/', '/contact']],
+        // Encadré « Horaires exceptionnels » : jour spécial le 24/12 et fermeture les 25–26/12,
+        // vus le dimanche 20/12 (14 jours) ; la fermeture de février reste hors de l'encadré.
+        'horaires-exceptionnels' => ['2026-12-20 12:00', ['/', '/contact', '/api/status']],
     ];
 
     /** @return iterable<string, array{string, string}> */

@@ -14,6 +14,12 @@ final readonly class ClosureCalendar
         $this->periods = array_values($periods);
     }
 
+    /** @return list<ClosurePeriod> */
+    public function periods(): array
+    {
+        return $this->periods;
+    }
+
     public function activeOn(\DateTimeImmutable $date): ?ClosurePeriod
     {
         foreach ($this->periods as $period) {

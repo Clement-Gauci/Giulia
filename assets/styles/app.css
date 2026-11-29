@@ -81,6 +81,13 @@ strong { color: var(--text-mid); }
 .hours__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 7px 0; border-top: 1px solid var(--hairline); font-size: 14.5px; }
 .hours__day { font-weight: 600; color: var(--text); min-width: 96px; }
 .hours__val { text-align: right; color: var(--text-soft); }
+/* Encadré « Horaires exceptionnels » (spec PUB-horaires-exceptionnels, lot 3) */
+.hours__special { margin: 14px 0 6px; padding: 12px 14px; border-radius: 14px; background: var(--warm-bg); border: 1px solid var(--warm-border); }
+.hours__special-title { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-family: var(--font-title); font-weight: 700; font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-strong); }
+.hours__special-title svg { width: 15px; height: 15px; flex: none; }
+.hours__special-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 15px; }
+.hours__special-day { color: var(--warm-strong); font-weight: 600; }
+.hours__special-val { color: var(--ink); font-weight: 600; text-align: right; }
 .hours__coords { border-top: 1px solid var(--hairline); margin-top: 14px; padding-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--text-mid); }
 .coord { display: flex; gap: 9px; align-items: center; }
 .coord--top { align-items: flex-start; }

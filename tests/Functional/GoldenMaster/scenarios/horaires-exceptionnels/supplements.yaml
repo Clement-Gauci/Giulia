@@ -1,0 +1,7 @@
+# Suppléments, repris fidèlement de templates/components/_supplements.html.twig
+# (prix en centimes).
+- { name: "Œuf", price: 150 }
+- { name: "Légumes", price: 200, items: ["champignons", "olives taggiasche", "pommes de terre cuisinées", "tomates séchées"] }
+- { name: "Fromages", price: 250, items: ["gorgonzola", "chèvre cendré", "taleggio", "scamorza fumée", "stracciatella"] }
+- { name: "Viandes", price: 300, items: ["jambon", "jambon de Parme", "spianata piquante", "poulet", "guanciale", "boulettes de bœuf cuisinées"] }
+- { name: "Burrata", price: 400 }
