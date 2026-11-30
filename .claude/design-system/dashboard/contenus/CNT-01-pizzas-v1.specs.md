@@ -90,6 +90,8 @@ T1 pizza masquée (toast) · R1 réordonner. Mobile 390px et ordinateur 1280px p
 - Champs : libellés visibles ; 44px de haut en mobile, texte 16px (pas de zoom iOS).
 - Couleur jamais seule : badges avec un mot, erreurs avec icône et texte.
 
+- **Rotation** (ajout du 30/11) : deux boutons « Tourner à gauche / à droite (90°) » à côté du zoom, voir `../lot3/CROP-rotation.specs.md`.
+
 ## Checklist d'acceptation (recette visuelle)
 
 Captures à **375px** et **1280px** comparées à `CNT-01-pizzas-v1.html` ; écarts classés bloquant ou mineur.

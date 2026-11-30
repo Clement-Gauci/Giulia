@@ -45,6 +45,8 @@ conseillée : c’est l’image du bloc pizza du moment de l’accueil du site. 
 - Pastille d’état dans l’en-tête : « En ligne » (succès) ou « Masquée » (neutre).
 - Toast « Pizza du moment enregistrée. » avec le lien « Voir sur le site ».
 
+- **Rotation** (ajout du 30/11) : comme CNT-01, en 4:3, voir `../lot3/CROP-rotation.specs.md`.
+
 ## Checklist d'acceptation (recette visuelle)
 
 - [ ] Photo en 4:3 (1000 × 750) : recadrage, vignette et aperçu en 4:3 ; les pizzas de la carte restent carrées.

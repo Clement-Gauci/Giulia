@@ -55,7 +55,7 @@ def main():
             if prod and w == 375 and (out / f"{name}-prod-375.png").exists():
                 pp, _, _ = diff(Image.open(out / f"{name}-prod-375.png"), Image.open(cap))
                 prod_txt = f"{pp:.3f} %"
-            lines.append(f"| {name} | {w} | {'' if p is None else f'{p:.2f} %'} | {hr} / {hc // 2} | {prod_txt} |")
+            lines.append(f"| {name} | {w} | {'' if p is None else f'{p:.2f} %'} | {hr} / {hc} | {prod_txt} |")
     (out / "rapport.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

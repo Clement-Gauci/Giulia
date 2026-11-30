@@ -94,6 +94,28 @@
         "1280": "../../dashboard/lot3/etats/CNT01-R-reordonner-1280.webp"
       },
       "hauteur": {}
+    },
+    {
+      "id": "P-rot0",
+      "label": "Recadrer, rotation 0°",
+      "how": "Mode démonstration (état à fournir par le dev : recadrage, puis rotation).",
+      "demo": "/admin/_recette/pizzas/recadrage-rotation-0",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT01-P-rotation0-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT01-P-rotation0-1280.webp"
+      },
+      "hauteur": {}
+    },
+    {
+      "id": "P-rot90",
+      "label": "Recadrer, rotation 90°",
+      "how": "Mode démonstration (état à fournir par le dev : recadrage, puis rotation).",
+      "demo": "/admin/_recette/pizzas/recadrage-rotation-90",
+      "reference": {
+        "390": "../../dashboard/lot3/etats/CNT01-P-rotation90-375.webp",
+        "1280": "../../dashboard/lot3/etats/CNT01-P-rotation90-1280.webp"
+      },
+      "hauteur": {}
     }
   ]
 }
