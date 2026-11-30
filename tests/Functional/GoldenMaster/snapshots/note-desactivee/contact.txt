@@ -258,31 +258,31 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <h2 class="hours__title">Horaires d’ouverture · Giulia · Gorges</h2>
             <div class="hours__row">
             <span class="hours__day">Lundi</span>
-            <span class="hours__val">Fermé</span>
+            <span class="hours__val"><span class="hours__slot">Fermé</span></span>
         </div>
             <div class="hours__row">
             <span class="hours__day">Mardi</span>
-            <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
+            <span class="hours__val"><span class="hours__slot">10h – 14h30</span> · <span class="hours__slot">17h – 21h30</span></span>
         </div>
             <div class="hours__row">
             <span class="hours__day">Mercredi (aujourd’hui)</span>
-            <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
+            <span class="hours__val"><span class="hours__slot">10h – 14h30</span> · <span class="hours__slot">17h – 21h30</span></span>
         </div>
             <div class="hours__row">
             <span class="hours__day">Jeudi</span>
-            <span class="hours__val">10h – 14h30 · 17h – 21h30</span>
+            <span class="hours__val"><span class="hours__slot">10h – 14h30</span> · <span class="hours__slot">17h – 21h30</span></span>
         </div>
             <div class="hours__row">
             <span class="hours__day">Vendredi</span>
-            <span class="hours__val">10h – 14h30 · 17h – 22h</span>
+            <span class="hours__val"><span class="hours__slot">10h – 14h30</span> · <span class="hours__slot">17h – 22h</span></span>
         </div>
             <div class="hours__row">
             <span class="hours__day">Samedi</span>
-            <span class="hours__val">10h – 14h30 · 17h – 22h</span>
+            <span class="hours__val"><span class="hours__slot">10h – 14h30</span> · <span class="hours__slot">17h – 22h</span></span>
         </div>
             <div class="hours__row">
             <span class="hours__day">Dimanche</span>
-            <span class="hours__val">18h – 21h30</span>
+            <span class="hours__val"><span class="hours__slot">18h – 21h30</span></span>
         </div>
         <div class="hours__coords">
         <div class="coord coord--top"><svg aria-hidden="true" focusable="false" class="ico--t2" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a59b88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>1 rue de la Cité des Sports, Route de Saint-Fiacre, 44190 Gorges</span></div>

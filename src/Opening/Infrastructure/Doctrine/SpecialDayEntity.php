@@ -28,5 +28,8 @@ class SpecialDayEntity
         public ?\DateTimeImmutable $updatedAt = null,
         #[ORM\Column(length: 254, nullable: true)]
         public ?string $updatedBy = null,
+        /** Motif interne, jamais affiché sur le site. */
+        #[ORM\Column(length: 120, nullable: true)]
+        public ?string $reason = null,
     ) {}
 }

@@ -1,10 +1,16 @@
+{# Créneaux insécables : « 12h – 14h · 18h – 22h » ne se coupe qu'après un « · ». #}
+{%- macro slots(value) -%}
+    {%- for slot in value|split(' · ') -%}
+        {%- if not loop.first %} · {% endif -%}<span class="hours__slot">{{ slot }}</span>
+    {%- endfor -%}
+{%- endmacro -%}
 {% set e = establishment() %}
 <div id="contact" class="hours">
     <h2 class="hours__title">Horaires d’ouverture · {{ e.name }} · Gorges</h2>
     {% for row in weekly_hours() %}
         <div class="hours__row">
             <span class="hours__day">{{ row.day }}{{ row.today ? ' (aujourd’hui)' : '' }}{% if row.exceptional %}<span class="hours__exception">exceptionnel</span>{% endif %}</span>
-            <span class="hours__val">{{ row.hours }}</span>
+            <span class="hours__val">{{ _self.slots(row.hours) }}</span>
         </div>
     {% endfor %}
     {#~ Jours spéciaux et fermetures des 14 prochains jours (spec PUB-horaires-exceptionnels), à l'accueil et
@@ -14,7 +20,7 @@
     <div class="hours__special" role="group" aria-labelledby="hx-title">
         <p class="hours__special-title" id="hx-title"><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Horaires exceptionnels</p>
         {%~ for r in hx %}
-        <div class="hours__special-row"><span class="hours__special-day">{{ r.day }}</span><span class="hours__special-val">{{ r.value }}</span></div>
+        <div class="hours__special-row"><span class="hours__special-day">{{ r.day }}</span><span class="hours__special-val">{{ _self.slots(r.value) }}</span></div>
         {%~ endfor %}
     </div>
     {% endif %}

@@ -11,5 +11,6 @@ final readonly class SpecialDayInput
         public \DateTimeImmutable $from,
         public \DateTimeImmutable $until,
         public array $slots,
+        public ?string $reason = null,
     ) {}
 }

@@ -18,6 +18,8 @@ final readonly class SpecialDay
     public \DateTimeImmutable $until;
     /** @var list<TimeRange> triés, sans chevauchement (ScheduleRules) */
     public array $ranges;
+    /** Motif interne (« Lundi de Pâques »), facultatif, jamais affiché sur le site. */
+    public ?string $reason;
 
     /**
      * @param list<TimeRange> $ranges
@@ -29,6 +31,7 @@ final readonly class SpecialDay
         \DateTimeImmutable $from,
         \DateTimeImmutable $until,
         array $ranges,
+        ?string $reason = null,
     ) {
         $this->from = CalendarDay::of($from);
         $this->until = CalendarDay::of($until);
@@ -38,13 +41,18 @@ final readonly class SpecialDay
         if ($ranges === []) {
             throw new SpecialDayRejected('Ajoutez au moins un créneau : un jour sans créneau est une fermeture.');
         }
+        $reason = $reason === null ? '' : trim($reason);
+        if (mb_strlen($reason) > Closure::REASON_MAX_LENGTH) {
+            throw new SpecialDayRejected(sprintf('Le motif ne peut pas dépasser %d caractères.', Closure::REASON_MAX_LENGTH));
+        }
+        $this->reason = $reason === '' ? null : $reason;
         usort($ranges, static fn (TimeRange $a, TimeRange $b) => $a->openMinute() <=> $b->openMinute());
         $this->ranges = array_values($ranges);
     }
 
     public function withId(int $id): self
     {
-        return new self($id, $this->from, $this->until, $this->ranges);
+        return new self($id, $this->from, $this->until, $this->ranges, $this->reason);
     }
 
     public function covers(\DateTimeImmutable $date): bool

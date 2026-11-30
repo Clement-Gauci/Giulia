@@ -193,6 +193,7 @@ final class YamlContentImporter
                 new \DateTimeImmutable($row['from']),
                 new \DateTimeImmutable($row['until']),
                 array_map(static fn ($r) => [$r->openMinute(), $r->closeMinute()], $ranges),
+                reason: $row['reason'] ?? null,
             ));
         }
 
