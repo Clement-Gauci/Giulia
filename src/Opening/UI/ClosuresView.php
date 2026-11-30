@@ -107,7 +107,7 @@ final readonly class ClosuresView
         $past = $day->endsBefore($today);
         $ongoing = !$past && $day->from <= $today;
         $slots = array_map(static fn (TimeRange $r) => sprintf('%s – %s', self::hm($r->openMinute()), self::hm($r->closeMinute())), $day->ranges);
-        $reason = property_exists($day, 'reason') ? $day->reason : null;
+        $reason = $day->reason;
 
         return [
             'id' => $day->id,

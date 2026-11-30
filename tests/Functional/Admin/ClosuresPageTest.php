@@ -252,19 +252,51 @@ final class ClosuresPageTest extends AdminTestCase
         self::assertCount(0, $this->specials()->all());
     }
 
-    public function test_changing_the_type_of_an_existing_day_is_explained_until_it_is_available(): void
+    public function test_a_closed_day_becomes_a_special_day_and_back_atomically(): void
     {
         $client = $this->loggedIn();
-        $this->add($client, '2030-12-25', '2030-12-25');
+        $this->add($client, '2030-12-25', '2030-12-25', 'Noël');
         $id = $this->store()->all()[0]->id;
 
+        // « Fermé le 25 » devient « ouvert le soir », motif gardé.
         $client->request('GET', "/admin/fermetures/$id/modifier?type=special");
         self::assertSelectorExists('[data-kind-choice="special"][aria-pressed="true"]');
-        self::assertSelectorExists('input[name="origin"][value="closed"]');
+        $form = $client->getCrawler()->filter('form[data-closure-form]')->form();
+        $post = $form->getPhpValues();
+        $post['slots'] = [['from' => '18:00', 'to' => '22:00']];
+        $client->request('POST', $form->getUri(), $post);
+
+        self::assertResponseRedirects('/admin/fermetures');
+        self::assertCount(0, $this->store()->all());
+        $special = $this->specials()->all();
+        self::assertCount(1, $special);
+        self::assertSame('Noël', $special[0]->reason);
+        $client->followRedirect();
+        self::assertSelectorTextContains('[data-kind="special"] .ui-daterow-desc', '18:00 – 22:00 · Noël');
+
+        // Et retour à « Fermé ».
+        $client->request('GET', '/admin/fermetures/jour/' . $special[0]->id . '/modifier?type=ferme');
         $form = $client->getCrawler()->filter('form[data-closure-form]')->form();
         $client->request('POST', $form->getUri(), $form->getPhpValues());
 
-        self::assertResponseStatusCodeSame(422);
-        self::assertCount(1, $this->store()->all(), 'La fermeture n’est pas perdue.');
+        self::assertResponseRedirects('/admin/fermetures');
+        self::assertCount(0, $this->specials()->all());
+        self::assertSame('Noël', $this->store()->all()[0]->reason);
+    }
+
+    public function test_the_reason_of_a_special_day_is_saved_and_shown(): void
+    {
+        $client = $this->loggedIn();
+        $client->request('GET', '/admin/fermetures/nouvelle?type=special');
+        self::assertSelectorNotExists('[data-reason-field][hidden]');
+        $form = $client->getCrawler()->filter('form[data-closure-form]')->form();
+        $post = $form->getPhpValues();
+        $post['from'] = $post['until'] = '2030-12-24';
+        $post['reason'] = 'Réveillon';
+        $post['slots'] = [['from' => '10:00', 'to' => '14:30']];
+        $client->request('POST', $form->getUri(), $post);
+
+        $client->followRedirect();
+        self::assertSelectorTextContains('[data-kind="special"] .ui-daterow-desc', '10:00 – 14:30 · Réveillon');
     }
 }
