@@ -1,0 +1,123 @@
+/* Direction B+C — Trattoria vivante, une seule couleur d'action (« Commander »), mise en page responsive.
+   Même HTML : la grille porte sur les enfants directs de main#contenu, placés dans l'ordre du document
+   (l'ordre de lecture des lecteurs d'écran ne change pas). Paliers : 375 · 768 · 1024 · 1280-1440. */
+:root {
+  --cream: #f7ead3; --card: #fffaf0; --card-alt: #fbefd9; --ink: #2b2420; --text: #3f342b; --text-soft: #5c4e42; --text-mid: #4b3f35; --text-muted: #6b5c4f;
+  --border: #2b2420; --sage: #7d9b6b; --sage-soft: #d8ecc9;
+  --action: #b4511f;           /* LA couleur d'action : réservée à « Commander » */
+  --terracotta: #b4511f; --terracotta-link: #2b2420; /* les liens de texte passent en encre soulignée */
+  --lift: 4px 4px 0 #2b2420; --gutter: 16px; --maxw: 1200px;
+}
+html body { background: #f7ead3; background-image: radial-gradient(#ead7b8 1px, transparent 1px); background-size: 18px 18px; }
+.page { padding: 16px var(--gutter) 56px; }
+.container { max-width: var(--maxw); }
+/* En-tête : statut toujours visible, en haut */
+.topbar { position: sticky; top: 8px; z-index: 30; padding: 10px 12px; margin: 0 0 14px; background: #fffaf0; border: 2px solid var(--ink); border-radius: 18px; box-shadow: var(--lift); }
+.badge { border: 2px solid var(--ink) !important; background: #fffaf0 !important; color: var(--ink) !important; }
+.badge.badge--open { background: var(--sage-soft) !important; }
+.nav a { border: 2px solid var(--ink); background: #fffaf0; color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+a:not([class]) , .legal-text a, .cta-note a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--action); text-underline-offset: 3px; }
+/* Accueil */
+.hero__logo { max-width: 300px; }
+.hero__title { font: 800 22px/1.2 var(--font-title); letter-spacing: -0.01em; color: var(--ink); }
+.hero__lede { max-width: 52ch; }
+.hero__status { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: #f7ead3; font-weight: 600; }
+.featured, .pizza-hero { background: var(--ink); color: #fffaf0; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--action); border-radius: 26px; }
+.featured__glow { display: none; }
+.featured__name { font-size: 50px; color: #fffaf0; }
+.featured__price { background: #fffaf0; color: var(--ink) !important; padding: 4px 10px; border-radius: 12px; }
+.featured__pitch { color: #efe3cf !important; max-width: 62ch; }
+.ing { border-color: rgba(255,250,240,.25) !important; color: #fffaf0 !important; }
+.ing__b { background: var(--sage) !important; }
+/* « Commander » : seule couleur forte du site */
+.featured__cta, .cta, .pizza-hero .featured__cta { background: var(--action) !important; color: #fff !important; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.featured__cta { display: inline-flex; padding: 12px 16px; border-radius: 14px; }
+.featured__cta svg, .cta svg { stroke: #fff !important; }
+.cta { border-radius: 22px; }
+.cta__title, .cta__sub, .cta .cta__left div { color: #fff !important; }
+.cta__icon { background: rgba(255,255,255,.16) !important; }
+.slider__title, .page-title { color: var(--ink); }
+.eyebrow__dot { background: var(--sage) !important; }
+.eyebrow__label { color: var(--text-mid) !important; }
+.slider__btn { border: 2px solid var(--ink) !important; background: #fffaf0 !important; box-shadow: 2px 2px 0 var(--ink); }
+.pizza-card, .pizza-tile { border: 2px solid var(--ink); border-radius: 22px; box-shadow: var(--lift); background: #fffaf0; transition: transform .2s ease, box-shadow .2s ease; }
+.pizza-card__body.glass-panel { background: #fffaf0 !important; color: var(--ink) !important; backdrop-filter: none !important; }
+.pizza-card__body, .pizza-card__body * { text-shadow: none !important; }
+.pizza-card__name, .pizza-tile__name { color: var(--ink) !important; }
+.pizza-card__desc { color: var(--text-soft) !important; }
+.pizza-card__price, .pizza-tile__price, .supp-item__price { color: var(--ink) !important; font-weight: 800; }
+.slider__more, .back-cta { border: 2px solid var(--ink) !important; background: #fffaf0 !important; color: var(--ink) !important; box-shadow: 3px 3px 0 var(--ink); }
+.cta-note { color: var(--text-soft) !important; }
+.link-card { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 16px; background: #fffaf0; transition: transform .2s ease, box-shadow .2s ease; }
+.link-card.link-card--accent, .link-card.link-card--green { background: var(--sage-soft); }
+.link-card--accent .link-card__sub, .link-card--green .link-card__sub { color: #34502a !important; }
+.social-grid a { border: 2px solid var(--ink) !important; box-shadow: 3px 3px 0 var(--ink); border-radius: 16px !important; background: #fffaf0 !important; }
+.hours, .panel, .supp { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); border-radius: 24px; background: #fffaf0; }
+.hours__title { color: var(--ink); }
+.note { border: 2px solid var(--ink) !important; background: #fff1c2 !important; }
+.hours__special { border: 2px solid var(--ink) !important; background: #fbefd9 !important; }
+.chip { border: 2px solid var(--ink) !important; box-shadow: 3px 3px 0 var(--ink); }
+.chip--dark { background: var(--ink) !important; }
+.meta-chip { border: 2px solid var(--ink) !important; background: #fffaf0 !important; }
+.field__input { border: 2px solid var(--ink) !important; background: #fffaf0 !important; }
+.btn-send { background: var(--ink) !important; color: #fffaf0 !important; border: 2px solid var(--ink); }
+.pizza-card .ph-badge, .pizza-tile .ph-badge { background: var(--ink) !important; color: #fffaf0 !important; }
+
+.pizza-tile__body.glass-panel { background: #fffaf0 !important; color: var(--ink) !important; backdrop-filter: none !important; border-top: 2px solid var(--ink) !important; }
+.pizza-tile__body, .pizza-tile__body * { text-shadow: none !important; }
+.pizza-tile--photo .pizza-tile__name, .pizza-tile--empty .pizza-tile__name { color: var(--ink) !important; }
+.pizza-tile__desc { color: var(--text-soft) !important; }
+.pizza-tile--photo .pizza-tile__price, .pizza-tile--empty .pizza-tile__price { color: var(--ink) !important; }
+.pizza-tile--photo, .pizza-tile--empty { background: #201d19; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pizza-card:hover, .pizza-tile:hover, .link-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+}
+
+/* ───── 768 : tablette ───── */
+@media (min-width: 720px) {
+  :root { --gutter: 28px; }
+  .container { max-width: 760px; }
+  .link-list { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .link-list .social-grid { grid-column: 1 / -1; }
+  .pizza-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; }
+  .pizza-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .pizza-hero__photo { position: relative !important; height: 100% !important; min-height: 320px; }
+  .supp__list { columns: 2; column-gap: 28px; }
+}
+/* ───── 1024 : ordinateur, 2 colonnes ───── */
+@media (min-width: 1000px) {
+  :root { --gutter: 32px; }
+  .container { max-width: 1040px; }
+  main#contenu { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 32px; align-items: start; }
+  main#contenu > * { grid-column: 1 / -1; min-width: 0; }
+  .nav { justify-content: flex-start; }
+  /* Accueil : présentation | pizza du moment ; carrousel pleine largeur ; commande + liens | horaires */
+  main#contenu:has(> .featured) > .hero { grid-column: 1; text-align: left; align-self: center; margin-top: 24px; }
+  main#contenu:has(> .featured) > .hero .hero__logo { max-width: 340px; }
+  main#contenu:has(> .featured) > .hero .hero__title { margin-left: 0; font-size: 30px; max-width: 18ch; }
+  main#contenu:has(> .featured) > .hero .hero__lede { margin-left: 0; text-align: left; }
+  main#contenu:has(> .featured) > .featured { grid-column: 2; margin-top: 24px; }
+  main#contenu:has(> .featured) > .cta, main#contenu:has(> .featured) > .cta-note, main#contenu:has(> .featured) > .divider, main#contenu:has(> .featured) > .link-list { grid-column: 1; }
+  main#contenu:has(> .featured) > .hours { grid-column: 2; grid-row: span 4; margin-top: 16px; position: sticky; top: 96px; }
+  .slider__track .pizza-card { flex-basis: calc((100% - 3 * 14px) / 4) !important; }
+  /* Carte : catégories pleine largeur, 3 colonnes ; note + commande | horaires */
+  .pizza-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 20px !important; }
+  main#contenu:has(> .menu-cat) > .note, main#contenu:has(> .menu-cat) > .cta { grid-column: 1; }
+  main#contenu:has(> .menu-cat) > .hours { grid-column: 2; grid-row: span 2; margin-top: 26px; }
+  /* Fiche : photo | infos (dans .pizza-hero) ; détails | horaires */
+  main#contenu:has(> .pizza-hero) > .meta-chips, main#contenu:has(> .pizza-hero) > .supp, main#contenu:has(> .pizza-hero) > .note, main#contenu:has(> .pizza-hero) > .cta, main#contenu:has(> .pizza-hero) > .back-cta { grid-column: 1; }
+  main#contenu:has(> .pizza-hero) > .hours { grid-column: 2; grid-row: 3 / span 5; margin-top: 14px; }
+  /* Contact : formulaire | carte et accès, puis horaires */
+  main#contenu:has(> .panel--form) > .panel--form { grid-column: 1; grid-row: span 2; }
+  main#contenu:has(> .panel--form) > .panel:not(.panel--form) { grid-column: 2; }
+  main#contenu:has(> .panel--form) > .hours { grid-column: 2; margin-top: 12px; }
+}
+/* ───── 1280-1440 et plus ───── */
+@media (min-width: 1240px) {
+  .container { max-width: var(--maxw); }
+  main#contenu { column-gap: 40px; }
+  main#contenu:has(> .featured) > .hero .hero__title { font-size: 34px; }
+  .featured__name { font-size: 60px; }
+}
+
+@media (min-width: 1000px) and (max-height: 759px) { main#contenu:has(> .featured) > .hours { position: static; } }
