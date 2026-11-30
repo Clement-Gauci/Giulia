@@ -17,7 +17,9 @@
         "390": "../../dashboard/lot3/etats/CNT01-K-bouton-375.webp",
         "1280": "../../dashboard/lot3/etats/CNT01-K-bouton-1280.webp"
       },
-      "hauteur": {}
+      "hauteur": {
+        "390": 1000
+      }
     },
     {
       "id": "K2",
@@ -28,7 +30,9 @@
         "390": "../../dashboard/lot3/etats/CNT01-K-categories-375.webp",
         "1280": "../../dashboard/lot3/etats/CNT01-K-categories-1280.webp"
       },
-      "hauteur": {}
+      "hauteur": {
+        "390": 1000
+      }
     },
     {
       "id": "K3",
@@ -39,7 +43,9 @@
         "390": "../../dashboard/lot3/etats/CNT01-K-non-vide-375.webp",
         "1280": "../../dashboard/lot3/etats/CNT01-K-non-vide-1280.webp"
       },
-      "hauteur": {}
+      "hauteur": {
+        "390": 1000
+      }
     },
     {
       "id": "K4",
@@ -50,7 +56,9 @@
         "390": "../../dashboard/lot3/etats/CNT01-K-nouvelle-erreur-375.webp",
         "1280": "../../dashboard/lot3/etats/CNT01-K-nouvelle-erreur-1280.webp"
       },
-      "hauteur": {}
+      "hauteur": {
+        "390": 1000
+      }
     },
     {
       "id": "K5",
@@ -61,7 +69,9 @@
         "390": "../../dashboard/lot3/etats/CNT01-K-maximum-375.webp",
         "1280": "../../dashboard/lot3/etats/CNT01-K-maximum-1280.webp"
       },
-      "hauteur": {}
+      "hauteur": {
+        "390": 1000
+      }
     },
     {
       "id": "R1",
