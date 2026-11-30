@@ -1,0 +1,86 @@
+/* Direction A — Éditorial premium : magazine culinaire. Fraunces (titres) + DM Sans (texte, déjà auto-hébergée).
+   Maquette : Fraunces chargée depuis Google Fonts ; en production, 1 fichier woff2 auto-hébergé (variable, 600). */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,600&display=swap');
+:root {
+  --cream: #fbf8f2; --card: #fbf8f2; --card-alt: #f3ede2; --ink: #1d1b18; --text: #3a352e; --text-soft: #5e574d; --text-mid: #4a443b; --text-muted: #6b6459;
+  --border: #e3dccf; --terracotta: #b25a2c; --terracotta-link: #9c4d24; --font-title: 'Fraunces', Georgia, serif; --hairline: #e3dccf;
+}
+html body { background: #fbf8f2; }
+.page { padding: 0 0 64px; }
+.container { max-width: 640px; }
+/* Barre du haut collante : marque + statut toujours visibles */
+.topbar { position: sticky; top: 0; z-index: 20; margin: 0 0 8px; padding: 12px 20px; background: rgba(251,248,242,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+.badge { background: transparent !important; border: 1px solid currentColor; }
+.nav { justify-content: flex-start; padding: 0 20px; gap: 18px; margin: 6px 0 0; }
+.nav a { background: none; border: 0; padding: 6px 0; border-radius: 0; font-size: 15px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 6px; }
+.hero { text-align: left; padding: 28px 20px 8px; margin: 0; }
+.hero__logo { max-width: 120px; opacity: .9; }
+.hero__title { margin: 18px 0 0; max-width: none; font: 600 40px/1.04 var(--font-title); letter-spacing: -0.02em; color: var(--ink); font-variation-settings: 'opsz' 120; }
+.hero__lede { text-align: left; margin-left: 0; font-size: 17px; line-height: 1.6; margin-top: 14px; }
+.hero__status { text-align: left; font-size: 14px; letter-spacing: .02em; }
+/* Pizza du moment : page de magazine, pas de carte sombre */
+.featured { margin: 32px 0 0; background: none; color: var(--ink); box-shadow: none; border-radius: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--border); }
+.featured__glow, .featured__wm { display: none; }
+.featured__body { padding: 22px 20px 26px; }
+.featured__kicker, .featured__label, .featured__period { color: var(--terracotta-link) !important; }
+.featured__name { font: 600 60px/.95 var(--font-title); letter-spacing: -0.03em; color: var(--ink); }
+.featured__price { font: 600 26px/1 var(--font-title); color: var(--ink) !important; }
+.featured__pitch { color: var(--text) !important; font-size: 17px; line-height: 1.65; }
+.ing-grid { border-top: 1px solid var(--border); }
+.ing { border-color: var(--border) !important; color: var(--text) !important; }
+.ing__b { background: var(--terracotta) !important; }
+.featured__cta { color: var(--terracotta-link) !important; text-decoration: underline; text-underline-offset: 5px; }
+/* Carte : photos plein cadre, légende sous la photo */
+.slider { margin-top: 40px; padding: 0 20px; }
+.slider__title { font: 600 34px/1.05 var(--font-title) !important; letter-spacing: -0.02em; color: var(--ink); }
+.eyebrow__dot { display: none; }
+.eyebrow__label { color: var(--terracotta-link) !important; }
+.slider__btn { background: none !important; border: 1px solid var(--ink) !important; color: var(--ink) !important; }
+.pizza-card { flex-basis: 270px; border: 0; border-radius: 0; background: none; }
+.pizza-photo, .pizza-card__photo { border-radius: 2px !important; }
+.pizza-photo__glow, .pizza-photo__shade { display: none !important; }
+.pizza-card__body.glass-panel { position: static !important; background: none !important; backdrop-filter: none !important; color: var(--ink) !important; padding: 12px 0 0 !important; border: 0 !important; box-shadow: none !important; }
+.pizza-card__name { font: 600 22px/1.1 var(--font-title) !important; color: var(--ink) !important; }
+.pizza-card__desc { color: var(--text-soft) !important; }
+.pizza-card__price { color: var(--terracotta-link) !important; }
+.slider__more { border: 0 !important; border-top: 1px solid var(--ink) !important; border-radius: 0 !important; justify-content: space-between !important; padding: 14px 0 !important; color: var(--ink) !important; }
+/* Click & Collect : grande ligne d'action */
+.cta { margin: 36px 20px 0; border-radius: 0; background: var(--ink); box-shadow: none; padding: 22px; }
+.cta__icon { background: none !important; border: 1px solid rgba(251,248,242,.4); }
+.cta__title { font: 600 26px/1.1 var(--font-title) !important; }
+.cta-note { padding: 0 20px; }
+/* Liens : liste à filets, sans cartes */
+.divider { padding: 0 20px; }
+.divider__label { color: var(--ink) !important; }
+.link-list { gap: 0; margin: 0 20px; border-top: 1px solid var(--ink); }
+.link-card, .link-card.link-card--green { background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 14px 0; }
+.link-card__icon { background: none !important; }
+.social { margin: 14px 20px 0; }
+.social__item, .social a { background: none !important; border: 1px solid var(--border) !important; border-radius: 0 !important; }
+/* Horaires : tableau de magazine */
+.hours { margin: 40px 20px 0; padding: 0; background: none; border: 0; border-top: 2px solid var(--ink); border-radius: 0; }
+.hours__title { font: 600 28px/1.1 var(--font-title) !important; margin: 16px 0 12px !important; color: var(--ink); }
+.hours__day { font-family: var(--font-title); font-weight: 560; }
+.note { border-radius: 0 !important; background: var(--card-alt) !important; border: 0 !important; }
+.hours__special { border-radius: 0 !important; }
+.footer { padding: 0 20px; }
+
+.pizza-card--photo, .pizza-card--empty { height: auto !important; }
+.pizza-card .pizza-photo { position: relative !important; inset: auto !important; aspect-ratio: 1 / 1; background: #efe7d9; border-radius: 2px; }
+.pizza-card .pizza-photo img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 86%; width: auto; }
+.pizza-card .pizza-card__photo { height: auto !important; aspect-ratio: 1 / 1; border-radius: 2px; }
+.pizza-card .ph-badge { z-index: 2; }
+@media (min-width: 900px) {
+  .container { max-width: 1040px; }
+  .topbar { box-shadow: 0 0 0 100vmax rgba(251,248,242,.94); clip-path: inset(0 -100vmax); }
+  .hero { padding: 72px 0 0; } .hero__title { font-size: 72px; max-width: 900px; } .hero__lede { margin-left: 0; max-width: 560px; font-size: 19px; }
+  .featured__body { padding: 32px 0 36px; } .featured__name { font-size: 88px; } .featured__pitch { max-width: 720px; font-size: 19px; }
+  .slider, .cta, .cta-note, .divider, .link-list, .social, .footer { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+  .pizza-card { flex-basis: 300px; } .link-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .hours { margin: 48px 0 0; }
+}
+
+.pizza-card__body, .pizza-card__body * { text-shadow: none !important; }
+
+.pizza-card .ph-badge { background: var(--ink) !important; color: #fbf8f2 !important; }
+.cta-note { color: var(--text-soft) !important; }

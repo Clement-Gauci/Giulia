@@ -1,0 +1,79 @@
+/* Direction C — Minimal et confiant : beaucoup de blanc, photos en vedette, une seule couleur d'action (tomate).
+   Une seule famille : DM Sans (déjà auto-hébergée, 400/600/700) ; Bricolage retirée → 3 fichiers au lieu de 6. */
+:root {
+  --cream: #ffffff; --card: #ffffff; --card-alt: #f6f5f2; --ink: #141414; --text: #2a2a2a; --text-soft: #555; --text-mid: #333; --text-muted: #626262;
+  --border: #ececec; --terracotta: #c63d1a; --terracotta-link: #b83716; --font-title: 'DM Sans', system-ui, sans-serif; --action: #c63d1a;
+}
+html body { background: #fff; }
+.page { padding: 0 0 72px; }
+.container { max-width: 560px; }
+.topbar { position: sticky; top: 0; z-index: 20; margin: 0 0 4px; padding: 12px 20px; background: rgba(255,255,255,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.badge { background: #f6f5f2 !important; border: 0 !important; color: var(--ink) !important; font-weight: 700; }
+.nav { gap: 4px; padding: 0 16px; }
+.nav a { background: none; border: 0; color: var(--text-mid); font-weight: 600; }
+.hero { padding: 40px 20px 8px; margin: 0; }
+.hero__logo { max-width: 220px; }
+.hero__title { font: 700 26px/1.2 var(--font-title); letter-spacing: -0.02em; color: var(--ink); max-width: 420px; }
+.hero__lede { color: var(--text-soft); }
+.hero__status { color: var(--ink); font-weight: 600; }
+/* Pizza du moment : grande et calme */
+.featured { margin: 40px 0 0; background: #f6f5f2; color: var(--ink); box-shadow: none; border-radius: 0; }
+.featured__glow, .featured__wm { display: none; }
+.featured__body { padding: 32px 20px; }
+.featured__label, .featured__period, .featured__kicker { color: var(--text-muted) !important; }
+.featured__dot { background: var(--action) !important; }
+.featured__name { font: 700 48px/1 var(--font-title); letter-spacing: -0.04em; color: var(--ink); }
+.featured__price { color: var(--ink) !important; font-weight: 700; }
+.featured__pitch { color: var(--text) !important; }
+.ing { border-color: #e4e2dd !important; color: var(--text) !important; }
+.ing__b { background: var(--action) !important; }
+.featured__cta { display: flex; justify-content: center; margin-top: 22px; background: var(--action); color: #fff !important; padding: 16px; border-radius: 12px; font-weight: 700; }
+/* Carte : photos en vedette, grandes, sans cadre */
+.slider { margin-top: 48px; padding: 0 20px; }
+.slider__title { font: 700 30px/1.1 var(--font-title) !important; letter-spacing: -0.03em; }
+.eyebrow__dot { background: var(--action) !important; }
+.slider__btn { background: #f6f5f2 !important; border: 0 !important; }
+.slider__track { gap: 14px !important; }
+.pizza-card { flex-basis: 78%; border: 0; border-radius: 16px; background: none; }
+.pizza-photo, .pizza-card__photo { border-radius: 16px !important; aspect-ratio: 1 / 1; }
+.pizza-photo__glow, .pizza-photo__shade { display: none !important; }
+.pizza-card__body.glass-panel { position: static !important; background: none !important; backdrop-filter: none !important; color: var(--ink) !important; padding: 12px 2px 0 !important; border: 0 !important; box-shadow: none !important; }
+.pizza-card__name { color: var(--ink) !important; font-size: 19px !important; }
+.pizza-card__desc { color: var(--text-soft) !important; }
+.pizza-card__price { color: var(--ink) !important; font-weight: 700; }
+.slider__more { border: 0 !important; background: #f6f5f2 !important; color: var(--ink) !important; border-radius: 12px !important; }
+/* Une seule couleur d'action : Click & Collect */
+.cta { margin: 40px 20px 0; background: var(--action); color: #fff; border-radius: 16px; box-shadow: none; }
+.cta__icon { background: rgba(255,255,255,.16) !important; }
+.cta__title { font-size: 24px !important; }
+.cta-note { padding: 0 20px; }
+.divider, .link-list, .social { margin-left: 20px; margin-right: 20px; }
+.link-list { gap: 0; }
+.link-card, .link-card.link-card--green { background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 16px 0; }
+.link-card__icon { background: #f6f5f2 !important; }
+.social a, .social__item { background: #f6f5f2 !important; border: 0 !important; }
+.hours { margin: 48px 20px 0; background: none; border: 0; padding: 0; border-radius: 0; }
+.hours__title { font-size: 22px !important; letter-spacing: -0.02em; }
+.note { background: #f6f5f2 !important; border: 0 !important; }
+.hours__special { background: #fbeae4 !important; border: 0 !important; }
+.footer { padding: 0 20px; }
+
+.pizza-card--photo, .pizza-card--empty { height: auto !important; }
+.pizza-card .pizza-photo { position: relative !important; inset: auto !important; aspect-ratio: 1 / 1; background: #f6f5f2; border-radius: 16px; }
+.pizza-card .pizza-photo img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 86%; width: auto; }
+.pizza-card .pizza-card__photo { height: auto !important; aspect-ratio: 1 / 1; border-radius: 16px; }
+.pizza-card .ph-badge { z-index: 2; }
+@media (min-width: 900px) {
+  .container { max-width: 960px; }
+  .topbar { box-shadow: 0 0 0 100vmax rgba(255,255,255,.95); clip-path: inset(0 -100vmax); }
+  .hero { padding: 96px 0 16px; text-align: left; } .hero__title { margin-left: 0; font-size: 52px; max-width: 760px; } .hero__lede { margin-left: 0; max-width: 520px; }
+  .featured { border-radius: 24px; } .featured__body { padding: 48px; } .featured__name { font-size: 72px; }
+  .slider, .cta, .cta-note, .divider, .link-list, .social, .footer { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+  .pizza-card { flex-basis: 300px; } .link-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .hours { margin: 56px 0 0; }
+}
+
+.pizza-card__body, .pizza-card__body * { text-shadow: none !important; }
+
+.pizza-card .ph-badge { background: var(--ink) !important; color: #fff !important; }
+.cta__sub, .cta .cta__sub { color: #fff !important; opacity: 1 !important; }
