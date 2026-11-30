@@ -133,7 +133,7 @@ def main():
             if wanted and st["id"] not in wanted:
                 continue
             sid = st["id"]
-            if sid not in screen_states:
+            if sid not in screen_states and not st.get("reference"):
                 print(f"! {sid} absent de {screen_path.name}, ignoré"); continue
             reach = None
             if a.mode == "demo" and st.get("demo"):
@@ -146,7 +146,7 @@ def main():
             for w in widths:
                 h = st.get("hauteur", {}).get(str(w)) or (844 if w < 640 else 800)
                 m_png, r_png, d_png = out / "img" / f"{sid}-{w}-maquette.png", out / "img" / f"{sid}-{w}-reel.png", out / "img" / f"{sid}-{w}-diff.png"
-                if screen_cfg is None:
+                if screen_cfg is None or st.get("reference"):
                     ref = st.get("reference", {}).get(str(w))
                     if ref:
                         from PIL import Image  # image de référence : réduite à la taille CSS de la capture réelle

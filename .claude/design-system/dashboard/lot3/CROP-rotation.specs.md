@@ -14,18 +14,14 @@ construites dans la vraie fenêtre « Recadrer la photo ».
 - Zone de recadrage : `aria-label` complété par « , R pour tourner » ; au clavier, **R** tourne à droite, **Maj+R** à gauche.
 - Annonce `aria-live` (celle du zoom) : « Photo tournée à 90° », « 180° », « 270° », « 0° ».
 
-## Comportement
+## Comportement (tel que développé, validé en recette le 30/11)
 
-- Rotation cumulée modulo 360 (0, 90, 180, 270), appliquée **autour du centre de l'image**. Attention : le contrôleur
-  actuel pose `transform-origin: 0 0` et `transform: translate() scale()` ; intégrer la rotation dans ce calcul
-  (ou utiliser la propriété CSS `rotate` avec une origine au centre) pour que l'image ne sorte pas du cadre.
-- À 90° et 270°, largeur et hauteur s'échangent : **recalculer le zoom minimal** pour que l'image couvre toujours tout
-  le cadre (carré pour CNT-01, 4:3 pour CNT-02 : une photo paysage tournée devient portrait et doit remplir la largeur du
-  4:3), puis recentrer et borner le déplacement comme aujourd'hui. Le zoom affiché repart à 100 % du nouveau minimum.
-- Animation de 200 ms seulement si l'utilisateur n'a pas réduit les animations.
-- **Annuler** rend l'angle d'avant l'ouverture ; **Appliquer** envoie l'angle avec le cadrage ; le serveur tourne
-  l'original (sans perte, avant recadrage et redimensionnement) puis produit les variantes comme aujourd'hui.
-- L'orientation EXIF reste appliquée d'abord (photos d'iPhone) : la rotation manuelle s'y ajoute.
+- Rotation **dans le navigateur** : l'image est redessinée tournée dans un canvas (PNG, sans perte), puis remplace
+  l'image de la zone ; recentrage et ajustement au cadre refaits comme à l'ouverture. L'image couvre toujours le cadre,
+  en carré comme en 4:3. L'orientation EXIF est appliquée d'abord (`createImageBitmap`, `imageOrientation: 'from-image'`).
+- **Appliquer** envoie l'image déjà tournée, réencodée une seule fois en JPEG 0,9 par la chaîne d'envoi existante ;
+  **Annuler** abandonne la rotation (rien n'est envoyé).
+- Pas d'animation : l'image est remplacée, pas tournée en CSS.
 
 ## Checklist
 
