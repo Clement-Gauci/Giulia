@@ -67,9 +67,9 @@ final class PizzaPhotoTest extends PublicSiteTestCase
                 self::assertStringNotContainsString('pizza-photo--plein', (string) $crawler->filter('a[href$="/margherita"] .pizza-photo')->attr('class'), "$page : le détouré garde son rendu");
             }
             $client->request('GET', '/nos-pizzas/diavola');
-            self::assertSelectorExists('.pizza-hero__photo--filled .pizza-photo--plein');
+            self::assertSelectorExists('.pizza-hero__photo--filled.pizza-hero__photo--plein .pizza-photo--plein');
             $client->request('GET', '/nos-pizzas/margherita');
-            self::assertSelectorNotExists('.pizza-photo--plein');
+            self::assertSelectorNotExists('.pizza-photo--plein, .pizza-hero__photo--plein');
         } finally {
             $photos->delete(PhotoKind::Pizza, 'diavola');
         }

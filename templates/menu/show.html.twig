@@ -14,7 +14,7 @@
     {# Carte héro #}
     <div class="pizza-hero">
         <div class="featured__glow"></div>
-        <div class="pizza-hero__photo{{ pizza.hasPhoto ? ' pizza-hero__photo--filled' : '' }}">
+        <div class="pizza-hero__photo{{ pizza.hasPhoto ? ' pizza-hero__photo--filled' : '' }}{{ pizza.hasPhoto and photo_uploaded('pizzas', pizza.photo) ? ' pizza-hero__photo--plein' : '' }}">
             {% if pizza.hasPhoto %}
                 {{ include('components/_pizza_photo.html.twig', { pizza: pizza, size: 'hero', eager: true }) }}
             {% else %}

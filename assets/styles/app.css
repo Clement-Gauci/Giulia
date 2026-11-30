@@ -562,3 +562,5 @@ form.is-submitting .btn-send__loading { display: inline-flex; }
 .pizza-photo--plein ~ .glass-panel { z-index: 2; background: linear-gradient(to top, rgba(20,17,15,.72), rgba(20,17,15,.52)); }
 .pizza-photo--plein ~ .ph-badge { z-index: 3; }
 .pizza-hero__photo--filled .pizza-photo--plein img { width: 100%; height: 100%; top: 0; }
+/* Fiche en photo | infos (≥ 720 px) : la colonne photo devient carrée. */
+@media (min-width: 720px) { .pizza-hero__photo--plein { aspect-ratio: 1 / 1; min-height: 0; } }
