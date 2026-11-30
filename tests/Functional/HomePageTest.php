@@ -63,6 +63,12 @@ final class HomePageTest extends PublicSiteTestCase
         self::assertStringContainsString('images/specials/anatra', $img->attr('src'));
         self::assertStringContainsString('La Diavola', $img->attr('alt'));
         self::assertNotEmpty($img->attr('width'), 'Les dimensions évitent un saut de mise en page au chargement.');
+        // Image LCP de l'accueil : prioritaire et préchargée, à la MÊME adresse (un seul téléchargement).
+        self::assertSame('high', $img->attr('fetchpriority'));
+        $preload = $crawler->filter('head link[rel="preload"][as="image"]');
+        self::assertCount(1, $preload);
+        self::assertSame($img->attr('src'), $preload->attr('href'));
+        self::assertSame('high', $preload->attr('fetchpriority'));
     }
 
     public function test_pizza_du_moment_without_photo_keeps_the_watermark(): void
@@ -74,6 +80,7 @@ final class HomePageTest extends PublicSiteTestCase
 
         self::assertSelectorNotExists('.featured__photo');
         self::assertSelectorExists('.featured__wm');
+        self::assertSelectorNotExists('head link[rel="preload"][as="image"]', 'rien à précharger sans photo');
     }
 
     public function test_falls_back_to_the_signature_pizza_when_no_special(): void
@@ -87,6 +94,7 @@ final class HomePageTest extends PublicSiteTestCase
         self::assertSelectorTextContains('.featured__label', 'La signature');
         self::assertSelectorNotExists('.featured__period');
         self::assertSelectorTextContains('.featured .featured__cta', 'Voir la fiche');
+        self::assertSelectorNotExists('head link[rel="preload"][as="image"]', 'rien à précharger sans pizza du moment');
     }
 
     /** Remplace la source de la pizza du moment : les tests ne dépendent pas de special.yaml. */
