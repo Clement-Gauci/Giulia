@@ -129,7 +129,7 @@
 </form>
 </div>
 
-{{ include('admin/ui/_crop.html.twig', {open: crop ?? false, src: (crop ?? false) and demo_photo_src is defined ? asset(demo_photo_src) : '', ratio: 1.3333}) }}
+{{ include('admin/ui/_crop.html.twig', {open: crop ?? false, turn: cropTurn ?? 0, src: (crop ?? false) and demo_photo_src is defined ? asset(demo_photo_src) : '', ratio: 1.3333}) }}
 
 {% for message in app.flashes('toast') %}
     <div class="ui-toast" role="status" data-toast>{{ svg(check) }}<span>{{ message }}</span><a class="ui-btn ui-btn--link ui-btn--sm" href="{{ path('home') }}">Voir sur le site</a></div>

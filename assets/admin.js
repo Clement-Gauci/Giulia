@@ -458,9 +458,11 @@ for (const input of document.querySelectorAll('[data-photo-input]')) {
     }
 }
 
-// Fenêtre de recadrage : image déplaçable (souris, doigt, flèches) et zoom
-// 100 à 300 % (curseur, + et −) sous un cadre fixe ; « Appliquer » rend la
-// partie cadrée en JPEG (2000 px au plus).
+// Fenêtre de recadrage : image déplaçable (souris, doigt, flèches), zoom
+// 100 à 300 % (curseur, + et −) sous un cadre fixe, et rotation par quart de
+// tour (boutons « Tourner ») : l'image tournée est redessinée dans un canvas,
+// recentrée et ajustée au cadre. « Appliquer » rend la partie cadrée en JPEG
+// (2000 px au plus) : le serveur reçoit une image déjà tournée.
 const cropLayer = document.querySelector('[data-crop]');
 const openCrop = (file, ratio, opener) => new Promise((resolve) => {
     if (!cropLayer) { resolve(null); return; }
@@ -469,12 +471,17 @@ const openCrop = (file, ratio, opener) => new Promise((resolve) => {
     const frame = cropLayer.querySelector('[data-crop-frame]');
     const zoom = cropLayer.querySelector('[data-crop-zoom]');
     const zoomLabel = cropLayer.querySelector('[data-crop-zoom-label]');
+    const rotateButtons = cropLayer.querySelectorAll('[data-crop-rotate]');
+    cropLayer.querySelector('[data-crop-rotate-group]').hidden = false;
     cropLayer.querySelector('[data-crop-desc]').textContent = ratio === 1
         ? 'Faites glisser l’image pour la centrer dans le carré. Elle sera affichée ainsi sur la carte.'
         : 'Faites glisser l’image pour la centrer dans le cadre. Elle sera affichée ainsi sur l’accueil du site.';
     area.style.aspectRatio = String(ratio);
     const url = URL.createObjectURL(file);
     let base = 1; let z = 1; let x = 0; let y = 0; let w = 0; let h = 0;
+    let turn = 0; let shown = url; let opened = false; // quarts de tour, image affichée
+    const original = new Image();
+    original.src = url;
     const box = () => ({ area: area.getBoundingClientRect(), frame: frame.getBoundingClientRect() });
     const clamp = () => {
         const { area: a, frame: f } = box();
@@ -500,6 +507,7 @@ const openCrop = (file, ratio, opener) => new Promise((resolve) => {
         if (moves[event.key] && document.activeElement === area) { event.preventDefault(); x += moves[event.key][0]; y += moves[event.key][1]; draw(); }
         else if (event.key === '+' || event.key === '=') { event.preventDefault(); setZoom(z + 0.1); }
         else if (event.key === '-') { event.preventDefault(); setZoom(z - 0.1); }
+        else if (event.key.toLowerCase() === 'r' && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); rotate(event.shiftKey ? -1 : 1); }
         else if (event.key === 'Escape') { event.preventDefault(); done(null); }
     };
     let drag = null;
@@ -507,6 +515,35 @@ const openCrop = (file, ratio, opener) => new Promise((resolve) => {
     const move = (event) => { if (!drag) return; x = drag.x + event.clientX - drag.px; y = drag.y + event.clientY - drag.py; draw(); };
     const up = () => { drag = null; };
     const onZoom = () => setZoom(Number(zoom.value) / 100);
+    // Quart de tour : l'original est redessiné tourné (sans perte, en PNG),
+    // puis img.onload recentre et ajuste l'image au cadre (format inchangé).
+    let rotating = false;
+    const live = cropLayer.querySelector('[data-crop-live]');
+    const rotate = async (step) => {
+        if (rotating) return;
+        rotating = true;
+        try {
+            turn = (turn + step + 4) % 4;
+            await original.decode();
+            let next = url;
+            if (turn) {
+                const ow = original.naturalWidth; const oh = original.naturalHeight;
+                const canvas = document.createElement('canvas');
+                canvas.width = turn % 2 ? oh : ow; canvas.height = turn % 2 ? ow : oh;
+                const ctx = canvas.getContext('2d');
+                ctx.translate(canvas.width / 2, canvas.height / 2);
+                ctx.rotate((turn * Math.PI) / 2);
+                ctx.drawImage(original, -ow / 2, -oh / 2);
+                const blob = await new Promise((r) => canvas.toBlob(r, 'image/png'));
+                next = URL.createObjectURL(blob);
+            }
+            if (shown !== url) URL.revokeObjectURL(shown);
+            shown = next;
+            await new Promise((r) => { img.addEventListener('load', r, { once: true }); img.src = next; });
+            live.textContent = `Photo tournée à ${turn * 90}°`;
+        } finally { rotating = false; }
+    };
+    const onRotate = (event) => rotate(Number(event.currentTarget.dataset.cropRotate));
     const apply = async () => {
         const { area: a, frame: f } = box();
         const s = base * z;
@@ -528,6 +565,9 @@ const openCrop = (file, ratio, opener) => new Promise((resolve) => {
         area.removeEventListener('pointerup', up); area.removeEventListener('pointercancel', up);
         zoom.removeEventListener('input', onZoom);
         cancelBtn.removeEventListener('click', onCancel); applyBtn.removeEventListener('click', apply);
+        for (const b of rotateButtons) b.removeEventListener('click', onRotate);
+        live.textContent = '';
+        if (shown !== url) URL.revokeObjectURL(shown);
         URL.revokeObjectURL(url);
         opener?.focus();
         resolve(result);
@@ -540,7 +580,7 @@ const openCrop = (file, ratio, opener) => new Promise((resolve) => {
         z = 1; zoom.value = '100';
         x = f.left - a.left + (f.width - w * base) / 2; y = f.top - a.top + (f.height - h * base) / 2;
         draw();
-        area.focus();
+        if (!opened) { opened = true; area.focus(); } // après une rotation, le focus reste sur le bouton
     };
     img.src = url;
     document.addEventListener('keydown', onKey, true);
@@ -548,6 +588,7 @@ const openCrop = (file, ratio, opener) => new Promise((resolve) => {
     area.addEventListener('pointerup', up); area.addEventListener('pointercancel', up);
     zoom.addEventListener('input', onZoom);
     cancelBtn.addEventListener('click', onCancel); applyBtn.addEventListener('click', apply);
+    for (const b of rotateButtons) b.addEventListener('click', onRotate);
 });
 
 // Pizza du moment : aide de l'interrupteur et aperçu du bloc de l'accueil.

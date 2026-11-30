@@ -287,7 +287,7 @@
     </form>
 {% endif %}
 
-{{ include('admin/ui/_crop.html.twig', {open: crop ?? false, src: (crop ?? false) and form.photo ? photo_url('pizzas', form.photo) : ''}) }}
+{{ include('admin/ui/_crop.html.twig', {open: crop ?? false, turn: cropTurn ?? 0, src: (crop ?? false) and form.photo ? photo_url('pizzas', form.photo) : ''}) }}
 
 {% set undo = app.flashes('undo')|first %}
 {% for message in app.flashes('toast') %}

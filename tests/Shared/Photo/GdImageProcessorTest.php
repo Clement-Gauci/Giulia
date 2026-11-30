@@ -73,6 +73,31 @@ final class GdImageProcessorTest extends TestCase
         }
     }
 
+    public function test_a_photo_rotated_in_the_browser_keeps_its_orientation(): void
+    {
+        // Ce qu'envoie le recadrage après « Tourner à droite » : JPEG sans EXIF,
+        // déjà en portrait, rouge en haut et bleu en bas. Rien ne doit le retourner.
+        $image = imagecreatetruecolor(900, 1200);
+        imagefilledrectangle($image, 0, 0, 899, 599, (int) imagecolorallocate($image, 255, 0, 0));
+        imagefilledrectangle($image, 0, 600, 899, 1199, (int) imagecolorallocate($image, 0, 0, 255));
+        $source = $this->images->dir . '/tournee-navigateur.jpg';
+        imagejpeg($image, $source, 90);
+
+        $pizza = $this->processor->process($source, PhotoKind::Pizza);
+        $special = $this->processor->process($source, PhotoKind::Special);
+        foreach ([$pizza->main, (string) $pizza->small, $special->main] as $variant) {
+            $out = imagecreatefromstring($variant);
+            self::assertNotFalse($out);
+            [$w, $h] = [imagesx($out), imagesy($out)];
+            $top = imagecolorsforindex($out, (int) imagecolorat($out, intdiv($w, 2), 3));
+            $bottom = imagecolorsforindex($out, (int) imagecolorat($out, intdiv($w, 2), $h - 4));
+            self::assertGreaterThan(200, $top['red'], 'rouge en haut');
+            self::assertLessThan(60, $top['blue']);
+            self::assertGreaterThan(200, $bottom['blue'], 'bleu en bas');
+            self::assertLessThan(60, $bottom['red']);
+        }
+    }
+
     public function test_a_transparent_png_is_flattened(): void
     {
         $photo = $this->processor->process($this->images->png('detouree', 900, 900, transparent: true), PhotoKind::Pizza);
