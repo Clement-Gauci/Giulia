@@ -546,3 +546,7 @@ form.is-submitting .btn-send__loading { display: inline-flex; }
 :focus-visible { outline: 2px solid var(--terracotta-link); outline-offset: 2px; }
 .field__input:focus-visible { outline: 2px solid var(--terracotta-link); outline-offset: 2px; }
 .featured :focus-visible { outline-color: var(--cream); }
+
+/* Actuel responsive : seul écart mobile, « Appeler » et « Écrire » empilés sous 400 px. La mise en page
+   tablette et ordinateur est dans responsive.css, chargée avec media="(min-width: 720px)" (base.html.twig). */
+@media (max-width: 399px) { .chips { grid-template-columns: 1fr; } }

@@ -8,7 +8,10 @@
 {% set lcpPizza = null %}
 {% for category in categories %}{% for pizza in category.pizzas %}{% if lcpPizza is null and pizza.hasPhoto %}{% set lcpPizza = pizza %}{% endif %}{% endfor %}{% endfor %}
 
-{% block preload %}{% if lcpPizza %}<link rel="preload" as="image" href="{{ photo_url('pizzas', lcpPizza.photo, 'sm') }}" fetchpriority="high">{% endif %}{% endblock %}
+{% block preload %}{% if lcpPizza %}<link rel="preload" as="image" media="(max-width: 719px)" href="{{ photo_url('pizzas', lcpPizza.photo, 'sm') }}" fetchpriority="high"><link rel="preload" as="image" media="(min-width: 720px)" imagesrcset="{{ photo_url('pizzas', lcpPizza.photo, 'sm') }} 380w, {{ photo_url('pizzas', lcpPizza.photo, 'main') }} 760w" imagesizes="(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw" fetchpriority="high">{% endif %}{% endblock %}
+
+{# Mise en page responsive (tablette, ordinateur) : voir « Actuel responsive » dans app.css. #}
+{% block main_class %} class="page--carte"{% endblock %}
 
 {% block body %}
     {# Diamètres hors standard, signalés dès la carte #}

@@ -17,17 +17,32 @@
     <div class="pizza-photo__shade"></div>
     {%~ set src = photo_url('pizzas', pizza.photo, size == 'hero' ? 'main' : 'sm') %}
     {%~ set alt = 'Pizza ' ~ pizza.name ~ ' — ' ~ pizza.ingredients|join(', ') %}
+    {#~ Vignettes : <picture> dont la <source> ne vaut que pour les écrans larges (380 px et 760 px) ; le mobile
+        garde exactement l'<img> d'aujourd'hui (handoff « Actuel responsive », point 4). Carrousel : wide_media
+        « (min-width: 1000px) » et wide_sizes « 300px ». La fiche (hero, 760 px) n'en a pas besoin. #}
+    {%~ set wide = size != 'hero' %}
+    {%~ set wideSrcset = photo_url('pizzas', pizza.photo, 'sm') ~ ' 380w, ' ~ photo_url('pizzas', pizza.photo, 'main') ~ ' 760w' %}
+    {%~ set wideMedia = wide_media|default('(min-width: 720px)') %}
+    {%~ set wideSizes = wide_sizes|default('(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw') %}
+    {%~ if wide %}
+    <picture><source media="{{ wideMedia }}" {{ defer|default(false) ? 'data-srcset' : 'srcset' }}="{{ wideSrcset }}" sizes="{{ wideSizes }}">
+    {%~ endif %}
     {%~ if defer|default(false) %}
     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="{{ src }}"
          width="{{ px }}" height="{{ px }}"
          decoding="async"
          alt="{{ alt }}">
-    <noscript><img src="{{ src }}" width="{{ px }}" height="{{ px }}" loading="lazy" decoding="async" alt=""></noscript>
     {%~ else %}
     <img src="{{ src }}"
          width="{{ px }}" height="{{ px }}"
          loading="{{ eager|default(false) or priority|default(false) ? 'eager' : 'lazy' }}"{{ priority|default(false) ? ' fetchpriority="high"' : '' }}
          decoding="async"
          alt="{{ alt }}">
+    {%~ endif %}
+    {%~ if wide %}
+    </picture>
+    {%~ endif %}
+    {%~ if defer|default(false) %}
+    <noscript><img src="{{ src }}" width="{{ px }}" height="{{ px }}" loading="lazy" decoding="async" alt=""></noscript>
     {%~ endif %}
 </div>
