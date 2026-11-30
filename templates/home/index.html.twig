@@ -3,6 +3,10 @@
 {% block title %}Giulia — Pizzeria napolitaine & pizzas à emporter à Gorges (Clisson, Nantes){% endblock %}
 {% block description %}Giulia, pizzeria napolitaine à Gorges : vraies pizzas napolitaines à emporter en click & collect, tout près de Clisson et Nantes. Menu, horaires, avis et commande en ligne.{% endblock %}
 
+{# Photo de la pizza du moment (active, avec photo) : c'est l'image LCP de l'accueil. Préchargée en
+   priorité, avant les polices ; même adresse que l'<img>, donc téléchargée une seule fois. #}
+{% block preload %}{% if special and special.hasPhoto %}<link rel="preload" as="image" href="{{ photo_url('specials', special.photo) }}" fetchpriority="high">{% endif %}{% endblock %}
+
 {# Polices du texte courant et des sous-titres de l'en-tête (DM Sans 400 et 600) :
    chargées dès le <head> plutôt qu'après la lecture du CSS. Rendu final identique ;
    la police de secours est remplacée plus tôt (LCP mobile −40 ms). Sur /nos-pizzas,
@@ -47,7 +51,7 @@
                 <div class="featured__photo">
                     <img src="{{ photo_url('specials', special.photo) }}"
                          width="1000" height="750"
-                         loading="eager" decoding="async"
+                         loading="eager" fetchpriority="high" decoding="async"
                          alt="Pizza {{ special.name }} — {{ special.ingredients|join(', ') }}">
                 </div>
             {% else %}
