@@ -1,6 +1,8 @@
 {#
     Photo d'une pizza, en « verre » : le fond est la photo elle-même, réduite à 48 px
     et saturée, que le navigateur étire en halo. Aucun réglage par pizza.
+    Photo envoyée depuis le dashboard (/media) : vraie photo, en plein cadre
+    (pizza-photo--plein) ; les détourés d'origine gardent leur rendu.
 
     pizza  : App\Menu\Domain\Pizza
     size   : 'card' (vignettes, 380 px) ou 'hero' (fiche pizza, 760 px)
@@ -12,7 +14,7 @@
 #}
 {% set size = size|default('card') %}
 {% set px = size == 'hero' ? 760 : 380 %}
-<div class="pizza-photo pizza-photo--{{ size }}">
+<div class="pizza-photo pizza-photo--{{ size }}{{ photo_uploaded('pizzas', pizza.photo) ? ' pizza-photo--plein' : '' }}">
     <div class="pizza-photo__glow" style="background-image: url('{{ photo_url('pizzas', pizza.photo, 'blur') }}')"></div>
     <div class="pizza-photo__shade"></div>
     {%~ set src = photo_url('pizzas', pizza.photo, size == 'hero' ? 'main' : 'sm') %}
