@@ -911,3 +911,10 @@ a.ui-feature { text-decoration: none; transition: transform var(--ui-base) var(-
   .is-reordering .ui-row-main { pointer-events: none; }
   .is-reordering .ui-row .ui-tag, .is-reordering .ui-row .ui-badge { display: none; }
   .is-reordering .ui-row.is-moved { background: var(--ui-hue-terracotta-bg); transition: background .6s; }
+
+/* Recadrage : rotation par pas de 90° (30/11/2026). Rangée zoom + rotation ; boutons de 44 px en mobile, 40 à partir de 640 px. */
+.ui-crop-tools { display: flex; align-items: flex-end; gap: 12px; }
+.ui-crop-tools > .ui-field { flex: 1; min-width: 0; }
+.ui-crop-rotate { display: flex; gap: 4px; }
+.ui-crop-rotate .ui-icon-btn { width: 44px; height: 44px; border: 1px solid var(--ui-input); background: var(--ui-background); }
+@media (min-width: 640px) { .ui-crop-rotate .ui-icon-btn { width: 40px; height: 40px; } }

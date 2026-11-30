@@ -1,17 +1,26 @@
 {#- Fenêtre « Recadrer la photo » (CNT-01, commune à CNT-02) : admin.js
     l'ouvre sur la photo choisie (ou la photo en place), au format du champ
     (data-photo-ratio : 1 carré, 1.3333 en 4:3). Souris, doigt, flèches pour
-    déplacer, + et − pour zoomer ; « Appliquer » remplace la photo à envoyer
+    déplacer, + et − pour zoomer, R, Maj+R ou boutons « Tourner »
+    par quart de tour (affichés par le script : sans JS, pas de rotation) ; « Appliquer » remplace la photo à envoyer
     par la partie cadrée. Paramètres : open (recette : ouverte par le
-    serveur, image ajustée au cadre), src, ratio (1 par défaut). -#}
+    serveur, image ajustée au cadre), src, ratio (1 par défaut), turn (recette :
+    quarts de tour déjà appliqués). -#}
 {%- set ratio = ratio|default(1) -%}
 <div class="ui-crop-layer{% if open %} is-static{% endif %}" data-crop{% if not open %} hidden{% endif %}>
     <div class="ui-overlay ui-overlay--dialog"></div>
     <div class="ui-dialog" role="dialog" aria-modal="true" aria-labelledby="crop-title" aria-describedby="crop-desc">
         <h2 id="crop-title">Recadrer la photo</h2>
         <p id="crop-desc" data-crop-desc>{{ ratio == 1 ? 'Faites glisser l’image pour la centrer dans le carré. Elle sera affichée ainsi sur la carte.' : 'Faites glisser l’image pour la centrer dans le cadre. Elle sera affichée ainsi sur l’accueil du site.' }}</p>
-        <div class="ui-crop" style="aspect-ratio: {{ ratio }};" tabindex="0" aria-label="Zone de recadrage : flèches pour déplacer, plus et moins pour zoomer" data-crop-area><img src="{{ src }}" alt="" data-crop-img draggable="false"><span class="ui-crop-frame" data-crop-frame></span></div>
-        <label class="ui-field" for="zoom"><span class="ui-label-row"><span class="ui-label">Zoom</span><span class="ui-help" data-crop-zoom-label>100 %</span></span><input class="ui-range" id="zoom" type="range" min="100" max="300" value="100" data-crop-zoom></label>
+        <div class="ui-crop" style="aspect-ratio: {{ ratio }};" tabindex="0" aria-label="Zone de recadrage : flèches pour déplacer, plus et moins pour zoomer, R pour tourner" data-crop-area><img src="{{ src }}" alt="" data-crop-img draggable="false"{% if open and turn|default(0) %} style="transform-origin: center; rotate: {{ turn * 90 }}deg;{% if turn is odd and ratio != 1 %} scale: {{ ratio }};{% endif %}"{% endif %}><span class="ui-crop-frame" data-crop-frame></span></div>
+        <div class="ui-crop-tools">
+            <label class="ui-field" for="zoom"><span class="ui-label-row"><span class="ui-label">Zoom</span><span class="ui-help" data-crop-zoom-label>100 %</span></span><input class="ui-range" id="zoom" type="range" min="100" max="300" value="100" data-crop-zoom></label>
+            <div class="ui-crop-rotate" role="group" aria-label="Rotation" data-crop-rotate-group{% if not open %} hidden{% endif %}>
+                <button class="ui-icon-btn" type="button" aria-label="Tourner à gauche (90°)" title="Tourner à gauche (90°)" data-crop-rotate="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+                <button class="ui-icon-btn" type="button" aria-label="Tourner à droite (90°)" title="Tourner à droite (90°)" data-crop-rotate="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg></button>
+            </div>
+        </div>
+        <span class="ui-sr-only" aria-live="polite" data-crop-live>{% if open and turn|default(0) %}Photo tournée à {{ turn * 90 }}°{% endif %}</span>
         <div class="ui-dialog-actions">
             <button class="ui-btn ui-btn--outline" type="button" data-crop-cancel>Annuler</button>
             <button class="ui-btn ui-btn--primary" type="button" data-crop-apply>Appliquer</button>
