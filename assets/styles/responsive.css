@@ -40,6 +40,8 @@
   main#contenu.page--pizza > .meta-chips, main#contenu.page--pizza > .supp, main#contenu.page--pizza > .note,
   main#contenu.page--pizza > .cta, main#contenu.page--pizza > .back-cta { grid-column: 1; }
   main#contenu.page--pizza > .hours { grid-column: 2; grid-row: 3 / span 5; }
+  /* Photo envoyée en plein cadre : 4/3 au lieu du carré (recette du designer, pas de max-height fixe). */
+  .pizza-hero__photo--plein { aspect-ratio: 4 / 3; }
   main#contenu.page--contact > .panel--form { grid-column: 1; grid-row: span 2; }
   main#contenu.page--contact > .panel:not(.panel--form) { grid-column: 2; }
   main#contenu.page--contact > .hours { grid-column: 2; }
