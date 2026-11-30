@@ -32,7 +32,8 @@ Planche : https://claude.ai/artifact/DN9yTGtNazqxmGef8ZTFTH. Références : `eta
   puis supprimez-la. » (état `non-vide`). Supprimer une catégorie vide la retire de la liste (Annuler possible tant que
   rien n'est enregistré).
 - Longueurs (arbitrage du 29/11, taille des colonnes) : titre obligatoire, 60 caractères ; surtitre facultatif,
-  60 caractères. Compteur « n/60 » sous chaque champ quand il approche de la limite. Sur le site, un surtitre vide
+  60 caractères. Pas de compteur (décision du 30/11 : titres actuels de 23 caractères au plus, tiroir déjà dense) :
+  `maxlength="60"` suffit. Sur le site, un surtitre vide
   masque sa ligne au-dessus du titre.
 - Titre vide : « Saisissez le titre de la catégorie. » sous le champ, `aria-invalid` (état `nouvelle-erreur`).
   Titre en double : « Une autre catégorie porte déjà ce titre. »
