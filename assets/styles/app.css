@@ -559,9 +559,13 @@ form.is-submitting .btn-send__loading { display: inline-flex; }
    ≥ 4,5:1 même sur une photo claire (correctif testé par le designer).
    Les détourés d'origine (assets/) ne sont pas concernés.
 --------------------------------------------------------------------------- */
-.pizza-photo--plein .pizza-photo__glow { display: none; }
-.pizza-photo--plein img { left: 0; top: 0; width: 100%; height: 100%; transform: none; filter: none;
+/* Carte et carrousel : la photo occupe la zone visible au-dessus du verre et ne passe
+   que 28 px sous son bord (verre le plus court : 112 px sur la carte, 130 px dans le
+   carrousel), pour que la pizza soit centrée là où on la voit (recette du designer).
+   Sous le verre : le flou de la même photo. */
+.pizza-photo--plein img { left: 0; top: 0; width: 100%; height: calc(100% - 84px); transform: none; filter: none;
     object-fit: cover; object-position: center; }
+.pizza-card .pizza-photo--plein img { height: calc(100% - 102px); }
 .pizza-photo--plein .pizza-photo__shade { z-index: 1; background: linear-gradient(to top, rgba(12,10,9,.55) 0%, rgba(12,10,9,0) 60%); }
 .pizza-photo--plein ~ .glass-panel { z-index: 2; background: linear-gradient(to top, rgba(20,17,15,.72), rgba(20,17,15,.52)); }
 .pizza-photo--plein ~ .ph-badge { z-index: 3; }
