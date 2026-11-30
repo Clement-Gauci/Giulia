@@ -83,6 +83,7 @@ strong { color: var(--text-mid); }
 /* Jour d'aujourd'hui exceptionnel (fermeture, jour spécial) : la vraie valeur, et cette mention dessous. */
 .hours__exception { display: block; margin-top: 1px; font-size: 12px; font-weight: 600; color: var(--warm-strong); }
 .hours__val { text-align: right; color: var(--text-soft); }
+.hours__slot { white-space: nowrap; }
 /* Encadré « Horaires exceptionnels » (spec PUB-horaires-exceptionnels, lot 3) */
 .hours__special { margin: 14px 0 6px; padding: 12px 14px; border-radius: 14px; background: var(--warm-bg); border: 1px solid var(--warm-border); }
 .hours__special-title { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-family: var(--font-title); font-weight: 700; font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--warm-strong); }
