@@ -33,7 +33,7 @@ final readonly class SaveSpecialDay
         } catch (ScheduleRejected $e) {
             throw new SpecialDayRejected($e->getMessage(), previous: $e);
         }
-        $day = new SpecialDay($input->id, $input->from, $input->until, $ranges);
+        $day = new SpecialDay($input->id, $input->from, $input->until, $ranges, $input->reason);
         $now = $this->clock->now();
 
         if ($day->endsBefore($now)) {

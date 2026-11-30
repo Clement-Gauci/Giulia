@@ -45,6 +45,7 @@ final class DoctrineSpecialDayRepository implements SpecialDayRepositoryInterfac
         $entity->startsOn = $day->from;
         $entity->endsOn = $day->until;
         $entity->slots = array_map(static fn (TimeRange $r) => [$r->openMinute(), $r->closeMinute()], $day->ranges);
+        $entity->reason = $day->reason;
         $entity->updatedAt = $at;
         $entity->updatedBy = $by;
         $this->em->flush();
@@ -80,6 +81,6 @@ final class DoctrineSpecialDayRepository implements SpecialDayRepositoryInterfac
         return new SpecialDay($e->id, $e->startsOn, $e->endsOn, array_map(
             static fn (array $slot) => TimeRange::fromMinutes((int) $slot[0], (int) $slot[1]),
             array_values($e->slots),
-        ));
+        ), $e->reason);
     }
 }
