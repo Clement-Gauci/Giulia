@@ -43,6 +43,7 @@ services:
 
     # Alias ports → adapters
     App\Shared\Domain\Clock: '@App\Shared\Infrastructure\SystemClock'
+    App\Shared\Domain\Transaction: '@App\Shared\Infrastructure\Doctrine\DoctrineTransaction'
     App\Opening\Domain\ScheduleRepositoryInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineScheduleRepository'
     App\Opening\Domain\ClosureRepositoryInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineClosureRepository'
     App\Opening\Domain\ClosureStoreInterface: '@App\Opening\Infrastructure\Doctrine\DoctrineClosureRepository'
@@ -113,6 +114,8 @@ when@test:
         App\Opening\Application\DeleteClosure: { public: true, autowire: true }
         App\Opening\Application\SaveSpecialDay: { public: true, autowire: true }
         App\Opening\Application\DeleteSpecialDay: { public: true, autowire: true }
+        App\Opening\Application\ChangeClosureToSpecialDay: { public: true, autowire: true }
+        App\Opening\Application\ChangeSpecialDayToClosure: { public: true, autowire: true }
         App\Shared\Application\SaveAnnouncement: { public: true, autowire: true }
         App\Menu\Application\SaveMonthlySpecial: { public: true, autowire: true }
         App\Shared\Application\StorePhoto: { public: true, autowire: true }
