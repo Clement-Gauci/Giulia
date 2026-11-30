@@ -3,6 +3,8 @@
 namespace App\Opening\UI;
 
 use App\Access\Domain\EmailAddress;
+use App\Opening\Application\ChangeClosureToSpecialDay;
+use App\Opening\Application\ChangeSpecialDayToClosure;
 use App\Opening\Application\ClosureInput;
 use App\Opening\Application\DeleteClosure;
 use App\Opening\Application\DeleteSpecialDay;
@@ -71,7 +73,7 @@ final class ClosuresController extends AbstractController
 
         return $this->page($request, ['form' => [
             'id' => $id, 'origin' => 'closed', 'kind' => self::kind($request, 'closed'),
-            'from' => $closure->from->format('Y-m-d'), 'until' => $closure->until->format('Y-m-d'), 'reason' => (string) $closure->reason,
+            'from' => CalendarDay::key($closure->from), 'until' => CalendarDay::key($closure->until), 'reason' => (string) $closure->reason,
             'slots' => [['18:00', '22:00']],
         ]]);
     }
@@ -88,13 +90,13 @@ final class ClosuresController extends AbstractController
 
         return $this->page($request, ['form' => [
             'id' => $id, 'origin' => 'special', 'kind' => self::kind($request, 'special'),
-            'from' => $day->from->format('Y-m-d'), 'until' => $day->until->format('Y-m-d'), 'reason' => (string) (property_exists($day, 'reason') ? $day->reason : ''),
+            'from' => CalendarDay::key($day->from), 'until' => CalendarDay::key($day->until), 'reason' => (string) $day->reason,
             'slots' => array_map(static fn (TimeRange $r) => [self::hm($r->openMinute()), self::hm($r->closeMinute())], $day->ranges),
         ]]);
     }
 
     #[Route('/enregistrer', name: 'admin_closure_save', methods: ['POST'])]
-    public function save(Request $request, SaveClosure $saveClosure, SaveSpecialDay $saveSpecial): Response
+    public function save(Request $request, SaveClosure $saveClosure, SaveSpecialDay $saveSpecial, ChangeClosureToSpecialDay $toSpecial, ChangeSpecialDayToClosure $toClosure): Response
     {
         $r = $request->request;
         $origin = in_array($r->getString('origin'), ['closed', 'special'], true) ? $r->getString('origin') : null;
@@ -149,7 +151,11 @@ final class ClosuresController extends AbstractController
 
         try {
             if ($changing) {
-                $this->changeKind($form, $from, $until, $by);
+                // « Fermé le 25 » qui devient « ouvert le soir » (ou l'inverse) :
+                // service atomique, l'ancien jour n'est remplacé que si le nouveau passe.
+                $form['kind'] === 'special'
+                    ? $toSpecial($form['id'], self::specialInput(null, $from, $until, $slots, $form['reason']), $by)
+                    : $toClosure($form['id'], new ClosureInput(null, $from, $until, $form['reason']), $by);
             } elseif ($form['kind'] === 'special') {
                 $saveSpecial(self::specialInput($form['id'], $from, $until, $slots, $form['reason']), $by);
             } else {
@@ -253,8 +259,7 @@ final class ClosuresController extends AbstractController
 
         return $this->render('admin/closures.html.twig', $this->view->lists() + $context + [
             'maxSlots' => self::MAX_SLOTS,
-            // Motif d'un jour spécial : affiché seulement quand le métier le garde.
-            'specialReason' => property_exists(SpecialDayInput::class, 'reason'),
+            'specialReason' => true,
         ], new Response(status: $status));
     }
 
@@ -392,27 +397,10 @@ final class ClosuresController extends AbstractController
         return $blocks;
     }
 
-    /**
-     * Changer le type d'un jour existant (« fermé le 25 » qui devient « ouvert
-     * le soir ») : services atomiques du métier, jamais supprimer puis recréer
-     * à la main (un échec laisserait un trou dans le calendrier).
-     *
-     * @param array<string, mixed> $form
-     */
-    private function changeKind(array $form, \DateTimeImmutable $from, \DateTimeImmutable $until, EmailAddress $by): void
-    {
-        // À brancher sur ChangeClosureToSpecialDay / ChangeSpecialDayToClosure
-        // (giulia-public-website, transaction avec retour arrière) dès leur arrivée.
-        throw new SpecialDayRejected('Changer le type d’un jour arrive bientôt : pour l’instant, supprimez ce jour puis ajoutez-le de nouveau.');
-    }
-
     /** @param list<array{string, string}> $slots */
     private static function specialInput(?int $id, \DateTimeImmutable $from, \DateTimeImmutable $until, array $slots, string $reason): SpecialDayInput
     {
-        // Le motif des jours spéciaux arrive avec le métier (reason ≤ 120).
-        return property_exists(SpecialDayInput::class, 'reason')
-            ? new SpecialDayInput($id, $from, $until, $slots, reason: $reason)
-            : new SpecialDayInput($id, $from, $until, $slots);
+        return new SpecialDayInput($id, $from, $until, $slots, reason: $reason);
     }
 
     /** @return array<string, mixed> */
