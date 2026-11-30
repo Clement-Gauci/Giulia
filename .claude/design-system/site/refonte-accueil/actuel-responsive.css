@@ -1,0 +1,54 @@
+/* Thème actuel, mise en page responsive SEULEMENT (aucune couleur, police ni composant modifié).
+   Paliers : 375 (inchangé) · 768 · 1024 · 1280-1440. Grille sur les enfants directs de main#contenu, dans l'ordre du document.
+   VERSION PRODUCTION : pages reconnues par une classe sur <main id="contenu"> : page--accueil, page--carte, page--pizza,
+   page--contact. Garder l'id dans les sélecteurs (main#contenu.page--…) : la règle générale main#contenu > * contient un id
+   et l'emporterait sur un sélecteur sans id. */
+
+/* Contact < 400 px (point 5) : « Appeler » et « Écrire » empilés, l'adresse e-mail tient sur une ligne */
+@media (max-width: 399px) { .chips { grid-template-columns: 1fr; } }
+
+/* ───── 768 : tablette ───── */
+@media (min-width: 720px) {
+  .page { padding-left: 28px; padding-right: 28px; }
+  .container { max-width: 760px; }
+  .link-list { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .link-list > .social-grid { grid-column: 1 / -1; }
+  .pizza-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .pizza-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .pizza-hero__photo { position: relative; height: auto; min-height: 320px; }
+  .supp__list { columns: 2; column-gap: 28px; }
+  .supp__list > * { break-inside: avoid; }
+}
+/* ───── 1024 : ordinateur, 2 colonnes ───── */
+@media (min-width: 1000px) {
+  .page { padding-left: 32px; padding-right: 32px; }
+  .container { max-width: 1040px; }
+  main#contenu { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-auto-flow: row dense; column-gap: 32px; align-items: start; }
+  main#contenu > * { grid-column: 1 / -1; min-width: 0; }
+  /* Accueil */
+  main#contenu.page--accueil > .hero { grid-column: 1; align-self: center; }
+  main#contenu.page--accueil > .featured { grid-column: 2; }
+  main#contenu.page--accueil > .cta, main#contenu.page--accueil > .cta-note,
+  main#contenu.page--accueil > .divider, main#contenu.page--accueil > .link-list { grid-column: 1; }
+  main#contenu.page--accueil > .hours { grid-column: 2; grid-row: span 4; position: sticky; top: 16px; }
+  .slider__track .pizza-card { flex-basis: calc((100% - 3 * 12px) / 4); }
+  /* Carte */
+  .pizza-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  main#contenu.page--carte > .note, main#contenu.page--carte > .cta { grid-column: 1; }
+  main#contenu.page--carte > .hours { grid-column: 2; grid-row: span 2; }
+  /* Fiche pizza */
+  main#contenu.page--pizza > .meta-chips, main#contenu.page--pizza > .supp, main#contenu.page--pizza > .note,
+  main#contenu.page--pizza > .cta, main#contenu.page--pizza > .back-cta { grid-column: 1; }
+  main#contenu.page--pizza > .hours { grid-column: 2; grid-row: 3 / span 5; }
+  /* Contact */
+  main#contenu.page--contact > .panel--form { grid-column: 1; grid-row: span 2; }
+  main#contenu.page--contact > .panel:not(.panel--form) { grid-column: 2; }
+  main#contenu.page--contact > .hours { grid-column: 2; }
+}
+/* Horaires collés seulement si la fenêtre est assez haute (point 6) */
+@media (min-width: 1000px) and (max-height: 759px) { main#contenu.page--accueil > .hours { position: static; } }
+/* ───── 1280-1440 et plus ───── */
+@media (min-width: 1240px) {
+  .container { max-width: 1200px; }
+  main#contenu { column-gap: 40px; }
+}
