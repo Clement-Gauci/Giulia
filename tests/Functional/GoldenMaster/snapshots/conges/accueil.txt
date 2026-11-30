@@ -76,7 +76,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/stimulus_bootstrap-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/vendor/@hotwired/stimulus/stimulus.index-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js">
-<script type="module" data-turbo-track="reload">import 'app';</script></head>
+<script type="module" data-turbo-track="reload">import 'app';</script>    <link rel="stylesheet" href="/assets/styles/responsive-EMPREINTE.css" media="(min-width: 720px)">
+</head>
 <body>
     <a href="#contenu" class="skip-link">Aller au contenu</a>
     <div class="page" data-controller="cookie-consent">
@@ -151,7 +152,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <a href="/nos-pizzas">Carte</a>
     <a href="/contact">Contact</a>
 </nav>
-            <main id="contenu" tabindex="-1">
+            <main id="contenu" class="page--accueil page--avec-annonce" tabindex="-1">
                         
         <div class="hero">
         <img src="/assets/images/giulia-EMPREINTE.png" alt="Giulia — Pizzeria napolitaine à Gorges (Clisson, Nantes)" class="hero__logo">
@@ -210,11 +211,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                             <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/margherita-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 1000px)" srcset="/assets/images/pizzas/margherita-EMPREINTE.webp 380w, /assets/images/pizzas/margherita-EMPREINTE.webp 760w" sizes="300px">
     <img src="/assets/images/pizzas/margherita-EMPREINTE.webp"
          width="380" height="380"
          loading="eager"
          decoding="async"
          alt="Pizza Margherita — San Marzano, mozzarella fior di latte, basilic">
+    </picture>
 </div>
 
                                                                                 <div class="pizza-card__body glass-panel">
@@ -235,10 +238,12 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                             <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/giulia-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 1000px)" data-srcset="/assets/images/pizzas/giulia-EMPREINTE.webp 380w, /assets/images/pizzas/giulia-EMPREINTE.webp 760w" sizes="300px">
     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/pizzas/giulia-EMPREINTE.webp"
          width="380" height="380"
          decoding="async"
          alt="Pizza Giulia — San Marzano, mozzarella fior di latte, jambon de Parme, confiture de figues, éclats de noisettes, basilic, parmesan">
+    </picture>
     <noscript><img src="/assets/images/pizzas/giulia-EMPREINTE.webp" width="380" height="380" loading="lazy" decoding="async" alt=""></noscript>
 </div>
 
@@ -252,10 +257,12 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                             <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/parma-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 1000px)" data-srcset="/assets/images/pizzas/parma-EMPREINTE.webp 380w, /assets/images/pizzas/parma-EMPREINTE.webp 760w" sizes="300px">
     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/pizzas/parma-EMPREINTE.webp"
          width="380" height="380"
          decoding="async"
          alt="Pizza Parma — San Marzano, mozzarella fior di latte, jambon de Parme, tomates cerises confites, parmesan, roquette, crème de vinaigre balsamique">
+    </picture>
     <noscript><img src="/assets/images/pizzas/parma-EMPREINTE.webp" width="380" height="380" loading="lazy" decoding="async" alt=""></noscript>
 </div>
 
@@ -269,10 +276,12 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                             <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/diavola-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 1000px)" data-srcset="/assets/images/pizzas/diavola-EMPREINTE.webp 380w, /assets/images/pizzas/diavola-EMPREINTE.webp 760w" sizes="300px">
     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/pizzas/diavola-EMPREINTE.webp"
          width="380" height="380"
          decoding="async"
          alt="Pizza Diavola — San Marzano, mozzarella fior di latte, spianata piquante, olives taggiasche, basilic">
+    </picture>
     <noscript><img src="/assets/images/pizzas/diavola-EMPREINTE.webp" width="380" height="380" loading="lazy" decoding="async" alt=""></noscript>
 </div>
 
@@ -286,10 +295,12 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                             <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/quattro-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 1000px)" data-srcset="/assets/images/pizzas/quattro-EMPREINTE.webp 380w, /assets/images/pizzas/quattro-EMPREINTE.webp 760w" sizes="300px">
     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/pizzas/quattro-EMPREINTE.webp"
          width="380" height="380"
          decoding="async"
          alt="Pizza Quattro Stagioni — San Marzano, mozzarella fior di latte, aubergines, poivrons, artichauts, tomates séchées, stracciatella">
+    </picture>
     <noscript><img src="/assets/images/pizzas/quattro-EMPREINTE.webp" width="380" height="380" loading="lazy" decoding="async" alt=""></noscript>
 </div>
 
@@ -311,10 +322,12 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                             <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/quattro-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 1000px)" data-srcset="/assets/images/pizzas/quattro-EMPREINTE.webp 380w, /assets/images/pizzas/quattro-EMPREINTE.webp 760w" sizes="300px">
     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/pizzas/quattro-EMPREINTE.webp"
          width="380" height="380"
          decoding="async"
          alt="Pizza Quattro Formaggi — mozzarella fior di latte, ricotta, gorgonzola, taleggio">
+    </picture>
     <noscript><img src="/assets/images/pizzas/quattro-EMPREINTE.webp" width="380" height="380" loading="lazy" decoding="async" alt=""></noscript>
 </div>
 
@@ -336,10 +349,12 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                             <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/salmone-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 1000px)" data-srcset="/assets/images/pizzas/salmone-EMPREINTE.webp 380w, /assets/images/pizzas/salmone-EMPREINTE.webp 760w" sizes="300px">
     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/pizzas/salmone-EMPREINTE.webp"
          width="380" height="380"
          decoding="async"
          alt="Pizza Salmone — mozzarella fior di latte, saumon fumé, stracciatella, huile d&#039;olive citronnée">
+    </picture>
     <noscript><img src="/assets/images/pizzas/salmone-EMPREINTE.webp" width="380" height="380" loading="lazy" decoding="async" alt=""></noscript>
 </div>
 
@@ -361,10 +376,12 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                             <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/pollo-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 1000px)" data-srcset="/assets/images/pizzas/pollo-EMPREINTE.webp 380w, /assets/images/pizzas/pollo-EMPREINTE.webp 760w" sizes="300px">
     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/pizzas/pollo-EMPREINTE.webp"
          width="380" height="380"
          decoding="async"
          alt="Pizza Pollo Rosso — pesto rosso, mozzarella fior di latte, poulet cuisiné, oignons rouges confits, scamorza fumée">
+    </picture>
     <noscript><img src="/assets/images/pizzas/pollo-EMPREINTE.webp" width="380" height="380" loading="lazy" decoding="async" alt=""></noscript>
 </div>
 
@@ -386,10 +403,12 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                             <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/camembert-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 1000px)" data-srcset="/assets/images/pizzas/camembert-EMPREINTE.webp 380w, /assets/images/pizzas/camembert-EMPREINTE.webp 760w" sizes="300px">
     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/pizzas/camembert-EMPREINTE.webp"
          width="380" height="380"
          decoding="async"
          alt="Pizza Camembert Rôti — camembert entier rôti, roquette, jambon de Parme, miel, crème de vinaigre balsamique">
+    </picture>
     <noscript><img src="/assets/images/pizzas/camembert-EMPREINTE.webp" width="380" height="380" loading="lazy" decoding="async" alt=""></noscript>
 </div>
 
@@ -403,10 +422,12 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                             <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/pistacchio-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 1000px)" data-srcset="/assets/images/pizzas/pistacchio-EMPREINTE.webp 380w, /assets/images/pizzas/pistacchio-EMPREINTE.webp 760w" sizes="300px">
     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="/assets/images/pizzas/pistacchio-EMPREINTE.webp"
          width="380" height="380"
          decoding="async"
          alt="Pizza Pistacchio — crème de pistaches, mozzarella fior di latte, mortadelle, stracciatella, pesto de pistaches, éclats de pistaches, basilic">
+    </picture>
     <noscript><img src="/assets/images/pizzas/pistacchio-EMPREINTE.webp" width="380" height="380" loading="lazy" decoding="async" alt=""></noscript>
 </div>
 

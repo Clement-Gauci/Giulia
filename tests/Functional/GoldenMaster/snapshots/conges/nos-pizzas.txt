@@ -24,7 +24,7 @@ Content-Type: text/html; charset=UTF-8
     <meta name="twitter:description" content="La carte complète des pizzas napolitaines de Giulia à Gorges : pâte maturée 48h, 33 cm, à emporter en click & collect.">
     <meta name="twitter:image" content="http://localhost/assets/images/giulia-EMPREINTE.png">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Giulia","url":"http://localhost","telephone":"+33285528742","servesCuisine":"Pizza napolitaine","priceRange":"€€","acceptsReservations":false,"image":"http://localhost/assets/images/giulia-EMPREINTE.png","hasMenu":"http://localhost/nos-pizzas","address":{"@type":"PostalAddress","addressCountry":"FR","streetAddress":"1 rue de la Cité des Sports, Route de Saint-Fiacre","postalCode":"44190","addressLocality":"Gorges"},"geo":{"@type":"GeoCoordinates","latitude":47.1002191,"longitude":-1.3070557},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Thursday","opens":"17:00","closes":"21:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"14:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"17:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"18:00","closes":"21:30"}],"sameAs":["https://www.instagram.com/giulia_pizza_gorges/","https://www.facebook.com/GiuliaPizzaGorges/"]}</script>
-    <link rel="preload" as="image" href="/assets/images/pizzas/margherita-EMPREINTE.webp" fetchpriority="high">    
+    <link rel="preload" as="image" media="(max-width: 719px)" href="/assets/images/pizzas/margherita-EMPREINTE.webp" fetchpriority="high"><link rel="preload" as="image" media="(min-width: 720px)" imagesrcset="/assets/images/pizzas/margherita-EMPREINTE.webp 380w, /assets/images/pizzas/margherita-EMPREINTE.webp 760w" imagesizes="(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw" fetchpriority="high">    
 <link rel="stylesheet" href="/assets/styles/app-EMPREINTE.css">
 <script type="importmap" data-turbo-track="reload">
 {
@@ -76,7 +76,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/stimulus_bootstrap-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/vendor/@hotwired/stimulus/stimulus.index-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js">
-<script type="module" data-turbo-track="reload">import 'app';</script></head>
+<script type="module" data-turbo-track="reload">import 'app';</script>    <link rel="stylesheet" href="/assets/styles/responsive-EMPREINTE.css" media="(min-width: 720px)">
+</head>
 <body>
     <a href="#contenu" class="skip-link">Aller au contenu</a>
     <div class="page" data-controller="cookie-consent">
@@ -151,7 +152,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <a href="/nos-pizzas" aria-current="page">Carte</a>
     <a href="/contact">Contact</a>
 </nav>
-            <main id="contenu" tabindex="-1">
+            <main id="contenu" class="page--carte" tabindex="-1">
                         
         <div class="page-head page-head--roomy">
         <div class="eyebrow"><span class="eyebrow__dot"></span><span class="eyebrow__label">La carte complète</span></div>
@@ -178,11 +179,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                                     <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/margherita-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 720px)" srcset="/assets/images/pizzas/margherita-EMPREINTE.webp 380w, /assets/images/pizzas/margherita-EMPREINTE.webp 760w" sizes="(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw">
     <img src="/assets/images/pizzas/margherita-EMPREINTE.webp"
          width="380" height="380"
          loading="eager" fetchpriority="high"
          decoding="async"
          alt="Pizza Margherita — San Marzano, mozzarella fior di latte, basilic">
+    </picture>
 </div>
 
                                                                                                 <div class="pizza-tile__body glass-panel">
@@ -212,11 +215,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                                     <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/giulia-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 720px)" srcset="/assets/images/pizzas/giulia-EMPREINTE.webp 380w, /assets/images/pizzas/giulia-EMPREINTE.webp 760w" sizes="(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw">
     <img src="/assets/images/pizzas/giulia-EMPREINTE.webp"
          width="380" height="380"
          loading="lazy"
          decoding="async"
          alt="Pizza Giulia — San Marzano, mozzarella fior di latte, jambon de Parme, confiture de figues, éclats de noisettes, basilic, parmesan">
+    </picture>
 </div>
 
                                                 <span class="ph-badge">Signature</span>                                                <div class="pizza-tile__body glass-panel">
@@ -233,11 +238,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                                     <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/parma-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 720px)" srcset="/assets/images/pizzas/parma-EMPREINTE.webp 380w, /assets/images/pizzas/parma-EMPREINTE.webp 760w" sizes="(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw">
     <img src="/assets/images/pizzas/parma-EMPREINTE.webp"
          width="380" height="380"
          loading="lazy"
          decoding="async"
          alt="Pizza Parma — San Marzano, mozzarella fior di latte, jambon de Parme, tomates cerises confites, parmesan, roquette, crème de vinaigre balsamique">
+    </picture>
 </div>
 
                                                                                                 <div class="pizza-tile__body glass-panel">
@@ -254,11 +261,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                                     <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/diavola-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 720px)" srcset="/assets/images/pizzas/diavola-EMPREINTE.webp 380w, /assets/images/pizzas/diavola-EMPREINTE.webp 760w" sizes="(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw">
     <img src="/assets/images/pizzas/diavola-EMPREINTE.webp"
          width="380" height="380"
          loading="lazy"
          decoding="async"
          alt="Pizza Diavola — San Marzano, mozzarella fior di latte, spianata piquante, olives taggiasche, basilic">
+    </picture>
 </div>
 
                                                                                                 <div class="pizza-tile__body glass-panel">
@@ -276,11 +285,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                                     <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/quattro-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 720px)" srcset="/assets/images/pizzas/quattro-EMPREINTE.webp 380w, /assets/images/pizzas/quattro-EMPREINTE.webp 760w" sizes="(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw">
     <img src="/assets/images/pizzas/quattro-EMPREINTE.webp"
          width="380" height="380"
          loading="lazy"
          decoding="async"
          alt="Pizza Quattro Stagioni — San Marzano, mozzarella fior di latte, aubergines, poivrons, artichauts, tomates séchées, stracciatella">
+    </picture>
 </div>
 
                                                                                                 <div class="pizza-tile__body glass-panel">
@@ -322,11 +333,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                                     <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/quattro-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 720px)" srcset="/assets/images/pizzas/quattro-EMPREINTE.webp 380w, /assets/images/pizzas/quattro-EMPREINTE.webp 760w" sizes="(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw">
     <img src="/assets/images/pizzas/quattro-EMPREINTE.webp"
          width="380" height="380"
          loading="lazy"
          decoding="async"
          alt="Pizza Quattro Formaggi — mozzarella fior di latte, ricotta, gorgonzola, taleggio">
+    </picture>
 </div>
 
                                                                                                 <div class="pizza-tile__body glass-panel">
@@ -357,11 +370,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                                     <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/salmone-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 720px)" srcset="/assets/images/pizzas/salmone-EMPREINTE.webp 380w, /assets/images/pizzas/salmone-EMPREINTE.webp 760w" sizes="(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw">
     <img src="/assets/images/pizzas/salmone-EMPREINTE.webp"
          width="380" height="380"
          loading="lazy"
          decoding="async"
          alt="Pizza Salmone — mozzarella fior di latte, saumon fumé, stracciatella, huile d&#039;olive citronnée">
+    </picture>
 </div>
 
                                                                                                 <div class="pizza-tile__body glass-panel">
@@ -401,11 +416,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                                     <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/pollo-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 720px)" srcset="/assets/images/pizzas/pollo-EMPREINTE.webp 380w, /assets/images/pizzas/pollo-EMPREINTE.webp 760w" sizes="(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw">
     <img src="/assets/images/pizzas/pollo-EMPREINTE.webp"
          width="380" height="380"
          loading="lazy"
          decoding="async"
          alt="Pizza Pollo Rosso — pesto rosso, mozzarella fior di latte, poulet cuisiné, oignons rouges confits, scamorza fumée">
+    </picture>
 </div>
 
                                                                                                 <div class="pizza-tile__body glass-panel">
@@ -434,11 +451,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                                     <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/camembert-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 720px)" srcset="/assets/images/pizzas/camembert-EMPREINTE.webp 380w, /assets/images/pizzas/camembert-EMPREINTE.webp 760w" sizes="(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw">
     <img src="/assets/images/pizzas/camembert-EMPREINTE.webp"
          width="380" height="380"
          loading="lazy"
          decoding="async"
          alt="Pizza Camembert Rôti — camembert entier rôti, roquette, jambon de Parme, miel, crème de vinaigre balsamique">
+    </picture>
 </div>
 
                                                                         <span class="ph-badge ph-badge--size">20 cm</span>                        <div class="pizza-tile__body glass-panel">
@@ -455,11 +474,13 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
                                                     <div class="pizza-photo pizza-photo--card">
     <div class="pizza-photo__glow" style="background-image: url('/assets/images/pizzas/pistacchio-EMPREINTE.jpg')"></div>
     <div class="pizza-photo__shade"></div>
+    <picture><source media="(min-width: 720px)" srcset="/assets/images/pizzas/pistacchio-EMPREINTE.webp 380w, /assets/images/pizzas/pistacchio-EMPREINTE.webp 760w" sizes="(min-width: 1240px) 380px, (min-width: 1000px) 33vw, 50vw">
     <img src="/assets/images/pizzas/pistacchio-EMPREINTE.webp"
          width="380" height="380"
          loading="lazy"
          decoding="async"
          alt="Pizza Pistacchio — crème de pistaches, mozzarella fior di latte, mortadelle, stracciatella, pesto de pistaches, éclats de pistaches, basilic">
+    </picture>
 </div>
 
                                                                                                 <div class="pizza-tile__body glass-panel">

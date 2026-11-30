@@ -3,6 +3,9 @@
 {% block title %}Contact — Giulia, pizzeria napolitaine à Gorges (Clisson, Nantes){% endblock %}
 {% block description %}Contactez la pizzeria Giulia à Gorges : question sur une commande, événement, allergie. Écrivez-nous ou appelez directement.{% endblock %}
 
+{# Mise en page responsive (tablette, ordinateur) : voir « Actuel responsive » dans app.css. #}
+{% block main_class %} class="page--contact"{% endblock %}
+
 {% block body %}
     {% set e = establishment() %}
 

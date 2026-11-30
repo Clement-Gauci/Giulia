@@ -547,6 +547,10 @@ form.is-submitting .btn-send__loading { display: inline-flex; }
 .field__input:focus-visible { outline: 2px solid var(--terracotta-link); outline-offset: 2px; }
 .featured :focus-visible { outline-color: var(--cream); }
 
+/* Actuel responsive : seul écart mobile, « Appeler » et « Écrire » empilés sous 400 px. La mise en page
+   tablette et ordinateur est dans responsive.css, chargée avec media="(min-width: 720px)" (base.html.twig). */
+@media (max-width: 399px) { .chips { grid-template-columns: 1fr; } }
+
 /* ---------------------------------------------------------------------------
    Photos envoyées en plein cadre (pizza-photo--plein, posé par le gabarit
    quand la photo vient de /media) : une vraie photo remplit la carte, sans
@@ -562,5 +566,4 @@ form.is-submitting .btn-send__loading { display: inline-flex; }
 .pizza-photo--plein ~ .glass-panel { z-index: 2; background: linear-gradient(to top, rgba(20,17,15,.72), rgba(20,17,15,.52)); }
 .pizza-photo--plein ~ .ph-badge { z-index: 3; }
 .pizza-hero__photo--filled .pizza-photo--plein img { width: 100%; height: 100%; top: 0; }
-/* Fiche en photo | infos (≥ 720 px) : la colonne photo devient carrée. */
-@media (min-width: 720px) { .pizza-hero__photo--plein { aspect-ratio: 1 / 1; min-height: 0; } }
+/* Fiche en photo | infos (≥ 720 px) : colonne photo carrée, voir responsive.css. */

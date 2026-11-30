@@ -76,7 +76,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/stimulus_bootstrap-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/vendor/@hotwired/stimulus/stimulus.index-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js">
-<script type="module" data-turbo-track="reload">import 'app';</script></head>
+<script type="module" data-turbo-track="reload">import 'app';</script>    <link rel="stylesheet" href="/assets/styles/responsive-EMPREINTE.css" media="(min-width: 720px)">
+</head>
 <body>
     <a href="#contenu" class="skip-link">Aller au contenu</a>
     <div class="page" data-controller="cookie-consent">
