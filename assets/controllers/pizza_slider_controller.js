@@ -13,7 +13,13 @@ export default class extends Controller {
         this.paused = false;
         const el = this.scrollerTarget;
         const deferred = el.querySelectorAll('img[data-src]');
-        const load = (img) => { img.src = img.dataset.src; delete img.dataset.src; };
+        const load = (img) => {
+            // <source> des écrans larges (≥ 1000 px) : son data-srcset devient srcset au même moment.
+            const source = img.closest('picture')?.querySelector('source[data-srcset]');
+            if (source) { source.srcset = source.dataset.srcset; delete source.dataset.srcset; }
+            img.src = img.dataset.src;
+            delete img.dataset.src;
+        };
         if ('IntersectionObserver' in window) {
             this.observer = new IntersectionObserver((entries) => {
                 for (const entry of entries) {

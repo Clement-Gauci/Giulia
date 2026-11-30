@@ -3,6 +3,9 @@
 {% block title %}{{ pizza.name }} — Pizza napolitaine · Giulia, Gorges{% endblock %}
 {% block description %}{{ pizza.name }} : {{ pizza.ingredients|join(', ') }}. Pizza napolitaine à emporter en click & collect chez Giulia, Gorges.{% endblock %}
 
+{# Mise en page responsive (tablette, ordinateur) : voir « Actuel responsive » dans app.css. #}
+{% block main_class %} class="page--pizza"{% endblock %}
+
 {% block body %}
     {# Fil d'Ariane #}
     <div class="crumbs">

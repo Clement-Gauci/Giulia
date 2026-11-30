@@ -76,7 +76,8 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
 <link rel="modulepreload" href="/assets/stimulus_bootstrap-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/vendor/@hotwired/stimulus/stimulus.index-EMPREINTE.js">
 <link rel="modulepreload" href="/assets/vendor/@hotwired/turbo/turbo.index-EMPREINTE.js">
-<script type="module" data-turbo-track="reload">import 'app';</script></head>
+<script type="module" data-turbo-track="reload">import 'app';</script>    <link rel="stylesheet" href="/assets/styles/responsive-EMPREINTE.css" media="(min-width: 720px)">
+</head>
 <body>
     <a href="#contenu" class="skip-link">Aller au contenu</a>
     <div class="page" data-controller="cookie-consent">
@@ -151,7 +152,7 @@ if (!HTMLScriptElement.supports || !HTMLScriptElement.supports('importmap')) (fu
     <a href="/nos-pizzas" aria-current="page">Carte</a>
     <a href="/contact">Contact</a>
 </nav>
-            <main id="contenu" tabindex="-1">
+            <main id="contenu" class="page--pizza" tabindex="-1">
                     <div class="crumbs">
         <a href="/nos-pizzas">Toutes nos pizzas</a>
         <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c3b7a2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>

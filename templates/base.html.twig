@@ -25,6 +25,7 @@
     <script type="application/ld+json">{{ giulia_structured_data(social_image)|raw }}</script>
     {% block preload %}{% endblock %}{% block preload_fonts %}{% endblock %}{% block stylesheets %}{% endblock %}
     {% block javascripts %}{{ importmap('app') }}{% endblock %}
+    <link rel="stylesheet" href="{{ asset('styles/responsive.css') }}" media="(min-width: 720px)">
 </head>
 <body>
     <a href="#contenu" class="skip-link">Aller au contenu</a>
@@ -33,7 +34,7 @@
         {{ include('components/_cookie_banner.html.twig') }}
         <div class="container">
             {% block header %}{{ include('components/_header.html.twig') }}{% endblock %}
-            <main id="contenu" tabindex="-1">
+            <main id="contenu"{% block main_class %}{% endblock %} tabindex="-1">
             {% block body %}{% endblock %}
             </main>
             {% block footer %}{{ include('components/_footer.html.twig') }}{% endblock %}
