@@ -59,6 +59,16 @@ final class ReplaceMenuPdfTest extends DatabaseTestCase
         self::assertSame('2026-11-25 12:00', $info->updatedAt->format('Y-m-d H:i'));
     }
 
+    public function test_the_title_chosen_by_canva_is_replaced_by_a_fixed_one(): void
+    {
+        $canva = PdfTitleTest::pdf('Votre texte de paragraphe');
+        ($this->replace)($this->upload($canva), EmailAddress::fromString('gerant@example.test'));
+
+        $saved = (string) file_get_contents($this->dir . '/menu.pdf');
+        self::assertStringStartsWith($canva, $saved, 'La carte d’origine reste intacte.');
+        self::assertSame('La carte Giulia', PdfTitleTest::titleOf($saved));
+    }
+
     public function test_a_file_that_is_not_a_pdf_is_refused_whatever_its_name(): void
     {
         try {

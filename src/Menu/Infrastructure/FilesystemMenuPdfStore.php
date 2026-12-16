@@ -12,6 +12,10 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 /** La carte PDF est public/menu.pdf ; qui l'a remplacée et quand est noté dans site_settings. */
 final class FilesystemMenuPdfStore implements MenuPdfStoreInterface
 {
+    /** Titre affiché par Google et par l'onglet du navigateur, quel que soit le fichier envoyé. */
+    public const TITLE = 'La carte Giulia';
+    private const AUTHOR = 'Giulia';
+
     public function __construct(
         #[Autowire('%kernel.project_dir%/public/menu.pdf')]
         private string $file,
@@ -30,7 +34,8 @@ final class FilesystemMenuPdfStore implements MenuPdfStoreInterface
     {
         // Copie à part puis renommage : jamais de carte à moitié écrite, même quota plein.
         $part = $this->file . '.part';
-        if (!@copy($uploadedPath, $part) || filesize($part) !== filesize($uploadedPath)) {
+        $pdf = PdfTitle::apply((string) file_get_contents($uploadedPath), self::TITLE, self::AUTHOR);
+        if (@file_put_contents($part, $pdf) !== strlen($pdf)) {
             @unlink($part);
             throw new MenuPdfRejected('La carte n’a pas pu être enregistrée (place disque ?) : réessayez plus tard.');
         }
